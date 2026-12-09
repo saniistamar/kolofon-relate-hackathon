@@ -1,0 +1,23 @@
+# Kolofon: one Python, standard library only. Relate is a local binary,
+# not a mise tool; v1.5.0 is what the checks ran against.
+[tools]
+python = "3.12"
+
+[env]
+PYTHONPATH = "src"
+
+[tasks.build]
+description = "Readings, native rows, projection: rebuild graph/"
+run = "python -m kolofon build"
+
+[tasks.check]
+description = "One line per law; exit 0 when the laws hold"
+run = "python -m kolofon check"
+
+[tasks.query]
+description = "Run one named query: mise run query -- queries/Q01-gifts.cypher"
+run = "python -m kolofon query"
+
+[tasks.read]
+description = "Model reads of the prose; needs OPENROUTER_API_KEY"
+run = "python -m kolofon read"
