@@ -1,0 +1,109 @@
+{
+ "authorizing_entry": "journals/kolofon/001",
+ "date": "2026-12-10",
+ "gates": {
+  "image_links": "iiif manifests, the Wikisource image parameter and Wikidata P18 emptied; IIIF links emptied from BL url fields",
+  "kb_person": "not exported: the gazetteer's persons (kolofon/001 D6)",
+  "private_collectors": "collection columns emptied where the value names a private collection (2502 rows each)",
+  "proofreaders": "wikisource_leaf.proofread_user emptied"
+ },
+ "generated_by": "priv/kolofon-relate-hackathon/scripts/handoff.py",
+ "source": "data/build/kolofon.sqlite",
+ "tables": [
+  {
+   "file": "bl_record.csv",
+   "gates_applied": {
+    "url": 24
+   },
+   "licence": "CC0 1.0",
+   "rows": 482,
+   "sha256": "9f2d9a69014e35c8fa91dee585c4a464d91311934eec77e3f8a53ecfa2dd7972",
+   "table": "bl_record"
+  },
+  {
+   "file": "bl_field.csv",
+   "gates_applied": {
+    "value": 24
+   },
+   "licence": "CC0 1.0",
+   "rows": 11622,
+   "sha256": "3e21bd7efa2a430086128ba63f58feffd82e3bb0dc018af9a7086d0fe1ad073a",
+   "table": "bl_field"
+  },
+  {
+   "file": "dreamsea_listing.csv",
+   "gates_applied": {
+    "collection": 2502
+   },
+   "licence": "CC BY-NC 4.0",
+   "rows": 8791,
+   "sha256": "30867f62593f3fe4c06d3e061cacbfb786d3b74fe579af561603e0ef5e928959",
+   "table": "dreamsea_listing"
+  },
+  {
+   "file": "dreamsea_detail.csv",
+   "gates_applied": {
+    "iiif_manifest": 8791,
+    "name_of_collection": 2502
+   },
+   "licence": "CC BY-NC 4.0",
+   "rows": 8791,
+   "sha256": "c8e7b76f7ccd7192e10a83779b50186d4c4df8036c0f9a9bba91380ee5d209fa",
+   "table": "dreamsea_detail"
+  },
+  {
+   "file": "dreamsea_field_map.csv",
+   "gates_applied": {},
+   "licence": "CC BY-NC 4.0",
+   "rows": 87,
+   "sha256": "900e86ba3c913a06ca8dd3c6d50d06fb0ff4488a88cc33d957ff1d2425a6def9",
+   "table": "dreamsea_field_map"
+  },
+  {
+   "file": "wikisource_index.csv",
+   "gates_applied": {
+    "param_image": 3868
+   },
+   "licence": "CC BY-SA 4.0",
+   "rows": 3884,
+   "sha256": "7076513b12382f52b890d8452e5950888ebc192986192cb02f45a8b54c0eebdf",
+   "table": "wikisource_index"
+  },
+  {
+   "file": "wikisource_leaf.csv",
+   "gates_applied": {
+    "proofread_user": 29914
+   },
+   "licence": "CC BY-SA 4.0",
+   "rows": 29945,
+   "sha256": "40fc3e3f48bb585edb066f110b4dd372723b57fc622c740d8a4eb6f7f716611d",
+   "table": "wikisource_leaf"
+  },
+  {
+   "file": "wikidata_palmleaf.csv",
+   "gates_applied": {
+    "wd_P18": 815
+   },
+   "licence": "CC0",
+   "rows": 1212,
+   "sha256": "7d34dd0bbf367ba2f8e7d5efb87bb1e3b4b14dd380c95fa16ecc2026ff3fdb35",
+   "table": "wikidata_palmleaf"
+  },
+  {
+   "file": "kb_place.csv",
+   "gates_applied": {},
+   "licence": "CC BY 4.0",
+   "rows": 92053,
+   "sha256": "b34904de6722c1ed6237812238479dabe0511cb80d2582a0c71a219d948a14fc",
+   "table": "kb_place"
+  },
+  {
+   "file": "kb_organisation.csv",
+   "gates_applied": {},
+   "licence": "CC BY 4.0",
+   "rows": 1031,
+   "sha256": "8aec7e74e3313915c8dfc1e165703695fe70072be80d5bc8fd8f27aa73b18bcb",
+   "table": "kb_organisation"
+  }
+ ]
+}

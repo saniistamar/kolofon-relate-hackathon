@@ -1,0 +1,88 @@
+source_label,canonical_column,licence
+Begin Year Date,begin_year_date,CC BY-NC 4.0
+Binding?,binding,CC BY-NC 4.0
+Catalog reference,catalog_reference,CC BY-NC 4.0
+City (Province),city_province,CC BY-NC 4.0
+Colophon,colophon,CC BY-NC 4.0
+Copying date in Gregorian,copying_date_in_gregorian,CC BY-NC 4.0
+Copying date in native date,copying_date_in_native_date,CC BY-NC 4.0
+Copyist,copyist,CC BY-NC 4.0
+Countermark?,countermark,CC BY-NC 4.0
+Country,country,CC BY-NC 4.0
+Current Status,current_status,CC BY-NC 4.0
+DREAMSEA Project No.,dreamsea_project_no,CC BY-NC 4.0
+Description of manuscript content,description_of_manuscript_content,CC BY-NC 4.0
+End Year Date,end_year_date,CC BY-NC 4.0
+IIIF Manifest,iiif_manifest,CC BY-NC 4.0
+Illumination?,illumination,CC BY-NC 4.0
+Illustration?,illustration,CC BY-NC 4.0
+Institution,institution,CC BY-NC 4.0
+Item 1 - Author,item_1_author,CC BY-NC 4.0
+Item 1 - Language,item_1_language,CC BY-NC 4.0
+Item 1 - Title in English script,item_1_title_in_english_script,CC BY-NC 4.0
+Item 1 - Title in Native script,item_1_title_in_native_script,CC BY-NC 4.0
+Item 1 - Title in Roman script,item_1_title_in_roman_script,CC BY-NC 4.0
+Item 10 - Author,item_10_author,CC BY-NC 4.0
+Item 10 - Language,item_10_language,CC BY-NC 4.0
+Item 10 - Title in English script,item_10_title_in_english_script,CC BY-NC 4.0
+Item 10 - Title in Native script,item_10_title_in_native_script,CC BY-NC 4.0
+Item 10 - Title in Roman script,item_10_title_in_roman_script,CC BY-NC 4.0
+Item 2 - Author,item_2_author,CC BY-NC 4.0
+Item 2 - Language,item_2_language,CC BY-NC 4.0
+Item 2 - Title in English script,item_2_title_in_english_script,CC BY-NC 4.0
+Item 2 - Title in Native script,item_2_title_in_native_script,CC BY-NC 4.0
+Item 2 - Title in Roman script,item_2_title_in_roman_script,CC BY-NC 4.0
+Item 3 - Author,item_3_author,CC BY-NC 4.0
+Item 3 - Language,item_3_language,CC BY-NC 4.0
+Item 3 - Title in English script,item_3_title_in_english_script,CC BY-NC 4.0
+Item 3 - Title in Native script,item_3_title_in_native_script,CC BY-NC 4.0
+Item 3 - Title in Roman script,item_3_title_in_roman_script,CC BY-NC 4.0
+Item 4 - Author,item_4_author,CC BY-NC 4.0
+Item 4 - Language,item_4_language,CC BY-NC 4.0
+Item 4 - Title in English script,item_4_title_in_english_script,CC BY-NC 4.0
+Item 4 - Title in Native script,item_4_title_in_native_script,CC BY-NC 4.0
+Item 4 - Title in Roman script,item_4_title_in_roman_script,CC BY-NC 4.0
+Item 5 - Author,item_5_author,CC BY-NC 4.0
+Item 5 - Language,item_5_language,CC BY-NC 4.0
+Item 5 - Title in English script,item_5_title_in_english_script,CC BY-NC 4.0
+Item 5 - Title in Native script,item_5_title_in_native_script,CC BY-NC 4.0
+Item 5 - Title in Roman script,item_5_title_in_roman_script,CC BY-NC 4.0
+Item 6 - Author,item_6_author,CC BY-NC 4.0
+Item 6 - Language,item_6_language,CC BY-NC 4.0
+Item 6 - Title in English script,item_6_title_in_english_script,CC BY-NC 4.0
+Item 6 - Title in Native script,item_6_title_in_native_script,CC BY-NC 4.0
+Item 6 - Title in Roman script,item_6_title_in_roman_script,CC BY-NC 4.0
+Item 7 - Author,item_7_author,CC BY-NC 4.0
+Item 7 - Language,item_7_language,CC BY-NC 4.0
+Item 7 - Title in English script,item_7_title_in_english_script,CC BY-NC 4.0
+Item 7 - Title in Native script,item_7_title_in_native_script,CC BY-NC 4.0
+Item 7 - Title in Roman script,item_7_title_in_roman_script,CC BY-NC 4.0
+Item 8 - Author,item_8_author,CC BY-NC 4.0
+Item 8 - Language,item_8_language,CC BY-NC 4.0
+Item 8 - Title in English script,item_8_title_in_english_script,CC BY-NC 4.0
+Item 8 - Title in Native script,item_8_title_in_native_script,CC BY-NC 4.0
+Item 8 - Title in Roman script,item_8_title_in_roman_script,CC BY-NC 4.0
+Item 9 - Author,item_9_author,CC BY-NC 4.0
+Item 9 - Language,item_9_language,CC BY-NC 4.0
+Item 9 - Title in English script,item_9_title_in_english_script,CC BY-NC 4.0
+Item 9 - Title in Native script,item_9_title_in_native_script,CC BY-NC 4.0
+Item 9 - Title in Roman script,item_9_title_in_roman_script,CC BY-NC 4.0
+Manuscript condition,manuscript_condition,CC BY-NC 4.0
+Manuscript cover dimension,manuscript_cover_dimension,CC BY-NC 4.0
+Manuscript cover?,manuscript_cover,CC BY-NC 4.0
+Manuscript paper dimension,manuscript_paper_dimension,CC BY-NC 4.0
+Name of collection,name_of_collection,CC BY-NC 4.0
+Number of blank pages,number_of_blank_pages,CC BY-NC 4.0
+Number of pages,number_of_pages,CC BY-NC 4.0
+Other notes,other_notes,CC BY-NC 4.0
+Place of copying,place_of_copying,CC BY-NC 4.0
+Right to Left?,right_to_left,CC BY-NC 4.0
+Rubrication?,rubrication,CC BY-NC 4.0
+Script,script,CC BY-NC 4.0
+Shelfmark,shelfmark,CC BY-NC 4.0
+Sponsor,sponsor,CC BY-NC 4.0
+Subject matter,subject_matter,CC BY-NC 4.0
+Surrogate Format,surrogate_format,CC BY-NC 4.0
+Text block dimension,text_block_dimension,CC BY-NC 4.0
+Watermark?,watermark,CC BY-NC 4.0
+Writing support,writing_support,CC BY-NC 4.0
