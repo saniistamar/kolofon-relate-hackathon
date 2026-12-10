@@ -1,19 +1,19 @@
 {
  "edges": {
-  "authored_by": 2164,
-  "cites": 18,
-  "contains": 56138,
-  "copied_at": 3627,
-  "copied_by": 2304,
-  "held_by": 15562,
-  "in_script": 8982,
-  "located_at": 17582,
-  "mentions": 2137,
-  "originated_in": 157,
-  "said_to_be": 67,
-  "same_hand": 4,
-  "sponsored_by": 2185,
-  "written_in": 10370
+  "AUTHORED_BY": 2164,
+  "CITES": 18,
+  "CONTAINS": 56138,
+  "COPIED_AT": 3627,
+  "COPIED_BY": 2304,
+  "HELD_BY": 15562,
+  "IN_SCRIPT": 8982,
+  "LOCATED_AT": 17582,
+  "MENTIONS": 2137,
+  "ORIGINATED_IN": 157,
+  "SAID_TO_BE": 67,
+  "SAME_HAND": 4,
+  "SPONSORED_BY": 2185,
+  "WRITTEN_IN": 10370
  },
  "nodes": {
   "Collection": 1059,

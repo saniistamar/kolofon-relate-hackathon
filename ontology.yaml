@@ -1,0 +1,543 @@
+# Kolofon — the declared model.
+#
+# One file, the shape relate itself stores: the Ontology Graph Spec
+# 1.2.0. The build reads it, checks every row it emits against it,
+# installs it in the store, and writes docs/model.md from it. Nothing
+# declares the model twice.
+#
+# Names follow relate's own conventions: labels in PascalCase,
+# relationship types in UPPER_SNAKE, property keys in camelCase.
+#
+# The laws this file carries:
+#   - identity is the literal: `name` is the key, byte for byte;
+#   - evidence rides the relation: every relation says its origin,
+#     its field, and, when it came from prose, the sentence and the
+#     span it was read from;
+#   - the origins are native, inferred and decided.
+
+schema: https://neo4j.com/docs/ontology-graph-spec/1.2.0/schema.json
+version: "1"
+id: kolofon
+name: Kolofon
+description: >-
+  Five open Nusantara manuscript datasets in one graph. A manuscript is
+  a node; so is the work it holds, the name the prose writes, the place
+  the catalogues name, the collection that keeps it, its language and
+  its script. Every relation states who says so and, when the claim
+  came from prose, the sentence and the span it was read from.
+
+nodes:
+  Manuscript:
+    label: Manuscript
+    description: >-
+      One manuscript as one dataset identifies it: a British Library
+      shelfmark, a DREAMSEA msid, a Wikisource scan name, a Wikidata
+      qid. The name is the identifier as printed; two spellings are
+      two manuscripts.
+    properties:
+      name:
+        type: STRING
+        key: true
+        description: The identifier as the dataset prints it.
+      dataset:
+        type: STRING
+        one_of: [british-library, dreamsea, wikisource, wikidata]
+        description: >-
+          The dataset the manuscript comes from. It is a native fact:
+          the table the row was read from says so.
+
+  Text:
+    label: Text
+    description: >-
+      A work, under the title a dataset prints. The catalogue's title
+      and the prose's title are the same work only when they are the
+      same letters.
+    properties:
+      name:
+        type: STRING
+        key: true
+        description: The title as printed.
+
+  Name:
+    label: Name
+    description: >-
+      A person or a body the prose or a column names, under the
+      spelling it prints.
+    properties:
+      name:
+        type: STRING
+        key: true
+        description: The name as printed.
+
+  Place:
+    label: Place
+    description: >-
+      A place, under the label the gazetteer prints. Two spellings are
+      two places; no place is assigned past its exact label.
+    properties:
+      name:
+        type: STRING
+        key: true
+        description: The place label as printed.
+
+  Collection:
+    label: Collection
+    description: >-
+      A collection or holding body, under the name the catalogue
+      prints.
+    properties:
+      name:
+        type: STRING
+        key: true
+        description: The collection name as printed.
+
+  Language:
+    label: Language
+    description: The language of a manuscript, as the catalogue names it.
+    properties:
+      name:
+        type: STRING
+        key: true
+        description: The language name as printed.
+
+  Script:
+    label: Script
+    description: The script of a manuscript, as the catalogue names it.
+    properties:
+      name:
+        type: STRING
+        key: true
+        description: The script name as printed.
+
+relationships:
+  CONTAINS:
+    type: CONTAINS
+    from: { node: Manuscript }
+    to: { node: Text }
+    description: >-
+      The manuscript holds this work. The catalogue's own slots, the
+      Wikisource leaves, and the works the prose names.
+    properties:
+      origin:
+        type: STRING
+        one_of: [native, inferred, decided]
+        must_exist: true
+        description: "Where the claim comes from: a column, a read, or a decision."
+      field:
+        type: STRING
+        must_exist: true
+        description: The column or prose field the claim was read from.
+      table:
+        type: STRING
+        description: The table the row came from, when it came from a table.
+      sentence:
+        type: STRING
+        description: The sentence the claim was read from, verbatim.
+      spanStart:
+        type: INTEGER
+        description: Where the claim starts in that sentence.
+      spanEnd:
+        type: INTEGER
+        description: Where the claim ends in that sentence.
+      spanSource:
+        type: STRING
+        description: >-
+          Where the span came from: the model, the code that found the
+          occurrence, or none.
+      confidence:
+        type: FLOAT
+        description: The model's confidence in the read.
+      itemNo:
+        type: INTEGER
+        description: The item number the catalogue prints for the work.
+      qualityLevel:
+        type: STRING
+        description: The proofing state the Wikisource index prints.
+      scriptVariant:
+        type: STRING
+        description: The script variant the catalogue prints for the work.
+
+  CITES:
+    type: CITES
+    from: { node: Manuscript }
+    to: { node: Manuscript }
+    description: >-
+      One manuscript cites another by its shelfmark, in its own words.
+    properties:
+      origin:
+        type: STRING
+        one_of: [native, inferred, decided]
+        must_exist: true
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column or prose field the claim was read from.
+      sentence:
+        type: STRING
+        description: The sentence the claim was read from, verbatim.
+      spanStart:
+        type: INTEGER
+        description: Where the claim starts in that sentence.
+      spanEnd:
+        type: INTEGER
+        description: Where the claim ends in that sentence.
+      spanSource:
+        type: STRING
+        description: Where the span came from.
+      confidence:
+        type: FLOAT
+        description: The model's confidence in the read.
+      defect:
+        type: STRING
+        description: The defect the citation carries, when the catalogue records one.
+
+  SAID_TO_BE:
+    type: SAID_TO_BE
+    from: { node: Manuscript }
+    to: { node: Text }
+    description: >-
+      The catalogue calls this a copy, a version or a translation, in
+      its own words.
+    properties:
+      origin:
+        type: STRING
+        one_of: [native, inferred, decided]
+        must_exist: true
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column or prose field the claim was read from.
+      sentence:
+        type: STRING
+        description: The sentence the claim was read from, verbatim.
+      spanStart:
+        type: INTEGER
+        description: Where the claim starts in that sentence.
+      spanEnd:
+        type: INTEGER
+        description: Where the claim ends in that sentence.
+      spanSource:
+        type: STRING
+        description: Where the span came from.
+      confidence:
+        type: FLOAT
+        description: The model's confidence in the read.
+      asPrinted:
+        type: STRING
+        description: The words as they were printed, when the read changed them.
+
+  SAME_HAND:
+    type: SAME_HAND
+    from: { node: Manuscript }
+    to: { node: Manuscript }
+    description: >-
+      The catalogue says these two manuscripts are in the same hand.
+    properties:
+      origin:
+        type: STRING
+        one_of: [native, inferred, decided]
+        must_exist: true
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column or prose field the claim was read from.
+      sentence:
+        type: STRING
+        description: The sentence the claim was read from, verbatim.
+      spanStart:
+        type: INTEGER
+        description: Where the claim starts in that sentence.
+      spanEnd:
+        type: INTEGER
+        description: Where the claim ends in that sentence.
+      spanSource:
+        type: STRING
+        description: Where the span came from.
+      confidence:
+        type: FLOAT
+        description: The model's confidence in the read.
+
+  COPIED_BY:
+    type: COPIED_BY
+    from: { node: Manuscript }
+    to: { node: Name }
+    description: >-
+      Who copied it. The catalogue's column, or a sentence read from
+      the prose.
+    properties:
+      origin:
+        type: STRING
+        one_of: [native, inferred, decided]
+        must_exist: true
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column or prose field the claim was read from.
+      table:
+        type: STRING
+        description: The table the row came from, when it came from a table.
+      role:
+        type: STRING
+        description: The role the catalogue gives the person.
+      sentence:
+        type: STRING
+        description: The sentence the claim was read from, verbatim.
+      spanStart:
+        type: INTEGER
+        description: Where the claim starts in that sentence.
+      spanEnd:
+        type: INTEGER
+        description: Where the claim ends in that sentence.
+      spanSource:
+        type: STRING
+        description: Where the span came from.
+      confidence:
+        type: FLOAT
+        description: The model's confidence in the read.
+      dateNative:
+        type: STRING
+        description: The date as the source prints it.
+      dateGregorian:
+        type: STRING
+        description: The same date in the Gregorian calendar, when the source gives both.
+      dateAsWritten:
+        type: STRING
+        description: The date as the sentence writes it, verbatim.
+
+  COPIED_AT:
+    type: COPIED_AT
+    from: { node: Manuscript }
+    to: { node: Place }
+    description: >-
+      Where it was copied, under the place's exact label.
+    properties:
+      origin:
+        type: STRING
+        one_of: [native, inferred, decided]
+        must_exist: true
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+      table:
+        type: STRING
+        description: The table the row came from.
+      dateNative:
+        type: STRING
+        description: The date as the source prints it.
+      dateGregorian:
+        type: STRING
+        description: The same date in the Gregorian calendar, when the source gives both.
+
+  SPONSORED_BY:
+    type: SPONSORED_BY
+    from: { node: Manuscript }
+    to: { node: Name }
+    description: >-
+      Who paid for the copy. The sponsor is not the copyist; the two
+      relations stay apart.
+    properties:
+      origin:
+        type: STRING
+        one_of: [native, inferred, decided]
+        must_exist: true
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+      table:
+        type: STRING
+        description: The table the row came from.
+      role:
+        type: STRING
+        description: The role the catalogue gives the person.
+      dateNative:
+        type: STRING
+        description: The date as the source prints it.
+      dateGregorian:
+        type: STRING
+        description: The same date in the Gregorian calendar, when the source gives both.
+
+  AUTHORED_BY:
+    type: AUTHORED_BY
+    from: { node: Manuscript }
+    to: { node: Name }
+    description: Who wrote the work inside it.
+    properties:
+      origin:
+        type: STRING
+        one_of: [native, inferred, decided]
+        must_exist: true
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+      table:
+        type: STRING
+        description: The table the row came from.
+      role:
+        type: STRING
+        description: The role the catalogue gives the person.
+      itemNo:
+        type: INTEGER
+        description: The item number the catalogue prints for the work.
+
+  HELD_BY:
+    type: HELD_BY
+    from: { node: Manuscript }
+    to: { node: Collection }
+    description: Who keeps it now, under the name the catalogue prints.
+    properties:
+      origin:
+        type: STRING
+        one_of: [native, inferred, decided]
+        must_exist: true
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+      table:
+        type: STRING
+        description: The table the row came from.
+
+  LOCATED_AT:
+    type: LOCATED_AT
+    from: { node: Manuscript }
+    to: { node: Place }
+    description: "Where it sits now: city, province, country."
+    properties:
+      origin:
+        type: STRING
+        one_of: [native, inferred, decided]
+        must_exist: true
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+      table:
+        type: STRING
+        description: The table the row came from.
+
+  ORIGINATED_IN:
+    type: ORIGINATED_IN
+    from: { node: Manuscript }
+    to: { node: Place }
+    description: Where the work came from.
+    properties:
+      origin:
+        type: STRING
+        one_of: [native, inferred, decided]
+        must_exist: true
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+      table:
+        type: STRING
+        description: The table the row came from.
+
+  WRITTEN_IN:
+    type: WRITTEN_IN
+    from: { node: Manuscript }
+    to: { node: Language }
+    description: The language it is written in.
+    properties:
+      origin:
+        type: STRING
+        one_of: [native, inferred, decided]
+        must_exist: true
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+      table:
+        type: STRING
+        description: The table the row came from.
+      itemNo:
+        type: INTEGER
+        description: The item number the catalogue prints.
+      part:
+        type: INTEGER
+        description: The part of the work the claim is about.
+
+  IN_SCRIPT:
+    type: IN_SCRIPT
+    from: { node: Manuscript }
+    to: { node: Script }
+    description: The script it is written in.
+    properties:
+      origin:
+        type: STRING
+        one_of: [native, inferred, decided]
+        must_exist: true
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+      table:
+        type: STRING
+        description: The table the row came from.
+      part:
+        type: INTEGER
+        description: The part of the work the claim is about.
+
+  MENTIONS:
+    type: MENTIONS
+    from: { node: Manuscript }
+    to: { node: Name }
+    description: >-
+      The prose names somebody. The sentence, the span, the verb and
+      the role ride the relation, so a claim can be read back exactly
+      as the catalogue prints it.
+    properties:
+      origin:
+        type: STRING
+        one_of: [native, inferred, decided]
+        must_exist: true
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The prose field the claim was read from.
+      kind:
+        type: STRING
+        description: What kind of thing the prose names.
+      role:
+        type: STRING
+        description: The role the sentence gives the person.
+      verb:
+        type: STRING
+        description: The verb the sentence uses.
+      place:
+        type: STRING
+        description: The place the sentence names, when the name is a person.
+      sentence:
+        type: STRING
+        description: The sentence the claim was read from, verbatim.
+      spanStart:
+        type: INTEGER
+        description: Where the claim starts in that sentence.
+      spanEnd:
+        type: INTEGER
+        description: Where the claim ends in that sentence.
+      spanSource:
+        type: STRING
+        description: Where the span came from.
+      confidence:
+        type: FLOAT
+        description: The model's confidence in the read.
+      dateAsWritten:
+        type: STRING
+        description: The date as the sentence writes it, verbatim.

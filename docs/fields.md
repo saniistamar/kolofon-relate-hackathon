@@ -19,7 +19,7 @@ note.
 - The vault names nodes by the filename spelling of the literal:
   filesystem-illegal characters become `_`, the rest is the literal
   as printed. Where the two differ, the printed form rides as the
-  `as_printed` property (kolofon/001 R17).
+  `asPrinted` property (kolofon/001 R17).
 - Native rows carry `origin: native`; model reads carry
   `origin: inferred`; build rules carry `origin: decided` and cite
   their note here.
@@ -31,25 +31,25 @@ note.
 The British Library divides its catalogue into administrative areas:
 `Oriental Manuscripts`, `Western Manuscripts`, `India Office Records
 and Private Papers`. This is where the record is shelved, not where
-the manuscript sits. It earns `held_by` to a Collection, because that
+the manuscript sits. It earns `HELD_BY` to a Collection, because that
 is what the column says: the holding body.
 
 ### N-bl-origin — `bl_record.place_of_origin`
 
 Where the Library says the manuscript came from: `Java`, `Bali`,
-`Sumatra`. Large names, as printed. It earns `originated_in` to a
+`Sumatra`. Large names, as printed. It earns `ORIGINATED_IN` to a
 Place. The label joins the gazetteer only on an exact, unique match.
 
 ### N-bl-language — `bl_record.language`, `bl_record.languages`
 
 The language of the manuscript as the catalogue prints it. `language`
 separates values with newlines; `languages` separates them with `|`.
-Both split, and each part earns `written_in` to a Language. Same
+Both split, and each part earns `WRITTEN_IN` to a Language. Same
 meaning, two spellings of the column name.
 
 ### N-bl-script — `bl_record.script`
 
-The script the manuscript is written in. Earns `in_script` to a
+The script the manuscript is written in. Earns `IN_SCRIPT` to a
 Script.
 
 ### N-bl-field — `bl_field` (refused as a whole)
@@ -62,7 +62,7 @@ earned. It stays in `data/normalized/` as committed input.
 
 One sentence, one transfer. The read gives the verb as printed, the
 party it came from, the party it went to, the date and the place, all
-as printed. Each party earns a `mentions` edge to a Name: role
+as printed. Each party earns a `MENTIONS` edge to a Name: role
 `transfer_from` or `transfer_to`, with the verb, the date and the
 place as properties of the edge. The sentence and its span ride the
 edge too. The catalogue's own words are the relations; DREAMSEA has no
@@ -81,32 +81,32 @@ the last transfer stated.
 What the record says the manuscript holds. The fields split by the
 relation they earn:
 
-- `cited_shelfmarks` → `cites` to the Manuscript named by that
+- `cited_shelfmarks` → `CITES` to the Manuscript named by that
   shelfmark. A shelfmark joins only when its own record exists in the
   catalogue; otherwise it is a mention of kind `shelfmark` (Q21 keeps
   the difference).
-- `works` → `contains` to a Text, name as printed.
-- `versions` → `said_to_be` to a Text, with the phrase as printed as
+- `works` → `CONTAINS` to a Text, name as printed.
+- `versions` → `SAID_TO_BE` to a Text, with the phrase as printed as
   the type. "A paper copy of Add MS 12277" is a fact about the copy;
   the phrase stays whole.
-- `same_scribe_with` → `same_hand` to the Manuscript named. The
+- `same_scribe_with` → `SAME_HAND` to the Manuscript named. The
   catalogue's word, not our inference: the edge exists only where the
   text says same hand or same scribe.
-- `copied_by` → `copied_by` to a Name, role `copyist`. DREAMSEA has
+- `copied_by` → `COPIED_BY` to a Name, role `copyist`. DREAMSEA has
   the same relation for its own records; the meaning agrees (who
   copied it), so the relation is shared.
-- `copied_place` → `mentions` of kind `place` with the date, if any,
+- `copied_place` → `MENTIONS` of kind `place` with the date, if any,
   as printed.
-- `copied_date_as_written` → property on the `copied_by` edge, as
+- `copied_date_as_written` → property on the `COPIED_BY` edge, as
   printed.
-- `places`, `persons` → `mentions` of kind `place` and `person`.
-- `defect_note` → property `defect` on the record's `cites` edges
+- `places`, `persons` → `MENTIONS` of kind `place` and `person`.
+- `defect_note` → property `defect` on the record's `CITES` edges
   (Q3).
 
 ### N-ds-copyist — `dreamsea_detail.copyist`
 
 Who wrote the manuscript, as the DREAMSEA page prints it. Earns
-`copied_by` to a Name, role `copyist`. `Anonymous` means not stated:
+`COPIED_BY` to a Name, role `copyist`. `Anonymous` means not stated:
 no edge.
 
 ### N-ds-sponsor — `dreamsea_detail.sponsor` (trap)
@@ -114,11 +114,11 @@ no edge.
 Who paid for or commissioned the copy. A sponsor is not a copyist.
 The page sometimes carries the same person in both columns — the same
 name fills two roles, and the two relations stay apart
-(kolofon/001 D4). Earns `sponsored_by`, never `copied_by`.
+(kolofon/001 D4). Earns `SPONSORED_BY`, never `COPIED_BY`.
 
 ### N-ds-copying-place — `dreamsea_detail.place_of_copying`
 
-Where the page says the copying happened. Earns `copied_at` to a
+Where the page says the copying happened. Earns `COPIED_AT` to a
 Place, label as printed. `Anonymous` means not stated: no edge. The
 label joins the gazetteer only on an exact, unique match (R-decided:
 kb_place labels are not unique; a label held by two gazetteer rows
@@ -127,43 +127,43 @@ joins nothing).
 ### N-ds-dates — `copying_date_in_gregorian`, `copying_date_in_native_date`
 
 Two calendars, as the page prints them (Q17). Neither converts. Both
-ride as `date_gregorian` and `date_native` on the `copied_by` and
-`copied_at` edges. `Anonymous` means not stated.
+ride as `dateGregorian` and `dateNative` on the `COPIED_BY` and
+`COPIED_AT` edges. `Anonymous` means not stated.
 
 ### N-ds-collection — `dreamsea_detail.name_of_collection`
 
-Who keeps the manuscript now. Earns `held_by` to a Collection, name
+Who keeps the manuscript now. Earns `HELD_BY` to a Collection, name
 as printed. Values naming a private collector were emptied by the
 hand-off gate (kolofon/001 D6, R13); an empty value makes no edge.
 
 ### N-ds-institution — `dreamsea_detail.institution`
 
 The holding institution of the DREAMSEA programme: `HMML; DREAMSEA`
-on every row. Earns `held_by` to the Collection of that name. It says
+on every row. Earns `HELD_BY` to the Collection of that name. It says
 who keeps the photographs' originals, not where the manuscript is; it
-is a second `held_by` edge, and both stay.
+is a second `HELD_BY` edge, and both stay.
 
 ### N-ds-city — `dreamsea_detail.city_province`, `dreamsea_listing.city`
 
 The city or province where the manuscript sits, as the page prints
-it: `Makassar (Sulawesi Selatan)`. Earns `located_at` to a Place.
+it: `Makassar (Sulawesi Selatan)`. Earns `LOCATED_AT` to a Place.
 `dreamsea_listing.city` repeats the same truth from the listing page;
 the detail column is the carrier and the listing column is refused,
 so no manuscript gets the edge twice.
 
 ### N-ds-country — `dreamsea_detail.country`
 
-The country where the manuscript sits. Earns `located_at` to a Place.
+The country where the manuscript sits. Earns `LOCATED_AT` to a Place.
 The listing's `country` column repeats it; refused, same reason as
 N-ds-city.
 
 ### N-ds-script — `dreamsea_detail.script`
 
-The script of the manuscript. Earns `in_script` to a Script.
+The script of the manuscript. Earns `IN_SCRIPT` to a Script.
 
 ### N-ds-item-author — `dreamsea_detail.item_N_author`
 
-The author of the Nth work inside the manuscript. Earns `authored_by`
+The author of the Nth work inside the manuscript. Earns `AUTHORED_BY`
 to a Name, role `author`, with the item number on the edge. The slot
 number is the page's own ordering.
 
@@ -171,13 +171,13 @@ number is the page's own ordering.
 
 The Nth work's title, in three spellings: English, native, roman. The
 literal is the identity, so three spellings are three Text nodes, and
-each earns `contains` with `item_no` and `script_variant` on the
+each earns `CONTAINS` with `itemNo` and `scriptVariant` on the
 edge. Q8 asks which works are in three or more datasets; the three
 variants of one title answer it honestly, without a merge.
 
 ### N-ds-item-language — `dreamsea_detail.item_N_language`
 
-The language of the Nth work. Earns `written_in` to a Language, with
+The language of the Nth work. Earns `WRITTEN_IN` to a Language, with
 the item number on the edge.
 
 ### N-ds-refused — the columns the build declines
@@ -209,21 +209,21 @@ index properties.
 
 ### N-ws-leaf — `wikisource_leaf.title`, `wikisource_leaf.quality_level`
 
-A leaf is one scanned page of a volume. It earns `contains` from its
-volume, to a Text named by the full leaf title, with `quality_level`
+A leaf is one scanned page of a volume. It earns `CONTAINS` from its
+volume, to a Text named by the full leaf title, with `qualityLevel`
 on the edge. Quality 4 is what Wikisource calls validated; the count
 of validated leaves is a query, not a property (B8).
 
 ### N-wd-title — `wikidata_palmleaf.label_en`
 
 The item's own label: the manuscript's name in Wikidata. Earns
-`contains` to a Text, so a title can meet the same title from another
+`CONTAINS` to a Text, so a title can meet the same title from another
 dataset (Q8). The item itself becomes a Manuscript named by its qid.
 
 ### N-wd-p276 — `wikidata_palmleaf.wd_P276` (trap, refused)
 
 P276 is *location*: where the item is said to sit. A place of copying
-it is not, and `copied_at` is the only place-of-copying relation. The
+it is not, and `COPIED_AT` is the only place-of-copying relation. The
 column also carries bare qids, and this table holds no qid-to-label
 join. Refused: the meaning differs and the join would go past the
 literal.
@@ -249,7 +249,7 @@ past the exact label).
 
 The gazetteer's organisations: libraries, museums, archives. Each row
 becomes a Collection node named by its label, ids kept as above.
-They exist for exact-label joins; no `held_by` edge is invented from
+They exist for exact-label joins; no `HELD_BY` edge is invented from
 them.
 
 ## The traps, once more

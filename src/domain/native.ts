@@ -3,6 +3,9 @@
  * mapping. One emitter per mapped column. `Anonymous` and empty mean
  * not stated; no edge is made from them (docs/fields.md).
  *
+ * Every relation row carries its evidence: `origin: "native"`, the
+ * `field` it was read from, and the `table` it came from.
+ *
  * Row order is the Python `native.rows()` order, byte for byte: the
  * parity oracle compares the sequences, not sets.
  */
@@ -64,6 +67,14 @@ export const scanName = (title: string): string => {
   return t.trim()
 }
 
+/** Every native relation row names its table and its origin. */
+const withTable = (x: Row, table: string): Row => {
+  const props = x.props as { [k: string]: PropValue }
+  props["table"] = table
+  props["origin"] = "native"
+  return x
+}
+
 export const nativeRows = (t: Tables): Array<Row> => {
   const out: Array<Row> = []
 
@@ -73,8 +84,8 @@ export const nativeRows = (t: Tables): Array<Row> => {
     const dates: { [k: string]: PropValue } = {}
     const gregorian = col(r, "copying_date_in_gregorian").trim()
     const native = col(r, "copying_date_in_native_date").trim()
-    if (statedValue(gregorian)) dates["date_gregorian"] = gregorian
-    if (statedValue(native)) dates["date_native"] = native
+    if (statedValue(gregorian)) dates["dateGregorian"] = gregorian
+    if (statedValue(native)) dates["dateNative"] = native
     dsDates.set(col(r, "msid"), dates)
   }
 
@@ -91,16 +102,15 @@ export const nativeRows = (t: Tables): Array<Row> => {
       "native", "british-library", "Manuscript", ms, null, null, null, props
     ))
     const mapped: Array<readonly [string, string]> = [
-      ["collection_area", "held_by"],
-      ["place_of_origin", "originated_in"],
-      ["language", "written_in"],
-      ["languages", "written_in"],
-      ["script", "in_script"]
+      ["collection_area", "HELD_BY"],
+      ["place_of_origin", "ORIGINATED_IN"],
+      ["language", "WRITTEN_IN"],
+      ["languages", "WRITTEN_IN"],
+      ["script", "IN_SCRIPT"]
     ]
     for (const [column, relation] of mapped) {
       for (const x of blRecord(r, column, relation)) {
-        (x.props as { [k: string]: PropValue })["table"] = "bl_record"
-        out.push(x)
+        out.push(withTable(x, "bl_record"))
       }
     }
   }
@@ -115,36 +125,33 @@ export const nativeRows = (t: Tables): Array<Row> => {
     if (statedValue(col(r, "shelfmark"))) props["shelfmark"] = col(r, "shelfmark").trim()
     out.push(row("native", "dreamsea", "Manuscript", ms, null, null, null, props))
     const mapped: Array<readonly [string, string]> = [
-      ["copyist", "copied_by"],
-      ["sponsor", "sponsored_by"],
-      ["place_of_copying", "copied_at"],
-      ["name_of_collection", "held_by"],
-      ["institution", "held_by"],
-      ["city_province", "located_at"],
-      ["country", "located_at"],
-      ["script", "in_script"]
+      ["copyist", "COPIED_BY"],
+      ["sponsor", "SPONSORED_BY"],
+      ["place_of_copying", "COPIED_AT"],
+      ["name_of_collection", "HELD_BY"],
+      ["institution", "HELD_BY"],
+      ["city_province", "LOCATED_AT"],
+      ["country", "LOCATED_AT"],
+      ["script", "IN_SCRIPT"]
     ]
     for (const [column, relation] of mapped) {
       for (const x of dreamseaDetail(r, column, relation, dsDates)) {
-        (x.props as { [k: string]: PropValue })["table"] = "dreamsea_detail"
-        out.push(x)
+        out.push(withTable(x, "dreamsea_detail"))
       }
     }
     for (let n = 1; n <= 10; n++) {
       for (const p of ["english", "native", "roman"]) {
         const column = `item_${n}_title_in_${p}_script`
-        for (const x of dreamseaDetail(r, column, "contains", dsDates)) {
-          (x.props as { [k: string]: PropValue })["table"] = "dreamsea_detail"
-          out.push(x)
+        for (const x of dreamseaDetail(r, column, "CONTAINS", dsDates)) {
+          out.push(withTable(x, "dreamsea_detail"))
         }
       }
       for (const [column, relation] of [
-        [`item_${n}_author`, "authored_by"],
-        [`item_${n}_language`, "written_in"]
+        [`item_${n}_author`, "AUTHORED_BY"],
+        [`item_${n}_language`, "WRITTEN_IN"]
       ] as Array<readonly [string, string]>) {
         for (const x of dreamseaDetail(r, column, relation, dsDates)) {
-          (x.props as { [k: string]: PropValue })["table"] = "dreamsea_detail"
-          out.push(x)
+          out.push(withTable(x, "dreamsea_detail"))
         }
       }
     }
@@ -156,16 +163,14 @@ export const nativeRows = (t: Tables): Array<Row> => {
   }
   for (const r of t.wikisource_leaf) {
     for (const x of wikisourceLeaf(r)) {
-      (x.props as { [k: string]: PropValue })["table"] = "wikisource_leaf"
-      out.push(x)
+      out.push(withTable(x, "wikisource_leaf"))
     }
   }
 
   // --- wikidata ------------------------------------------------------------
   for (const r of t.wikidata_palmleaf) {
     for (const x of wikidataContains(r)) {
-      (x.props as { [k: string]: PropValue })["table"] = "wikidata_palmleaf"
-      out.push(x)
+      out.push(withTable(x, "wikidata_palmleaf"))
     }
   }
 
@@ -189,25 +194,25 @@ const blRecord = (
   if (column === "collection_area" && statedValue(col(r, column))) {
     out.push(row(
       "native", "british-library", "Manuscript", ms,
-      "held_by", "Collection", col(r, column), { field: column }
+      "HELD_BY", "Collection", col(r, column), { field: column }
     ))
   } else if (column === "place_of_origin" && statedValue(col(r, column))) {
     out.push(row(
       "native", "british-library", "Manuscript", ms,
-      "originated_in", "Place", col(r, column).trim(), { field: column }
+      "ORIGINATED_IN", "Place", col(r, column).trim(), { field: column }
     ))
   } else if (column === "language" || column === "languages") {
     labelSet(col(r, column)).forEach((lang, i) => {
       out.push(row(
         "native", "british-library", "Manuscript", ms,
-        "written_in", "Language", lang, { field: column, part: i }
+        "WRITTEN_IN", "Language", lang, { field: column, part: i }
       ))
     })
   } else if (column === "script" && statedValue(col(r, column))) {
     labelSet(col(r, column)).forEach((sc, i) => {
       out.push(row(
         "native", "british-library", "Manuscript", ms,
-        "in_script", "Script", sc, { field: column, part: i }
+        "IN_SCRIPT", "Script", sc, { field: column, part: i }
       ))
     })
   }
@@ -225,70 +230,70 @@ const dreamseaDetail = (
   const ms = `DREAMSEA msid ${col(r, "msid")}`
   const dates = dsDates.get(col(r, "msid")) ?? {}
   const out: Array<Row> = []
-  if (relation === "copied_by" && statedValue(col(r, column))) {
+  if (relation === "COPIED_BY" && statedValue(col(r, column))) {
     out.push(row(
       "native", "dreamsea", "Manuscript", ms,
-      "copied_by", "Name", col(r, column).trim(),
+      "COPIED_BY", "Name", col(r, column).trim(),
       { role: "copyist", field: column, ...dates }
     ))
-  } else if (relation === "sponsored_by" && statedValue(col(r, column))) {
+  } else if (relation === "SPONSORED_BY" && statedValue(col(r, column))) {
     out.push(row(
       "native", "dreamsea", "Manuscript", ms,
-      "sponsored_by", "Name", col(r, column).trim(),
+      "SPONSORED_BY", "Name", col(r, column).trim(),
       { role: "sponsor", field: column, ...dates }
     ))
-  } else if (relation === "copied_at" && statedValue(col(r, column))) {
+  } else if (relation === "COPIED_AT" && statedValue(col(r, column))) {
     out.push(row(
       "native", "dreamsea", "Manuscript", ms,
-      "copied_at", "Place", col(r, column).trim(),
+      "COPIED_AT", "Place", col(r, column).trim(),
       { field: column, ...dates }
     ))
-  } else if (relation === "held_by" && statedValue(col(r, column))) {
+  } else if (relation === "HELD_BY" && statedValue(col(r, column))) {
     out.push(row(
       "native", "dreamsea", "Manuscript", ms,
-      "held_by", "Collection", col(r, column).trim(),
+      "HELD_BY", "Collection", col(r, column).trim(),
       { field: column }
     ))
-  } else if (relation === "located_at" && statedValue(col(r, column))) {
+  } else if (relation === "LOCATED_AT" && statedValue(col(r, column))) {
     out.push(row(
       "native", "dreamsea", "Manuscript", ms,
-      "located_at", "Place", col(r, column).trim(),
+      "LOCATED_AT", "Place", col(r, column).trim(),
       { field: column }
     ))
-  } else if (relation === "in_script" && statedValue(col(r, column))) {
+  } else if (relation === "IN_SCRIPT" && statedValue(col(r, column))) {
     labelSet(col(r, column)).forEach((sc, i) => {
       out.push(row(
         "native", "dreamsea", "Manuscript", ms,
-        "in_script", "Script", sc,
+        "IN_SCRIPT", "Script", sc,
         { field: column, part: i }
       ))
     })
-  } else if (relation === "authored_by" && statedValue(col(r, column))) {
+  } else if (relation === "AUTHORED_BY" && statedValue(col(r, column))) {
     // Python: n = col.split("_")[1] — a string, and it stays one
     const n = column.split("_")[1] ?? ""
     out.push(row(
       "native", "dreamsea", "Manuscript", ms,
-      "authored_by", "Name", col(r, column).trim(),
-      { role: "author", item_no: n, field: column }
+      "AUTHORED_BY", "Name", col(r, column).trim(),
+      { role: "author", itemNo: n, field: column }
     ))
-  } else if (relation === "contains") {
+  } else if (relation === "CONTAINS") {
     const n = column.split("_")[1] ?? ""
     // Python's rsplit: the last `_`-segment — reproduced as printed
     const variant = column.split("_").slice(-1)[0] ?? ""
     if (statedValue(col(r, column))) {
       out.push(row(
         "native", "dreamsea", "Manuscript", ms,
-        "contains", "Text", col(r, column).trim(),
-        { item_no: n, script_variant: variant, field: column }
+        "CONTAINS", "Text", col(r, column).trim(),
+        { itemNo: n, scriptVariant: variant, field: column }
       ))
     }
-  } else if (relation === "written_in") {
+  } else if (relation === "WRITTEN_IN") {
     const n = column.split("_")[1] ?? ""
     labelSet(col(r, column)).forEach((lang, i) => {
       out.push(row(
         "native", "dreamsea", "Manuscript", ms,
-        "written_in", "Language", lang,
-        { item_no: n, field: column, part: i }
+        "WRITTEN_IN", "Language", lang,
+        { itemNo: n, field: column, part: i }
       ))
     })
   }
@@ -315,8 +320,8 @@ const wikisourceLeaf = (r: { readonly [c: string]: string }): Array<Row> => {
   const scan = scanName(col(r, "title"))
   return [row(
     "native", "wikisource", "Manuscript", scan,
-    "contains", "Text", col(r, "title").trim(),
-    { quality_level: col(r, "quality_level"), field: "title" }
+    "CONTAINS", "Text", col(r, "title").trim(),
+    { qualityLevel: col(r, "quality_level"), field: "title" }
   )]
 }
 
@@ -326,7 +331,7 @@ const wikidataContains = (r: { readonly [c: string]: string }): Array<Row> => {
   if (!statedValue(col(r, "label_en"))) return []
   return [row(
     "native", "wikidata", "Manuscript", col(r, "qid"),
-    "contains", "Text", col(r, "label_en").trim(),
+    "CONTAINS", "Text", col(r, "label_en").trim(),
     { field: "label_en" }
   )]
 }

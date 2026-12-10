@@ -8,9 +8,9 @@
  * from its last attempt.
  *
  * The model's span wins when it slices the state exactly
- * (`span_source: "model"`); otherwise a unique occurrence is located
+ * (`spanSource: "model"`); otherwise a unique occurrence is located
  * (`"located"`); otherwise the row carries its value, the sentinel
- * position -1, and `span_source: "none"`. A value that says nothing
+ * position -1, and `spanSource: "none"`. A value that says nothing
  * (`Anonymous`, empty) earns no row at all.
  */
 import { canonicalJson, isJsonObject, truthy, type Json } from "./json.ts"
@@ -49,7 +49,7 @@ export const sentencesWithSpans = (state: string): Array<SentenceSpan> => {
   return out
 }
 
-/** (start, end, span_source): model | located | none. */
+/** (start, end, spanSource): model | located | none. */
 export const locate = (
   state: string,
   value: string,
@@ -237,8 +237,10 @@ export const readings = (
 
     if (l.key.class === "custody" || l.key.class === "acquisition") {
       const shared: { [k: string]: PropValue } = {}
+      // field names in, property keys out: the date rides as dateAsWritten
       for (const f of ["verb", "date_as_written", "place"]) {
-        if (single.has(f)) shared[f] = single.get(f)!.value
+        if (single.has(f)) shared[f === "date_as_written" ? "dateAsWritten" : f] =
+          single.get(f)!.value
       }
       let parties = 0
       const roles: Array<readonly [string, string]> = [
@@ -250,13 +252,13 @@ export const readings = (
         if (s === undefined) continue
         parties += 1
         rows.push(edge(
-          "Manuscript", l.key.record, "mentions", "Name", s.value,
+          "Manuscript", l.key.record, "MENTIONS", "Name", s.value,
           {
             kind: "party",
             role,
-            span_start: s.start,
-            span_end: s.end,
-            span_source: s.source,
+            spanStart: s.start,
+            spanEnd: s.end,
+            spanSource: s.source,
             ...shared,
             ...evidence(f, state),
             ...confidence(f)
@@ -281,11 +283,11 @@ export const readings = (
       const conf = confidence("cited_shelfmarks")
       if (shelfmarks.has(item)) {
         cites.push(edge(
-          "Manuscript", l.key.record, "cites", "Manuscript", item,
+          "Manuscript", l.key.record, "CITES", "Manuscript", item,
           {
-            span_start: s,
-            span_end: e,
-            span_source: src,
+            spanStart: s,
+            spanEnd: e,
+            spanSource: src,
             sentence: sent,
             field: "cited_shelfmarks",
             origin: "inferred",
@@ -294,12 +296,12 @@ export const readings = (
         ))
       } else {
         rows.push(edge(
-          "Manuscript", l.key.record, "mentions", "Name", item,
+          "Manuscript", l.key.record, "MENTIONS", "Name", item,
           {
             kind: "shelfmark",
-            span_start: s,
-            span_end: e,
-            span_source: src,
+            spanStart: s,
+            spanEnd: e,
+            spanSource: src,
             sentence: sent,
             field: "cited_shelfmarks",
             origin: "inferred",
@@ -321,16 +323,16 @@ export const readings = (
     if (copiedBy !== undefined) {
       const props: { [key: string]: PropValue } = {
         role: "copyist",
-        span_start: copiedBy.start,
-        span_end: copiedBy.end,
-        span_source: copiedBy.source,
+        spanStart: copiedBy.start,
+        spanEnd: copiedBy.end,
+        spanSource: copiedBy.source,
         ...evidence("copied_by", sentenceOf(state, copiedBy.start)),
         ...confidence("copied_by")
       }
       const copiedDate = single.get("copied_date_as_written")
-      if (copiedDate !== undefined) props["date_as_written"] = copiedDate.value
+      if (copiedDate !== undefined) props["dateAsWritten"] = copiedDate.value
       rows.push(edge(
-        "Manuscript", l.key.record, "copied_by", "Name", copiedBy.value, props
+        "Manuscript", l.key.record, "COPIED_BY", "Name", copiedBy.value, props
       ))
     }
     const copiedPlace = single.get("copied_place")
@@ -338,16 +340,16 @@ export const readings = (
       const props: { [key: string]: PropValue } = {
         kind: "place",
         role: "place_of_copying",
-        span_start: copiedPlace.start,
-        span_end: copiedPlace.end,
-        span_source: copiedPlace.source,
+        spanStart: copiedPlace.start,
+        spanEnd: copiedPlace.end,
+        spanSource: copiedPlace.source,
         ...evidence("copied_place", sentenceOf(state, copiedPlace.start)),
         ...confidence("copied_place")
       }
       const copiedDate = single.get("copied_date_as_written")
-      if (copiedDate !== undefined) props["date_as_written"] = copiedDate.value
+      if (copiedDate !== undefined) props["dateAsWritten"] = copiedDate.value
       rows.push(edge(
-        "Manuscript", l.key.record, "mentions", "Name", copiedPlace.value, props
+        "Manuscript", l.key.record, "MENTIONS", "Name", copiedPlace.value, props
       ))
     }
 
@@ -356,23 +358,23 @@ export const readings = (
       const sent = sentenceOf(state, sameScribe.start)
       if (shelfmarks.has(sameScribe.value)) {
         rows.push(edge(
-          "Manuscript", l.key.record, "same_hand", "Manuscript", sameScribe.value,
+          "Manuscript", l.key.record, "SAME_HAND", "Manuscript", sameScribe.value,
           {
-            span_start: sameScribe.start,
-            span_end: sameScribe.end,
-            span_source: sameScribe.source,
+            spanStart: sameScribe.start,
+            spanEnd: sameScribe.end,
+            spanSource: sameScribe.source,
             ...evidence("same_scribe_with", sent),
             ...confidence("same_scribe_with")
           }
         ))
       } else {
         rows.push(edge(
-          "Manuscript", l.key.record, "mentions", "Name", sameScribe.value,
+          "Manuscript", l.key.record, "MENTIONS", "Name", sameScribe.value,
           {
             kind: "shelfmark",
-            span_start: sameScribe.start,
-            span_end: sameScribe.end,
-            span_source: sameScribe.source,
+            spanStart: sameScribe.start,
+            spanEnd: sameScribe.end,
+            spanSource: sameScribe.source,
             ...evidence("same_scribe_with", sent),
             ...confidence("same_scribe_with")
           }
@@ -381,27 +383,27 @@ export const readings = (
     }
 
     const listRelations: Array<readonly [string, string, string | null]> = [
-      ["works", "contains", null],
-      ["versions", "said_to_be", null],
-      ["places", "mentions", "place"],
-      ["persons", "mentions", "person"]
+      ["works", "CONTAINS", null],
+      ["versions", "SAID_TO_BE", null],
+      ["places", "MENTIONS", "place"],
+      ["persons", "MENTIONS", "person"]
     ]
     for (const [f, relation, kind] of listRelations) {
       for (const { value: item, start: s, end: e, source: src } of lists.get(f) ?? []) {
         const sent = sentenceOf(state, s)
         const props: { [key: string]: PropValue } = {}
         if (kind !== null) props["kind"] = kind
-        if (relation === "said_to_be") props["as_printed"] = item
+        if (relation === "SAID_TO_BE") props["asPrinted"] = item
         rows.push(edge(
           "Manuscript",
           l.key.record,
           relation,
-          relation !== "mentions" ? "Text" : "Name",
+          relation !== "MENTIONS" ? "Text" : "Name",
           item,
           {
-            span_start: s,
-            span_end: e,
-            span_source: src,
+            spanStart: s,
+            spanEnd: e,
+            spanSource: src,
             ...props,
             ...evidence(f, sent),
             ...confidence(f)

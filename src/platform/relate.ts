@@ -47,6 +47,18 @@ export interface RelateShape {
     store: string,
     statement: string
   ) => Effect.Effect<Envelope, RelateError>
+  /** One writable batch (no --read-only): the statement on stdin, the
+   * ontology preview on; the engine checkpoints when the run exits. */
+  readonly writeEnvelope: (
+    store: string,
+    script: string,
+    extraArgs?: ReadonlyArray<string>
+  ) => Effect.Effect<Envelope, RelateError>
+  /** One read with the ontology preview on: the db.ontology.* calls. */
+  readonly ontologyEnvelope: (
+    store: string,
+    statement: string
+  ) => Effect.Effect<Envelope, RelateError>
   /** One import pass; the store must not exist when this runs. */
   readonly importStore: (
     store: string,
@@ -73,6 +85,22 @@ const queryArgs = (store: string, mode: string): Array<string> => [
   "10m"
 ]
 
+const writeArgs = (store: string, extra?: ReadonlyArray<string>): Array<string> => [
+  "query",
+  "--database",
+  store,
+  "--mode",
+  "envelope",
+  "--max-rows",
+  "0",
+  "--timeout",
+  "10m",
+  ...(extra ?? [])
+]
+
+/** The db.ontology.* family is preview-gated (relate ADR-0378). */
+const ONTOLOGY_ENV = { RELATE_PREVIEW: "ontology" } as const
+
 export class Relate extends Context.Service<Relate, RelateShape>()("kolofon/relate") {
   static readonly layer: Layer.Layer<Relate, never, ChildProcessSpawner.ChildProcessSpawner> =
     Layer.effect(
@@ -83,13 +111,17 @@ export class Relate extends Context.Service<Relate, RelateShape>()("kolofon/rela
         const run = (
           command: string,
           args: ReadonlyArray<string>,
-          stdinText?: string
+          stdinText?: string,
+          env?: Readonly<Record<string, string>>
         ): Effect.Effect<RunResult, RelateError> =>
           Effect.gen(function*() {
             const cmd = stdinText === undefined
-              ? ChildProcess.make(command, [...args])
+              ? ChildProcess.make(command, [...args], env === undefined
+                ? undefined
+                : { env: { ...env }, extendEnv: true })
               : ChildProcess.make(command, [...args], {
-                stdin: Stream.make(`${stdinText}\n`).pipe(Stream.encodeText)
+                stdin: Stream.make(`${stdinText}\n`).pipe(Stream.encodeText),
+                ...(env === undefined ? {} : { env: { ...env }, extendEnv: true })
               })
             const handle = yield* spawner.spawn(cmd)
               .pipe(Effect.mapError((e) => new RelateError({ message: `${e}` })))
@@ -116,14 +148,43 @@ export class Relate extends Context.Service<Relate, RelateShape>()("kolofon/rela
         const runOrFail = (
           command: string,
           args: ReadonlyArray<string>,
-          stdinText?: string
+          stdinText?: string,
+          env?: Readonly<Record<string, string>>
         ): Effect.Effect<RunResult, RelateError> =>
-          Effect.flatMap(run(command, args, stdinText), (r) =>
+          Effect.flatMap(run(command, args, stdinText, env), (r) =>
             r.code !== 0
               ? Effect.fail(new RelateError({
                 message: `${command} exit ${r.code}: ${r.stderr.slice(0, 400)}`
               }))
               : Effect.succeed(r))
+
+        const envelopeOf = (r: RunResult): Envelope | undefined => {
+          let parsed: unknown
+          try {
+            parsed = JSON.parse(r.stdout)
+          } catch {
+            return undefined
+          }
+          return parsed as Envelope
+        }
+
+        const parseEnvelope = (
+          r: RunResult,
+          statement: string
+        ): Effect.Effect<Envelope, RelateError> => {
+          const env = envelopeOf(r)
+          if (env === undefined) {
+            return Effect.fail(new RelateError({
+              message: `relate envelope unparseable: ${r.stdout.slice(0, 200)}`
+            }))
+          }
+          if (env.truncated === true) {
+            return Effect.fail(new RelateError({
+              message: `relate truncated the answer: ${statement.slice(0, 120)}`
+            }))
+          }
+          return Effect.succeed(env)
+        }
 
         const version: Effect.Effect<string, RelateError> = Effect.map(
           run("relate", ["--version"]),
@@ -169,23 +230,30 @@ export class Relate extends Context.Service<Relate, RelateShape>()("kolofon/rela
           queryEnvelope: (store, statement) =>
             Effect.flatMap(
               runOrFail("relate", queryArgs(store, "envelope"), statement),
-              (r) => {
-                let parsed: unknown
-                try {
-                  parsed = JSON.parse(r.stdout)
-                } catch {
-                  return Effect.fail(new RelateError({
-                    message: `relate envelope unparseable: ${r.stdout.slice(0, 200)}`
-                  }))
-                }
-                const env = parsed as Envelope
-                if (env.truncated === true) {
-                  return Effect.fail(new RelateError({
-                    message: `relate truncated the answer: ${statement.slice(0, 120)}`
-                  }))
-                }
-                return Effect.succeed(env)
-              }),
+              (r) => parseEnvelope(r, statement)
+            ),
+
+          writeEnvelope: (store, script, extraArgs) =>
+            Effect.flatMap(
+              runOrFail(
+                "relate",
+                writeArgs(store, extraArgs),
+                script,
+                ONTOLOGY_ENV
+              ),
+              (r) => parseEnvelope(r, script)
+            ),
+
+          ontologyEnvelope: (store, statement) =>
+            Effect.flatMap(
+              runOrFail(
+                "relate",
+                queryArgs(store, "envelope"),
+                statement,
+                ONTOLOGY_ENV
+              ),
+              (r) => parseEnvelope(r, statement)
+            ),
 
           importStore: (store, nodeArgs, relArgs) =>
             Effect.flatMap(

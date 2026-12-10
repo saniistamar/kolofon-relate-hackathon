@@ -37,6 +37,10 @@ run = "node dist/cli/main.js check"
 description = "Hash every node and relation; prints how many it hashed"
 run = "node dist/cli/main.js digest"
 
+[tasks.model]
+description = "Write docs/model.md from ontology.yaml and the store"
+run = "node dist/cli/main.js model"
+
 [tasks.query]
 description = "Run one named query: mise run query -- Q01-gifts"
 run = "node dist/cli/main.js query"

@@ -17,9 +17,9 @@ export const LABELS: ReadonlyArray<string> = [
 
 /** columns with a type; every other column reads as string */
 export const COLUMN_TYPES: Readonly<Record<string, string>> = {
-  span_start: "int",
-  span_end: "int",
-  item_no: "int",
+  spanStart: "int",
+  spanEnd: "int",
+  itemNo: "int",
   part: "int",
   confidence: "float"
 }
@@ -72,7 +72,15 @@ export class Vault {
   }
 
   add(r: Row): void {
-    this.node(r.src_label, r.src_name)
+    // A node is created by the emitter that read it; a Manuscript
+    // carries its dataset as a native fact of the table (the four
+    // values ontology.yaml allows). Two datasets on one node stay two
+    // values in the set, and law 9's one_of refuses the row.
+    this.node(
+      r.src_label,
+      r.src_name,
+      r.src_label === "Manuscript" ? { dataset: r.dataset } : undefined
+    )
     if (r.relation !== null) {
       this.node(r.tgt_label!, r.tgt_name!)
       const key = [r.src_label, r.src_name, r.relation, r.tgt_label, r.tgt_name].join("\u0000")

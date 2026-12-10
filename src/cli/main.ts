@@ -5,9 +5,10 @@
  * stdout carries the program's own answer and nothing else: the
  * logger is turned to stderr so a machine can read stdout.
  *
- * Commands: version, schema, rows, read, build, check, digest, query.
- * Every relate statement feeds on stdin and runs with --read-only and
- * --max-rows 0; the envelope's `truncated` flag is checked.
+ * Commands: version, schema, rows, read, build, model, check, digest,
+ * query. Every relate statement feeds on stdin and runs with
+ * --read-only and --max-rows 0; the envelope's `truncated` flag is
+ * checked. The build's ontology step is the one writable path.
  */
 
 import { NodeRuntime, NodeServices } from "@effect/platform-node"
@@ -22,6 +23,17 @@ import { pins } from "../domain/pins.ts"
 import { parseSchema, type SchemaDef } from "../domain/schema.ts"
 import { schemaHash } from "../domain/hash.ts"
 import { canonicalJson, cmpStr, parseJson, type Json } from "../domain/json.ts"
+import {
+  parseOntology,
+  ontologyFromJson,
+  ontologyDiffs,
+  nodeRowProblems,
+  relRowProblems,
+  cypherStringLiteral,
+  type OntologyDoc,
+  type ParsedOntology
+} from "../domain/ontology.ts"
+import { modelPage } from "../domain/model-page.ts"
 import { readings, type CacheLine } from "../domain/readings.ts"
 import { nativeRows, type Tables } from "../domain/native.ts"
 import { Vault, project } from "../domain/vault.ts"
@@ -156,6 +168,78 @@ const readingsRows: Effect.Effect<Array<Row>, LoadSchemaE, LoadCacheR | LoadTabl
 
 const nativeRowsOf: Effect.Effect<Array<Row>, PlatformError, LoadTablesR> =
   Effect.map(loadTables, (tables) => nativeRows(tables))
+
+type LoadOntologyR = FileSystem.FileSystem | KolofonPaths
+type LoadOntologyE = RelateError | PlatformError
+
+/** ontology.yaml parsed once: the document, its meaning, its refusals. */
+const loadOntology: Effect.Effect<ParsedOntology, LoadOntologyE, LoadOntologyR> =
+  Effect.gen(function*() {
+    const fs = yield* FileSystem.FileSystem
+    const paths = yield* KolofonPaths
+    const bytes = yield* fs.readFile(paths.ontology)
+    const { parsed, failures } = parseOntology(new TextDecoder().decode(bytes))
+    if (parsed === undefined || failures.length > 0) {
+      for (const f of failures) yield* Console.error(`FAIL: ${f}`)
+      return yield* new RelateError({
+        message: `${paths.ontology} refused: ${failures.length} failures`
+      })
+    }
+    return parsed
+  })
+
+const installOntology = (
+  relate: RelateShape,
+  store: string,
+  parsed: ParsedOntology
+): Effect.Effect<number, RelateError> =>
+  Effect.gen(function*() {
+    const literal = cypherStringLiteral(JSON.stringify(parsed.raw))
+    yield* relate.writeEnvelope(store, `CALL db.ontology.set('${literal}');`)
+    const applied = yield* relate.writeEnvelope(
+      store,
+      "CALL db.ontology.apply() YIELD ontology, constraintsCreated, " +
+        "constraintsDropped, skipped " +
+        "RETURN constraintsCreated AS created, constraintsDropped AS dropped;"
+    )
+    const row = applied.rows[0]
+    const created = row !== undefined && typeof row["created"] === "number"
+      ? row["created"]
+      : -1
+    const dropped = row !== undefined && typeof row["dropped"] === "number"
+      ? row["dropped"]
+      : -1
+    if (created <= 0) {
+      return yield* new RelateError({
+        message: `db.ontology.apply created ${created} constraints; the model did not apply`
+      })
+    }
+    yield* Console.log(
+      `model: db.ontology.set ok; db.ontology.apply created ${created} constraints, dropped ${dropped}`
+    )
+    return created
+  })
+
+/** The store's node counts, one envelope read. */
+const storeNodeCounts = (
+  relate: RelateShape,
+  store: string
+): Effect.Effect<Record<string, number>, RelateError> =>
+  Effect.map(
+    relate.queryEnvelope(
+      store,
+      "MATCH (n) RETURN labels(n)[0] AS label, count(n) AS c"
+    ),
+    (env) => {
+      const out: Record<string, number> = {}
+      for (const row of env.rows) {
+        const label = row["label"]
+        const c = row["c"]
+        if (typeof label === "string" && typeof c === "number") out[label] = c
+      }
+      return out
+    }
+  )
 
 /** Print many lines without one Console.log call each. */
 const printLines = (lines: ReadonlyArray<string>): Effect.Effect<void> =>
@@ -332,8 +416,34 @@ const build = Command.make("build", {}, () =>
         message: "project: the store's counts disagree with the rows"
       })
     }
+
+    // the store carries the model: set the document, apply it as the
+    // graph type; the writable runs checkpoint on exit, so the bundle
+    // carries both. A refusal is a loud failure.
+    const parsed = yield* loadOntology
+    yield* installOntology(relate, paths.store, parsed)
+
+    // the generated model page, from the document and the store's counts
+    const counts = yield* storeNodeCounts(relate, paths.store)
+    yield* fs.writeFileString(paths.modelDoc, modelPage(parsed.doc, counts))
+    yield* Console.log(`model: wrote ${paths.modelDoc}`)
   })
-).pipe(Command.withDescription("Rebuild kolofon.rl from data/ (readings + native + projection)"))
+).pipe(Command.withDescription(
+  "Rebuild kolofon.rl from data/ (readings + native + projection + the declared model)"
+))
+
+const model = Command.make("model", {}, () =>
+  Effect.gen(function*() {
+    const relate = yield* Relate
+    yield* relate.assertVersion
+    const fs = yield* FileSystem.FileSystem
+    const paths = yield* KolofonPaths
+    const parsed = yield* loadOntology
+    const counts = yield* storeNodeCounts(relate, paths.store)
+    yield* fs.writeFileString(paths.modelDoc, modelPage(parsed.doc, counts))
+    yield* Console.log(`model: wrote ${paths.modelDoc} from ${paths.ontology}`)
+  })
+).pipe(Command.withDescription("Write docs/model.md from ontology.yaml and the store's counts"))
 
 const fmtCounts = (counts: Record<string, number>): string =>
   Object.keys(counts).sort(cmpStr).map((k) => `${k}: ${counts[k]}`).join(", ")
@@ -366,22 +476,31 @@ const sortedJson = (value: Json): string => {
   return JSON.stringify(sortKeys(value), null, 1)
 }
 
-const digest = Command.make("digest", {}, () =>
+const NODE_ROWS =
+  "MATCH (n) RETURN labels(n)[0] AS l, n.name AS name, properties(n) AS p"
+const REL_ROWS =
+  "MATCH (a)-[r]->(b) RETURN labels(a)[0] AS al, a.name AS an, type(r) AS t, " +
+  "labels(b)[0] AS bl, b.name AS bn, properties(r) AS p"
+
+interface DigestResult {
+  readonly hash: string
+  readonly count: number
+  /** the engine's own jsonl lines, sorted per statement */
+  readonly nodeLines: Array<string>
+  readonly relLines: Array<string>
+}
+
+/** Hash the store's engine text; the statements concatenate. */
+const digestOf = (
+  relate: RelateShape,
+  store: string
+): Effect.Effect<DigestResult, RelateError> =>
   Effect.gen(function*() {
-    const relate = yield* Relate
-    yield* relate.assertVersion
-    const paths = yield* KolofonPaths
-    const statements = [
-      "MATCH (n) RETURN labels(n)[0] AS l, n.name AS name, properties(n) AS p",
-      "MATCH (a)-[r]->(b) RETURN labels(a)[0] AS al, a.name AS an, type(r) AS t, " +
-        "labels(b)[0] AS bl, b.name AS bn, properties(r) AS p"
-    ]
-    // the engine's own text: jsonl lines, sorted per statement, each
-    // line hashed with a trailing newline; the statements concatenate
     const h = createHash("sha256")
     let count = 0
-    for (const statement of statements) {
-      const lines = yield* relate.queryLines(paths.store, statement)
+    const nodeLines = yield* relate.queryLines(store, NODE_ROWS)
+    const relLines = yield* relate.queryLines(store, REL_ROWS)
+    for (const lines of [nodeLines, relLines]) {
       lines.sort(cmpStr)
       for (const line of lines) {
         h.update(line, "utf8")
@@ -389,8 +508,17 @@ const digest = Command.make("digest", {}, () =>
         count += 1
       }
     }
-    yield* Console.log(`digest ${h.digest("hex")}`)
-    yield* Console.log(`rows ${count}`)
+    return { hash: h.digest("hex"), count, nodeLines, relLines }
+  })
+
+const digest = Command.make("digest", {}, () =>
+  Effect.gen(function*() {
+    const relate = yield* Relate
+    yield* relate.assertVersion
+    const paths = yield* KolofonPaths
+    const d = yield* digestOf(relate, paths.store)
+    yield* Console.log(`digest ${d.hash}`)
+    yield* Console.log(`rows ${d.count}`)
   })
 ).pipe(Command.withDescription("Hash the store's engine text; prints how many rows it hashed"))
 
@@ -437,7 +565,7 @@ const check = Command.make("check", {}, () =>
       )
       yield* need(p["origin"] === "inferred", "origin missing")
       yield* need(
-        typeof p["span_start"] === "number" && typeof p["span_end"] === "number",
+        typeof p["spanStart"] === "number" && typeof p["spanEnd"] === "number",
         `${src}/${field}: no span`
       )
       yield* need(
@@ -574,6 +702,136 @@ const check = Command.make("check", {}, () =>
       }
     }
 
+    // L8 — evidence on every relation
+    yield* Console.log("law 8: evidence on every relation")
+    const noOrigin = yield* storeCount(
+      relate, paths.store,
+      "MATCH ()-[r]->() WHERE r.origin IS NULL RETURN count(r) AS c"
+    )
+    if (noOrigin !== undefined) {
+      yield* need(noOrigin === 0, `${noOrigin} relations without an origin`)
+    }
+    const inferredMissing = yield* storeCount(
+      relate, paths.store,
+      "MATCH ()-[r]->() WHERE r.origin = 'inferred' AND (r.sentence IS NULL " +
+        "OR r.spanStart IS NULL OR r.spanEnd IS NULL OR r.spanSource IS NULL " +
+        "OR r.confidence IS NULL) RETURN count(r) AS c"
+    )
+    if (inferredMissing !== undefined) {
+      yield* need(
+        inferredMissing === 0,
+        `${inferredMissing} inferred relations without sentence, span or confidence`
+      )
+    }
+    const nativeMissing = yield* storeCount(
+      relate, paths.store,
+      "MATCH ()-[r]->() WHERE r.origin = 'native' AND (r.field IS NULL " +
+        "OR r.table IS NULL) RETURN count(r) AS c"
+    )
+    if (nativeMissing !== undefined) {
+      yield* need(
+        nativeMissing === 0,
+        `${nativeMissing} native relations without field or table`
+      )
+    }
+
+    // L9 — the store agrees with the declared model
+    yield* Console.log("law 9: the store agrees with the declared model")
+    const parsed = yield* loadOntology
+    const doc: OntologyDoc = parsed.doc
+    const heldRaw = yield* relate.ontologyEnvelope(
+      paths.store,
+      "CALL db.ontology.get('json') YIELD ontology RETURN ontology"
+    )
+    const heldText = heldRaw.rows[0]?.["ontology"]
+    if (typeof heldText !== "string") {
+      yield* need(false, "the store holds no ontology document")
+    } else {
+      const held = ontologyFromJson(parseJson(heldText) ?? null)
+      if (held.doc === undefined) {
+        for (const f of held.failures.slice(0, 5)) yield* need(false, `stored ontology: ${f}`)
+      } else {
+        const diffs = ontologyDiffs(doc, held.doc)
+        for (const d of diffs.slice(0, 10)) yield* need(false, d)
+        if (diffs.length > 10) yield* need(false, `...and ${diffs.length - 10} more ontology diffs`)
+        if (diffs.length === 0) yield* Console.log("  the store's ontology is the declared one")
+      }
+    }
+    // every node and relation in the store uses a declared label, type
+    // and property key with the declared type: the digest's own rows
+    const d = yield* digestOf(relate, paths.store)
+    const rowProblems = new Map<string, number>()
+    const note = (what: string): void => {
+      rowProblems.set(what, (rowProblems.get(what) ?? 0) + 1)
+    }
+    for (const line of d.nodeLines) {
+      const row = parseJson(line)
+      if (row === null || typeof row !== "object" || Array.isArray(row)) {
+        note("a node row that does not parse")
+        continue
+      }
+      const o = row as Record<string, Json>
+      const label = typeof o["l"] === "string" ? o["l"] : ""
+      const props = (typeof o["p"] === "object" && o["p"] !== null && !Array.isArray(o["p"])
+        ? o["p"]
+        : {}) as Record<string, Json>
+      for (const p of nodeRowProblems(doc, label, props).slice(0, 3)) note(p)
+    }
+    for (const line of d.relLines) {
+      const row = parseJson(line)
+      if (row === null || typeof row !== "object" || Array.isArray(row)) {
+        note("a relation row that does not parse")
+        continue
+      }
+      const o = row as Record<string, Json>
+      const al = typeof o["al"] === "string" ? o["al"] : ""
+      const t = typeof o["t"] === "string" ? o["t"] : ""
+      const bl = typeof o["bl"] === "string" ? o["bl"] : ""
+      const props = (typeof o["p"] === "object" && o["p"] !== null && !Array.isArray(o["p"])
+        ? o["p"]
+        : {}) as Record<string, Json>
+      for (const p of relRowProblems(doc, t, al, bl, props).slice(0, 3)) note(p)
+    }
+    const distinct = Array.from(rowProblems.keys()).sort(cmpStr)
+    if (distinct.length === 0) {
+      yield* Console.log("  every row uses a declared label, type, key and type")
+    } else {
+      let rowsOff = 0
+      for (const n of rowProblems.values()) rowsOff += n
+      yield* need(false, `${rowsOff} row problems across ${distinct.length} kinds`)
+      for (const what of distinct.slice(0, 10)) {
+        yield* Console.log(`  - ${what}: ${rowProblems.get(what)}`)
+      }
+    }
+    // the generated page agrees with the model too
+    const counts = yield* storeNodeCounts(relate, paths.store)
+    const page = yield* fs.readFileString(paths.modelDoc).pipe(Effect.option)
+    if (Option.isNone(page)) {
+      yield* need(false, "docs/model.md missing; run build or kolofon model")
+    } else if (page.value !== modelPage(doc, counts)) {
+      yield* need(false, "docs/model.md differs from the model; rerun build")
+    }
+
+    // L10 — no truncated result
+    yield* Console.log("law 10: no truncated result")
+    const nodeCount = yield* storeCount(
+      relate, paths.store, "MATCH (n) RETURN count(n) AS c"
+    )
+    const relCount = yield* storeCount(
+      relate, paths.store, "MATCH ()-[r]->() RETURN count(r) AS c"
+    )
+    if (nodeCount === undefined || relCount === undefined) {
+      yield* need(false, "the store's counts did not come back")
+    } else {
+      yield* need(
+        d.count === nodeCount + relCount,
+        `the digest hashed ${d.count} rows; the store holds ${nodeCount} nodes + ${relCount} relations`
+      )
+      yield* Console.log(
+        `  digest hashed ${d.count} rows; the store holds ${nodeCount} nodes + ${relCount} relations`
+      )
+    }
+
     yield* Console.log("")
     if (failures.length > 0) {
       yield* Console.log(`CHECK FAILED: ${failures.length}`)
@@ -685,7 +943,9 @@ const kolofon = Command.make("kolofon").pipe(
   Command.withDescription(
     "Kolofon: five open manuscript datasets in one Relate store, with the evidence on every relation."
   ),
-  Command.withSubcommands([version, schema, rows, read, build, check, digest, query])
+  Command.withSubcommands([
+    version, schema, rows, read, build, model, check, digest, query
+  ])
 )
 
 const relateProvided = Relate.layer.pipe(Layer.provide(NodeServices.layer))
