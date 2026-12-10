@@ -1,5 +1,12 @@
+# The build's products and its dependencies.
+node_modules/
+dist/
+*.tsbuildinfo
+
+# The projection's CSVs: they are the store's input, not the record.
+data/import/
+
+# Python's leftovers from the first build.
 __pycache__/
 *.pyc
 .venv/
-data/import/
-.working/

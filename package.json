@@ -1,0 +1,32 @@
+{
+  "name": "kolofon",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Five open Nusantara manuscript datasets in one Relate store, with the evidence on every relation.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "bin": {
+    "kolofon": "./dist/cli/main.js"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "kolofon": "node dist/cli/main.js"
+  },
+  "dependencies": {
+    "@effect/platform-node": "4.2.1",
+    "effect": "4.2.1"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.2.1",
+    "@types/node": "^22.19.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

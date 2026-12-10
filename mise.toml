@@ -1,23 +1,54 @@
-# Kolofon: one Python, standard library only. Relate is a local binary,
-# not a mise tool; v1.5.0 is what the checks ran against.
+# Kolofon: the tools and the tasks. The pins here are the ones the
+# repository reads: node and pnpm for the build, the relate binary for
+# the engine. The sources those pins point at live in the workshop's
+# references/, one level up.
+[settings]
+lockfile = true
+
 [tools]
-python = "3.12"
+node = "22.23.4"
+pnpm = "12.23.0"
+"github:relatedb/relate" = { version = "1.6.0", asset_pattern = "relate-{{ os(macos='darwin') }}-{{ arch(x64='amd64', arm64='arm64') }}*", format = "raw" }
 
 [env]
-PYTHONPATH = "src"
+KOLOFON_ROOT = "{{config_root}}"
+
+[tasks.setup]
+description = "Install the tools and the packages"
+run = "pnpm install --frozen-lockfile"
 
 [tasks.build]
-description = "Readings, native rows, projection: rebuild graph/"
-run = "python -m kolofon build"
+description = "Type-check and compile to dist/"
+run = "pnpm run build"
+
+[tasks.test]
+description = "Run the test suite"
+run = "pnpm run test"
+
+[tasks.typecheck]
+description = "Type-check without emitting"
+run = "pnpm run typecheck"
 
 [tasks.check]
-description = "One line per law; exit 0 when the laws hold"
-run = "python -m kolofon check"
+description = "The laws; exit 0 when they hold"
+run = "node dist/cli/main.js check"
+
+[tasks.digest]
+description = "Hash every node and relation; prints how many it hashed"
+run = "node dist/cli/main.js digest"
 
 [tasks.query]
-description = "Run one named query: mise run query -- queries/Q01-gifts.cypher"
-run = "python -m kolofon query"
+description = "Run one named query: mise run query -- Q01-gifts"
+run = "node dist/cli/main.js query"
 
 [tasks.read]
 description = "Model reads of the prose; needs OPENROUTER_API_KEY"
-run = "python -m kolofon read"
+run = "node dist/cli/main.js read"
+
+[tasks.diorama]
+description = "Write diorama.html: one file, the engine, the whole vault"
+run = "node dist/cli/main.js diorama"
+
+[tasks.serve]
+description = "Serve the store read-only over HTTP and MCP"
+run = "relate serve --read-only --database kolofon.rl --http 7474 --mcp stdio"
