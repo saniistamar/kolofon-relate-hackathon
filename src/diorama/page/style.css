@@ -20,6 +20,13 @@
   box-sizing: border-box;
 }
 
+/* A class rule must not outvote the attribute: the drawers and the
+   card are hidden with [hidden], and their own display rules would
+   otherwise keep them on the page. */
+[hidden] {
+  display: none !important;
+}
+
 html,
 body {
   margin: 0;

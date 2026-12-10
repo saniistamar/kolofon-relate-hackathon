@@ -4,9 +4,11 @@ One line each. `mise run check` prints all ten and exits 0 when they
 hold.
 
 1. **A read is a span, or it is nothing.** An inferred row counts only
-   when its value occurs verbatim in the state it was read from. No
-   estimate, no forecast, no calendar conversion. The cache holds the
-   raw response; the row holds the slice.
+   when its value occurs verbatim in the state it was read from. A
+   value that names a manuscript is not a work: the claim belongs to
+   the manuscript it names, and the citation field already carries
+   it. No estimate, no forecast, no calendar conversion. The cache
+   holds the raw response; the row holds the slice.
 2. **Evidence rides the edge.** Every relation carries its origin, and
    the field it was read from. An inferred row also carries the
    sentence, the span, and the model's confidence; a native row also

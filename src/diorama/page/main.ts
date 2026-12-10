@@ -99,13 +99,13 @@ function ask(statement: string, params?: Record<string, unknown>): {
   if (envelope.error !== null && envelope.error !== undefined) {
     return { columns: [], rows: [], error: String(envelope.error) }
   }
-  return { columns: envelope.columns, rows: envelope.rows as ReadonlyArray<Record<string, unknown>> }
+  return { columns: envelope.columns, rows: envelope.rows as ReadonlyArray<Record<string, unknown>>, error: null }
 }
 
 /** The rows into the engine: nodes by label, then relations by shape. */
 async function loadRows(payload: Payload): Promise<void> {
   if (engine === undefined) throw new Error("the engine is not open")
-  const nodesByLabel = new Map<string, Payload["nodes"]>()
+  const nodesByLabel = new Map<string, Array<Payload["nodes"][number]>>()
   for (const node of payload.nodes) {
     const list = nodesByLabel.get(node.label) ?? []
     list.push(node)
@@ -123,7 +123,12 @@ async function loadRows(payload: Payload): Promise<void> {
       )
     }
   }
-  const shapes = new Map<string, { type: string; from: string; to: string; rows: Payload["relations"] }>()
+  const shapes = new Map<string, {
+    type: string
+    from: string
+    to: string
+    rows: Array<Payload["relations"][number]>
+  }>()
   for (const relation of payload.relations) {
     const key = `${relation.type}|${relation.fromLabel}|${relation.toLabel}`
     const shape = shapes.get(key) ?? { type: relation.type, from: relation.fromLabel, to: relation.toLabel, rows: [] }
@@ -159,11 +164,10 @@ interface Drawn {
   readonly relation?: {
     readonly type: string
     readonly props: Props
-  }
+  } | undefined
 }
 
 let drawn: Array<Drawn> = []
-let selected: Drawn | undefined
 
 const NODE_FILL = "#fafaf9"
 const NODE_STROKE = "#1b1c1e"
@@ -179,7 +183,7 @@ function layout(nodes: ReadonlyArray<{ label: string; name: string; props: Props
   const others = nodes.slice(1)
   const cx = 0.5
   const cy = 0.5
-  const radius = 0.34
+  const radius = 0.44
   const placed = [
     { label: hub?.label ?? "Manuscript", name: hub?.name ?? "", props: hub?.props ?? {}, x: cx, y: cy }
   ]
@@ -191,13 +195,13 @@ function layout(nodes: ReadonlyArray<{ label: string; name: string; props: Props
     perType.set(type, index + 1)
     const total = others.length
     const angle = (index / Math.max(total, 1)) * Math.PI * 2 - Math.PI / 2
-    const ring = radius * (0.72 + 0.28 * ((index % 3) / 2))
+    const ring = radius * (0.78 + 0.22 * ((index % 3) / 2))
     placed.push({
       label: node.label,
       name: node.name,
       props: node.props,
       x: cx + Math.cos(angle) * ring,
-      y: cy + Math.sin(angle) * ring * 0.78
+      y: cy + Math.sin(angle) * ring * 0.72
     })
     relations.push({ type, from: hub?.name ?? "", to: node.name, props: node.props })
   }
@@ -254,8 +258,11 @@ function drawTray(payload: Payload): void {
     for (const node of drawn) {
       if (node.hub) continue
       const hub = drawn[0]!
-      ctx.strokeStyle = RELATION_STROKE
-      ctx.lineWidth = 1
+      // A relation a model read wears the pencil mark; a relation a
+      // column states is plain. The specimen card says which, in words.
+      const read = node.relation?.props["origin"] === "inferred"
+      ctx.strokeStyle = read ? RELATION_INK : RELATION_STROKE
+      ctx.lineWidth = read ? 1.3 : 1
       ctx.beginPath()
       ctx.moveTo(hub.x, hub.y)
       ctx.lineTo(hub.x + (node.x - hub.x) * ease, hub.y + (node.y - hub.y) * ease)
@@ -279,19 +286,34 @@ function drawTray(payload: Payload): void {
     ctx.font = '11px "Courier Prime", monospace'
     ctx.fillStyle = "#1b1c1e"
     ctx.textAlign = "center"
+    // A label is drawn only where it fits: the catalogue's own rule —
+    // one field per line, nothing over another field.
+    const placed: Array<[number, number, number, number]> = []
     for (const node of drawn) {
-      const label = node.name.length > 34 ? node.name.slice(0, 32) + "…" : node.name
-      ctx.fillText(label, node.x, node.y + (node.hub ? 22 : 17))
+      const label = node.name.length > 26 ? node.name.slice(0, 24) + "…" : node.name
+      const half = ctx.measureText(label).width / 2 + 3
+      // A field stays inside the card: the label is pulled back rather
+      // than cut off at the edge.
+      const x = Math.min(Math.max(node.x, half + 4), width - half - 4)
+      const box: [number, number, number, number] = [x - half, node.y + 8, half * 2, 13]
+      const clashes = placed.some((other) =>
+        box[0] < other[0] + other[2] && box[0] + box[2] > other[0] &&
+        box[1] < other[1] + other[3] && box[1] + box[3] > other[1]
+      )
+      if (clashes && !node.hub) continue
+      placed.push(box)
+      ctx.fillText(label, x, node.y + (node.hub ? 22 : 17))
     }
     ctx.globalAlpha = 1
     ctx.textAlign = "left"
 
     if (t < 1) requestAnimationFrame(frame)
+    else document.body.dataset["ready"] = "true"
   }
   requestAnimationFrame(frame)
 
   const counts = new Map<string, number>()
-  for (const row of rows) counts.set(String(row["type"]), (counts.get(String(row["type"])) ?? 0) + 1)
+  for (const row of rows) counts.set(row.relationType, (counts.get(row.relationType) ?? 0) + 1)
   const summary = [...counts.entries()].map(([type, n]) => `${type} ${n}`).join(" · ")
   $("tray-sub").textContent = `${payload.meta.focus.name} — ${summary}`
 }
@@ -554,7 +576,7 @@ async function boot(): Promise<void> {
     await loadRows(payload)
 
     $("masthead-line").textContent =
-      `${payload.meta.name} — ${payload.meta.nodes} nodes, ${payload.meta.relations} relations, ` +
+      `${payload.meta.nodes} nodes, ${payload.meta.relations} relations, ` +
       `${payload.meta.rows} rows — digest ${payload.meta.digest.slice(0, 16)}…`
 
     $("boot").hidden = true
@@ -578,14 +600,12 @@ async function boot(): Promise<void> {
         }
       }
       if (best !== undefined) {
-        selected = best
         showCard(best)
       }
     })
 
     $("card-close").addEventListener("click", () => {
       $("card").hidden = true
-      selected = undefined
     })
     $("drawer-close").addEventListener("click", () => {
       $("drawer").hidden = true
