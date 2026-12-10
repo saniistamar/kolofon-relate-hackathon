@@ -32,15 +32,18 @@ guesses, no resolution. Boring on purpose. Boring survives.
 
 ## The vault
 
-`graph/` holds the vault: one Markdown note per node, relations as
-links that carry their evidence, and `graph/ontology.yaml`, which
-declares the schema. Open it with Relate — v1.5.0 is what this build
-was tested against — and query it with Cypher, read-only:
+`kolofon.rl` is the vault: a Relate store, built by one streaming
+`relate import` from the projected rows, committed here. Open it with
+Relate — v1.5.0 is what this build was tested against — and query it
+with Cypher, read-only:
 
-    relate query "MATCH (m:Manuscript)-[r]->(p:Place) RETURN m.name, type(r), r.sentence LIMIT 5" --database graph
+    relate query "MATCH (m:Manuscript)-[r]->(p:Place) RETURN m.name, type(r), r.sentence LIMIT 5" --database kolofon.rl
 
-The named queries live in `queries/`, one file per question, each with
-its question and parameters in a header.
+A node's name is the literal as printed — a shelfmark, a title, a
+place — and every relation carries its evidence: which field, which
+sentence, which span, how confident, who said it first. The named
+queries live in `queries/`, one file per question, each with its
+question and parameters in a header.
 
 ## Commands
 
@@ -60,7 +63,8 @@ is the only step that talks to a model, and it stops without the key.
 | `data/normalized/` | The ten tables, one per source view, plus `MANIFEST.json` |
 | `data/calls/` | The cache of model reads; the record of what was read and what came back |
 | `data/decisions/` | Column-to-relation mappings, with the note that earns each one |
-| `graph/` | The vault: the notes and the schema |
+| `kolofon.rl` | The vault: the Relate store the build imports |
+| `data/store-manifest.json` | What the store must hold; `check` makes it prove it |
 | `queries/` | The named queries, their results, the block turns |
 | `src/kolofon/` | The pipeline. Standard library only |
 

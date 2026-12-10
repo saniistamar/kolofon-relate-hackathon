@@ -1,7 +1,5 @@
 __pycache__/
 *.pyc
 .venv/
-.relate/
-.relate.lock
-.relate.writer
+data/import/
 .working/

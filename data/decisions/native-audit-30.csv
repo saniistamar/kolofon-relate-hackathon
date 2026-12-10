@@ -1,0 +1,31 @@
+relation,src,target,dataset,origin,evidence
+contains,Manuscript:Bali-lontar-usadha-450ppi.pdf,Text:Kaca:Bali-lontar-usadha-450ppi.pdf/12,wikisource,native,title
+written_in,Manuscript:DREAMSEA msid 7362,Language:Arabic; Javanese,dreamsea,native,item_7_language
+in_script,Manuscript:DREAMSEA msid 4215,Script:Roman,dreamsea,native,script
+located_at,Manuscript:DREAMSEA msid 636,Place:Indonesia,dreamsea,native,country
+located_at,Manuscript:DREAMSEA msid 6201,Place:Thailand,dreamsea,native,country
+contains,Manuscript:DREAMSEA msid 3618,"Text:ມັງຄະລະທິບ (ຜູກ 3, ມັດຕົ້ນ)",dreamsea,native,item_1_title_in_native_script
+contains,Manuscript:Bali-lontar-gaguritan-ambar-kawi-250ppi.pdf,Text:Kaca:Bali-lontar-gaguritan-ambar-kawi-250ppi.pdf/126,wikisource,native,title
+written_in,Manuscript:DREAMSEA msid 2533,Language:Lue; Pali; Lao,dreamsea,native,item_1_language
+written_in,Manuscript:DREAMSEA msid 5579,Language:Pali; Lan Na,dreamsea,native,item_1_language
+held_by,Manuscript:DREAMSEA msid 4344,Collection:HMML; DREAMSEA,dreamsea,native,institution
+authored_by,Manuscript:DREAMSEA msid 4033,Name:Pangeran Madrais,dreamsea,native,item_1_author
+located_at,Manuscript:DREAMSEA msid 213,Place:Luang Prabang,dreamsea,native,city_province
+contains,Manuscript:Bali-lontar-pangayam-ayam-250ppi.pdf,Text:Kaca:Bali-lontar-pangayam-ayam-250ppi.pdf/12,wikisource,native,title
+held_by,Manuscript:DREAMSEA msid 4943,Collection:Wat Monthian,dreamsea,native,name_of_collection
+contains,Manuscript:DREAMSEA msid 7204,Text:ᨔᨗᨄᨘᨌᨚᨕ - ᨈᨒᨘᨄᨘᨒᨚ ᨂᨊ,dreamsea,native,item_1_title_in_native_script
+contains,Manuscript:Bali-lontar-gaguritan-dwala-300ppi.pdf,Text:Kaca:Bali-lontar-gaguritan-dwala-300ppi.pdf/103,wikisource,native,title
+sponsored_by,Manuscript:DREAMSEA msid 2355,Name:Nan Inthapanya,dreamsea,native,sponsor
+located_at,Manuscript:DREAMSEA msid 8454,Place:Pesisir Selatan (Sumatera Barat),dreamsea,native,city_province
+contains,Manuscript:DREAMSEA msid 956,Text:Cundasukarika Sutta (fascicle 1),dreamsea,native,item_1_title_in_english_script
+contains,Manuscript:Bali-lontar-gaguritan-dwala-300ppi.pdf,Text:Kaca:Bali-lontar-gaguritan-dwala-300ppi.pdf/53,wikisource,native,title
+contains,Manuscript:Bali-lontar-gaguritan-berayut-02-300ppi.pdf,Text:Kaca:Bali-lontar-gaguritan-berayut-02-300ppi.pdf/13,wikisource,native,title
+located_at,Manuscript:DREAMSEA msid 2723,Place:Luang Prabang,dreamsea,native,city_province
+written_in,Manuscript:DREAMSEA msid 5959,Language:Pali; Tai Yuan,dreamsea,native,item_1_language
+located_at,Manuscript:DREAMSEA msid 7262,Place:Indonesia,dreamsea,native,country
+contains,Manuscript:Bali-lontar-gaguritan-salampah-laku-pitutur-450ppi.pdf,Text:Kaca:Bali-lontar-gaguritan-salampah-laku-pitutur-450ppi.pdf/45,wikisource,native,title
+written_in,Manuscript:DREAMSEA msid 7644,Language:Sundanese,dreamsea,native,item_1_language
+contains,Manuscript:DREAMSEA msid 1533,Text:Fatḥ al-Mubīn,dreamsea,native,item_7_title_in_roman_script
+located_at,Manuscript:DREAMSEA msid 6668,Place:Bandung (Jawa Barat),dreamsea,native,city_province
+written_in,Manuscript:DREAMSEA msid 738,"Language:Pali, Lao",dreamsea,native,item_1_language
+contains,Manuscript:GEGURITAN MEGANTAKA.pdf,Text:Kaca:GEGURITAN MEGANTAKA.pdf/113,wikisource,native,title

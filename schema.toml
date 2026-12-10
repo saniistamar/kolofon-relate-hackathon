@@ -1,0 +1,95 @@
+# The reads. Three prose fields of the British Library catalogue.
+# One class of field per prose field (kolofon/001): custody per
+# sentence, acquisition per record, content per record.
+#
+# Every field is text or a list of text (kolofon/001 R10): the
+# extraction endpoint refuses everything else. A date is a span as
+# printed; no calendar conversion ever happens here.
+
+[model]
+name = "cloudflare/clairic-20261029"
+
+[classes.custody]
+record_field = "custodial_history"
+grain = "sentence"
+instructions = "Read one sentence of a manuscript's custodial history. Copy every value from the sentence, exactly as printed; null when the sentence does not say."
+
+[classes.custody.fields.verb]
+instructions = "The word that says how the manuscript changed hands, as printed: Presented, Given, Purchased, Received, Bought, Deposited and the like. null if the sentence does not say."
+
+[classes.custody.fields.from_party]
+instructions = "The party the manuscript came from, exactly as printed. null if the sentence does not say."
+
+[classes.custody.fields.to_party]
+instructions = "The party the manuscript went to, exactly as printed. null if the sentence does not say."
+
+[classes.custody.fields.date_as_written]
+instructions = "The date of the transfer, exactly as printed. null if the sentence does not say."
+
+[classes.custody.fields.place]
+instructions = "The place of the transfer, exactly as printed. null if the sentence does not say."
+
+[classes.acquisition]
+record_field = "source_of_acquisition"
+grain = "record"
+instructions = "Read how this manuscript was acquired. Copy every value from the text, exactly as printed; null when the text does not say. If the text records more than one transfer, read the last one stated."
+
+[classes.acquisition.fields.verb]
+instructions = "The word that says how the manuscript was acquired, as printed. null if the text does not say."
+
+[classes.acquisition.fields.from_party]
+instructions = "The party the manuscript came from, exactly as printed. null if the text does not say."
+
+[classes.acquisition.fields.to_party]
+instructions = "The party the manuscript went to, exactly as printed. null if the text does not say."
+
+[classes.acquisition.fields.date_as_written]
+instructions = "The date of the acquisition, exactly as printed. null if the text does not say."
+
+[classes.acquisition.fields.place]
+instructions = "The place of the acquisition, exactly as printed. null if the text does not say."
+
+[classes.content]
+record_field = "scope_and_content"
+grain = "record"
+instructions = "Read what this manuscript holds and what the record says about it. Copy every value from the text, exactly as printed; null or an empty list when the text does not say."
+
+[classes.content.fields.copied_by]
+instructions = "The scribe or person the text says copied the manuscript, as printed. null if the text does not say."
+
+[classes.content.fields.copied_date_as_written]
+instructions = "A copying date the text prints, exactly as printed, whatever calendar it names. null if the text does not say."
+
+[classes.content.fields.copied_place]
+instructions = "The place of copying the text names, as printed. null if the text does not say."
+
+[classes.content.fields.same_scribe_with]
+instructions = "A shelfmark the text says was written or copied by the same hand or the same scribe, as printed. null if the text does not say."
+
+[classes.content.fields.cited_shelfmarks]
+type = "list"
+items = "text"
+instructions = "Every shelfmark of another manuscript the text cites, as printed. Empty list if none."
+
+[classes.content.fields.works]
+type = "list"
+items = "text"
+instructions = "Every work or text the record says this manuscript contains, carries, or holds a part of, as printed. Empty list if none."
+
+[classes.content.fields.versions]
+type = "list"
+items = "text"
+instructions = "Every phrase that says this manuscript is a copy, version or translation of another work or manuscript, as printed. Empty list if none."
+
+[classes.content.fields.places]
+type = "list"
+items = "text"
+instructions = "Every place the text names, as printed. Empty list if none."
+
+[classes.content.fields.persons]
+type = "list"
+items = "text"
+instructions = "Every person or body the text names, other than a party of a transfer the text records, as printed. Empty list if none."
+
+[classes.content.fields.defect_note]
+instructions = "The phrase, as printed, that says a cited note or manuscript belongs elsewhere or is wrongly placed. null if the text does not say."

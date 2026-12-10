@@ -33,9 +33,10 @@ you the laws; `docs/` tells you the why.
 - `data/calls/` — the read cache. It is the record; never hand-edit it.
 - `data/decisions/mapping.csv` — column to relation, with the earning
   note. `docs/fields.md` holds the full notes.
-- `graph/` — the vault. Notes are canonical: type, name, sorted
-  properties, sorted relations. `graph/ontology.yaml` declares the
-  schema; a relation target always gets its note.
+- `kolofon.rl` — the vault: the committed Relate store. A node's name
+  is the literal as printed; every relation carries its evidence.
+- `data/store-manifest.json` — what the store must hold; `mise run
+  check` makes it prove that.
 
 ## House rules
 
