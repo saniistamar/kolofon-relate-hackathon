@@ -5,6 +5,6 @@ MATCH (m:Manuscript)-[r:MENTIONS]->(n:Name)
 WHERE r.kind = 'party'
 RETURN n.name AS party, r.role AS role,
        count(DISTINCT m.name) AS records,
-       collect(DISTINCT r.date_as_written)[..5] AS some_dates
+       collect(DISTINCT r.dateAsWritten)[..5] AS some_dates
 ORDER BY records DESC
 LIMIT $limit

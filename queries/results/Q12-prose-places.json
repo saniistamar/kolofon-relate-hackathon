@@ -1,0 +1,179 @@
+{
+ "columns": [
+  "place",
+  "records"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "limit": "40"
+ },
+ "query": "Q12-prose-places.cypher",
+ "question": "Every place a record's prose names",
+ "rowCount": 40,
+ "rows": [
+  {
+   "place": "Yogyakarta",
+   "records": 30
+  },
+  {
+   "place": "Java",
+   "records": 22
+  },
+  {
+   "place": "Aceh",
+   "records": 17
+  },
+  {
+   "place": "Bone",
+   "records": 15
+  },
+  {
+   "place": "Javanese",
+   "records": 11
+  },
+  {
+   "place": "Melaka",
+   "records": 10
+  },
+  {
+   "place": "Bali",
+   "records": 9
+  },
+  {
+   "place": "Ngastina",
+   "records": 8
+  },
+  {
+   "place": "Penang",
+   "records": 8
+  },
+  {
+   "place": "Batavia",
+   "records": 7
+  },
+  {
+   "place": "Goa",
+   "records": 7
+  },
+  {
+   "place": "Kedah",
+   "records": 7
+  },
+  {
+   "place": "Leiden",
+   "records": 7
+  },
+  {
+   "place": "Malay",
+   "records": 7
+  },
+  {
+   "place": "Mataram",
+   "records": 7
+  },
+  {
+   "place": "Semarang",
+   "records": 7
+  },
+  {
+   "place": "Surabaya",
+   "records": 7
+  },
+  {
+   "place": "Sĕmarang",
+   "records": 7
+  },
+  {
+   "place": "Surakarta",
+   "records": 6
+  },
+  {
+   "place": "Batak",
+   "records": 5
+  },
+  {
+   "place": "Kartasura",
+   "records": 5
+  },
+  {
+   "place": "Madura",
+   "records": 5
+  },
+  {
+   "place": "Sigompulon",
+   "records": 5
+  },
+  {
+   "place": "Singapore",
+   "records": 5
+  },
+  {
+   "place": "Sipirok",
+   "records": 5
+  },
+  {
+   "place": "Bengal",
+   "records": 4
+  },
+  {
+   "place": "Bugis",
+   "records": 4
+  },
+  {
+   "place": "Cheribon",
+   "records": 4
+  },
+  {
+   "place": "East Java",
+   "records": 4
+  },
+  {
+   "place": "Jawi",
+   "records": 4
+  },
+  {
+   "place": "Johor",
+   "records": 4
+  },
+  {
+   "place": "Kuripan",
+   "records": 4
+  },
+  {
+   "place": "Mecca",
+   "records": 4
+  },
+  {
+   "place": "Daha",
+   "records": 3
+  },
+  {
+   "place": "Indonesia",
+   "records": 3
+  },
+  {
+   "place": "Jambi",
+   "records": 3
+  },
+  {
+   "place": "Jawa",
+   "records": 3
+  },
+  {
+   "place": "Lombok",
+   "records": 3
+  },
+  {
+   "place": "London",
+   "records": 3
+  },
+  {
+   "place": "Maguindanao",
+   "records": 3
+  }
+ ],
+ "status": "ok"
+}

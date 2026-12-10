@@ -1,0 +1,220 @@
+{
+ "columns": [
+  "verb",
+  "date_as_written",
+  "events"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "limit": "40"
+ },
+ "query": "Q04-event-kinds.cypher",
+ "question": "Which custody events share a kind and a year?",
+ "rowCount": 40,
+ "rows": [
+  {
+   "date_as_written": null,
+   "events": 211,
+   "verb": null
+  },
+  {
+   "date_as_written": "1842",
+   "events": 121,
+   "verb": "Purchased"
+  },
+  {
+   "date_as_written": null,
+   "events": 59,
+   "verb": "Acquired"
+  },
+  {
+   "date_as_written": "1824",
+   "events": 48,
+   "verb": "acquired"
+  },
+  {
+   "date_as_written": "1823",
+   "events": 44,
+   "verb": null
+  },
+  {
+   "date_as_written": "1753",
+   "events": 13,
+   "verb": null
+  },
+  {
+   "date_as_written": null,
+   "events": 12,
+   "verb": "purchased"
+  },
+  {
+   "date_as_written": null,
+   "events": 8,
+   "verb": "received"
+  },
+  {
+   "date_as_written": "1853",
+   "events": 8,
+   "verb": "Purchased"
+  },
+  {
+   "date_as_written": null,
+   "events": 5,
+   "verb": "acquired"
+  },
+  {
+   "date_as_written": null,
+   "events": 4,
+   "verb": "Found"
+  },
+  {
+   "date_as_written": "28 April 2005",
+   "events": 4,
+   "verb": "Acquired"
+  },
+  {
+   "date_as_written": "April 2019",
+   "events": 4,
+   "verb": "Acquired"
+  },
+  {
+   "date_as_written": "1980",
+   "events": 4,
+   "verb": "Acquired"
+  },
+  {
+   "date_as_written": "1842",
+   "events": 4,
+   "verb": null
+  },
+  {
+   "date_as_written": null,
+   "events": 4,
+   "verb": "Purchased"
+  },
+  {
+   "date_as_written": "23 June 1927",
+   "events": 4,
+   "verb": "Presented"
+  },
+  {
+   "date_as_written": null,
+   "events": 4,
+   "verb": "Given"
+  },
+  {
+   "date_as_written": null,
+   "events": 3,
+   "verb": "Presented"
+  },
+  {
+   "date_as_written": "May 1978",
+   "events": 3,
+   "verb": "Purchased"
+  },
+  {
+   "date_as_written": "1998",
+   "events": 3,
+   "verb": "Acquired"
+  },
+  {
+   "date_as_written": "26 October 1977",
+   "events": 3,
+   "verb": "Purchased"
+  },
+  {
+   "date_as_written": "1764",
+   "events": 2,
+   "verb": "Gift"
+  },
+  {
+   "date_as_written": "30 November 1850",
+   "events": 2,
+   "verb": "Purchased"
+  },
+  {
+   "date_as_written": "2005",
+   "events": 2,
+   "verb": "Acquired"
+  },
+  {
+   "date_as_written": "16 October 2003",
+   "events": 2,
+   "verb": "Acquired"
+  },
+  {
+   "date_as_written": "1976",
+   "events": 2,
+   "verb": "Acquired"
+  },
+  {
+   "date_as_written": "25 March 1851",
+   "events": 2,
+   "verb": "Purchased"
+  },
+  {
+   "date_as_written": "1908",
+   "events": 2,
+   "verb": "Purchased"
+  },
+  {
+   "date_as_written": null,
+   "events": 2,
+   "verb": "Gift"
+  },
+  {
+   "date_as_written": "Feb. 1812",
+   "events": 2,
+   "verb": "received"
+  },
+  {
+   "date_as_written": "1839",
+   "events": 2,
+   "verb": "Purchased"
+  },
+  {
+   "date_as_written": "1995",
+   "events": 2,
+   "verb": "given"
+  },
+  {
+   "date_as_written": "1814",
+   "events": 2,
+   "verb": "Given"
+  },
+  {
+   "date_as_written": "1814",
+   "events": 2,
+   "verb": "Presented"
+  },
+  {
+   "date_as_written": null,
+   "events": 2,
+   "verb": "Donated"
+  },
+  {
+   "date_as_written": "1897",
+   "events": 2,
+   "verb": "Gift"
+  },
+  {
+   "date_as_written": "1961",
+   "events": 2,
+   "verb": "Acquired"
+  },
+  {
+   "date_as_written": "1939",
+   "events": 2,
+   "verb": "Presented"
+  },
+  {
+   "date_as_written": "2012",
+   "events": 2,
+   "verb": "Acquired"
+  }
+ ],
+ "status": "ok"
+}

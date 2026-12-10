@@ -1,0 +1,248 @@
+# The eight story blocks, with the anchors each must show in the store.
+#
+# The blocks and their anchors are the first build's expectations
+# (kolofon/001, Verification item 5) carried into the second build's
+# Verification item 5. Every anchor holds the fact as expected and the
+# statement that proves it against the store; `kolofon blocks` runs the
+# statements and writes docs/outline-check.md. Hit is what the store
+# answers, never what the expectation hoped.
+#
+# Statements use the declared names of ontology.yaml: relationship
+# types UPPER_SNAKE, property keys camelCase, `dataset` on a
+# manuscript. The lint refuses a statement that names a label, a type
+# or a property key the store does not hold.
+
+version: 1
+source: >-
+  journals/kolofon/002, Verification item 5, with the first build's
+  expectations (journals/kolofon/001, Verification item 5).
+
+blocks:
+  - id: B1
+    title: the gift
+    anchors:
+      - name: the 12277 presentation
+        text: >-
+          Add MS 12277 "Presented to John Crawfurd by the Raja of
+          Buleleng, 1814"
+        statement: |
+          MATCH (m:Manuscript {name: 'Add MS 12277'})-[r:MENTIONS]->(n:Name)
+          WHERE r.sentence CONTAINS 'Presented to John Crawfurd by the Raja of Buleleng, 1814'
+          RETURN m.name AS record, r.verb AS verb, r.role AS role,
+                 r.sentence AS sentence
+          LIMIT 5
+      - name: the 12278 gift
+        text: >-
+          Add MS 12278 "Given to John Crawfurd by the Raja of Buleleng,
+          1814"
+        statement: |
+          MATCH (m:Manuscript {name: 'Add MS 12278'})-[r:MENTIONS]->(n:Name)
+          WHERE r.sentence CONTAINS 'Given to John Crawfurd by the Raja of Buleleng, 1814'
+          RETURN m.name AS record, r.verb AS verb, r.role AS role,
+                 r.sentence AS sentence
+          LIMIT 5
+
+  - id: B2
+    title: what they hold
+    anchors:
+      - name: the 12277 law book
+        text: Add MS 12277 holds "Kutāra Mānawa"
+        statement: |
+          MATCH (m:Manuscript {name: 'Add MS 12277'})-[r:CONTAINS]->(t:Text)
+          WHERE t.name CONTAINS 'Kutāra Mānawa'
+          RETURN m.name AS record, t.name AS work, r.sentence AS sentence
+          LIMIT 5
+      - name: the 12278 epic
+        text: Add MS 12278 holds "Rāmāyana"
+        statement: |
+          MATCH (m:Manuscript {name: 'Add MS 12278'})-[r:CONTAINS]->(t:Text)
+          WHERE t.name CONTAINS 'Rāmāyana'
+          RETURN m.name AS record, t.name AS work, r.sentence AS sentence
+          LIMIT 5
+
+  - id: B3
+    title: the epic
+    anchors:
+      - name: canto 19
+        text: Add MS 12278 "The text starts with canto 19"
+        statement: |
+          MATCH (m:Manuscript {name: 'Add MS 12278'})-[r:MENTIONS]->(n:Name)
+          WHERE r.sentence CONTAINS 'The text starts with canto 19'
+          RETURN m.name AS record, r.field AS field, r.sentence AS sentence
+          LIMIT 5
+
+  - id: B4
+    title: across datasets
+    anchors:
+      - name: Ramayana in three datasets
+        text: >-
+          A title that holds "Ramayana" returns rows from the Library,
+          from DREAMSEA and from the Wikisource
+        expect:
+          kind: datasets
+          column: dataset
+          values: [british-library, dreamsea, wikisource]
+        statement: |
+          MATCH (m:Manuscript)-[r:CONTAINS]->(t:Text)
+          WHERE t.name CONTAINS 'Ramayana'
+          RETURN m.dataset AS dataset, count(DISTINCT m) AS manuscripts
+          ORDER BY manuscripts DESC
+
+  - id: B5
+    title: the sale
+    note: >-
+      The first build expected 129 rows to hold the exact phrase. The
+      store holds 120, and the source column itself,
+      `source_of_acquisition` of bl_record.csv, holds the exact phrase
+      "Purchased from John Crawfurd, 1842" in 120 rows as well — the
+      expectation, not the store, was wrong. A loose phrase without the
+      year, "Purchased from John Crawfurd", would count 121.
+    anchors:
+      - name: the 1842 purchase count
+        text: 120 rows hold "Purchased from John Crawfurd, 1842"
+        expect:
+          kind: count
+          column: rows
+          value: 120
+        note: >-
+          The first build expected 129. The store holds 120, and the
+          source column itself, `source_of_acquisition` of bl_record.csv,
+          holds the exact phrase in 120 rows as well: the expectation,
+          not the store, was wrong. The anchor's number moves to 120.
+        statement: |
+          MATCH (m:Manuscript)-[r:MENTIONS]->(n:Name)
+          WHERE r.sentence CONTAINS 'Purchased from John Crawfurd, 1842'
+          RETURN count(*) AS rows
+      - name: the 18578 museum date
+        text: >-
+          Add MS 18578 holds "received in the British Museum on
+          25 March 1851"
+        statement: |
+          MATCH (m:Manuscript)-[r:MENTIONS]->(n:Name)
+          WHERE r.sentence CONTAINS 'received in the British Museum on 25 March 1851'
+          RETURN m.name AS record, r.verb AS verb,
+                 r.dateAsWritten AS date_as_written, r.sentence AS sentence
+          LIMIT 5
+
+  - id: B6
+    title: Sumenep
+    anchors:
+      - name: the 12336 dating
+        text: Add MS 12336 "Dated in Sumenep, A.J. 1742 [A.D. 1814]"
+        statement: |
+          MATCH (m:Manuscript {name: 'Add MS 12336'})-[r:MENTIONS]->(n:Name)
+          WHERE r.sentence CONTAINS 'Dated in Sumenep, A.J. 1742 [A.D. 1814]'
+          RETURN m.name AS record, r.sentence AS sentence
+          LIMIT 5
+      - name: the 12321 dating
+        text: Add MS 12321 "Dated at the end in Sumĕnĕp"
+        statement: |
+          MATCH (m:Manuscript {name: 'Add MS 12321'})-[r:MENTIONS]->(n:Name)
+          WHERE r.sentence CONTAINS 'Dated at the end in Sumĕnĕp'
+          RETURN m.name AS record, r.sentence AS sentence
+          LIMIT 5
+      - name: the paper copy
+        text: '"paper copy of Add MS 12277"'
+        note: >-
+          The same sentence landed on three edges — but not one fact
+          three times: CITES to Add MS 12277 is the citation;
+          MENTIONS to Jonker names the scholar the sentence cites, a
+          different fact; SAID_TO_BE to a Text named by the sentence's
+          own words repeats the citation as a hedge. This anchor
+          proves the citation; the measure "one fact on three edges"
+          shows the triple.
+        statement: |
+          MATCH (a:Manuscript)-[r:CITES]->(b:Manuscript)
+          WHERE r.sentence CONTAINS 'paper copy of Add MS 12277'
+          RETURN a.name AS record, b.name AS cites, r.sentence AS sentence
+          LIMIT 5
+
+  - id: B7
+    title: the court
+    anchors:
+      - name: MSS Jav 25's giver
+        text: '"From the son of the Panembahan of Sumenep"'
+        statement: |
+          MATCH (m:Manuscript)-[r:MENTIONS]->(n:Name)
+          WHERE r.sentence CONTAINS 'From the son of the Panembahan of Sumenep'
+          RETURN m.name AS record, n.name AS who, r.sentence AS sentence
+          LIMIT 5
+      - name: MSS Malay A 3's giver
+        text: '"From Pangeran Suta Adiningrat of Madura"'
+        statement: |
+          MATCH (m:Manuscript)-[r:MENTIONS]->(n:Name)
+          WHERE r.sentence CONTAINS 'From Pangeran Suta Adiningrat of Madura'
+          RETURN m.name AS record, n.name AS who, r.sentence AS sentence
+          LIMIT 5
+
+  - id: B8
+    title: copying continues
+    note: >-
+      "7,562 validated leaves" is answerable by the store after all:
+      the figure is the count of Wikisource leaves whose proofreading
+      state is validated, quality_level 4 of the index, and the column
+      travels into the store on the leaf edges as qualityLevel. The
+      29,945 leaf edges over 1,356 leaf manuscripts are all the
+      leaves; 7,562 of them are validated.
+    anchors:
+      - name: DREAMSEA modern copying
+        text: >-
+          DREAMSEA holds manuscripts whose copying date starts with 20
+        expect:
+          kind: atLeast
+          value: 1
+        note: >-
+          Measured now: 47 distinct DREAMSEA manuscripts carry a
+          copying date that starts with 20, on COPIED_BY or COPIED_AT,
+          Gregorian or native.
+        statement: |
+          MATCH (m:Manuscript)-[r:COPIED_BY|COPIED_AT]->()
+          WHERE m.dataset = 'dreamsea'
+            AND (r.dateGregorian STARTS WITH '20' OR r.dateNative STARTS WITH '20')
+          RETURN count(DISTINCT m) AS manuscripts
+      - name: the validated leaves
+        text: The Wikisource holds 7,562 validated leaves
+        expect:
+          kind: count
+          column: validated_leaves
+          value: 7562
+        note: >-
+          The store answers the figure exactly: qualityLevel '4' on the
+          leaf edges counts 7,562. The figure was never lost — the
+          first build's statement only had nowhere to look.
+        statement: |
+          MATCH (m:Manuscript)-[r:CONTAINS]->(t:Text)
+          WHERE m.dataset = 'wikisource' AND r.qualityLevel = '4'
+          RETURN count(*) AS validated_leaves
+
+measures:
+  - name: the sparse mention evidence
+    statement: |
+      MATCH ()-[r:MENTIONS]->()
+      RETURN count(*) AS mentions,
+             count(r.verb) AS with_verb,
+             count(r.dateAsWritten) AS with_date
+    note: >-
+      Of the mentions, only some carry a verb or a date as written.
+      Filling them needs new model reads, which this siege may not
+      spend; the gap stays open until a read round is authorized.
+  - name: one fact on three edges
+    statement: |
+      MATCH (a:Manuscript)-[r:CITES]->(b:Manuscript)
+      WHERE r.sentence CONTAINS 'paper copy of Add MS 12277'
+      OPTIONAL MATCH (a)-[r2:MENTIONS]->(n:Name)
+        WHERE r2.sentence = r.sentence
+      OPTIONAL MATCH (a)-[r3:SAID_TO_BE]->(t:Text)
+        WHERE r3.sentence = r.sentence
+      RETURN a.name AS record, b.name AS cites, n.name AS mentions,
+             t.name AS said_to_be, r.sentence AS sentence
+    note: >-
+      One sentence, three reads: the citation (CITES to Add MS
+      12277), the scholar the sentence names (MENTIONS to Jonker, a
+      different fact), and the same citation repeated as a hedge
+      (SAID_TO_BE to a Text named by the sentence's own words).
+      Proposed ruling: the hedge repeats the citation, so the fact
+      should land once, as CITES, with the hedge's wording riding the
+      edge's evidence instead of becoming a Text of its own; the
+      mention of Jonker stays. Landing it needs a rebuild, which this
+      siege does not spend.

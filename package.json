@@ -26,7 +26,12 @@
   },
   "devDependencies": {
     "@effect/vitest": "4.2.1",
+    "@fontsource/barlow": "5.3.1",
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource/courier-prime": "5.3.1",
+    "@relate/relate-wasm": "1.6.0",
     "@types/node": "^22.19.0",
+    "esbuild": "0.28.2",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   }

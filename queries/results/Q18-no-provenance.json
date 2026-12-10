@@ -1,0 +1,63 @@
+{
+ "columns": [
+  "record"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "limit": "50"
+ },
+ "query": "Q18-no-provenance.cypher",
+ "question": "Which manuscripts carry no provenance at all?",
+ "rowCount": 15,
+ "rows": [
+  {
+   "record": "MSS Batak 7"
+  },
+  {
+   "record": "MSS Batak 8"
+  },
+  {
+   "record": "MSS Batak 9"
+  },
+  {
+   "record": "MSS Jav 91"
+  },
+  {
+   "record": "MSS Jav 94"
+  },
+  {
+   "record": "Or 11365"
+  },
+  {
+   "record": "Or 11761"
+  },
+  {
+   "record": "Or 11762"
+  },
+  {
+   "record": "Or 13326"
+  },
+  {
+   "record": "Or 13330"
+  },
+  {
+   "record": "Or 13379"
+  },
+  {
+   "record": "Or 14610"
+  },
+  {
+   "record": "Or 15933"
+  },
+  {
+   "record": "Or 16665"
+  },
+  {
+   "record": "Or 9333"
+  }
+ ],
+ "status": "ok"
+}

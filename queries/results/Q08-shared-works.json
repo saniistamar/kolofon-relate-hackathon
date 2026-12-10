@@ -1,0 +1,20 @@
+{
+ "columns": [
+  "work",
+  "datasets",
+  "manuscripts"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "limit": "25"
+ },
+ "query": "Q08-shared-works.cypher",
+ "question": "Which works are in three or more datasets?",
+ "reason": "no row in the store matches this statement as written",
+ "rowCount": 0,
+ "rows": [],
+ "status": "empty"
+}

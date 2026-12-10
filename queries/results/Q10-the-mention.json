@@ -1,0 +1,424 @@
+{
+ "columns": [
+  "record",
+  "dataset",
+  "role",
+  "kind",
+  "field",
+  "sentence"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "limit": "50",
+  "who": "John Crawfurd"
+ },
+ "query": "Q10-the-mention.cypher",
+ "question": "Every record that names X: the sentence, the field, the source, the dataset",
+ "rowCount": 50,
+ "rows": [
+  {
+   "dataset": "british-library",
+   "field": "persons",
+   "kind": "person",
+   "record": "Mss Eur Mack Private 43",
+   "role": null,
+   "sentence": "At the beginning it is described as the property of the 'Toean Gezaghebber' [John Crawfurd?] and it is dated Alip A.J. 1731 (A.D. 1804), but this is inconsistent with the date 1814 above."
+  },
+  {
+   "dataset": "british-library",
+   "field": "persons",
+   "kind": "person",
+   "record": "Add MS 18578",
+   "role": null,
+   "sentence": "Javanese-English dictionary, by John Crawfurd."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 18578",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd in 1842, but received in the British Museum on 25 March 1851."
+  },
+  {
+   "dataset": "british-library",
+   "field": "persons",
+   "kind": "person",
+   "record": "Add MS 14397",
+   "role": null,
+   "sentence": "A note by John Crawfurd (f. 1r) says: 'I send the Javanese MSS which I promised, one of them is a good piece of penmanship and consists of a scarce poem which I had copied ...'."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 14397",
+   "role": "transfer_from",
+   "sentence": "Presented by John Crawfurd, 1843."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12399",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12398",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12397",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12396",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12395",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "to_party",
+   "kind": "party",
+   "record": "Add MS 12394",
+   "role": "transfer_to",
+   "sentence": "On f.43v is a note:  'Bahwa inilah surat Jon Kerafat Resden Singapura adanya sanat 1825' , indicating John Crawfurd's possession of the MS in 1825."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12394",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12393",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "persons",
+   "kind": "person",
+   "record": "Add MS 12392",
+   "role": null,
+   "sentence": "According to a note on f.1r, this MS was copied from an original in the possession of the ruler of Kota Ringin, and was sent by the Sultan of Pontianak (then Sultan Syarif Kasim, r.1808-1819) via Captain William Scott to John Crawfurd, Resident of Yogyakarta, with the intention that it be handed by Crawfurd to T.S.Raffles."
+  },
+  {
+   "dataset": "british-library",
+   "field": "persons",
+   "kind": "person",
+   "record": "Add MS 12392",
+   "role": null,
+   "sentence": "According to a note on f.1r, this MS was copied from an original in the possession of the ruler of Kota Ringin, and was sent by the Sultan of Pontianak (then Sultan Syarif Kasim, r.1808-1819) via Captain William Scott to John Crawfurd, Resident of Yogyakarta, with the intention that it be handed by Crawfurd to T.S.Raffles."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12392",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12391",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12390",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12389",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12388",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12387",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12386",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12385*",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12385",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12384",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12383",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12382",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12381",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12380",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12379",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12378",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12377",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12376",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842"
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12375",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12374",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12373",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12372",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12371",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12370",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12368",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12367",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12366",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12365",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12364",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12363",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12362",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12361",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12360",
+   "role": "transfer_from",
+   "sentence": "Puchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12359",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  },
+  {
+   "dataset": "british-library",
+   "field": "from_party",
+   "kind": "party",
+   "record": "Add MS 12358",
+   "role": "transfer_from",
+   "sentence": "Purchased from John Crawfurd, 1842."
+  }
+ ],
+ "status": "ok"
+}

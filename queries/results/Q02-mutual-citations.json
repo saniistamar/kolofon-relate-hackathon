@@ -1,0 +1,35 @@
+{
+ "columns": [
+  "one",
+  "other"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "limit": "50"
+ },
+ "query": "Q02-mutual-citations.cypher",
+ "question": "Which clusters of citing records are fully joined?",
+ "rowCount": 4,
+ "rows": [
+  {
+   "one": "IO Islamic 2906",
+   "other": "MSS Malay C 7"
+  },
+  {
+   "one": "MSS Malay C 7",
+   "other": "IO Islamic 2906"
+  },
+  {
+   "one": "Or 15510 A",
+   "other": "Or 15510 B"
+  },
+  {
+   "one": "Or 15510 B",
+   "other": "Or 15510 A"
+  }
+ ],
+ "status": "ok"
+}

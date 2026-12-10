@@ -18,6 +18,10 @@ description = "Install the tools and the packages"
 run = "pnpm install --frozen-lockfile"
 
 [tasks.build]
+description = "Compile, then rebuild kolofon.rl from data/, offline"
+run = "pnpm run build && node dist/cli/main.js build"
+
+[tasks.compile]
 description = "Type-check and compile to dist/"
 run = "pnpm run build"
 
@@ -42,8 +46,16 @@ description = "Write docs/model.md from ontology.yaml and the store"
 run = "node dist/cli/main.js model"
 
 [tasks.query]
-description = "Run one named query: mise run query -- Q01-gifts"
+description = "Run one named question: mise run query -- Q01-citations"
 run = "node dist/cli/main.js query"
+
+[tasks.questions]
+description = "Run every named question with the lint; writes queries/results/"
+run = "node dist/cli/main.js query --all"
+
+[tasks.blocks]
+description = "Check the story blocks' anchors; writes docs/outline-check.md"
+run = "node dist/cli/main.js blocks"
 
 [tasks.read]
 description = "Model reads of the prose; needs OPENROUTER_API_KEY"

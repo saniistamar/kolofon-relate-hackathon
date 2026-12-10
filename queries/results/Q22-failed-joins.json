@@ -1,0 +1,50 @@
+{
+ "columns": [
+  "kind",
+  "field",
+  "failed"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "limit": "30"
+ },
+ "query": "Q22-failed-joins.cypher",
+ "question": "Which joins failed, and of which kind?",
+ "rowCount": 6,
+ "rows": [
+  {
+   "failed": 204,
+   "field": "places",
+   "kind": "place"
+  },
+  {
+   "failed": 76,
+   "field": "persons",
+   "kind": "person"
+  },
+  {
+   "failed": 29,
+   "field": "copied_place",
+   "kind": "place"
+  },
+  {
+   "failed": 21,
+   "field": "cited_shelfmarks",
+   "kind": "shelfmark"
+  },
+  {
+   "failed": 4,
+   "field": "same_scribe_with",
+   "kind": "shelfmark"
+  },
+  {
+   "failed": 1,
+   "field": "to_party",
+   "kind": "party"
+  }
+ ],
+ "status": "ok"
+}

@@ -19,7 +19,7 @@ declared there, and earned note by note in `docs/fields.md`.
 | Name | 3,990 | `name` |
 | Place | 54,722 | `name` |
 | Script | 156 | `name` |
-| Text | 48,078 | `name` |
+| Text | 48,071 | `name` |
 
 Counts are of the current store; `mise run build` refreshes them.
 

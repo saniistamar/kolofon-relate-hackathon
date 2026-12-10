@@ -1,0 +1,29 @@
+{
+ "columns": [
+  "record",
+  "text",
+  "item_no",
+  "script_variant",
+  "quality_level"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "which": "Add MS 12278"
+ },
+ "query": "Q14-contains.cypher",
+ "question": "What texts does a manuscript contain, with their folio ranges?",
+ "rowCount": 1,
+ "rows": [
+  {
+   "item_no": null,
+   "quality_level": null,
+   "record": "Add MS 12278",
+   "script_variant": null,
+   "text": "Rāmāyana"
+  }
+ ],
+ "status": "ok"
+}

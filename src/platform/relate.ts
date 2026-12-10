@@ -22,10 +22,21 @@ export interface RunResult {
   readonly stderr: string
 }
 
+/** What the engine names it does not recognise, in its own words. */
+export interface RelateNotification {
+  readonly code?: string
+  readonly severity?: string
+  readonly category?: string
+  readonly title?: string
+  readonly description?: string
+}
+
 export interface Envelope {
   readonly columns: ReadonlyArray<string>
   readonly rows: ReadonlyArray<{ readonly [k: string]: Json }>
   readonly truncated: boolean
+  readonly notifications?: ReadonlyArray<RelateNotification>
+  readonly timings?: { readonly elapsed_ms?: number }
 }
 
 export interface ImportReport {
@@ -44,6 +55,12 @@ export interface RelateShape {
   ) => Effect.Effect<Array<string>, RelateError>
   /** One statement, --mode envelope --max-rows 0, truncated checked. */
   readonly queryEnvelope: (
+    store: string,
+    statement: string
+  ) => Effect.Effect<Envelope, RelateError>
+  /** The plan only: `EXPLAIN <statement>` with its notifications. The
+   * lint reads it before a statement ever runs. */
+  readonly explainEnvelope: (
     store: string,
     statement: string
   ) => Effect.Effect<Envelope, RelateError>
@@ -230,6 +247,16 @@ export class Relate extends Context.Service<Relate, RelateShape>()("kolofon/rela
           queryEnvelope: (store, statement) =>
             Effect.flatMap(
               runOrFail("relate", queryArgs(store, "envelope"), statement),
+              (r) => parseEnvelope(r, statement)
+            ),
+
+          explainEnvelope: (store, statement) =>
+            Effect.flatMap(
+              runOrFail(
+                "relate",
+                queryArgs(store, "envelope"),
+                `EXPLAIN ${statement}`
+              ),
               (r) => parseEnvelope(r, statement)
             ),
 

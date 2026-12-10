@@ -1,0 +1,234 @@
+{
+ "columns": [
+  "party",
+  "role",
+  "records",
+  "some_dates"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "limit": "30"
+ },
+ "query": "Q06-transfer-parties.cypher",
+ "question": "Who is named as a party to a transfer, on how many records, in which years?",
+ "rowCount": 30,
+ "rows": [
+  {
+   "party": "John Crawfurd",
+   "records": 126,
+   "role": "transfer_from",
+   "some_dates": [
+    "25 March 1851",
+    "1843",
+    "1842"
+   ]
+  },
+  {
+   "party": "Mackenzie Collection",
+   "records": 61,
+   "role": "transfer_to",
+   "some_dates": [
+    "1823"
+   ]
+  },
+  {
+   "party": "Mackenzie collection",
+   "records": 58,
+   "role": "transfer_from",
+   "some_dates": [
+    "1823"
+   ]
+  },
+  {
+   "party": "Mackenzie Collection",
+   "records": 37,
+   "role": "transfer_from",
+   "some_dates": [
+    "1823"
+   ]
+  },
+  {
+   "party": "Col.",
+   "records": 34,
+   "role": "transfer_to",
+   "some_dates": []
+  },
+  {
+   "party": "India Office Library",
+   "records": 27,
+   "role": "transfer_to",
+   "some_dates": [
+    "1824"
+   ]
+  },
+  {
+   "party": "John Leyden",
+   "records": 15,
+   "role": "transfer_from",
+   "some_dates": [
+    "1824"
+   ]
+  },
+  {
+   "party": "John Leyden collection",
+   "records": 15,
+   "role": "transfer_from",
+   "some_dates": [
+    "1824"
+   ]
+  },
+  {
+   "party": "Arthur Probsthain",
+   "records": 13,
+   "role": "transfer_from",
+   "some_dates": []
+  },
+  {
+   "party": "Raffles collection",
+   "records": 9,
+   "role": "transfer_from",
+   "some_dates": []
+  },
+  {
+   "party": "Dr. E. G. Latham",
+   "records": 7,
+   "role": "transfer_from",
+   "some_dates": [
+    "1881",
+    "1853"
+   ]
+  },
+  {
+   "party": "Mackenzie",
+   "records": 6,
+   "role": "transfer_to",
+   "some_dates": [
+    "1823"
+   ]
+  },
+  {
+   "party": "Sloane collection",
+   "records": 6,
+   "role": "transfer_to",
+   "some_dates": [
+    "1753"
+   ]
+  },
+  {
+   "party": "Sloane collection",
+   "records": 6,
+   "role": "transfer_from",
+   "some_dates": [
+    "1753"
+   ]
+  },
+  {
+   "party": "Alexander family",
+   "records": 5,
+   "role": "transfer_from",
+   "some_dates": []
+  },
+  {
+   "party": "B",
+   "records": 5,
+   "role": "transfer_to",
+   "some_dates": []
+  },
+  {
+   "party": "Brian Corrigan",
+   "records": 5,
+   "role": "transfer_from",
+   "some_dates": [
+    "April 2019"
+   ]
+  },
+  {
+   "party": "Raffles",
+   "records": 5,
+   "role": "transfer_from",
+   "some_dates": []
+  },
+  {
+   "party": "Baron Oscar von Kessel",
+   "records": 4,
+   "role": "transfer_to",
+   "some_dates": []
+  },
+  {
+   "party": "Baron Oscar von Kessel",
+   "records": 4,
+   "role": "transfer_from",
+   "some_dates": []
+  },
+  {
+   "party": "Dr.",
+   "records": 4,
+   "role": "transfer_from",
+   "some_dates": []
+  },
+  {
+   "party": "Leiden University",
+   "records": 4,
+   "role": "transfer_to",
+   "some_dates": []
+  },
+  {
+   "party": "Raffles collection",
+   "records": 4,
+   "role": "transfer_to",
+   "some_dates": []
+  },
+  {
+   "party": "Russell Jones",
+   "records": 4,
+   "role": "transfer_from",
+   "some_dates": [
+    "2013"
+   ]
+  },
+  {
+   "party": "book seller",
+   "records": 4,
+   "role": "transfer_from",
+   "some_dates": []
+  },
+  {
+   "party": "ex-Sultan of the Tidore Islands (D.E.I.)",
+   "records": 4,
+   "role": "transfer_from",
+   "some_dates": []
+  },
+  {
+   "party": "E.J. Brill, Leiden",
+   "records": 3,
+   "role": "transfer_from",
+   "some_dates": [
+    "May 1978"
+   ]
+  },
+  {
+   "party": "India Office Library",
+   "records": 3,
+   "role": "transfer_from",
+   "some_dates": []
+  },
+  {
+   "party": "John Crawfurd",
+   "records": 3,
+   "role": "transfer_to",
+   "some_dates": [
+    "1814"
+   ]
+  },
+  {
+   "party": "John Leyden",
+   "records": 3,
+   "role": "transfer_to",
+   "some_dates": []
+  }
+ ],
+ "status": "ok"
+}

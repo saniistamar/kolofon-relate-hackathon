@@ -1,0 +1,372 @@
+{
+ "columns": [
+  "record",
+  "copyist",
+  "gregorian",
+  "native_date",
+  "field"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "limit": "50"
+ },
+ "query": "Q15-copying.cypher",
+ "question": "Who copied a text, when and where, by its own ending?",
+ "rowCount": 50,
+ "rows": [
+  {
+   "copyist": "(Mr) Nai Nan (ex-monk) Wong",
+   "field": "copyist",
+   "gregorian": "1892",
+   "native_date": null,
+   "record": "DREAMSEA msid 4900"
+  },
+  {
+   "copyist": "(Novice) Wutthiphon",
+   "field": "copyist",
+   "gregorian": "1900-1930",
+   "native_date": null,
+   "record": "DREAMSEA msid 4946"
+  },
+  {
+   "copyist": "(Nāi) Khing Lāk Sa Mā Khoe Nīm",
+   "field": "copyist",
+   "gregorian": "1916 October 16",
+   "native_date": "5th (waning) 11th (lunar) Cūḷasakarāja 1278",
+   "record": "DREAMSEA msid 3818"
+  },
+  {
+   "copyist": "(novice) Adha",
+   "field": "copyist",
+   "gregorian": "1886 August 16",
+   "native_date": "1, 11 (lunar) Cuḷasakarāja 1248",
+   "record": "DREAMSEA msid 4991"
+  },
+  {
+   "copyist": "A novice",
+   "field": "copyist",
+   "gregorian": "1913 August 22",
+   "native_date": "แรม ๕ ฅ่ำ ๑๑ ศักราช ๑๒๗๕ ปีก่าเป้า",
+   "record": "DREAMSEA msid 2913"
+  },
+  {
+   "copyist": "A novice from Vat Ban Khoi",
+   "field": "copyist",
+   "gregorian": "1975",
+   "native_date": "BE 2518, a hap mao year",
+   "record": "DREAMSEA msid 3218"
+  },
+  {
+   "copyist": "A. Basori",
+   "field": "copyist",
+   "gregorian": "1970 March 9",
+   "native_date": null,
+   "record": "DREAMSEA msid 1986"
+  },
+  {
+   "copyist": "Abas bin Sayid Salih",
+   "field": "copied_by",
+   "gregorian": null,
+   "native_date": null,
+   "record": "Or 16447"
+  },
+  {
+   "copyist": "Abd al-Latif",
+   "field": "copied_by",
+   "gregorian": null,
+   "native_date": null,
+   "record": "Or 15877"
+  },
+  {
+   "copyist": "Abdul Husain",
+   "field": "copyist",
+   "gregorian": null,
+   "native_date": null,
+   "record": "DREAMSEA msid 16"
+  },
+  {
+   "copyist": "Abdul Majid Bin Abdul Haayi Al-Jawi Al-Bugisiy",
+   "field": "copyist",
+   "gregorian": "1842 January",
+   "native_date": "Dzulhijjah 1257 H",
+   "record": "DREAMSEA msid 7780"
+  },
+  {
+   "copyist": "Abdul Muin Malin Batuah",
+   "field": "copyist",
+   "gregorian": "1954 March 31 and 1983 December 1983",
+   "native_date": "26 Rajab 1373 AH and 14 Rabī‘ al-Awwal 1404 AH",
+   "record": "DREAMSEA msid 1472"
+  },
+  {
+   "copyist": "Abdul Mun’im Syaraf al-Manitini",
+   "field": "copyist",
+   "gregorian": "1783 July 09",
+   "native_date": "9 Sha‘ban 1197",
+   "record": "DREAMSEA msid 8000"
+  },
+  {
+   "copyist": "Abdul Qadir Irbili",
+   "field": "copyist",
+   "gregorian": null,
+   "native_date": null,
+   "record": "DREAMSEA msid 6480"
+  },
+  {
+   "copyist": "Abdul Wahab Ibnu Ibrahim Ambun",
+   "field": "copyist",
+   "gregorian": "1855 December 17",
+   "native_date": "7 Rabī’u al-Akhīr 1272 AH",
+   "record": "DREAMSEA msid 8154"
+  },
+  {
+   "copyist": "Abdul Yakhah",
+   "field": "copyist",
+   "gregorian": "1841",
+   "native_date": "4 Ramadhan 1257",
+   "record": "DREAMSEA msid 8297"
+  },
+  {
+   "copyist": "Abdullah Adi Manggala",
+   "field": "copyist",
+   "gregorian": "1910 April 09",
+   "native_date": "29 Rabī'u al-Awwāl 1328 AH",
+   "record": "DREAMSEA msid 4530"
+  },
+  {
+   "copyist": "Abdullah bin Murhum Haji Muhammad Khalifah",
+   "field": "copyist",
+   "gregorian": null,
+   "native_date": null,
+   "record": "DREAMSEA msid 7809"
+  },
+  {
+   "copyist": "Abdurrahman Ambodalle",
+   "field": "copyist",
+   "gregorian": "1958 July 14",
+   "native_date": "26 Dhū al-Ḥijjah 1377",
+   "record": "DREAMSEA msid 7804"
+  },
+  {
+   "copyist": "Abdurrahman bin Umar Baridhwan",
+   "field": "copyist",
+   "gregorian": "1822 July 15",
+   "native_date": "1237 Shawwal 25",
+   "record": "DREAMSEA msid 95"
+  },
+  {
+   "copyist": "Abhijaya",
+   "field": "copyist",
+   "gregorian": "1891 August 30",
+   "native_date": "10, 11 (lunar) Cuḷasakarāja 1253",
+   "record": "DREAMSEA msid 6384"
+  },
+  {
+   "copyist": "Abu Bakar",
+   "field": "copyist",
+   "gregorian": "1960 April 04",
+   "native_date": "24 Syawal 1379",
+   "record": "DREAMSEA msid 7845"
+  },
+  {
+   "copyist": "Abū Isma’īl al-Rāmawy Mas’ūd ibn ‘Abd al-Ghaffūr ibn al-Ḥabīb al-Qīrānī",
+   "field": "copyist",
+   "gregorian": null,
+   "native_date": null,
+   "record": "DREAMSEA msid 7538"
+  },
+  {
+   "copyist": "Acan (teacher) Nan (ex-monk) Chu",
+   "field": "copyist",
+   "gregorian": "1946 December 20",
+   "native_date": "12, 03 (lunar) Buddhist Era 2489",
+   "record": "DREAMSEA msid 6000"
+  },
+  {
+   "copyist": "Achan (ex-monk) Phan Phonphibun Theppha-akson",
+   "field": "copyist",
+   "gregorian": null,
+   "native_date": null,
+   "record": "DREAMSEA msid 166"
+  },
+  {
+   "copyist": "Achan (ex-monk) Phan Phonphibun Theppha-akson",
+   "field": "copyist",
+   "gregorian": null,
+   "native_date": null,
+   "record": "DREAMSEA msid 165"
+  },
+  {
+   "copyist": "Achan Chanpheng from Ban Nadaet village",
+   "field": "copyist",
+   "gregorian": "2002",
+   "native_date": "BE 2545",
+   "record": "DREAMSEA msid 3387"
+  },
+  {
+   "copyist": "Achan Chanpheng from Ban Nadaet village",
+   "field": "copyist",
+   "gregorian": "2002",
+   "native_date": "BE 2545",
+   "record": "DREAMSEA msid 3386"
+  },
+  {
+   "copyist": "Achan Khanan Chansili, Phò Khamsòn",
+   "field": "copyist",
+   "gregorian": "1960 September 26",
+   "native_date": "ຂຶ້ນ 6 ຄໍ່າ ວັນ 2 ເດືອນ 12 ປີ ກົດໄຈ້ ຈຸນລະສັງກາດໄດ້ 1322",
+   "record": "DREAMSEA msid 2480"
+  },
+  {
+   "copyist": "Achan Khanan Chansri, Phò Khamsòn (father of Khamsòn)",
+   "field": "copyist",
+   "gregorian": null,
+   "native_date": null,
+   "record": "DREAMSEA msid 2205"
+  },
+  {
+   "copyist": "Achan Khanan Kamphian",
+   "field": "copyist",
+   "gregorian": "1962 May 15",
+   "native_date": "ຂຶ້ນ 12 ຄໍ່າ ວັນອັງຄານ ເດືອນ 7 ປີ ເຕົ່າຍີ່ ສັງກາດໄດ້ 1324",
+   "record": "DREAMSEA msid 2200"
+  },
+  {
+   "copyist": "Achan Khanan Kamphian",
+   "field": "copyist",
+   "gregorian": "1962 May 15",
+   "native_date": "ຂຶ້ນ 12 ຄໍ່າ ວັນອັງຄານ ເດືອນ 7 ປີ ເຕົ່າຍີ່ ສັງກາດໄດ້ 1324",
+   "record": "DREAMSEA msid 2197"
+  },
+  {
+   "copyist": "Achan Khanan Nantha",
+   "field": "copyist",
+   "gregorian": "1939 March 12",
+   "native_date": "ແຮມ 7 ຄໍ່າ ວັນທິດ ເດືອນ 5 ປີ ເຕົ່າຍີ່ ຈຸນລະສັງກາດ 1300",
+   "record": "DREAMSEA msid 2520"
+  },
+  {
+   "copyist": "Achan Khanan Nantha",
+   "field": "copyist",
+   "gregorian": null,
+   "native_date": null,
+   "record": "DREAMSEA msid 2519"
+  },
+  {
+   "copyist": "Achan Khanan Nantha",
+   "field": "copyist",
+   "gregorian": "AD 1967",
+   "native_date": "ປີ ເມິ່ງເມດ (ມົດ) ສັງກາດຣາຊະໄດ້ ພັນ 3 ຮ້ອຍ 29",
+   "record": "DREAMSEA msid 2429"
+  },
+  {
+   "copyist": "Achan Khanan Nantha",
+   "field": "copyist",
+   "gregorian": "AD 1967",
+   "native_date": "ປີ ເມິ່ງມົດ ສັງກາດໄດ້ 1329, 1967",
+   "record": "DREAMSEA msid 2427"
+  },
+  {
+   "copyist": "Achan Khanan Nantha",
+   "field": "copyist",
+   "gregorian": "AD 1967",
+   "native_date": "ປີ ເມິ່ງມົດ ສັງກາດໄດ້ 1329, 196",
+   "record": "DREAMSEA msid 2426"
+  },
+  {
+   "copyist": "Achan Kongkaeo Yotpanya; Achan Sanoe Yotpanya; Achan Khamthun",
+   "field": "copyist",
+   "gregorian": "2015",
+   "native_date": "BE 2557",
+   "record": "DREAMSEA msid 3439"
+  },
+  {
+   "copyist": "Achan Kongkaeo Yotpanya; Achan Sanoe Yotpanya; Achan Khamthun",
+   "field": "copyist",
+   "gregorian": "2015",
+   "native_date": "BE 2557",
+   "record": "DREAMSEA msid 3438"
+  },
+  {
+   "copyist": "Achan Nakamkiang",
+   "field": "copyist",
+   "gregorian": null,
+   "native_date": null,
+   "record": "DREAMSEA msid 2280"
+  },
+  {
+   "copyist": "Achan Nakamkiang",
+   "field": "copyist",
+   "gregorian": "AD 1845",
+   "native_date": "ປີ ເມິ່ງເຮົ້າ ສັງກາດຣາຊະໄດ້ ພັນ 2 ຮ້ອຍ 07",
+   "record": "DREAMSEA msid 2261"
+  },
+  {
+   "copyist": "Achan Nan Inthapanya",
+   "field": "copyist",
+   "gregorian": "1981 September 08",
+   "native_date": "ຂຶ້ນ 10 ຄໍ່າ ວັນພຸດ ເດືອນ 11 ປີ 1981, ພ.ສ. 2524, ສັງກາດໄດ້ 1344",
+   "record": "DREAMSEA msid 2308"
+  },
+  {
+   "copyist": "Achan Nan Inthapanya, or Phò Ī Nang Yat, and or Phò Thao Ī Somphan",
+   "field": "copyist",
+   "gregorian": "1983 June 04",
+   "native_date": "ແຮມ 9 ຄໍ່າ ວັນ 7 ເດືອນ 8 ປີ ກາໄຄ້, ປີ 1983, ພ.ສ. 2526, 1324",
+   "record": "DREAMSEA msid 2610"
+  },
+  {
+   "copyist": "Achan Pha from Ban Paeo village, Chomphet district, Luang Prabang province",
+   "field": "copyist",
+   "gregorian": null,
+   "native_date": null,
+   "record": "DREAMSEA msid 3371"
+  },
+  {
+   "copyist": "Achan Phan",
+   "field": "copyist",
+   "gregorian": null,
+   "native_date": null,
+   "record": "DREAMSEA msid 3530"
+  },
+  {
+   "copyist": "Achan Phan Phibun Theppha-akson",
+   "field": "copyist",
+   "gregorian": "1979",
+   "native_date": "BE 2522",
+   "record": "DREAMSEA msid 3242"
+  },
+  {
+   "copyist": "Achan Phan Phonphibun Theppha-akson from Ban Pa Kham village",
+   "field": "copyist",
+   "gregorian": "1975",
+   "native_date": "BE 2518, a ma rong year (the year of the Serpent)",
+   "record": "DREAMSEA msid 3189"
+  },
+  {
+   "copyist": "Achan Phò Ī Yang",
+   "field": "copyist",
+   "gregorian": "AD 2013",
+   "native_date": "ປີ ເຕົ່າສີ່, ຄ.ສ. 2013",
+   "record": "DREAMSEA msid 2769"
+  },
+  {
+   "copyist": "Achan Singkha Wannasai",
+   "field": "copyist",
+   "gregorian": "1949 September 15",
+   "native_date": "๑๕ กันยายน ๒๔๙๒",
+   "record": "DREAMSEA msid 3100"
+  },
+  {
+   "copyist": "Achan Thammapanya",
+   "field": "copyist",
+   "gregorian": "1933 September",
+   "native_date": "ມື້ ເປິກໃຈ້ ວັນ 3 ເດືອນ 10 ຈຸນລະສັງກາດລາຊະໄດ້ 2 ພັນ 476 (ພ.ສ.2476) ຕົວປີ ກ່າເຮົ້າ",
+   "record": "DREAMSEA msid 554"
+  }
+ ],
+ "status": "ok"
+}

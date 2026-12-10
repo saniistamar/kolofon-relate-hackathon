@@ -6,9 +6,11 @@
  * logger is turned to stderr so a machine can read stdout.
  *
  * Commands: version, schema, rows, read, build, model, check, digest,
- * query. Every relate statement feeds on stdin and runs with
+ * query, blocks. Every relate statement feeds on stdin and runs with
  * --read-only and --max-rows 0; the envelope's `truncated` flag is
- * checked. The build's ontology step is the one writable path.
+ * checked. A question is linted first: `EXPLAIN` and the envelope's
+ * UNRECOGNIZED notifications refuse a statement the store does not
+ * know. The build's ontology step is the one writable path.
  */
 
 import { NodeRuntime, NodeServices } from "@effect/platform-node"
@@ -37,12 +39,27 @@ import { modelPage } from "../domain/model-page.ts"
 import { readings, type CacheLine } from "../domain/readings.ts"
 import { nativeRows, type Tables } from "../domain/native.ts"
 import { Vault, project } from "../domain/vault.ts"
+import {
+  parseQuestionFile,
+  unrecognizedFindings,
+  EMPTY_REASON
+} from "../domain/questions.ts"
+import {
+  parseBlocksDoc,
+  evaluateAnchor,
+  renderOutline,
+  outlineTotals,
+  type AnchorOutcome,
+  type MeasureOutcome,
+  type Row as BlockRow
+} from "../domain/blocks.ts"
 import type { Row } from "../domain/rows.ts"
 import type { PlatformError } from "effect/PlatformError"
 import { parseCsvRows } from "../platform/csv.ts"
-import { KolofonPaths } from "../platform/paths.ts"
+import { KolofonPaths, type KolofonPathsShape } from "../platform/paths.ts"
 import { Relate, type RelateShape, RelateError } from "../platform/relate.ts"
 import { Reader } from "../platform/read-run.ts"
+import { buildDiorama } from "../diorama/build.ts"
 
 const VERSION = "0.2.0"
 
@@ -866,17 +883,187 @@ const arrayAt = (v: Json | undefined, key: string): Array<Json> | undefined => {
 
 const normItem = (column: string): string => column.replace(/item_\d+_/g, "item_N_")
 
+// --- the questions ---------------------------------------------------------
+
+type QuestionStatus = "ok" | "empty" | "lint-failed" | "error"
+
+interface QuestionOutcome {
+  readonly name: string
+  readonly status: QuestionStatus
+  readonly rows: number
+  readonly elapsedMs?: number | undefined
+}
+
+interface QuestionServices {
+  readonly relate: RelateShape
+  readonly fs: FileSystem.FileSystem
+  readonly paths: KolofonPathsShape
+  readonly path: Path.Path
+}
+
+/** The findings in the engine's own words, as JSON for the result file. */
+const findingsJson = (plan: {
+  readonly notifications?: ReadonlyArray<{
+    readonly code?: string
+    readonly severity?: string
+    readonly category?: string
+    readonly title?: string
+    readonly description?: string
+  }>
+}): Array<Json> => {
+  const out: Array<Json> = []
+  for (const n of plan.notifications ?? []) {
+    out.push({
+      code: n.code ?? "",
+      severity: n.severity ?? "",
+      category: n.category ?? "",
+      title: n.title ?? "",
+      description: n.description ?? ""
+    })
+  }
+  return out
+}
+
+const errText = (e: unknown): string =>
+  typeof e === "object" && e !== null && "message" in e &&
+    typeof (e as { message: unknown }).message === "string"
+    ? (e as { message: string }).message
+    : String(e)
+
+/**
+ * One question: lint it with the engine's own EXPLAIN, refuse it when
+ * the engine names a label, type or property key it does not know,
+ * run it, and write the answer — rows, or the reason there are none.
+ * Never fails: a failure is a written result with its reason.
+ */
+const runQuestion = (
+  svc: QuestionServices,
+  file: string
+): Effect.Effect<QuestionOutcome> =>
+  Effect.gen(function*() {
+    const base = svc.path.basename(file)
+    const out = svc.path.join(
+      svc.paths.results,
+      `${base.replace(/\.cypher$/, "")}.json`
+    )
+    const put = (result: Json): Effect.Effect<void> =>
+      Effect.gen(function*() {
+        yield* svc.fs.makeDirectory(svc.paths.results, { recursive: true })
+        yield* svc.fs.writeFileString(out, sortedJson(result) + "\n")
+      }).pipe(Effect.catch(() => Effect.void))
+    return yield* Effect.gen(function*() {
+      const text = yield* svc.fs.readFileString(file)
+      const { question, params, statement } = parseQuestionFile(text)
+      // the lint: the engine names what it does not recognise
+      const plan = yield* svc.relate.explainEnvelope(svc.paths.store, statement)
+      const findings = unrecognizedFindings(findingsJson(plan))
+      if (findings.length > 0) {
+        const reason = findings
+          .map((f) => `${f.title} — ${f.description}`)
+          .join("; ")
+        yield* put({
+          query: base,
+          question,
+          params,
+          status: "lint-failed",
+          reason,
+          lint: { ok: false, findings: findingsJson(plan) },
+          columns: [],
+          rowCount: 0,
+          rows: []
+        })
+        yield* Console.log(
+          `query: ${base} LINT REFUSED (${findings.length} findings), 0 rows`
+        )
+        return { name: base, status: "lint-failed" as const, rows: 0 }
+      }
+      const env = yield* svc.relate.queryEnvelope(svc.paths.store, statement)
+      const elapsed = env.timings?.elapsed_ms
+      const empty = env.rows.length === 0
+      yield* put({
+        query: base,
+        question,
+        params,
+        status: empty ? "empty" : "ok",
+        ...(empty ? { reason: EMPTY_REASON } : {}),
+        lint: { ok: true, findings: [] },
+        columns: env.columns as unknown as Json,
+        rowCount: env.rows.length,
+        rows: env.rows as unknown as Json
+      })
+      const ms = elapsed === undefined ? "?" : `${Math.round(elapsed)} ms`
+      yield* Console.log(
+        `query: ${base} ${empty ? "0 rows, reason written" : `${env.rows.length} rows`}, ${ms}`
+      )
+      return {
+        name: base,
+        status: empty ? ("empty" as const) : ("ok" as const),
+        rows: env.rows.length,
+        elapsedMs: elapsed
+      }
+    }).pipe(Effect.catch((e) =>
+      Effect.gen(function*() {
+        const reason = `the runner failed: ${errText(e)}`
+        yield* put({
+          query: base,
+          question: "",
+          params: {},
+          status: "error",
+          reason,
+          lint: { ok: false, findings: [] },
+          columns: [],
+          rowCount: 0,
+          rows: []
+        })
+        yield* Console.log(`query: ${base} ERROR — ${reason}`)
+        return { name: base, status: "error" as const, rows: 0 }
+      })
+    ))
+  })
+
 const query = Command.make(
   "query",
-  { file: Argument.String("file") },
-  ({ file }) =>
+  {
+    file: Argument.optional(Argument.String("file")),
+    all: Flag.optional(Flag.Boolean("all"))
+  },
+  ({ file, all }) =>
     Effect.gen(function*() {
       const relate = yield* Relate
       yield* relate.assertVersion
       const fs = yield* FileSystem.FileSystem
       const paths = yield* KolofonPaths
       const path = yield* Path.Path
-      let p: string = file
+      const svc: QuestionServices = { relate, fs, paths, path }
+
+      if (Option.getOrElse(all, () => false)) {
+        const names = (yield* fs.readDirectory(paths.queries))
+          .filter((n) => /^Q\d{2}-.*\.cypher$/.test(n))
+          .sort(cmpStr)
+          .map((n) => path.join(paths.queries, n))
+        if (names.length === 0) {
+          return yield* new RelateError({
+            message: "query: no Q*.cypher files under queries/"
+          })
+        }
+        const outcomes: Array<QuestionOutcome> = []
+        for (const f of names) outcomes.push(yield* runQuestion(svc, f))
+        const count = (s: QuestionStatus): number =>
+          outcomes.filter((o) => o.status === s).length
+        yield* Console.log(
+          `query: ${names.length} questions — ${count("ok")} ok, ` +
+            `${count("empty")} empty, ${count("lint-failed")} lint-refused, ` +
+            `${count("error")} error; results in ${paths.results}`
+        )
+        return
+      }
+
+      let p: string = Option.getOrElse(file, () => "")
+      if (p === "") {
+        return yield* new RelateError({
+          message: "query: give a question file, or --all for every question"
+        })
+      }
       if (!path.isAbsolute(p)) {
         const candidate = path.join(paths.queries, path.basename(p))
         if (yield* fs.exists(candidate)) p = candidate
@@ -884,67 +1071,144 @@ const query = Command.make(
       if (!(yield* fs.exists(p))) {
         return yield* new RelateError({ message: `query: no file at ${p}` })
       }
-      const text = yield* fs.readFileString(p)
-      const { body, params, question } = buildCypher(text)
-      const env = yield* relate.queryEnvelope(paths.store, body)
-      const result: Json = {
-        query: path.basename(p),
-        question,
-        params,
-        result: {
-          columns: env.columns as unknown as Json,
-          rows: env.rows as unknown as Json,
-          truncated: env.truncated
-        }
-      }
-      yield* fs.makeDirectory(paths.results, { recursive: true })
-      const out = path.join(
-        paths.results,
-        `${path.basename(p).replace(/\.cypher$/, "")}.json`
-      )
-      yield* fs.writeFileString(out, sortedJson(result) + "\n")
+      const outcome = yield* runQuestion(svc, p)
       yield* Console.log(
-        `query: ${path.basename(p)} -> ${env.rows.length} rows -> ${out}`
+        `query: wrote ${path.join(
+          paths.results,
+          `${outcome.name.replace(/\.cypher$/, "")}.json`
+        )}`
       )
     })
-).pipe(Command.withDescription("Run one named query with its parameters; writes queries/results/"))
+).pipe(Command.withDescription(
+  "Run the questions with the lint: kolofon query Q01-citations, or --all"
+))
 
-const PARAM_RE = /^[ \t]*\/\/[ \t]*param:[ \t]*(\w+)[ \t]*=[ \t]*(.*?)[ \t]*$/
-const QUESTION_RE = /^[ \t]*\/\/[ \t]*question:[ \t]*(.*)$/
+// --- the blocks --------------------------------------------------------------
 
-const buildCypher = (
-  text: string
-): { body: string; params: Record<string, string>; question: string } => {
-  const params: Record<string, string> = {}
-  let question = ""
-  for (const line of text.split(/\r?\n/)) {
-    const m = PARAM_RE.exec(line)
-    if (m !== null) params[m[1]!] = m[2]!
-    const q = QUESTION_RE.exec(line)
-    if (q !== null && question === "") question = q[1]!.trim()
-  }
-  let body = text
-    .split(/\r?\n/)
-    .filter((l) => !l.trim().startsWith("//"))
-    .join("\n")
-    .trim()
-  for (const [k, v] of Object.entries(params)) {
-    const needle = `$${k}`
-    if (!body.includes(needle)) continue
-    const rep = /^-?\d+(\.\d+)?$/.test(v) ? v : JSON.stringify(v)
-    body = body.split(needle).join(rep)
-  }
-  return { body, params, question }
-}
+const blocks = Command.make("blocks", {}, () =>
+  Effect.gen(function*() {
+    const relate = yield* Relate
+    yield* relate.assertVersion
+    const fs = yield* FileSystem.FileSystem
+    const paths = yield* KolofonPaths
+    const text = yield* fs.readFileString(paths.blocksYaml)
+    const parsed = parseBlocksDoc(text)
+    if (parsed.doc === undefined || parsed.failures.length > 0) {
+      for (const f of parsed.failures) yield* Console.error(`FAIL: ${f}`)
+      return yield* new RelateError({
+        message: `${paths.blocksYaml} refused: ${parsed.failures.length} failures`
+      })
+    }
+    const doc = parsed.doc
+    const d = yield* digestOf(relate, paths.store)
+
+    const checkStatement = (
+      statement: string
+    ): Effect.Effect<{
+      readonly columns: ReadonlyArray<string>
+      readonly rows: ReadonlyArray<{ readonly [k: string]: Json }>
+      readonly refused?: string | undefined
+      readonly error?: string | undefined
+    }> =>
+      Effect.gen(function*() {
+        const plan = yield* relate.explainEnvelope(paths.store, statement)
+        const findings = unrecognizedFindings(
+          findingsJson(plan) as unknown as ReadonlyArray<Json>
+        )
+        if (findings.length > 0) {
+          return {
+            columns: [],
+            rows: [],
+            refused: findings
+              .map((f) => `${f.title} — ${f.description}`)
+              .join("; ")
+          }
+        }
+        const env = yield* relate.queryEnvelope(paths.store, statement)
+        return { columns: env.columns, rows: env.rows }
+      }).pipe(
+        Effect.catch((e) =>
+          Effect.succeed({
+            columns: [] as ReadonlyArray<string>,
+            rows: [] as ReadonlyArray<{ readonly [k: string]: Json }>,
+            error: errText(e)
+          })
+        )
+      )
+
+    const blockOutcomes: Array<{
+      readonly block: (typeof doc.blocks)[number]
+      readonly anchors: ReadonlyArray<AnchorOutcome>
+    }> = []
+    for (const block of doc.blocks) {
+      const anchors: Array<AnchorOutcome> = []
+      for (const anchor of block.anchors) {
+        const r = yield* checkStatement(anchor.statement)
+        const outcome: AnchorOutcome = r.refused !== undefined
+          ? {
+            anchor,
+            verdict: "lint-refused",
+            found: "the lint refused the statement",
+            evidence: [],
+            reason: r.refused
+          }
+          : r.error !== undefined
+          ? {
+            anchor,
+            verdict: "error",
+            found: "the statement failed",
+            evidence: [],
+            reason: r.error
+          }
+          : evaluateAnchor(anchor, r.columns, r.rows as ReadonlyArray<BlockRow>)
+        anchors.push(outcome)
+      }
+      blockOutcomes.push({ block, anchors })
+      const hit = anchors.filter((a) => a.verdict === "hit").length
+      yield* Console.log(
+        `blocks: ${block.id} ${block.title} — ${hit}/${anchors.length} anchors hit`
+      )
+    }
+    const measureOutcomes: Array<MeasureOutcome> = []
+    for (const measure of doc.measures) {
+      const r = yield* checkStatement(measure.statement)
+      measureOutcomes.push({
+        measure,
+        rows: r.rows as ReadonlyArray<BlockRow>,
+        refused: r.refused,
+        error: r.error
+      })
+    }
+    const md = renderOutline(
+      doc,
+      { hash: d.hash, rows: d.count },
+      blockOutcomes,
+      measureOutcomes
+    )
+    yield* fs.writeFileString(paths.outlineDoc, md + "\n")
+    const totals = outlineTotals(blockOutcomes)
+    yield* Console.log(
+      `blocks: ${totals.blocks} blocks, ${totals.anchors} anchors — ` +
+        `${totals.hit} hit, ${totals.miss} miss, ` +
+        `${totals.lintRefused} lint-refused -> ${paths.outlineDoc}`
+    )
+  })
+).pipe(Command.withDescription(
+  "Check the story blocks' anchors against the store; writes docs/outline-check.md"
+))
 
 // --- the tree ---------------------------------------------------------------
+
+const diorama = Command.make("diorama", {}, () =>
+  Effect.asVoid(buildDiorama())
+).pipe(Command.withDescription("Write diorama.html: one file, the engine, the whole vault"))
 
 const kolofon = Command.make("kolofon").pipe(
   Command.withDescription(
     "Kolofon: five open manuscript datasets in one Relate store, with the evidence on every relation."
   ),
   Command.withSubcommands([
-    version, schema, rows, read, build, model, check, digest, query
+    version, schema, rows, read, build, model, check, digest, query, blocks, diorama
   ])
 )
 

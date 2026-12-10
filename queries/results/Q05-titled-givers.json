@@ -1,0 +1,37 @@
+{
+ "columns": [
+  "giver",
+  "records"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {},
+ "query": "Q05-titled-givers.cypher",
+ "question": "Which manuscripts came from a giver who holds a title?",
+ "rowCount": 5,
+ "rows": [
+  {
+   "giver": "ex-Sultan of the Tidore Islands (D.E.I.)",
+   "records": 4
+  },
+  {
+   "giver": "Raja of Buleleng",
+   "records": 2
+  },
+  {
+   "giver": "son of the Panembahan of Sumenep",
+   "records": 2
+  },
+  {
+   "giver": "Pangeran Suta Adiningrat of Madura",
+   "records": 1
+  },
+  {
+   "giver": "Sultan Cutchell",
+   "records": 1
+  }
+ ],
+ "status": "ok"
+}

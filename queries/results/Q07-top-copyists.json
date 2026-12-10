@@ -1,0 +1,182 @@
+{
+ "columns": [
+  "copyist",
+  "manuscripts",
+  "some_dates"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "limit": "15"
+ },
+ "query": "Q07-top-copyists.cypher",
+ "question": "Which copyist wrote the most, where and when?",
+ "rowCount": 15,
+ "rows": [
+  {
+   "copyist": "Monk Mahāvaṃsa",
+   "manuscripts": 48,
+   "some_dates": [
+    "1924 March 31",
+    "1924 April 12",
+    "1925 November 25",
+    "1926 November 26",
+    "1926 August 23"
+   ]
+  },
+  {
+   "copyist": "Bhikkhu Inthapanyosalo, abbot of Vat Pak Chaek monastery",
+   "manuscripts": 39,
+   "some_dates": [
+    "AD 1990",
+    "AD 1992",
+    "AD 1991",
+    "AD 1995",
+    "AD 1998"
+   ]
+  },
+  {
+   "copyist": "Phò Thao Saen Sitthinavòn",
+   "manuscripts": 35,
+   "some_dates": [
+    "AD 1963",
+    "1962 November 05",
+    "AD 1958",
+    "1962 July 16",
+    "AD 1962"
+   ]
+  },
+  {
+   "copyist": "Bhikkhu Inthapanyo",
+   "manuscripts": 34,
+   "some_dates": [
+    "1998 December 08",
+    "1993 September 06",
+    "AD 1998",
+    "AD 1995"
+   ]
+  },
+  {
+   "copyist": "Monk Sommana",
+   "manuscripts": 32,
+   "some_dates": [
+    "1891 September 07",
+    "1891 August 26",
+    "1902 July 02",
+    "1902 June 19",
+    "1902 May 11"
+   ]
+  },
+  {
+   "copyist": "Bhikkhu Inthapanyosalo",
+   "manuscripts": 31,
+   "some_dates": [
+    "1990 April 20",
+    "1990 April 13",
+    "1990 April 06",
+    "AD 1991",
+    "1992 April 12"
+   ]
+  },
+  {
+   "copyist": "Phra (monk) Maniwan",
+   "manuscripts": 27,
+   "some_dates": [
+    "1856 September 26",
+    "1851",
+    "1864 December 13",
+    "1863 October 2",
+    "1863 October 8"
+   ]
+  },
+  {
+   "copyist": "Raden Amir",
+   "manuscripts": 19,
+   "some_dates": [
+    "1924 July 15",
+    "1924 June 14",
+    "1924 August 15",
+    "1924 July 05",
+    "1924 July 12"
+   ]
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "manuscripts": 18,
+   "some_dates": [
+    "AD 1958",
+    "1958 Juny 24",
+    "AD 1957"
+   ]
+  },
+  {
+   "copyist": "Monk Candimā",
+   "manuscripts": 17,
+   "some_dates": [
+    "1934 September 28",
+    "1934 September 21",
+    "1934 September 12",
+    "1934 September 08",
+    "1934 September 02"
+   ]
+  },
+  {
+   "copyist": "Monk Dhanañjaya",
+   "manuscripts": 17,
+   "some_dates": [
+    "1926 August 17",
+    "1929 September 19",
+    "1926 September 22",
+    "1926 September 17",
+    "1926 September 14"
+   ]
+  },
+  {
+   "copyist": "Phra (monk) Aphichai",
+   "manuscripts": 17,
+   "some_dates": [
+    "1859 August 8",
+    "1836 December 4",
+    "1836",
+    "1880",
+    "1837"
+   ]
+  },
+  {
+   "copyist": "Novice Paññā",
+   "manuscripts": 16,
+   "some_dates": [
+    "1908",
+    "1899",
+    "1901 June 15",
+    "1900 November 09",
+    "1903 August 22"
+   ]
+  },
+  {
+   "copyist": "Saen Sitthinavòn",
+   "manuscripts": 16,
+   "some_dates": [
+    "AD 1962",
+    "AD 1958",
+    "1958 September 20",
+    "1962 May 17",
+    "1960 September 18"
+   ]
+  },
+  {
+   "copyist": "Bhikkhu Inthapanyo, abbot of Vat Pak Chaek",
+   "manuscripts": 15,
+   "some_dates": [
+    "AD 1993",
+    "1993 April 27",
+    "1993 April 20",
+    "1993 April 15",
+    "1994 June 19"
+   ]
+  }
+ ],
+ "status": "ok"
+}

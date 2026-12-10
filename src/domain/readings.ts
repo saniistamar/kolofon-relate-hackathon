@@ -382,6 +382,17 @@ export const readings = (
       }
     }
 
+    /**
+     * A shelfmark: how a catalogue names a manuscript. A value that
+     * names one is not a work. The claim such a value carries belongs
+     * to the manuscript it names, and the citation field already
+     * carries it, so the row would be a second reading of one fact.
+     */
+    const MANUSCRIPT_NAME = new RegExp(
+      ["\\b(?:Add\\.?\\s*MS\\s*\\d+|Add\\.\\s*\\d+|(?:MSS|Mss)\\s+[A-Za-z][A-Za-z. ]*?\\d+",
+        "IO\\s+Islamic\\s*\\d+|Or\\s*\\d+)"].join("")
+    )
+
     const listRelations: Array<readonly [string, string, string | null]> = [
       ["works", "CONTAINS", null],
       ["versions", "SAID_TO_BE", null],
@@ -390,6 +401,10 @@ export const readings = (
     ]
     for (const [f, relation, kind] of listRelations) {
       for (const { value: item, start: s, end: e, source: src } of lists.get(f) ?? []) {
+        if (relation !== "MENTIONS" && MANUSCRIPT_NAME.test(item)) {
+          failures.push(failure(base, "names_a_manuscript", `${f}: ${clip(item, 80)}`))
+          continue
+        }
         const sent = sentenceOf(state, s)
         const props: { [key: string]: PropValue } = {}
         if (kind !== null) props["kind"] = kind

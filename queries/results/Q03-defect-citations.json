@@ -1,0 +1,53 @@
+{
+ "columns": [
+  "from_record",
+  "cited",
+  "defect_as_printed"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {},
+ "query": "Q03-defect-citations.cypher",
+ "question": "Which record says a note on another belongs elsewhere?",
+ "rowCount": 7,
+ "rows": [
+  {
+   "cited": "MSS Jav 24",
+   "defect_as_printed": "Wrongly identified",
+   "from_record": "Add MS 12310"
+  },
+  {
+   "cited": "Add MS 12321",
+   "defect_as_printed": "actually belongs on Add MS 12321",
+   "from_record": "Add MS 12336"
+  },
+  {
+   "cited": "Add MS 12277",
+   "defect_as_printed": "actually belongs on Add MS 12321",
+   "from_record": "Add MS 12336"
+  },
+  {
+   "cited": "Mss Eur Mack Private 42",
+   "defect_as_printed": "wrongly described",
+   "from_record": "Mss Eur Mack Private 42"
+  },
+  {
+   "cited": "Or 15510 B",
+   "defect_as_printed": "inscribed erroneously",
+   "from_record": "Or 15510 A"
+  },
+  {
+   "cited": "Or 15510 A",
+   "defect_as_printed": "inscribed erroneously",
+   "from_record": "Or 15510 B"
+  },
+  {
+   "cited": "Or 16997",
+   "defect_as_printed": "originally assumed to be part of Or 16997",
+   "from_record": "Or 16999"
+  }
+ ],
+ "status": "ok"
+}

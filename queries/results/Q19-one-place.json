@@ -1,0 +1,27 @@
+{
+ "columns": [
+  "kind",
+  "via",
+  "dataset",
+  "records"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "which": "Madura"
+ },
+ "query": "Q19-one-place.cypher",
+ "question": "A visitor says \"my home of Madura\". What comes back?",
+ "rowCount": 1,
+ "rows": [
+  {
+   "dataset": "british-library",
+   "kind": "Name",
+   "records": 5,
+   "via": "MENTIONS"
+  }
+ ],
+ "status": "ok"
+}

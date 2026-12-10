@@ -1,0 +1,23 @@
+{
+ "columns": [
+  "place",
+  "records_naming_it",
+  "manuscripts_there"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {},
+ "query": "Q13-prose-place-vs-datasets.cypher",
+ "question": "Which records name a place that another dataset holds manuscripts from?",
+ "rowCount": 1,
+ "rows": [
+  {
+   "manuscripts_there": 3881,
+   "place": "Indonesia",
+   "records_naming_it": 3
+  }
+ ],
+ "status": "ok"
+}

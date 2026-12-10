@@ -1,21 +1,110 @@
 {
- "query": "Q01-citations.cypher",
- "question": "Which records cite each other?",
+ "columns": [
+  "from_record",
+  "sentence",
+  "cites"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
  "params": {
   "limit": "50"
  },
- "result": {
-  "data": [],
-  "timings": {
-   "elapsed_ms": 3.5474,
-   "parse_ms": 0.48250000000000004,
-   "plan_ms": 0.3453,
-   "execute_ms": 2.6616,
-   "lex_parse_ms": 0.1144,
-   "rewrite_ms": 0.022699999999999998,
-   "lower_ms": 0.21509999999999999,
-   "result_generation_ms": 0.0029000000000000002
+ "query": "Q01-citations.cypher",
+ "question": "Which records cite each other?",
+ "rowCount": 18,
+ "rows": [
+  {
+   "cites": "Add MS 12280",
+   "from_record": "Add MS 12290",
+   "sentence": "Add MS 12280, 12287). 359 sections."
   },
-  "planCache": "miss"
- }
+  {
+   "cites": "MSS Jav 24",
+   "from_record": "Add MS 12310",
+   "sentence": "Compare with MSS Jav 24 of the same work, which is very similar in hand and style, and may have been decorated by the same artist."
+  },
+  {
+   "cites": "Add MS 12321",
+   "from_record": "Add MS 12336",
+   "sentence": "The note on f.1r describing this as Undang Wangsul 'Cuntara Manawa Sastra, rendered into modern  Javanese  by the Prince of Sumanap' actually belongs on Add MS 12321 (A)"
+  },
+  {
+   "cites": "Add MS 12277",
+   "from_record": "Add MS 12336",
+   "sentence": "According to Jonker (1885: 33), this manuscript is a paper copy of Add MS 12277, which is on palm leaf."
+  },
+  {
+   "cites": "MSS Batak 5",
+   "from_record": "Add MS 4726",
+   "sentence": "MSS Batak 5], a man of the clan Haraan)."
+  },
+  {
+   "cites": "MSS Malay C 7",
+   "from_record": "IO Islamic 2906",
+   "sentence": "Islamic catechism, by Abū al-Laith Muḥammad b. Abī Naṣr b. Ibrāhīm al-Samarqandī. In Arabic with interlinear translation in Malay in Jawi script.\nFurther Malay texts in this MS have been detached and recatalogued as MSS Malay C 7, together with the colophon for the whole MS which names the owner as Tuan Alperes of Kampung Salemba in Batavia, and names the scribe as Duljabar, originally from Cerebon.\nAnnotated on f.1r:  Sumarcandee  [i.e. al-Samarqandi], with a statement in Malay naming the owner as Tuan Alperes of Kampung Salemba in Batavia, and the scribe as Duljabar, who had come to Batavia from Cirebon; he apologises for his handwriting 'like hens' scratchings'.  Alamat surat kitab Samarqandi Tuan Alperes yang empunya dia yang telah duduk dalam daerah Kampung Salemba adanya. Dan yang menyurat kitab ini Enci' Du al-Jabar anak Cerebon, kecil ia datang di Betawi baharu belajar menyurat daripada Tuan Alperes menyurat apakan dia dengan seboleh2 hamba suratkan takut hamba dikatakan tiada mau serta malas inilah akan rupanya melainkan maaf jua perbanyak2 kepada tuan2 yang membaca dia karena suratannya bagai cakar hayam demikian adanya.   This appears to be the colophon referred to in Ricklefs & Voorhoeve (1977: 121) as belonging to IO Islamic 2906 (old number Arab. 2906; Loth 381), from which MSS Malay C 7 was extracted."
+  },
+  {
+   "cites": "MSS Jav 12",
+   "from_record": "MSS Jav 24",
+   "sentence": "In a kind of epilogue it is stated that the  kanda Sukma Ngumbara  is the sequel (see MSS Jav 12)."
+  },
+  {
+   "cites": "MSS Malay B 6",
+   "from_record": "MSS Malay B 12",
+   "sentence": "Copied by the same scribe as MSS Malay B 6,  Hikayat Muhammad Hanafiah , dated 1805."
+  },
+  {
+   "cites": "MSS Malay B 7",
+   "from_record": "MSS Malay B 8",
+   "sentence": "Containing only the first ten stories of those told in MSS Malay B 7, and with a different introduction."
+  },
+  {
+   "cites": "MSS Malay C 1",
+   "from_record": "MSS Malay C 2",
+   "sentence": "Contains the same text as MSS Malay C 1, without the second chapter."
+  },
+  {
+   "cites": "IO Islamic 2906",
+   "from_record": "MSS Malay C 7",
+   "sentence": "This appears to be the colophon referred to in Ricklefs & Voorhoeve (1977: 121) as belonging to IO Islamic 2906 (old number Arab. 2906; Loth 381), from which MSS Malay C 7 was extracted."
+  },
+  {
+   "cites": "MSS Malay B 9",
+   "from_record": "MSS Malay D 6",
+   "sentence": "In fact, this is a copy of  Syair Jaran Tamasa , MSS Malay B 9, copied by Ismail in 1804; the present copy probably dates from 1806 like the second item below."
+  },
+  {
+   "cites": "Mss Eur Mack Private 42",
+   "from_record": "Mss Eur Mack Private 42",
+   "sentence": "Both the original and Mss Eur Mack Private 42 have water colour illustrations of the attributes of the wukus."
+  },
+  {
+   "cites": "Or 15510 B",
+   "from_record": "Or 15510 A",
+   "sentence": "With Or 15510 B within a folder, inscribed erroneously on front in brown ink:  Documentos Originales del Sultan de Jolo en las Islas Filipinas, en Arabe ."
+  },
+  {
+   "cites": "Or 15510 A",
+   "from_record": "Or 15510 B",
+   "sentence": "With Or 15510 A within a folder, inscribed erroneously on front in brown ink:  Documentos Originales del Sultan de Jolo en las Islas Filipinas, en Arabe ."
+  },
+  {
+   "cites": "MSS Jav 67",
+   "from_record": "Or 15932",
+   "sentence": "Papakĕm Pawukon  according to the title page (f. 1v.).\nThe work is said to have come from Kyai Suradimanggala,  Bupati sĕpuh  of Dĕmak, in ‘Bagor’ (Bogor) in AJ 1742 AD 1814-15. This information clearly links this MS to Mackenzie Private 42, MSS Jav 67 and MSS Jav 55. See also the RAS MSS Raffles Malay 43, 44, 45, 46, 51, 52, 53, 54, 55, 58, 59, 69, 61, 67, all said to have come from Kyai Suradimanggala, Bupati sĕpuh of Dĕmak, in ‘Bagor’ (Bogor) in AJ 1742.\nThere are several texts, all but D below in Javanese in Javanese script with parallel romanised Malay translations:\nA: ff. 1v.-5r. text beginning  Anĕnggih wontĕn cariyos kadhapur saking Canthaka Parwa pinangkane . The Malay translation understands this as  Bahoewa inie adanja swatoe tjarieta ijang asalnja darie die tana bezar tjantaka proema adanja , which shows that the Malay translations in this volume are unreliable. The text mentions Maharaja Gilingwĕsi, Dewi Sinta, Dewi Landĕp, etc.\nB: ff. 5v.-64r.  Pawukon , with pencil and watercolour illustrations of the attributes of the 30  wukus . The style is comparable to that of Mackenzie Private 42, MSS Jav 67 and MSS Jav 55.\nC: ff. 64v.-70r. Text on the  wukus , described as  pituturipun wuwukon ingkang tigang dasa . Ends with a passage about  sidĕkahipun titiyang pĕjah.\nD: ff. 71v.-72r. Romanised genealogy of the rulers of Java, beginning with ‘Nurchayo’ and extending to Susuhunan Pakubuwana IV (1788-1820) of Surakarta and Hamĕngkubuwana IV (1814-22) of Yogyakarta. An English note says that this was ‘Written at Bogor in the Javanese year 1742’ CE 1814-15. On f. 72r. a coloured genealogical chart in the form of a tree of the rulers of Java, from Adam to  Sasunan Pakubuwana kĕĕmpat  (of Surakarta) and  Mataram kĕĕmpat  (Sultan Hamengkubuwana IV of Yogyakarta), in Malay in Jawi script, entitled  Adapun ini suatu masyal pohon riwayat tahta kĕrajaan tanah Jawa,  with colophon:  tĕrsurat di nĕgĕri Bogor 1742 ."
+  },
+  {
+   "cites": "MSS Jav 67",
+   "from_record": "Or 15932",
+   "sentence": "Papakĕm Pawukon  according to the title page (f. 1v.).\nThe work is said to have come from Kyai Suradimanggala,  Bupati sĕpuh  of Dĕmak, in ‘Bagor’ (Bogor) in AJ 1742 AD 1814-15. This information clearly links this MS to Mackenzie Private 42, MSS Jav 67 and MSS Jav 55. See also the RAS MSS Raffles Malay 43, 44, 45, 46, 51, 52, 53, 54, 55, 58, 59, 69, 61, 67, all said to have come from Kyai Suradimanggala, Bupati sĕpuh of Dĕmak, in ‘Bagor’ (Bogor) in AJ 1742.\nThere are several texts, all but D below in Javanese in Javanese script with parallel romanised Malay translations:\nA: ff. 1v.-5r. text beginning  Anĕnggih wontĕn cariyos kadhapur saking Canthaka Parwa pinangkane . The Malay translation understands this as  Bahoewa inie adanja swatoe tjarieta ijang asalnja darie die tana bezar tjantaka proema adanja , which shows that the Malay translations in this volume are unreliable. The text mentions Maharaja Gilingwĕsi, Dewi Sinta, Dewi Landĕp, etc.\nB: ff. 5v.-64r.  Pawukon , with pencil and watercolour illustrations of the attributes of the 30  wukus . The style is comparable to that of Mackenzie Private 42, MSS Jav 67 and MSS Jav 55.\nC: ff. 64v.-70r. Text on the  wukus , described as  pituturipun wuwukon ingkang tigang dasa . Ends with a passage about  sidĕkahipun titiyang pĕjah.\nD: ff. 71v.-72r. Romanised genealogy of the rulers of Java, beginning with ‘Nurchayo’ and extending to Susuhunan Pakubuwana IV (1788-1820) of Surakarta and Hamĕngkubuwana IV (1814-22) of Yogyakarta. An English note says that this was ‘Written at Bogor in the Javanese year 1742’ CE 1814-15. On f. 72r. a coloured genealogical chart in the form of a tree of the rulers of Java, from Adam to  Sasunan Pakubuwana kĕĕmpat  (of Surakarta) and  Mataram kĕĕmpat  (Sultan Hamengkubuwana IV of Yogyakarta), in Malay in Jawi script, entitled  Adapun ini suatu masyal pohon riwayat tahta kĕrajaan tanah Jawa,  with colophon:  tĕrsurat di nĕgĕri Bogor 1742 ."
+  },
+  {
+   "cites": "Or 16997",
+   "from_record": "Or 16999",
+   "sentence": "Kozok, 1.3.2019\n[This MS was originally assumed to be part of Or 16997 but is of different dimensions and in a different hand.]"
+  }
+ ],
+ "status": "ok"
 }

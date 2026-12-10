@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kolofon — the catalogue</title>
+    <meta
+      name="description"
+      content="Five open manuscript datasets in one graph, with the evidence on every relation. The catalogue, in one file." />
+    <!--FONTS-->
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <div class="boot" id="boot">
+      <p class="boot-line" id="boot-line">Opening the catalogue…</p>
+      <p class="boot-note">
+        The engine starts here, in this file. Nothing is fetched; the store's
+        rows and the engine itself travel inside this page.
+      </p>
+    </div>
+
+    <main class="desk" id="desk" hidden>
+      <header class="masthead">
+        <h1 class="masthead-name">Kolofon</h1>
+        <p class="masthead-line" id="masthead-line">—</p>
+      </header>
+
+      <section class="tray" aria-label="The vault, live">
+        <div class="tray-head">
+          <h2 class="tray-title" id="tray-title">Index tray</h2>
+          <p class="tray-sub" id="tray-sub"></p>
+        </div>
+        <div class="tray-canvas-wrap">
+          <canvas id="tray-canvas" role="img" aria-label="The vault's graph, drawn live by the engine"></canvas>
+        </div>
+        <div class="tray-foot">
+          <form class="ask" id="ask-form">
+            <label class="ask-label" for="ask">Ask the store</label>
+            <input
+              class="ask-input"
+              id="ask"
+              name="ask"
+              type="text"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="MATCH (m:Manuscript)-[r]->(x) RETURN m.name, type(r) LIMIT 5" />
+            <button class="ask-button" type="submit">Run</button>
+          </form>
+          <p class="ask-answer" id="ask-answer" hidden></p>
+        </div>
+      </section>
+
+      <nav class="rail" aria-label="The drawers">
+        <p class="rail-title">Drawers</p>
+        <ul class="rail-list" id="rail-list"></ul>
+      </nav>
+
+      <section class="drawer" id="drawer" hidden aria-live="polite">
+        <div class="drawer-head">
+          <h2 class="drawer-title" id="drawer-title"></h2>
+          <button class="drawer-close" id="drawer-close" type="button" aria-label="Close the drawer">Close</button>
+        </div>
+        <div class="drawer-body" id="drawer-body"></div>
+      </section>
+
+      <aside class="card" id="card" hidden aria-live="polite">
+        <button class="card-close" id="card-close" type="button" aria-label="Close the card">×</button>
+        <h2 class="card-name" id="card-name"></h2>
+        <p class="card-kind" id="card-kind"></p>
+        <dl class="card-fields" id="card-fields"></dl>
+        <div class="card-note" id="card-note"></div>
+      </aside>
+    </main>
+
+    <script type="application/octet-stream" id="kolofon-wasm">/*WASM*/</script>
+    <script type="application/json" id="kolofon-payload">/*PAYLOAD*/</script>
+    <script type="module">
+      /*SCRIPT*/
+    </script>
+  </body>
+</html>

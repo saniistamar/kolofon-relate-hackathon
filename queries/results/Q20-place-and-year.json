@@ -1,0 +1,31 @@
+{
+ "columns": [
+  "record",
+  "place",
+  "verb",
+  "date_as_written",
+  "sentence"
+ ],
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "limit": "30",
+  "which": "Sumenep",
+  "year": "1814"
+ },
+ "query": "Q20-place-and-year.cypher",
+ "question": "What happened at one place between two years?",
+ "rowCount": 1,
+ "rows": [
+  {
+   "date_as_written": "A.J. 1742 [A.D. 1814]",
+   "place": "Sumenep",
+   "record": "Add MS 12336",
+   "sentence": "Dated in Sumenep, A.J. 1742 [A.D. 1814].",
+   "verb": null
+  }
+ ],
+ "status": "ok"
+}
