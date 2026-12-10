@@ -334,7 +334,13 @@ function drawTray(payload: Payload): void {
       )
       if (clashes && !node.hub) continue
       placed.push(box)
-      ctx.fillText(label, x, node.y + (node.hub ? 22 : 17))
+      // The label sits on the card, not under a spoke: a halo of the
+      // stock colour first, then the ink.
+      const labelY = node.y + (node.hub ? 22 : 17)
+      ctx.lineWidth = 3
+      ctx.strokeStyle = "#fafaf9"
+      ctx.strokeText(label, x, labelY)
+      ctx.fillText(label, x, labelY)
     }
     ctx.globalAlpha = 1
     ctx.textAlign = "left"
