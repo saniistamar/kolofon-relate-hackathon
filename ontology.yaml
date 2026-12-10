@@ -1,4 +1,4 @@
-# Kolofon — the declared model.
+# Kolofon — the declared model, layered.
 #
 # One file, the shape relate itself stores: the Ontology Graph Spec
 # 1.2.0. The build reads it, checks every row it emits against it,
@@ -6,538 +6,920 @@
 # declares the model twice.
 #
 # Names follow relate's own conventions: labels in PascalCase,
-# relationship types in UPPER_SNAKE, property keys in camelCase.
+# relationship types in UPPER_SNAKE, property keys as the checkpoints
+# print them — a column keeps its own name, a model word is one
+# lowercase word.
+#
+# The model is the layered ontology (kolofon/004, D1). Four layers
+# answer four questions:
+#
+#   0  Raw            — Dataset, Table, TABLE_OF, READ_FROM. The tables
+#                       as they are, from data/normalized/MANIFEST.json.
+#   1  Structure      — the five datasets in one store, as the meaning
+#                       each field is assumed to have. No entity
+#                       resolution between datasets; it stops at the
+#                       sentence. Every relation of this layer carries
+#                       `origin` and `field`.
+#   2  Interpretation — Mention, Term, INTERPRETED_AS. What one value
+#                       at one place may be read as, with its source
+#                       and its confidence. Declared here; the step
+#                       that writes it follows.
+#   R  Resolution     — five lead types beside the strings, each by a
+#                       declared heuristic, each carrying `heuristic`
+#                       and `basis`. A lead merges nothing. Declared
+#                       here; no code writes them yet.
 #
 # The laws this file carries:
-#   - identity is the literal: `name` is the key, byte for byte;
-#   - evidence rides the relation: every relation says its origin,
-#     its field, and, when it came from prose, the sentence and the
-#     span it was read from;
-#   - the origins are native, inferred and decided.
+#   - identity is the literal: `name` is the key, byte for byte, on
+#     every label; a Name has no kind — the kind rides on the relation
+#     that reaches it, or on an interpretation at a mention;
+#   - every statement traces to the dataset: the table, the row, the
+#     field; a mention adds its place; an interpretation names its
+#     source; a lead names its heuristic and its basis;
+#   - nothing merges: two spellings are two Names.
+#
+# READ_FROM carries two endpoint shapes — Record to Table, and Page to
+# Table — under one type (checkpoint 01, item 7). The store permits one
+# type with two declared shapes, so the trace keeps its one name.
 
 schema: https://neo4j.com/docs/ontology-graph-spec/1.2.0/schema.json
-version: "1"
+version: "2"
 id: kolofon
 name: Kolofon
 description: >-
-  Five open Nusantara manuscript datasets in one graph. A manuscript is
-  a node; so is the work it holds, the name the prose writes, the place
-  the catalogues name, the collection that keeps it, its language and
-  its script. Every relation states who says so and, when the claim
-  came from prose, the sentence and the span it was read from.
+  Five open Nusantara manuscript datasets in one graph, built in
+  layers. Layer 0 holds the datasets and their tables; layer 1 holds
+  the records, the pages, the colophons, the publications and the
+  strings, joined as each field means; layer 2 holds what a value at
+  one place may be read as; the resolution layer writes leads beside
+  the strings and merges nothing.
 
 nodes:
-  Manuscript:
-    label: Manuscript
+  Dataset:
+    label: Dataset
     description: >-
-      One manuscript as one dataset identifies it: a British Library
-      shelfmark, a DREAMSEA msid, a Wikisource scan name, a Wikidata
-      qid. The name is the identifier as printed; two spellings are
-      two manuscripts.
+      One dataset that we hold, as the build names it: british-library,
+      dreamsea, wikisource, wikidata, kb-gazetteer. Layer 0.
     properties:
       name:
         type: STRING
         key: true
-        description: The identifier as the dataset prints it.
-      dataset:
+        must_exist: true
+        description: The dataset's name in the build.
+      licence:
         type: STRING
-        one_of: [british-library, dreamsea, wikisource, wikidata]
-        description: >-
-          The dataset the manuscript comes from. It is a native fact:
-          the table the row was read from says so.
+        must_exist: true
+        description: The licence the dataset's tables carry (MANIFEST.json).
 
-  Text:
-    label: Text
+  Table:
+    label: Table
     description: >-
-      A work, under the title a dataset prints. The catalogue's title
-      and the prose's title are the same work only when they are the
-      same letters.
+      One normalized table of one dataset, as the ten files of
+      data/normalized/ stand. Layer 0 interprets nothing. The rows are
+      not nodes: the row key rides READ_FROM.
     properties:
       name:
         type: STRING
         key: true
-        description: The title as printed.
+        must_exist: true
+        description: The dataset name and the table name, joined with a colon.
+      rows:
+        type: INTEGER
+        must_exist: true
+        description: The row count, from MANIFEST.json.
+      sha256:
+        type: STRING
+        must_exist: true
+        description: The sha256 of the table file, from MANIFEST.json.
+      licence:
+        type: STRING
+        must_exist: true
+        description: The licence of the table, from MANIFEST.json.
+      file:
+        type: STRING
+        must_exist: true
+        description: The file name of the table, from MANIFEST.json.
+
+  Record:
+    label: Record
+    description: >-
+      One entry of one dataset, as that dataset identifies it: the
+      dataset name and the identifier, joined with a colon. Two
+      datasets that describe one object give two Records. Layer 1.
+    properties:
+      name:
+        type: STRING
+        key: true
+        must_exist: true
+        description: The dataset name and the identifier, joined with a colon.
+      date_range:
+        type: STRING
+        description: The date of the manuscript, as the British Library prints it.
+      start_date:
+        type: STRING
+        description: The start of the dating, as the British Library prints it.
+      end_date:
+        type: STRING
+        description: The end of the dating, as the British Library prints it.
+      era:
+        type: STRING
+        description: The era of the dating, as the British Library prints it.
+      extent:
+        type: STRING
+        description: The extent of the manuscript, as printed.
+      physical_characteristics:
+        type: STRING
+        description: The material and the make-up, as printed.
+      type_of_record:
+        type: STRING
+        description: The level of the record in the catalogue.
+      copied_on_gregorian:
+        type: STRING
+        description: The copying date in the Gregorian calendar, as DREAMSEA prints it.
+      copied_on_native:
+        type: STRING
+        description: The copying date in its native calendar, as DREAMSEA prints it.
+      date_begin:
+        type: STRING
+        description: The start of the dating by the catalog, as DREAMSEA prints it.
+      date_end:
+        type: STRING
+        description: The end of the dating by the catalog, as DREAMSEA prints it.
+      shelfmark:
+        type: STRING
+        description: The number of the manuscript at its keeper, as DREAMSEA prints it.
+      project_no:
+        type: STRING
+        description: The number of the digitization mission, as DREAMSEA prints it.
+      support:
+        type: STRING
+        description: The writing support, as DREAMSEA prints it.
+      pages:
+        type: STRING
+        description: The number of pages, as DREAMSEA prints it.
+      condition:
+        type: STRING
+        description: The condition of the manuscript, as DREAMSEA prints it.
+      institution:
+        type: STRING
+        description: >-
+          The institution of the digitization program. A property, not
+          a second HELD_BY (item 34).
+      catalog_reference:
+        type: STRING
+        description: >-
+          The number of the keeper, from DREAMSEA catalog_reference,
+          for a value that holds no four-digit year (item 35).
+      illumination:
+        type: STRING
+        description: A feature column of DREAMSEA, as printed.
+      illustration:
+        type: STRING
+        description: A feature column of DREAMSEA, as printed.
+      rubrication:
+        type: STRING
+        description: A feature column of DREAMSEA, as printed.
+      watermark:
+        type: STRING
+        description: A feature column of DREAMSEA, as printed.
+      binding:
+        type: STRING
+        description: A feature column of DREAMSEA, as printed.
+      manuscript_cover:
+        type: STRING
+        description: A feature column of DREAMSEA, as printed.
+      countermark:
+        type: STRING
+        description: A feature column of DREAMSEA, as printed.
+      manuscript_cover_dimension:
+        type: STRING
+        description: A dimension column of DREAMSEA, as printed.
+      manuscript_paper_dimension:
+        type: STRING
+        description: A dimension column of DREAMSEA, as printed.
+      text_block_dimension:
+        type: STRING
+        description: A dimension column of DREAMSEA, as printed.
+      current_status:
+        type: STRING
+        description: The current status of the manuscript, as DREAMSEA prints it.
+      edition_year:
+        type: STRING
+        description: >-
+          The year of the scanned edition, from Wikisource param_year,
+          on a page whose param_title fits its scan name only (item 33).
+      publisher:
+        type: STRING
+        description: >-
+          The publisher of the scanned edition, from param_publisher,
+          on a trusted page only (item 33).
+      address:
+        type: STRING
+        description: >-
+          The address of the publisher, from param_address, on a
+          trusted page only (item 33).
+      source:
+        type: STRING
+        description: >-
+          The source of the scan, from param_source, on a trusted page
+          only (item 33).
+      instance_of:
+        type: STRING
+        description: The class of the item, from Wikidata wd_P31.
+      inventory_number:
+        type: STRING
+        description: The inventory number, from Wikidata wd_P217.
+      length:
+        type: STRING
+        description: The length, from Wikidata wd_P2043.
+      publication_date:
+        type: STRING
+        description: The publication date, from Wikidata wd_P577.
+      inception:
+        type: STRING
+        description: The inception, from Wikidata wd_P571.
+      description:
+        type: STRING
+        description: The description of the item in English, from description_en.
+
+  Page:
+    label: Page
+    description: >-
+      One page of a Wikisource scan, under the page title as the leaf
+      table prints it. Layer 1.
+    properties:
+      name:
+        type: STRING
+        key: true
+        must_exist: true
+        description: The page title as the leaf table prints it.
+      level:
+        type: STRING
+        description: The level of proofreading, 0 to 4, from quality_level.
+      revised_at:
+        type: STRING
+        description: The time of the last revision, from revision_timestamp.
+      text_bytes:
+        type: INTEGER
+        description: The size of the transcription of the page.
+
+  Colophon:
+    label: Colophon
+    description: >-
+      The text of the field that DREAMSEA calls the colophon, as
+      written. One node per Record that states one; its identity is
+      its Record. Layer 1.
+    properties:
+      name:
+        type: STRING
+        key: true
+        must_exist: true
+        description: The key of the Record the colophon belongs to.
+      text_as_written:
+        type: STRING
+        must_exist: true
+        description: The colophon text, as printed.
+
+  Publication:
+    label: Publication
+    description: >-
+      One work of scholarship, as a citation prints it. One node for
+      each citation string. Layer 1.
+    properties:
+      name:
+        type: STRING
+        key: true
+        must_exist: true
+        description: The citation, as printed.
+
+  Mention:
+    label: Mention
+    description: >-
+      One string at one place: one Record, one field, a start and an
+      end. Its identity is that address. A mention exists where a
+      source names a string at a place (item 27). Layer 1.
+    properties:
+      name:
+        type: STRING
+        key: true
+        must_exist: true
+        description: The Record key, the field, the start and the end, joined.
+      field:
+        type: STRING
+        must_exist: true
+        description: The field the string sits in.
+      start:
+        type: INTEGER
+        must_exist: true
+        description: Where the string starts, from the start of the field.
+      end:
+        type: INTEGER
+        must_exist: true
+        description: Where the string ends, from the start of the field.
 
   Name:
     label: Name
     description: >-
-      A person or a body the prose or a column names, under the
-      spelling it prints.
+      A string as written. One node exists for each string, whoever
+      writes it. A Name has no kind: the kind rides on the relation
+      that reaches it, or on an interpretation at a mention (item 39).
+      Layer 1.
     properties:
       name:
         type: STRING
         key: true
-        description: The name as printed.
+        must_exist: true
+        description: The string, byte for byte.
 
-  Place:
-    label: Place
+  Term:
+    label: Term
     description: >-
-      A place, under the label the gazetteer prints. Two spellings are
-      two places; no place is assigned past its exact label.
+      One way of reading a place: the vocabulary of the interpretations.
+      Layer 2.
     properties:
       name:
         type: STRING
         key: true
-        description: The place label as printed.
-
-  Collection:
-    label: Collection
-    description: >-
-      A collection or holding body, under the name the catalogue
-      prints.
-    properties:
-      name:
-        type: STRING
-        key: true
-        description: The collection name as printed.
-
-  Language:
-    label: Language
-    description: The language of a manuscript, as the catalogue names it.
-    properties:
-      name:
-        type: STRING
-        key: true
-        description: The language name as printed.
-
-  Script:
-    label: Script
-    description: The script of a manuscript, as the catalogue names it.
-    properties:
-      name:
-        type: STRING
-        key: true
-        description: The script name as printed.
+        must_exist: true
+        description: The term, as the source names it.
 
 relationships:
-  CONTAINS:
-    type: CONTAINS
-    from: { node: Manuscript }
-    to: { node: Text }
+  tableOf:
+    type: TABLE_OF
+    from: { node: Table }
+    to: { node: Dataset }
+    description: This table belongs to this dataset. Layer 0.
+    properties: {}
+
+  readFrom:
+    type: READ_FROM
+    from: { node: Record }
+    to: { node: Table }
     description: >-
-      The manuscript holds this work. The catalogue's own slots, the
-      Wikisource leaves, and the works the prose names.
+      This Record comes from this table. `row` gives the key as the
+      table prints it. A DREAMSEA Record carries two READ_FROM
+      relations, one per table. Layer 0.
+    properties:
+      row:
+        type: STRING
+        must_exist: true
+        description: The key of the row, as the table prints it.
+
+  readFromPage:
+    type: READ_FROM
+    from: { node: Page }
+    to: { node: Table }
+    description: >-
+      This Page comes from this table. `row` gives the page title.
+      Layer 0.
+    properties:
+      row:
+        type: STRING
+        must_exist: true
+        description: The key of the row, as the table prints it.
+
+  identifiedBy:
+    type: IDENTIFIED_BY
+    from: { node: Record }
+    to: { node: Name }
+    description: >-
+      The dataset prints this identifier for the record. Fed by the
+      Library reference, the DREAMSEA msid, the Wikisource index title,
+      the Wikidata qid, and the Wikidata inventory number wd_P217
+      (item 49). Layer 1.
     properties:
       origin:
         type: STRING
-        one_of: [native, inferred, decided]
         must_exist: true
-        description: "Where the claim comes from: a column, a read, or a decision."
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
       field:
         type: STRING
         must_exist: true
-        description: The column or prose field the claim was read from.
-      table:
+        description: The column the claim was read from.
+
+  titled:
+    type: TITLED
+    from: { node: Record }
+    to: { node: Name }
+    description: >-
+      A title field gives this title. A title is a Name, like every
+      other string (item 55). Fed by the Library title, the Wikisource
+      param_title on a trusted page only (item 33), and the Wikidata
+      label_en, wd_P1476 and aliases_en. Layer 1.
+    properties:
+      origin:
         type: STRING
-        description: The table the row came from, when it came from a table.
-      sentence:
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
         type: STRING
-        description: The sentence the claim was read from, verbatim.
-      spanStart:
+        must_exist: true
+        description: The column the claim was read from.
+
+  contains:
+    type: CONTAINS
+    from: { node: Record }
+    to: { node: Name }
+    description: >-
+      An item title field gives a text that the record holds. The text
+      is a Name (item 55). `slot` is the item number and
+      `script_as_written` names the script the title is printed in.
+      Fed by DREAMSEA item_N_title_in_english_script,
+      item_N_title_in_native_script and item_N_title_in_roman_script.
+      Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+      slot:
         type: INTEGER
-        description: Where the claim starts in that sentence.
-      spanEnd:
-        type: INTEGER
-        description: Where the claim ends in that sentence.
-      spanSource:
+        description: The item number the catalogue prints for the text.
+      script_as_written:
+        type: STRING
+        description: Which script the title column prints, as the column names it.
+
+  hasPage:
+    type: HAS_PAGE
+    from: { node: Record }
+    to: { node: Page }
+    description: >-
+      A page title puts the page under the scan. The join is the file
+      name, which Wikisource publishes. Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+
+  hasColophon:
+    type: HAS_COLOPHON
+    from: { node: Record }
+    to: { node: Colophon }
+    description: A field named colophon holds this text. Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+
+  describedIn:
+    type: DESCRIBED_IN
+    from: { node: Record }
+    to: { node: Publication }
+    description: >-
+      A field cites a work of scholarship that describes the record.
+      Fed by the Library publications_about_described_materials, one
+      citation on each line, and by DREAMSEA catalog_reference where
+      the value holds a four-digit year (item 35). Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+
+  heldBy:
+    type: HELD_BY
+    from: { node: Record }
+    to: { node: Name }
+    description: >-
+      A column names the keeper. Fed by DREAMSEA name_of_collection
+      and the Wikidata wd_P195, as qids. Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+
+  locatedIn:
+    type: LOCATED_IN
+    from: { node: Record }
+    to: { node: Name }
+    description: >-
+      A column names where the record is. `level` names the grain of
+      the column. Fed by DREAMSEA city_province and country, and the
+      Wikidata wd_P276, wd_P131 and wd_P17, as qids. Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+      level:
         type: STRING
         description: >-
-          Where the span came from: the model, the code that found the
-          occurrence, or none.
-      confidence:
-        type: FLOAT
-        description: The model's confidence in the read.
-      itemNo:
-        type: INTEGER
-        description: The item number the catalogue prints for the work.
-      qualityLevel:
-        type: STRING
-        description: The proofing state the Wikisource index prints.
-      scriptVariant:
-        type: STRING
-        description: The script variant the catalogue prints for the work.
+          The grain of the column: city_province, country, district.
 
-  CITES:
-    type: CITES
-    from: { node: Manuscript }
-    to: { node: Manuscript }
-    description: >-
-      One manuscript cites another by its shelfmark, in its own words.
-    properties:
-      origin:
-        type: STRING
-        one_of: [native, inferred, decided]
-        must_exist: true
-        description: Where the claim comes from.
-      field:
-        type: STRING
-        must_exist: true
-        description: The column or prose field the claim was read from.
-      sentence:
-        type: STRING
-        description: The sentence the claim was read from, verbatim.
-      spanStart:
-        type: INTEGER
-        description: Where the claim starts in that sentence.
-      spanEnd:
-        type: INTEGER
-        description: Where the claim ends in that sentence.
-      spanSource:
-        type: STRING
-        description: Where the span came from.
-      confidence:
-        type: FLOAT
-        description: The model's confidence in the read.
-      defect:
-        type: STRING
-        description: The defect the citation carries, when the catalogue records one.
-
-  SAID_TO_BE:
-    type: SAID_TO_BE
-    from: { node: Manuscript }
-    to: { node: Text }
-    description: >-
-      The catalogue calls this a copy, a version or a translation, in
-      its own words.
-    properties:
-      origin:
-        type: STRING
-        one_of: [native, inferred, decided]
-        must_exist: true
-        description: Where the claim comes from.
-      field:
-        type: STRING
-        must_exist: true
-        description: The column or prose field the claim was read from.
-      sentence:
-        type: STRING
-        description: The sentence the claim was read from, verbatim.
-      spanStart:
-        type: INTEGER
-        description: Where the claim starts in that sentence.
-      spanEnd:
-        type: INTEGER
-        description: Where the claim ends in that sentence.
-      spanSource:
-        type: STRING
-        description: Where the span came from.
-      confidence:
-        type: FLOAT
-        description: The model's confidence in the read.
-      asPrinted:
-        type: STRING
-        description: The words as they were printed, when the read changed them.
-
-  SAME_HAND:
-    type: SAME_HAND
-    from: { node: Manuscript }
-    to: { node: Manuscript }
-    description: >-
-      The catalogue says these two manuscripts are in the same hand.
-    properties:
-      origin:
-        type: STRING
-        one_of: [native, inferred, decided]
-        must_exist: true
-        description: Where the claim comes from.
-      field:
-        type: STRING
-        must_exist: true
-        description: The column or prose field the claim was read from.
-      sentence:
-        type: STRING
-        description: The sentence the claim was read from, verbatim.
-      spanStart:
-        type: INTEGER
-        description: Where the claim starts in that sentence.
-      spanEnd:
-        type: INTEGER
-        description: Where the claim ends in that sentence.
-      spanSource:
-        type: STRING
-        description: Where the span came from.
-      confidence:
-        type: FLOAT
-        description: The model's confidence in the read.
-
-  COPIED_BY:
-    type: COPIED_BY
-    from: { node: Manuscript }
-    to: { node: Name }
-    description: >-
-      Who copied it. The catalogue's column, or a sentence read from
-      the prose.
-    properties:
-      origin:
-        type: STRING
-        one_of: [native, inferred, decided]
-        must_exist: true
-        description: Where the claim comes from.
-      field:
-        type: STRING
-        must_exist: true
-        description: The column or prose field the claim was read from.
-      table:
-        type: STRING
-        description: The table the row came from, when it came from a table.
-      role:
-        type: STRING
-        description: The role the catalogue gives the person.
-      sentence:
-        type: STRING
-        description: The sentence the claim was read from, verbatim.
-      spanStart:
-        type: INTEGER
-        description: Where the claim starts in that sentence.
-      spanEnd:
-        type: INTEGER
-        description: Where the claim ends in that sentence.
-      spanSource:
-        type: STRING
-        description: Where the span came from.
-      confidence:
-        type: FLOAT
-        description: The model's confidence in the read.
-      dateNative:
-        type: STRING
-        description: The date as the source prints it.
-      dateGregorian:
-        type: STRING
-        description: The same date in the Gregorian calendar, when the source gives both.
-      dateAsWritten:
-        type: STRING
-        description: The date as the sentence writes it, verbatim.
-
-  COPIED_AT:
-    type: COPIED_AT
-    from: { node: Manuscript }
-    to: { node: Place }
-    description: >-
-      Where it was copied, under the place's exact label.
-    properties:
-      origin:
-        type: STRING
-        one_of: [native, inferred, decided]
-        must_exist: true
-        description: Where the claim comes from.
-      field:
-        type: STRING
-        must_exist: true
-        description: The column the claim was read from.
-      table:
-        type: STRING
-        description: The table the row came from.
-      dateNative:
-        type: STRING
-        description: The date as the source prints it.
-      dateGregorian:
-        type: STRING
-        description: The same date in the Gregorian calendar, when the source gives both.
-
-  SPONSORED_BY:
-    type: SPONSORED_BY
-    from: { node: Manuscript }
-    to: { node: Name }
-    description: >-
-      Who paid for the copy. The sponsor is not the copyist; the two
-      relations stay apart.
-    properties:
-      origin:
-        type: STRING
-        one_of: [native, inferred, decided]
-        must_exist: true
-        description: Where the claim comes from.
-      field:
-        type: STRING
-        must_exist: true
-        description: The column the claim was read from.
-      table:
-        type: STRING
-        description: The table the row came from.
-      role:
-        type: STRING
-        description: The role the catalogue gives the person.
-      dateNative:
-        type: STRING
-        description: The date as the source prints it.
-      dateGregorian:
-        type: STRING
-        description: The same date in the Gregorian calendar, when the source gives both.
-
-  AUTHORED_BY:
-    type: AUTHORED_BY
-    from: { node: Manuscript }
-    to: { node: Name }
-    description: Who wrote the work inside it.
-    properties:
-      origin:
-        type: STRING
-        one_of: [native, inferred, decided]
-        must_exist: true
-        description: Where the claim comes from.
-      field:
-        type: STRING
-        must_exist: true
-        description: The column the claim was read from.
-      table:
-        type: STRING
-        description: The table the row came from.
-      role:
-        type: STRING
-        description: The role the catalogue gives the person.
-      itemNo:
-        type: INTEGER
-        description: The item number the catalogue prints for the work.
-
-  HELD_BY:
-    type: HELD_BY
-    from: { node: Manuscript }
-    to: { node: Collection }
-    description: Who keeps it now, under the name the catalogue prints.
-    properties:
-      origin:
-        type: STRING
-        one_of: [native, inferred, decided]
-        must_exist: true
-        description: Where the claim comes from.
-      field:
-        type: STRING
-        must_exist: true
-        description: The column the claim was read from.
-      table:
-        type: STRING
-        description: The table the row came from.
-
-  LOCATED_AT:
-    type: LOCATED_AT
-    from: { node: Manuscript }
-    to: { node: Place }
-    description: "Where it sits now: city, province, country."
-    properties:
-      origin:
-        type: STRING
-        one_of: [native, inferred, decided]
-        must_exist: true
-        description: Where the claim comes from.
-      field:
-        type: STRING
-        must_exist: true
-        description: The column the claim was read from.
-      table:
-        type: STRING
-        description: The table the row came from.
-
-  ORIGINATED_IN:
+  originatedIn:
     type: ORIGINATED_IN
-    from: { node: Manuscript }
-    to: { node: Place }
-    description: Where the work came from.
-    properties:
-      origin:
-        type: STRING
-        one_of: [native, inferred, decided]
-        must_exist: true
-        description: Where the claim comes from.
-      field:
-        type: STRING
-        must_exist: true
-        description: The column the claim was read from.
-      table:
-        type: STRING
-        description: The table the row came from.
-
-  WRITTEN_IN:
-    type: WRITTEN_IN
-    from: { node: Manuscript }
-    to: { node: Language }
-    description: The language it is written in.
-    properties:
-      origin:
-        type: STRING
-        one_of: [native, inferred, decided]
-        must_exist: true
-        description: Where the claim comes from.
-      field:
-        type: STRING
-        must_exist: true
-        description: The column the claim was read from.
-      table:
-        type: STRING
-        description: The table the row came from.
-      itemNo:
-        type: INTEGER
-        description: The item number the catalogue prints.
-      part:
-        type: INTEGER
-        description: The part of the work the claim is about.
-
-  IN_SCRIPT:
-    type: IN_SCRIPT
-    from: { node: Manuscript }
-    to: { node: Script }
-    description: The script it is written in.
-    properties:
-      origin:
-        type: STRING
-        one_of: [native, inferred, decided]
-        must_exist: true
-        description: Where the claim comes from.
-      field:
-        type: STRING
-        must_exist: true
-        description: The column the claim was read from.
-      table:
-        type: STRING
-        description: The table the row came from.
-      part:
-        type: INTEGER
-        description: The part of the work the claim is about.
-
-  MENTIONS:
-    type: MENTIONS
-    from: { node: Manuscript }
+    from: { node: Record }
     to: { node: Name }
     description: >-
-      The prose names somebody. The sentence, the span, the verb and
-      the role ride the relation, so a claim can be read back exactly
-      as the catalogue prints it.
+      A column names where the record came from. Fed by the Library
+      place_of_origin. Layer 1.
     properties:
       origin:
         type: STRING
-        one_of: [native, inferred, decided]
         must_exist: true
+        one_of: [native, inferred, decided]
         description: Where the claim comes from.
       field:
         type: STRING
         must_exist: true
-        description: The prose field the claim was read from.
-      kind:
+        description: The column the claim was read from.
+
+  writtenIn:
+    type: WRITTEN_IN
+    from: { node: Record }
+    to: { node: Name }
+    description: >-
+      A column names the language. `slot` rides the relation when the
+      column is per item. Fed by the Library language and languages,
+      DREAMSEA item_N_language, and the Wikidata wd_P407, as qids.
+      Layer 1.
+    properties:
+      origin:
         type: STRING
-        description: What kind of thing the prose names.
-      role:
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
         type: STRING
-        description: The role the sentence gives the person.
-      verb:
-        type: STRING
-        description: The verb the sentence uses.
-      place:
-        type: STRING
-        description: The place the sentence names, when the name is a person.
-      sentence:
-        type: STRING
-        description: The sentence the claim was read from, verbatim.
-      spanStart:
+        must_exist: true
+        description: The column the claim was read from.
+      slot:
         type: INTEGER
-        description: Where the claim starts in that sentence.
-      spanEnd:
-        type: INTEGER
-        description: Where the claim ends in that sentence.
-      spanSource:
+        description: The item number the column belongs to.
+
+  inScript:
+    type: IN_SCRIPT
+    from: { node: Record }
+    to: { node: Name }
+    description: >-
+      A column names the script. Fed by the Library script and the
+      DREAMSEA script. Layer 1.
+    properties:
+      origin:
         type: STRING
-        description: Where the span came from.
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+
+  authoredBy:
+    type: AUTHORED_BY
+    from: { node: Record }
+    to: { node: Name }
+    description: >-
+      A column names the author of a text. `slot` rides the relation.
+      Fed by DREAMSEA item_N_author and the Wikidata wd_P50, as qids.
+      "Anonymous" makes no relation. Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+      slot:
+        type: INTEGER
+        description: The item number the column belongs to.
+
+  copiedBy:
+    type: COPIED_BY
+    from: { node: Record }
+    to: { node: Name }
+    description: >-
+      A column names the copyist. Fed by DREAMSEA copyist. "Anonymous"
+      makes no relation. Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+
+  sponsoredBy:
+    type: SPONSORED_BY
+    from: { node: Record }
+    to: { node: Name }
+    description: >-
+      A column names the sponsor. Fed by DREAMSEA sponsor. "Anonymous"
+      makes no relation. Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+
+  copiedAt:
+    type: COPIED_AT
+    from: { node: Record }
+    to: { node: Name }
+    description: >-
+      A column names the place of copying. Fed by DREAMSEA
+      place_of_copying. "Anonymous" makes no relation. Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+
+  inCollection:
+    type: IN_COLLECTION
+    from: { node: Record }
+    to: { node: Name }
+    description: >-
+      A column files the record under a named body. Fed by the Library
+      ancestor, ancestor_title, hierarchy, collection_area,
+      project_collections and sets. Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+
+  relatedTo:
+    type: RELATED_TO
+    from: { node: Record }
+    to: { node: Name }
+    description: >-
+      The catalogue names a person, a body or a place that relates to
+      the record. Fed by the Library related_names and related_places
+      (item 32). Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+
+  exhibitedIn:
+    type: EXHIBITED_IN
+    from: { node: Record }
+    to: { node: Name }
+    description: >-
+      An exhibition showed the record. Fed by the Library exhibitions
+      (item 32). Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+
+  hasSubject:
+    type: HAS_SUBJECT
+    from: { node: Record }
+    to: { node: Name }
+    description: >-
+      The dataset files the record under a subject. Fed by DREAMSEA
+      subject_matter (item 32). Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the claim was read from.
+
+  called:
+    type: CALLED
+    from: { node: Name }
+    to: { node: Name }
+    description: >-
+      The first string is an identifier. A gazetteer row gives the
+      second string as its label. Fed by kb_place, from wikidata_id to
+      label, one relation per row. `table` and `row` carry the trace,
+      because the relation does not start at a Record. Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The column the label was read from.
+      table:
+        type: STRING
+        must_exist: true
+        description: The table the row came from.
+      row:
+        type: STRING
+        must_exist: true
+        description: The key of the row, as the table prints it.
+
+  mentions:
+    type: MENTIONS
+    from: { node: Record }
+    to: { node: Mention }
+    description: >-
+      This field of the Record holds a string at this place. The
+      Mention carries the address; HAS_STRING carries the string.
+      Declared here; the interpretation step writes the rows. Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The field the mention sits in.
+
+  hasString:
+    type: HAS_STRING
+    from: { node: Mention }
+    to: { node: Name }
+    description: >-
+      The string at this place is this string. Declared here; the
+      interpretation step writes the rows. Layer 1.
+    properties:
+      origin:
+        type: STRING
+        must_exist: true
+        one_of: [native, inferred, decided]
+        description: Where the claim comes from.
+      field:
+        type: STRING
+        must_exist: true
+        description: The field the mention sits in.
+
+  interpretedAs:
+    type: INTERPRETED_AS
+    from: { node: Mention }
+    to: { node: Term }
+    description: >-
+      A source read this place as this term. An interpretation never
+      leaves its input, and it names its source and its confidence.
+      Declared here; the interpretation step writes the rows. Layer 2.
+    properties:
+      source:
+        type: STRING
+        must_exist: true
+        description: The line of the read, or the pattern and its version.
       confidence:
         type: FLOAT
-        description: The model's confidence in the read.
-      dateAsWritten:
+        must_exist: true
+        description: The confidence of the answer; a pattern gives 1.0.
+      value:
         type: STRING
-        description: The date as the sentence writes it, verbatim.
+        description: A value the source gave in its own form, when it gave one.
+
+  foldsTo:
+    type: FOLDS_TO
+    from: { node: Name }
+    to: { node: Name }
+    description: >-
+      The first string folds to the second: equal under the fold of
+      case, the diacritics of Latin letters, the ASCII full stop and
+      runs of whitespace. Declared here; no code writes it yet.
+      Resolution.
+    properties:
+      heuristic:
+        type: STRING
+        must_exist: true
+        description: The name of the heuristic that wrote the lead.
+      basis:
+        type: STRING
+        must_exist: true
+        description: The values of the structural properties the lead stood on.
+
+  formsTo:
+    type: FORMS_TO
+    from: { node: Name }
+    to: { node: Name }
+    description: >-
+      The first string has the form of the second under the notation
+      of its dataset. Declared here; no code writes it yet.
+      Resolution.
+    properties:
+      heuristic:
+        type: STRING
+        must_exist: true
+        description: The name of the heuristic that wrote the lead.
+      basis:
+        type: STRING
+        must_exist: true
+        description: The values of the structural properties the lead stood on.
+
+  variantOf:
+    type: VARIANT_OF
+    from: { node: Name }
+    to: { node: Name }
+    description: >-
+      The first string is the hub under another spelling. Declared
+      here; no code writes it yet. Resolution.
+    properties:
+      heuristic:
+        type: STRING
+        must_exist: true
+        description: The name of the heuristic that wrote the lead.
+      basis:
+        type: STRING
+        must_exist: true
+        description: The values of the structural properties the lead stood on.
+
+  glossOf:
+    type: GLOSS_OF
+    from: { node: Name }
+    to: { node: Name }
+    description: >-
+      The first string is the gloss of the second in one value.
+      Declared here; no code writes it yet. Resolution.
+    properties:
+      heuristic:
+        type: STRING
+        must_exist: true
+        description: The name of the heuristic that wrote the lead.
+      basis:
+        type: STRING
+        must_exist: true
+        description: The values of the structural properties the lead stood on.
+
+  usedAs:
+    type: USED_AS
+    from: { node: Name }
+    to: { node: Term }
+    description: >-
+      A relation or a reading takes the string as this term. Declared
+      here; no code writes it yet. Resolution.
+    properties:
+      heuristic:
+        type: STRING
+        must_exist: true
+        description: The name of the heuristic that wrote the lead.
+      basis:
+        type: STRING
+        must_exist: true
+        description: The values of the structural properties the lead stood on.

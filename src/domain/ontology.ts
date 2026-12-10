@@ -474,7 +474,10 @@ export const nodeRowProblems = (
   return out
 }
 
-/** One relationship row against the declared model. */
+/** One relationship row against the declared model. A type may carry
+ *  two endpoint shapes — READ_FROM runs Record to Table and Page to
+ *  Table — so the row matches the declared shape whose endpoints are
+ *  its own. */
 export const relRowProblems = (
   doc: OntologyDoc,
   type: string,
@@ -482,15 +485,20 @@ export const relRowProblems = (
   toLabel: string,
   props: { readonly [k: string]: Json }
 ): Array<string> => {
-  const rel = Object.values(doc.relationships).find((r) => r.type === type)
-  if (rel === undefined) return [`relationship type ${type} is not declared`]
-  const out: Array<string> = []
   const labels = labelById(doc)
-  const declaredFrom = labels[rel.from] ?? rel.from
-  const declaredTo = labels[rel.to] ?? rel.to
-  if (declaredFrom !== fromLabel || declaredTo !== toLabel) {
-    out.push(`${type}: ${fromLabel}->${toLabel} against the declared ${declaredFrom}->${declaredTo}`)
+  const candidates = Object.values(doc.relationships).filter((r) => r.type === type)
+  if (candidates.length === 0) return [`relationship type ${type} is not declared`]
+  const rel = candidates.find((r) =>
+    (labels[r.from] ?? r.from) === fromLabel &&
+    (labels[r.to] ?? r.to) === toLabel
+  )
+  if (rel === undefined) {
+    const shapes = candidates
+      .map((r) => `${labels[r.from] ?? r.from}->${labels[r.to] ?? r.to}`)
+      .join(", ")
+    return [`${type}: ${fromLabel}->${toLabel} against the declared ${shapes}`]
   }
+  const out: Array<string> = []
   for (const key of Object.keys(props)) {
     const def = rel.properties[key]
     if (def === undefined) {

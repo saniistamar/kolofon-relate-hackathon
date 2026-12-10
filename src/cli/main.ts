@@ -37,6 +37,7 @@ import {
 } from "../domain/ontology.ts"
 import { modelPage } from "../domain/model-page.ts"
 import { readings, type CacheLine } from "../domain/readings.ts"
+import { parseManifest, type Manifest } from "../domain/manifest.ts"
 import { nativeRows, type Tables } from "../domain/native.ts"
 import { Vault, project } from "../domain/vault.ts"
 import {
@@ -111,13 +112,31 @@ const loadTables: Effect.Effect<Tables, PlatformError, LoadTablesR> =
       })
     return {
       bl_record: yield* readTable("bl_record"),
+      dreamsea_listing: yield* readTable("dreamsea_listing"),
       dreamsea_detail: yield* readTable("dreamsea_detail"),
       wikisource_index: yield* readTable("wikisource_index"),
       wikisource_leaf: yield* readTable("wikisource_leaf"),
       wikidata_palmleaf: yield* readTable("wikidata_palmleaf"),
-      kb_place: yield* readTable("kb_place"),
-      kb_organisation: yield* readTable("kb_organisation")
+      kb_place: yield* readTable("kb_place")
     }
+  })
+
+type LoadManifestE = PlatformError | RelateError
+
+/** MANIFEST.json: the ten tables of layer 0, as they stand. */
+const loadManifest: Effect.Effect<Manifest, LoadManifestE, LoadTablesR> =
+  Effect.gen(function*() {
+    const fs = yield* FileSystem.FileSystem
+    const paths = yield* KolofonPaths
+    const bytes = yield* fs.readFile(`${paths.normalized}/MANIFEST.json`)
+    const { manifest, failures } = parseManifest(new TextDecoder().decode(bytes))
+    if (manifest === undefined || failures.length > 0) {
+      for (const f of failures) yield* Console.error(`FAIL: ${f}`)
+      return yield* new RelateError({
+        message: `MANIFEST.json refused: ${failures.length} failures`
+      })
+    }
+    return manifest
   })
 
 type LoadCacheR = FileSystem.FileSystem | KolofonPaths | Digest.Digest
@@ -183,8 +202,12 @@ const readingsRows: Effect.Effect<Array<Row>, LoadSchemaE, LoadCacheR | LoadTabl
     return rows
   })
 
-const nativeRowsOf: Effect.Effect<Array<Row>, PlatformError, LoadTablesR> =
-  Effect.map(loadTables, (tables) => nativeRows(tables))
+const nativeRowsOf: Effect.Effect<Array<Row>, LoadManifestE, LoadTablesR> =
+  Effect.gen(function*() {
+    const tables = yield* loadTables
+    const manifest = yield* loadManifest
+    return nativeRows(tables, manifest)
+  })
 
 type LoadOntologyR = FileSystem.FileSystem | KolofonPaths
 type LoadOntologyE = RelateError | PlatformError
@@ -375,12 +398,12 @@ const build = Command.make("build", {}, () =>
     const fs = yield* FileSystem.FileSystem
     const paths = yield* KolofonPaths
 
-    // rows: native first, then the readings — the projection's order
+    // rows: layer 0 and layer 1. The interpretation layer (MENTIONS,
+    // HAS_STRING, INTERPRETED_AS) is declared in the model; its rows
+    // come with the interpretation step.
     const vault = new Vault()
     const nat = yield* nativeRowsOf
     for (const r of nat) vault.add(r)
-    const inf = yield* readingsRows
-    for (const r of inf) vault.add(r)
     const projection = project(vault)
 
     // data/import/csv/ — the projection's CSVs, not committed
@@ -390,13 +413,15 @@ const build = Command.make("build", {}, () =>
     yield* fs.makeDirectory(`${paths.import}/csv`, { recursive: true })
     const nodeArgs: Array<string> = []
     for (const f of projection.nodeFiles) {
-      yield* fs.writeFileString(`${paths.import}/csv/${f.label}.nodes.csv`, f.text)
-      nodeArgs.push("--nodes", `${f.label}=${paths.import}/csv/${f.label}.nodes.csv`)
+      yield* fs.writeFileString(`${paths.import}/csv/${f.file}.nodes.csv`, f.text)
+      nodeArgs.push("--nodes", `${f.label}=${paths.import}/csv/${f.file}.nodes.csv`)
     }
     const relArgs: Array<string> = []
     for (const f of projection.relFiles) {
-      yield* fs.writeFileString(`${paths.import}/csv/${f.label}.rels.csv`, f.text)
-      relArgs.push("--relationships", `${f.label}=${paths.import}/csv/${f.label}.rels.csv`)
+      // one file per (type, from, to); a type with two shapes, as
+      // READ_FROM has, takes the flag once per file
+      yield* fs.writeFileString(`${paths.import}/csv/${f.file}.rels.csv`, f.text)
+      relArgs.push("--relationships", `${f.label}=${paths.import}/csv/${f.file}.rels.csv`)
     }
 
     const nodesTotal = Object.values(projection.nodeCounts).reduce((a, b) => a + b, 0)

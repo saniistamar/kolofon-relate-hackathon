@@ -4,23 +4,30 @@
  * relation target is a row in a node file (kolofon/001 R11), so the
  * import names a node for every target.
  *
- * The CSV text the Python projection writes is reproduced byte for
- * byte: QUOTE_MINIMAL quoting, `\n` terminator, sorted names and
- * columns, `; `-joined property sets.
+ * The nine labels are the layered model's (ontology.yaml). A relation
+ * type may carry two endpoint shapes — READ_FROM runs Record to Table
+ * and Page to Table — so the relationship files group by shape, one
+ * file per (type, from, to), and the import takes the same type flag
+ * once per file.
+ *
+ * The CSV text is QUOTE_MINIMAL quoting, `\n` terminator, sorted
+ * names and columns, `; `-joined property sets.
  */
 import { canonicalJson, cmpStr } from "./json.ts"
 import type { PropValue, Row } from "./rows.ts"
 
 export const LABELS: ReadonlyArray<string> = [
-  "Manuscript", "Text", "Name", "Place", "Collection", "Language", "Script"
+  "Dataset", "Table", "Record", "Page", "Colophon", "Publication",
+  "Mention", "Name", "Term"
 ]
 
 /** columns with a type; every other column reads as string */
 export const COLUMN_TYPES: Readonly<Record<string, string>> = {
-  spanStart: "int",
-  spanEnd: "int",
-  itemNo: "int",
-  part: "int",
+  rows: "int",
+  start: "int",
+  end: "int",
+  text_bytes: "int",
+  slot: "int",
   confidence: "float"
 }
 
@@ -72,26 +79,24 @@ export class Vault {
   }
 
   add(r: Row): void {
-    // A node is created by the emitter that read it; a Manuscript
-    // carries its dataset as a native fact of the table (the four
-    // values ontology.yaml allows). Two datasets on one node stay two
-    // values in the set, and law 9's one_of refuses the row.
-    this.node(
-      r.src_label,
-      r.src_name,
-      r.src_label === "Manuscript" ? { dataset: r.dataset } : undefined
-    )
-    if (r.relation !== null) {
-      this.node(r.tgt_label!, r.tgt_name!)
-      const key = [r.src_label, r.src_name, r.relation, r.tgt_label, r.tgt_name].join("\u0000")
-      const entries = this.edges.get(key)
-      const entry = {
-        sl: r.src_label, sn: r.src_name, rel: r.relation,
-        tl: r.tgt_label!, tn: r.tgt_name!, props: r.props
-      }
-      if (entries === undefined) this.edges.set(key, [entry])
-      else entries.push(entry)
+    // A node note carries the node's properties; an edge row carries
+    // the relation's evidence, which never lands on a node. Two
+    // datasets writing one string meet on the one Name node; nothing
+    // merges.
+    if (r.relation === null) {
+      this.node(r.src_label, r.src_name, r.props)
+      return
     }
+    this.node(r.src_label, r.src_name)
+    this.node(r.tgt_label!, r.tgt_name!)
+    const key = [r.src_label, r.src_name, r.relation, r.tgt_label, r.tgt_name].join("\u0000")
+    const entries = this.edges.get(key)
+    const entry = {
+      sl: r.src_label, sn: r.src_name, rel: r.relation,
+      tl: r.tgt_label!, tn: r.tgt_name!, props: r.props
+    }
+    if (entries === undefined) this.edges.set(key, [entry])
+    else entries.push(entry)
   }
 }
 
@@ -100,16 +105,20 @@ export const csvLine = (fields: ReadonlyArray<string>): string =>
   fields.map((f) => /[,\n"]/.test(f) ? `"${f.replace(/"/g, '""')}"` : f).join(",")
 
 export interface ImportFile {
+  /** the label or type the import flags name */
   readonly label: string
+  /** the file's own name, unique per node label and per shape */
+  readonly file: string
   readonly text: string
 }
 
 export interface Projection {
   /** node files, in LABELS order */
   readonly nodeFiles: Array<ImportFile>
-  /** relationship files, sorted by type */
+  /** relationship files, one per (type, from, to), sorted */
   readonly relFiles: Array<ImportFile>
   readonly nodeCounts: Record<string, number>
+  /** the counts per relationship type, every shape summed */
   readonly edgeCounts: Record<string, number>
 }
 
@@ -139,26 +148,28 @@ export const project = (v: Vault): Projection => {
         })
       ]))
     }
-    nodeFiles.push({ label, text: lines.join("\n") + "\n" })
+    nodeFiles.push({ label, file: label, text: lines.join("\n") + "\n" })
     nodeCounts[label] = sortedNames.length
   }
 
-  // group entries by relationship type, ordered by their (sl, sn, tl, tn)
-  const byType = new Map<string, Array<EdgeEntry>>()
+  // group entries by shape — one file per (type, from-label, to-label) —
+  // ordered by their (sl, sn, tl, tn) inside the shape
+  const byShape = new Map<string, Array<EdgeEntry>>()
   const keys = Array.from(v.edges.keys()).sort(cmpStr)
   for (const key of keys) {
     for (const entry of v.edges.get(key)!) {
-      const group = byType.get(entry.rel)
-      if (group === undefined) byType.set(entry.rel, [entry])
+      const shape = [entry.rel, entry.sl, entry.tl].join("\u0000")
+      const group = byShape.get(shape)
+      if (group === undefined) byShape.set(shape, [entry])
       else group.push(entry)
     }
   }
 
   const relFiles: Array<ImportFile> = []
   const edgeCounts: Record<string, number> = {}
-  const rels = Array.from(byType.keys()).sort(cmpStr)
-  for (const rel of rels) {
-    const rows = byType.get(rel)!
+  const shapes = Array.from(byShape.keys()).sort(cmpStr)
+  for (const shape of shapes) {
+    const rows = byShape.get(shape)!
     const cols = Array.from(new Set(
       rows.flatMap((e) =>
         Object.keys(e.props).filter(
@@ -168,6 +179,7 @@ export const project = (v: Vault): Projection => {
     )).sort(cmpStr)
     const sl = rows[0]!.sl
     const tl = rows[0]!.tl
+    const rel = rows[0]!.rel
     const lines: Array<string> = []
     lines.push(csvLine([
       `:START_ID(${sl})`,
@@ -184,8 +196,12 @@ export const project = (v: Vault): Projection => {
         })
       ]))
     }
-    relFiles.push({ label: rel, text: lines.join("\n") + "\n" })
-    edgeCounts[rel] = rows.length
+    relFiles.push({
+      label: rel,
+      file: `${rel}.${sl}.${tl}`,
+      text: lines.join("\n") + "\n"
+    })
+    edgeCounts[rel] = (edgeCounts[rel] ?? 0) + rows.length
   }
 
   return { nodeFiles, relFiles, nodeCounts, edgeCounts }

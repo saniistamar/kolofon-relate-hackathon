@@ -13,13 +13,15 @@ declared there, and earned note by note in `docs/fields.md`.
 
 | Label | Count of a kind | Properties |
 | --- | --- | --- |
-| Collection | 1,059 | `name` |
-| Language | 175 | `name` |
-| Manuscript | 14,314 | `dataset`, `name` |
-| Name | 3,990 | `name` |
-| Place | 54,722 | `name` |
-| Script | 156 | `name` |
-| Text | 48,071 | `name` |
+| Colophon | 4,112 | `name`, `text_as_written` |
+| Dataset | 5 | `licence`, `name` |
+| Mention | 0 | `end`, `field`, `name`, `start` |
+| Name | 180,931 | `name` |
+| Page | 29,945 | `level`, `name`, `revised_at`, `text_bytes` |
+| Publication | 448 | `name` |
+| Record | 14,370 | `address`, `binding`, `catalog_reference`, `condition`, `copied_on_gregorian`, `copied_on_native`, `countermark`, `current_status`, `date_begin`, `date_end`, `date_range`, `description`, `edition_year`, `end_date`, `era`, `extent`, `illumination`, `illustration`, `inception`, `instance_of`, `institution`, `inventory_number`, `length`, `manuscript_cover`, `manuscript_cover_dimension`, `manuscript_paper_dimension`, `name`, `pages`, `physical_characteristics`, `project_no`, `publication_date`, `publisher`, `rubrication`, `shelfmark`, `source`, `start_date`, `support`, `text_block_dimension`, `type_of_record`, `watermark` |
+| Table | 10 | `file`, `licence`, `name`, `rows`, `sha256` |
+| Term | 0 | `name` |
 
 Counts are of the current store; `mise run build` refreshes them.
 
@@ -27,133 +29,249 @@ Counts are of the current store; `mise run build` refreshes them.
 
 | Relation | Says | Properties |
 | --- | --- | --- |
-| `AUTHORED_BY` | Who wrote the work inside it. | `field`, `itemNo`, `origin`, `role`, `table` |
-| `CITES` | One manuscript cites another by its shelfmark, in its own words. | `confidence`, `defect`, `field`, `origin`, `sentence`, `spanEnd`, `spanSource`, `spanStart` |
-| `CONTAINS` | The manuscript holds this work. The catalogue's own slots, the Wikisource leaves, and the works the prose names. | `confidence`, `field`, `itemNo`, `origin`, `qualityLevel`, `scriptVariant`, `sentence`, `spanEnd`, `spanSource`, `spanStart`, `table` |
-| `COPIED_AT` | Where it was copied, under the place's exact label. | `dateGregorian`, `dateNative`, `field`, `origin`, `table` |
-| `COPIED_BY` | Who copied it. The catalogue's column, or a sentence read from the prose. | `confidence`, `dateAsWritten`, `dateGregorian`, `dateNative`, `field`, `origin`, `role`, `sentence`, `spanEnd`, `spanSource`, `spanStart`, `table` |
-| `HELD_BY` | Who keeps it now, under the name the catalogue prints. | `field`, `origin`, `table` |
-| `IN_SCRIPT` | The script it is written in. | `field`, `origin`, `part`, `table` |
-| `LOCATED_AT` | Where it sits now: city, province, country. | `field`, `origin`, `table` |
-| `MENTIONS` | The prose names somebody. The sentence, the span, the verb and the role ride the relation, so a claim can be read back exactly as the catalogue prints it. | `confidence`, `dateAsWritten`, `field`, `kind`, `origin`, `place`, `role`, `sentence`, `spanEnd`, `spanSource`, `spanStart`, `verb` |
-| `ORIGINATED_IN` | Where the work came from. | `field`, `origin`, `table` |
-| `SAID_TO_BE` | The catalogue calls this a copy, a version or a translation, in its own words. | `asPrinted`, `confidence`, `field`, `origin`, `sentence`, `spanEnd`, `spanSource`, `spanStart` |
-| `SAME_HAND` | The catalogue says these two manuscripts are in the same hand. | `confidence`, `field`, `origin`, `sentence`, `spanEnd`, `spanSource`, `spanStart` |
-| `SPONSORED_BY` | Who paid for the copy. The sponsor is not the copyist; the two relations stay apart. | `dateGregorian`, `dateNative`, `field`, `origin`, `role`, `table` |
-| `WRITTEN_IN` | The language it is written in. | `field`, `itemNo`, `origin`, `part`, `table` |
+| `AUTHORED_BY` | A column names the author of a text. `slot` rides the relation. Fed by DREAMSEA item_N_author and the Wikidata wd_P50, as qids. "Anonymous" makes no relation. Layer 1. | `field`, `origin`, `slot` |
+| `CALLED` | The first string is an identifier. A gazetteer row gives the second string as its label. Fed by kb_place, from wikidata_id to label, one relation per row. `table` and `row` carry the trace, because the relation does not start at a Record. Layer 1. | `field`, `origin`, `row`, `table` |
+| `CONTAINS` | An item title field gives a text that the record holds. The text is a Name (item 55). `slot` is the item number and `script_as_written` names the script the title is printed in. Fed by DREAMSEA item_N_title_in_english_script, item_N_title_in_native_script and item_N_title_in_roman_script. Layer 1. | `field`, `origin`, `script_as_written`, `slot` |
+| `COPIED_AT` | A column names the place of copying. Fed by DREAMSEA place_of_copying. "Anonymous" makes no relation. Layer 1. | `field`, `origin` |
+| `COPIED_BY` | A column names the copyist. Fed by DREAMSEA copyist. "Anonymous" makes no relation. Layer 1. | `field`, `origin` |
+| `DESCRIBED_IN` | A field cites a work of scholarship that describes the record. Fed by the Library publications_about_described_materials, one citation on each line, and by DREAMSEA catalog_reference where the value holds a four-digit year (item 35). Layer 1. | `field`, `origin` |
+| `EXHIBITED_IN` | An exhibition showed the record. Fed by the Library exhibitions (item 32). Layer 1. | `field`, `origin` |
+| `FOLDS_TO` | The first string folds to the second: equal under the fold of case, the diacritics of Latin letters, the ASCII full stop and runs of whitespace. Declared here; no code writes it yet. Resolution. | `basis`, `heuristic` |
+| `FORMS_TO` | The first string has the form of the second under the notation of its dataset. Declared here; no code writes it yet. Resolution. | `basis`, `heuristic` |
+| `GLOSS_OF` | The first string is the gloss of the second in one value. Declared here; no code writes it yet. Resolution. | `basis`, `heuristic` |
+| `HAS_COLOPHON` | A field named colophon holds this text. Layer 1. | `field`, `origin` |
+| `HAS_PAGE` | A page title puts the page under the scan. The join is the file name, which Wikisource publishes. Layer 1. | `field`, `origin` |
+| `HAS_STRING` | The string at this place is this string. Declared here; the interpretation step writes the rows. Layer 1. | `field`, `origin` |
+| `HAS_SUBJECT` | The dataset files the record under a subject. Fed by DREAMSEA subject_matter (item 32). Layer 1. | `field`, `origin` |
+| `HELD_BY` | A column names the keeper. Fed by DREAMSEA name_of_collection and the Wikidata wd_P195, as qids. Layer 1. | `field`, `origin` |
+| `IDENTIFIED_BY` | The dataset prints this identifier for the record. Fed by the Library reference, the DREAMSEA msid, the Wikisource index title, the Wikidata qid, and the Wikidata inventory number wd_P217 (item 49). Layer 1. | `field`, `origin` |
+| `IN_COLLECTION` | A column files the record under a named body. Fed by the Library ancestor, ancestor_title, hierarchy, collection_area, project_collections and sets. Layer 1. | `field`, `origin` |
+| `IN_SCRIPT` | A column names the script. Fed by the Library script and the DREAMSEA script. Layer 1. | `field`, `origin` |
+| `INTERPRETED_AS` | A source read this place as this term. An interpretation never leaves its input, and it names its source and its confidence. Declared here; the interpretation step writes the rows. Layer 2. | `confidence`, `source`, `value` |
+| `LOCATED_IN` | A column names where the record is. `level` names the grain of the column. Fed by DREAMSEA city_province and country, and the Wikidata wd_P276, wd_P131 and wd_P17, as qids. Layer 1. | `field`, `level`, `origin` |
+| `MENTIONS` | This field of the Record holds a string at this place. The Mention carries the address; HAS_STRING carries the string. Declared here; the interpretation step writes the rows. Layer 1. | `field`, `origin` |
+| `ORIGINATED_IN` | A column names where the record came from. Fed by the Library place_of_origin. Layer 1. | `field`, `origin` |
+| `READ_FROM` | This Record comes from this table. `row` gives the key as the table prints it. A DREAMSEA Record carries two READ_FROM relations, one per table. Layer 0. | `row` |
+| `READ_FROM` | This Page comes from this table. `row` gives the page title. Layer 0. | `row` |
+| `RELATED_TO` | The catalogue names a person, a body or a place that relates to the record. Fed by the Library related_names and related_places (item 32). Layer 1. | `field`, `origin` |
+| `SPONSORED_BY` | A column names the sponsor. Fed by DREAMSEA sponsor. "Anonymous" makes no relation. Layer 1. | `field`, `origin` |
+| `TABLE_OF` | This table belongs to this dataset. Layer 0. |  |
+| `TITLED` | A title field gives this title. A title is a Name, like every other string (item 55). Fed by the Library title, the Wikisource param_title on a trusted page only (item 33), and the Wikidata label_en, wd_P1476 and aliases_en. Layer 1. | `field`, `origin` |
+| `USED_AS` | A relation or a reading takes the string as this term. Declared here; no code writes it yet. Resolution. | `basis`, `heuristic` |
+| `VARIANT_OF` | The first string is the hub under another spelling. Declared here; no code writes it yet. Resolution. | `basis`, `heuristic` |
+| `WRITTEN_IN` | A column names the language. `slot` rides the relation when the column is per item. Fed by the Library language and languages, DREAMSEA item_N_language, and the Wikidata wd_P407, as qids. Layer 1. | `field`, `origin`, `slot` |
 
 ## Properties
 
 Every property, its type, and what the declaration asserts of it.
 
-### Collection
+### Colophon
 
 | Property | Type | Asserted |
 | --- | --- | --- |
-| `name` | STRING | key |
+| `name` | STRING | key, must exist |
+| `text_as_written` | STRING | must exist |
 
-### Language
-
-| Property | Type | Asserted |
-| --- | --- | --- |
-| `name` | STRING | key |
-
-### Manuscript
+### Dataset
 
 | Property | Type | Asserted |
 | --- | --- | --- |
-| `dataset` | STRING, one of british-library, dreamsea, wikisource, wikidata |  |
-| `name` | STRING | key |
+| `licence` | STRING | must exist |
+| `name` | STRING | key, must exist |
+
+### Mention
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `end` | INTEGER | must exist |
+| `field` | STRING | must exist |
+| `name` | STRING | key, must exist |
+| `start` | INTEGER | must exist |
 
 ### Name
 
 | Property | Type | Asserted |
 | --- | --- | --- |
-| `name` | STRING | key |
+| `name` | STRING | key, must exist |
 
-### Place
-
-| Property | Type | Asserted |
-| --- | --- | --- |
-| `name` | STRING | key |
-
-### Script
+### Page
 
 | Property | Type | Asserted |
 | --- | --- | --- |
-| `name` | STRING | key |
+| `level` | STRING |  |
+| `name` | STRING | key, must exist |
+| `revised_at` | STRING |  |
+| `text_bytes` | INTEGER |  |
 
-### Text
+### Publication
 
 | Property | Type | Asserted |
 | --- | --- | --- |
-| `name` | STRING | key |
+| `name` | STRING | key, must exist |
+
+### Record
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `address` | STRING |  |
+| `binding` | STRING |  |
+| `catalog_reference` | STRING |  |
+| `condition` | STRING |  |
+| `copied_on_gregorian` | STRING |  |
+| `copied_on_native` | STRING |  |
+| `countermark` | STRING |  |
+| `current_status` | STRING |  |
+| `date_begin` | STRING |  |
+| `date_end` | STRING |  |
+| `date_range` | STRING |  |
+| `description` | STRING |  |
+| `edition_year` | STRING |  |
+| `end_date` | STRING |  |
+| `era` | STRING |  |
+| `extent` | STRING |  |
+| `illumination` | STRING |  |
+| `illustration` | STRING |  |
+| `inception` | STRING |  |
+| `instance_of` | STRING |  |
+| `institution` | STRING |  |
+| `inventory_number` | STRING |  |
+| `length` | STRING |  |
+| `manuscript_cover` | STRING |  |
+| `manuscript_cover_dimension` | STRING |  |
+| `manuscript_paper_dimension` | STRING |  |
+| `name` | STRING | key, must exist |
+| `pages` | STRING |  |
+| `physical_characteristics` | STRING |  |
+| `project_no` | STRING |  |
+| `publication_date` | STRING |  |
+| `publisher` | STRING |  |
+| `rubrication` | STRING |  |
+| `shelfmark` | STRING |  |
+| `source` | STRING |  |
+| `start_date` | STRING |  |
+| `support` | STRING |  |
+| `text_block_dimension` | STRING |  |
+| `type_of_record` | STRING |  |
+| `watermark` | STRING |  |
+
+### Table
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `file` | STRING | must exist |
+| `licence` | STRING | must exist |
+| `name` | STRING | key, must exist |
+| `rows` | INTEGER | must exist |
+| `sha256` | STRING | must exist |
+
+### Term
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `name` | STRING | key, must exist |
 
 ### AUTHORED_BY
 
 | Property | Type | Asserted |
 | --- | --- | --- |
 | `field` | STRING | must exist |
-| `itemNo` | INTEGER |  |
 | `origin` | STRING, one of native, inferred, decided | must exist |
-| `role` | STRING |  |
-| `table` | STRING |  |
+| `slot` | INTEGER |  |
 
-### CITES
+### CALLED
 
 | Property | Type | Asserted |
 | --- | --- | --- |
-| `confidence` | FLOAT |  |
-| `defect` | STRING |  |
 | `field` | STRING | must exist |
 | `origin` | STRING, one of native, inferred, decided | must exist |
-| `sentence` | STRING |  |
-| `spanEnd` | INTEGER |  |
-| `spanSource` | STRING |  |
-| `spanStart` | INTEGER |  |
+| `row` | STRING | must exist |
+| `table` | STRING | must exist |
 
 ### CONTAINS
 
 | Property | Type | Asserted |
 | --- | --- | --- |
-| `confidence` | FLOAT |  |
 | `field` | STRING | must exist |
-| `itemNo` | INTEGER |  |
 | `origin` | STRING, one of native, inferred, decided | must exist |
-| `qualityLevel` | STRING |  |
-| `scriptVariant` | STRING |  |
-| `sentence` | STRING |  |
-| `spanEnd` | INTEGER |  |
-| `spanSource` | STRING |  |
-| `spanStart` | INTEGER |  |
-| `table` | STRING |  |
+| `script_as_written` | STRING |  |
+| `slot` | INTEGER |  |
 
 ### COPIED_AT
 
 | Property | Type | Asserted |
 | --- | --- | --- |
-| `dateGregorian` | STRING |  |
-| `dateNative` | STRING |  |
 | `field` | STRING | must exist |
 | `origin` | STRING, one of native, inferred, decided | must exist |
-| `table` | STRING |  |
 
 ### COPIED_BY
 
 | Property | Type | Asserted |
 | --- | --- | --- |
-| `confidence` | FLOAT |  |
-| `dateAsWritten` | STRING |  |
-| `dateGregorian` | STRING |  |
-| `dateNative` | STRING |  |
 | `field` | STRING | must exist |
 | `origin` | STRING, one of native, inferred, decided | must exist |
-| `role` | STRING |  |
-| `sentence` | STRING |  |
-| `spanEnd` | INTEGER |  |
-| `spanSource` | STRING |  |
-| `spanStart` | INTEGER |  |
-| `table` | STRING |  |
+
+### DESCRIBED_IN
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `field` | STRING | must exist |
+| `origin` | STRING, one of native, inferred, decided | must exist |
+
+### EXHIBITED_IN
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `field` | STRING | must exist |
+| `origin` | STRING, one of native, inferred, decided | must exist |
+
+### FOLDS_TO
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `basis` | STRING | must exist |
+| `heuristic` | STRING | must exist |
+
+### FORMS_TO
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `basis` | STRING | must exist |
+| `heuristic` | STRING | must exist |
+
+### GLOSS_OF
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `basis` | STRING | must exist |
+| `heuristic` | STRING | must exist |
+
+### HAS_COLOPHON
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `field` | STRING | must exist |
+| `origin` | STRING, one of native, inferred, decided | must exist |
+
+### HAS_PAGE
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `field` | STRING | must exist |
+| `origin` | STRING, one of native, inferred, decided | must exist |
+
+### HAS_STRING
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `field` | STRING | must exist |
+| `origin` | STRING, one of native, inferred, decided | must exist |
+
+### HAS_SUBJECT
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `field` | STRING | must exist |
+| `origin` | STRING, one of native, inferred, decided | must exist |
 
 ### HELD_BY
 
@@ -161,7 +279,20 @@ Every property, its type, and what the declaration asserts of it.
 | --- | --- | --- |
 | `field` | STRING | must exist |
 | `origin` | STRING, one of native, inferred, decided | must exist |
-| `table` | STRING |  |
+
+### IDENTIFIED_BY
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `field` | STRING | must exist |
+| `origin` | STRING, one of native, inferred, decided | must exist |
+
+### IN_COLLECTION
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `field` | STRING | must exist |
+| `origin` | STRING, one of native, inferred, decided | must exist |
 
 ### IN_SCRIPT
 
@@ -169,33 +300,29 @@ Every property, its type, and what the declaration asserts of it.
 | --- | --- | --- |
 | `field` | STRING | must exist |
 | `origin` | STRING, one of native, inferred, decided | must exist |
-| `part` | INTEGER |  |
-| `table` | STRING |  |
 
-### LOCATED_AT
+### INTERPRETED_AS
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `confidence` | FLOAT | must exist |
+| `source` | STRING | must exist |
+| `value` | STRING |  |
+
+### LOCATED_IN
 
 | Property | Type | Asserted |
 | --- | --- | --- |
 | `field` | STRING | must exist |
+| `level` | STRING |  |
 | `origin` | STRING, one of native, inferred, decided | must exist |
-| `table` | STRING |  |
 
 ### MENTIONS
 
 | Property | Type | Asserted |
 | --- | --- | --- |
-| `confidence` | FLOAT |  |
-| `dateAsWritten` | STRING |  |
 | `field` | STRING | must exist |
-| `kind` | STRING |  |
 | `origin` | STRING, one of native, inferred, decided | must exist |
-| `place` | STRING |  |
-| `role` | STRING |  |
-| `sentence` | STRING |  |
-| `spanEnd` | INTEGER |  |
-| `spanSource` | STRING |  |
-| `spanStart` | INTEGER |  |
-| `verb` | STRING |  |
 
 ### ORIGINATED_IN
 
@@ -203,52 +330,65 @@ Every property, its type, and what the declaration asserts of it.
 | --- | --- | --- |
 | `field` | STRING | must exist |
 | `origin` | STRING, one of native, inferred, decided | must exist |
-| `table` | STRING |  |
 
-### SAID_TO_BE
-
-| Property | Type | Asserted |
-| --- | --- | --- |
-| `asPrinted` | STRING |  |
-| `confidence` | FLOAT |  |
-| `field` | STRING | must exist |
-| `origin` | STRING, one of native, inferred, decided | must exist |
-| `sentence` | STRING |  |
-| `spanEnd` | INTEGER |  |
-| `spanSource` | STRING |  |
-| `spanStart` | INTEGER |  |
-
-### SAME_HAND
+### READ_FROM
 
 | Property | Type | Asserted |
 | --- | --- | --- |
-| `confidence` | FLOAT |  |
+| `row` | STRING | must exist |
+
+### READ_FROM
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `row` | STRING | must exist |
+
+### RELATED_TO
+
+| Property | Type | Asserted |
+| --- | --- | --- |
 | `field` | STRING | must exist |
 | `origin` | STRING, one of native, inferred, decided | must exist |
-| `sentence` | STRING |  |
-| `spanEnd` | INTEGER |  |
-| `spanSource` | STRING |  |
-| `spanStart` | INTEGER |  |
 
 ### SPONSORED_BY
 
 | Property | Type | Asserted |
 | --- | --- | --- |
-| `dateGregorian` | STRING |  |
-| `dateNative` | STRING |  |
 | `field` | STRING | must exist |
 | `origin` | STRING, one of native, inferred, decided | must exist |
-| `role` | STRING |  |
-| `table` | STRING |  |
+
+### TABLE_OF
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+
+### TITLED
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `field` | STRING | must exist |
+| `origin` | STRING, one of native, inferred, decided | must exist |
+
+### USED_AS
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `basis` | STRING | must exist |
+| `heuristic` | STRING | must exist |
+
+### VARIANT_OF
+
+| Property | Type | Asserted |
+| --- | --- | --- |
+| `basis` | STRING | must exist |
+| `heuristic` | STRING | must exist |
 
 ### WRITTEN_IN
 
 | Property | Type | Asserted |
 | --- | --- | --- |
 | `field` | STRING | must exist |
-| `itemNo` | INTEGER |  |
 | `origin` | STRING, one of native, inferred, decided | must exist |
-| `part` | INTEGER |  |
-| `table` | STRING |  |
+| `slot` | INTEGER |  |
 
 The origins are `native`, `inferred` and `decided` (docs/laws.md).
