@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "relate": {
+      "computedHash": "057178a6fe444f22552509ee83dcb1fd6a0458dc9d60b25aa7ad613ac184935b",
+      "source": "relatedb.ai",
+      "sourceType": "well-known",
+      "sourceUrl": "https://relatedb.ai",
+      "wellKnownDigest": "sha256:05e3bb526316f62fa13327a7b22121877589e7d52712846824f02ff8cdd49e36"
+    }
+  },
+  "version": 2
+}
