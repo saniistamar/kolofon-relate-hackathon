@@ -61,11 +61,15 @@ is the only step that talks to a model, and it stops without the key.
 
 ## The diorama
 
-`diorama.html` is one file: the Relate engine, the vault's rows, the
-pipeline's counts, the ten laws, the twenty-three questions and the
-eight story blocks. Open it straight from a downloaded zip — no
-server, no install — and the page runs the same engine that built the
-store. Every number on it is an answer the engine gave.
+`diorama.html` is one file and the vault's explorer: the Relate engine
+and the store's rows travel inside it, and the page answers every
+gesture with a query to that engine. Search any node, select nodes to
+hold one hop from each on the desk, narrow the desk with the lens,
+read the sentence and span on every relation, and find the shortest
+path between two nodes with each hop's evidence. Nothing selected, the desk is empty
+and says what to do. Open it straight from
+a downloaded zip — no server, no install. Every number on it is an
+answer the engine gave, and the budgets are stated in words.
 
 ## The data
 
@@ -78,7 +82,7 @@ store. Every number on it is an answer the engine gave.
 | `kolofon.rl` | the vault |
 | `queries/` | the questions, their results, and the lint |
 | `analysis/` | the story blocks and their anchors |
-| `diorama.html` | the one file that shows it all |
+| `diorama.html` | the vault's explorer, in one file |
 | `src/` | the pipeline, in TypeScript on Effect |
 
 ## Licences

@@ -60,7 +60,8 @@ Two sit above the ten, because no program can check them:
 - `queries/` — the twenty-three questions, their results, and the
   lint that refuses a statement the model does not declare.
 - `analysis/blocks.yaml` — the eight story blocks and their anchors.
-- `diorama.html` — one file with the engine and the vault inside it.
+- `diorama.html` — one file: the engine, the vault, and the explorer
+  over both.
 - `docs/model.md` — the model, generated from `ontology.yaml`.
 - `docs/laws.md`, `docs/pipeline.md`, `docs/fields.md`,
   `docs/relate.md` — the laws, the pipeline, the earning notes, and

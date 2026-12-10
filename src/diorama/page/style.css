@@ -1,5 +1,6 @@
-/* The catalogue: card stock on a cool desk, typed fields, one pencil-blue
-   correction mark for everything a model read. */
+/* The explorer: card stock on a cool desk, typed fields, one pencil-blue
+   mark for everything a model read. The desk is the catalogue's; the
+   instruments are an explorer's — a search, a lens of chips, a path. */
 
 :root {
   --ground: #e7e8e7;
@@ -9,20 +10,28 @@
   --rule: #c8cac9;
   --rule-soft: #dedfdf;
   --pencil: #3b5f92;
+  --vermilion: #b3402a;
   --decided: #6a6255;
   --field: "Courier Prime", "Courier New", monospace;
   --hand: "Barlow", "Helvetica Neue", sans-serif;
   --sign: "Barlow Condensed", "Barlow", sans-serif;
   --measure: 68ch;
+  /* One stamp colour per declared label; the chips carry the same ink. */
+  --lab-manuscript: #1b1c1e;
+  --lab-text: #3b5f92;
+  --lab-place: #4a7a5e;
+  --lab-name: #8a6d3b;
+  --lab-collection: #7a4a5e;
+  --lab-language: #35707e;
+  --lab-script: #5d5470;
 }
 
 * {
   box-sizing: border-box;
 }
 
-/* A class rule must not outvote the attribute: the drawers and the
-   card are hidden with [hidden], and their own display rules would
-   otherwise keep them on the page. */
+/* A class rule must not outvote the attribute: the card, the path
+   result and the search lists are hidden with [hidden]. */
 [hidden] {
   display: none !important;
 }
@@ -76,6 +85,22 @@ body::before {
   padding: 0 24px;
 }
 
+.boot-spinner {
+  width: 18px;
+  height: 18px;
+  margin: 0 0 14px;
+  border: 2px solid var(--rule);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: boot-spin 0.9s linear infinite;
+}
+
+@keyframes boot-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .boot-line {
   font-family: var(--sign);
   font-size: 1.6rem;
@@ -100,7 +125,7 @@ body::before {
   grid-template-rows: auto minmax(0, 1fr);
   grid-template-areas:
     "masthead masthead"
-    "tray rail";
+    "explorer rail";
   gap: 0 28px;
   height: 100%;
   padding: 22px 26px 26px;
@@ -130,92 +155,127 @@ body::before {
   margin: 0;
 }
 
-/* --- the index tray ------------------------------------------------- */
+/* --- the explorer: tools, lens, graph -------------------------------- */
 
-.tray {
-  grid-area: tray;
+.explorer {
+  grid-area: explorer;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 10px;
   min-height: 0;
+  padding-top: 14px;
 }
 
-.tray-head {
+.tools {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+/* A search: a typed field and its list of answers. */
+.search {
+  position: relative;
+}
+
+#search-jump {
+  flex: 1 0 320px;
+  min-width: 260px;
+}
+
+.search-input {
+  width: 100%;
+  font-family: var(--field);
+  font-size: 0.82rem;
+  padding: 7px 10px;
+  background: var(--stock);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+.search-input::placeholder {
+  color: var(--graphite);
+}
+
+.search-results {
+  position: absolute;
+  z-index: 8;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 46vh;
+  overflow: auto;
+  background: var(--stock);
+  border: 1px solid var(--rule);
+  box-shadow: 0 18px 40px -30px rgba(27, 28, 30, 0.6);
+}
+
+.search-result {
   display: flex;
   align-items: baseline;
-  gap: 14px;
-  padding: 14px 0 10px;
-}
-
-.tray-title {
-  font-family: var(--sign);
-  font-size: 1.15rem;
-  font-weight: 600;
-  margin: 0;
-}
-
-.tray-sub {
-  font-family: var(--field);
-  font-size: 0.78rem;
-  color: var(--graphite);
-  margin: 0;
-}
-
-.tray-canvas-wrap {
-  position: relative;
-  min-height: 0;
-  border: 1px solid var(--rule);
-  /* The catalogue's ruled ground shows under the graph: the desk's own
-     28px rhythm, quiet on the card stock. The drawn nodes are filled
-     with stock, so they sit on the ruling like pasted labels. */
-  background:
-    repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule-soft) 27px 28px)
-    var(--stock);
-}
-
-#tray-canvas {
-  display: block;
+  gap: 8px;
   width: 100%;
-  height: 100%;
-  cursor: pointer;
-}
-
-/* The graph's keyboard surface: one transparent control per drawn
-   node, sitting on the node the canvas drew. The ring on keyboard
-   focus is the global focus-visible rule. */
-.tray-nodes {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.tray-node {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  transform: translate(-50%, -50%);
-  padding: 0;
+  padding: 6px 10px;
   background: transparent;
   border: 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-family: var(--field);
+  font-size: 0.78rem;
+  text-align: left;
+  color: var(--ink);
   cursor: pointer;
-  pointer-events: auto;
 }
 
-.tray-node.hub {
-  width: 24px;
-  height: 24px;
+.search-result:last-child {
+  border-bottom: 0;
 }
 
-.tray-foot {
-  padding: 10px 0 0;
+.search-result[aria-selected="true"],
+.search-result:hover {
+  background: #eceff3;
 }
 
-.ask {
+.search-result .result-kind {
+  flex: 0 0 auto;
+  font-family: var(--sign);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  min-width: 74px;
+}
+
+.search-result .result-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-result .result-deg {
+  flex: 0 0 auto;
+  color: var(--graphite);
+  font-variant-numeric: tabular-nums;
+}
+
+.search-empty {
+  padding: 8px 10px;
+  font-family: var(--field);
+  font-size: 0.76rem;
+  color: var(--graphite);
+}
+
+/* The path bar: two ends and a run. */
+.pathbar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex: 0 1 auto;
 }
 
-.ask-label {
+.pathbar-label {
   font-family: var(--sign);
   font-size: 0.82rem;
   font-weight: 600;
@@ -225,22 +285,16 @@ body::before {
   white-space: nowrap;
 }
 
-.ask-input {
-  flex: 1;
-  min-width: 0;
-  font-family: var(--field);
-  font-size: 0.82rem;
-  padding: 7px 10px;
-  background: var(--stock);
-  border: 1px solid var(--rule);
-  color: var(--ink);
+.path-end {
+  width: 180px;
 }
 
-.ask-input::placeholder {
+.pathbar-arrow {
   color: var(--graphite);
+  font-family: var(--field);
 }
 
-.ask-button {
+.pathbar-run {
   font-family: var(--sign);
   font-size: 0.82rem;
   font-weight: 600;
@@ -253,80 +307,265 @@ body::before {
   cursor: pointer;
 }
 
-.ask-button:hover {
+.pathbar-run:hover:not(:disabled) {
   background: #34363a;
 }
 
-.ask-answer {
+.pathbar-run:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* --- the lens: chips -------------------------------------------------- */
+
+.filters {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  max-height: 6.2em;
+  overflow: auto;
+  padding: 2px 2px 4px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding-right: 14px;
+  border-right: 1px solid var(--rule);
+}
+
+.filter-group:last-child {
+  border-right: 0;
+}
+
+.filter-caption {
+  font-family: var(--sign);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  margin-right: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-family: var(--field);
-  font-size: 0.78rem;
-  margin: 10px 0 0;
-  padding: 10px 12px;
+  font-size: 0.72rem;
+  padding: 2px 8px;
   background: var(--stock);
   border: 1px solid var(--rule);
-  max-height: 30vh;
-  overflow: auto;
-  white-space: pre-wrap;
+  color: var(--ink);
+  cursor: pointer;
 }
 
-.ask-answer table {
-  border-collapse: collapse;
-  width: 100%;
+.chip:hover {
+  border-color: var(--graphite);
 }
 
-.ask-answer th,
-.ask-answer td {
-  text-align: left;
-  padding: 3px 10px 3px 0;
-  border-bottom: 1px solid var(--rule-soft);
+.chip[aria-pressed="false"] {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.chip-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--chip, var(--ink));
+  flex: 0 0 auto;
+}
+
+/* Origin chips carry a line sample instead of a dot: solid grey for a
+   column's word, dashed pencil-blue for a read, solid brown for a
+   decision. The card spells the origin in words besides. */
+.chip-line {
+  width: 16px;
+  height: 0;
+  border-top: 2px solid var(--rule);
+  flex: 0 0 auto;
+}
+
+.chip-line[data-line="native"] {
+  border-top-color: #b9bcbb;
+}
+
+.chip-line[data-line="inferred"] {
+  border-top: 2px dashed var(--pencil);
+}
+
+.chip-line[data-line="decided"] {
+  border-top-color: var(--decided);
+}
+
+.chip-count {
+  color: var(--graphite);
   font-variant-numeric: tabular-nums;
 }
 
-.ask-answer th {
-  font-weight: 600;
-  color: var(--graphite);
+/* --- the graph -------------------------------------------------------- */
+
+.canvas-wrap {
+  position: relative;
+  min-height: 0;
+  border: 1px solid var(--rule);
+  /* The catalogue's ruled ground shows under the graph: the desk's own
+     28px rhythm, quiet on the card stock. Nodes are filled with stock,
+     so they sit on the ruling like pasted labels. */
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule-soft) 27px 28px)
+    var(--stock);
+  overflow: hidden;
 }
 
-/* The browser's own surfaces take the desk's colours: the rail, the
-   drawer body, the ask answer and the card. */
-.rail,
-.drawer-body,
-.ask-answer,
-.card {
-  scrollbar-width: thin;
-  scrollbar-color: var(--rule) transparent;
+#graph-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
 }
 
-.rail::-webkit-scrollbar,
-.drawer-body::-webkit-scrollbar,
-.ask-answer::-webkit-scrollbar,
-.card::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+#graph-canvas.grabbing {
+  cursor: grabbing;
 }
 
-.rail::-webkit-scrollbar-track,
-.drawer-body::-webkit-scrollbar-track,
-.ask-answer::-webkit-scrollbar-track,
-.card::-webkit-scrollbar-track {
+/* The graph's keyboard surface: one transparent control per drawn
+   node, sitting on the node the canvas drew. The ring on keyboard
+   focus is the global focus-visible rule. */
+.graph-nodes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.graph-node {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  padding: 0;
   background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
 }
 
-.rail::-webkit-scrollbar-thumb,
-.drawer-body::-webkit-scrollbar-thumb,
-.ask-answer::-webkit-scrollbar-thumb,
-.card::-webkit-scrollbar-thumb {
-  background: var(--rule);
+.graph-node:focus-visible {
+  outline-offset: 0;
 }
 
-.rail::-webkit-scrollbar-thumb:hover,
-.drawer-body::-webkit-scrollbar-thumb:hover,
-.ask-answer::-webkit-scrollbar-thumb:hover,
-.card::-webkit-scrollbar-thumb:hover {
-  background: var(--graphite);
+.hud {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 4;
 }
 
-/* --- the drawer rail ------------------------------------------------ */
+.hud-button {
+  font-family: var(--field);
+  font-size: 0.85rem;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  background: var(--stock);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.hud-button:hover {
+  border-color: var(--graphite);
+}
+
+.hud-line {
+  font-family: var(--field);
+  font-size: 0.72rem;
+  color: var(--graphite);
+  background: var(--stock);
+  border: 1px solid var(--rule);
+  padding: 3px 10px;
+  max-width: 46ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The path's answer: a strip across the top of the graph. */
+.path-result {
+  position: absolute;
+  z-index: 5;
+  top: 10px;
+  left: 10px;
+  max-width: min(620px, calc(100% - 20px));
+  max-height: 46%;
+  overflow: auto;
+  background: var(--stock);
+  border: 1px solid var(--rule);
+  box-shadow: 0 18px 40px -30px rgba(27, 28, 30, 0.6);
+  padding: 10px 14px 12px;
+}
+
+.path-result .path-chain {
+  font-family: var(--field);
+  font-size: 0.8rem;
+  margin: 0 26px 6px 0;
+  word-break: break-word;
+}
+
+.path-result .path-chain b {
+  color: var(--vermilion);
+  font-weight: 400;
+}
+
+.path-hops {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path-hops > li {
+  border-top: 1px solid var(--rule-soft);
+  padding: 6px 0 2px;
+}
+
+.path-miss {
+  font-family: var(--field);
+  font-size: 0.78rem;
+  color: var(--decided);
+  margin: 0;
+}
+
+.path-clear {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: var(--sign);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--graphite);
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.path-clear:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* --- the selection rail --------------------------------------------- */
 
 .rail {
   grid-area: rail;
@@ -351,76 +590,63 @@ body::before {
   padding: 0;
 }
 
-.rail-tab {
+/* One selected node: its stamp, its name, its label — and the whole
+   row is the removal control. */
+.sel-item {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   padding: 7px 8px 7px 10px;
   margin-bottom: 3px;
   background: transparent;
   border: 1px solid transparent;
   border-left: 2px solid var(--rule);
-  font-family: var(--sign);
-  font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
   text-align: left;
-  color: var(--ink);
   cursor: pointer;
 }
 
-.rail-tab:hover {
+.sel-item:hover {
   background: rgba(255, 255, 255, 0.55);
-}
-
-.rail-tab[aria-current="true"] {
-  background: var(--stock);
   border-color: var(--rule);
-  border-left-color: var(--ink);
 }
 
-.rail-count {
+.sel-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--chip, var(--ink));
+  flex: 0 0 auto;
+  transform: translateY(1px);
+}
+
+.sel-name {
+  flex: 1 1 auto;
+  min-width: 0;
   font-family: var(--field);
-  font-size: 0.72rem;
-  color: var(--graphite);
-  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  color: var(--ink);
+  word-break: break-word;
 }
 
-/* --- the drawer ----------------------------------------------------- */
-
-.drawer {
-  position: fixed;
-  z-index: 5;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: min(680px, 92vw);
-  background: var(--stock);
-  border-left: 1px solid var(--rule);
-  box-shadow: -18px 0 40px -30px rgba(27, 28, 30, 0.55);
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-}
-
-.drawer-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 22px 12px;
-  border-bottom: 1px solid var(--rule);
-}
-
-.drawer-title {
+.sel-kind {
+  flex: 0 0 auto;
   font-family: var(--sign);
-  font-size: 1.25rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  margin: 0;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--graphite);
 }
 
-.drawer-close,
+.rail-empty {
+  font-family: var(--field);
+  font-size: 0.76rem;
+  color: var(--graphite);
+  margin: 6px 0 0;
+  max-width: 30ch;
+}
+
 .card-close {
   font-family: var(--sign);
   font-size: 0.8rem;
@@ -433,145 +659,18 @@ body::before {
   cursor: pointer;
 }
 
-.drawer-close:hover,
 .card-close:hover {
   color: var(--ink);
   border-color: var(--ink);
 }
 
-.drawer-body {
-  overflow: auto;
-  padding: 16px 22px 28px;
-}
-
-.drawer-body h3 {
-  font-family: var(--sign);
-  font-size: 1rem;
-  font-weight: 600;
-  margin: 22px 0 8px;
-}
-
-.drawer-body p {
-  max-width: var(--measure);
-  margin: 0 0 10px;
-}
-
-.law {
-  display: grid;
-  grid-template-columns: 26px minmax(0, 1fr) auto;
-  gap: 10px;
-  align-items: baseline;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--rule-soft);
-}
-
-.law-n {
-  font-family: var(--field);
-  font-size: 0.78rem;
-  color: var(--graphite);
-}
-
-.law-text {
-  margin: 0;
-  max-width: 62ch;
-}
-
-.law-state {
-  font-family: var(--sign);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--pencil);
-  white-space: nowrap;
-}
-
-.law-state[data-holds="true"] {
-  color: var(--graphite);
-}
-
-.q {
-  padding: 9px 0;
-  border-bottom: 1px solid var(--rule-soft);
-}
-
-.q-head {
-  display: flex;
-  gap: 12px;
-  align-items: baseline;
-}
-
-.q-id {
-  font-family: var(--field);
-  font-size: 0.76rem;
-  color: var(--graphite);
-  white-space: nowrap;
-}
-
-.q-question {
-  margin: 0;
-  font-weight: 500;
-}
-
+/* The evidence of a path hop: typed, graphite, the span marked. */
 .q-body {
   font-family: var(--field);
   font-size: 0.76rem;
   color: var(--graphite);
   margin: 4px 0 0 0;
   white-space: pre-wrap;
-}
-
-.q-why {
-  font-family: var(--field);
-  font-size: 0.76rem;
-  margin: 6px 0 0 0;
-  color: var(--decided);
-}
-
-/* A question's answer: the result's own columns and sample rows. */
-.q-sample {
-  margin: 8px 0 2px;
-  border: 1px solid var(--rule-soft);
-  overflow: auto;
-}
-
-.q-sample table {
-  border-collapse: collapse;
-  width: 100%;
-  font-family: var(--field);
-  font-size: 0.72rem;
-}
-
-.q-sample th,
-.q-sample td {
-  text-align: left;
-  padding: 3px 10px 3px 0;
-  border-bottom: 1px solid var(--rule-soft);
-  font-variant-numeric: tabular-nums;
-  word-break: break-word;
-}
-
-.q-sample th {
-  font-weight: 600;
-  color: var(--graphite);
-}
-
-/* An anchor's verdict, typed in words rather than glyphs. */
-.anchor-mark {
-  font-family: var(--sign);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin-right: 8px;
-}
-
-.anchor-mark[data-hit="true"] {
-  color: var(--graphite);
-}
-
-.anchor-mark[data-hit="false"] {
-  color: var(--decided);
 }
 
 /* --- the specimen card ----------------------------------------------- */
@@ -581,8 +680,8 @@ body::before {
   z-index: 6;
   left: 26px;
   bottom: 26px;
-  width: min(520px, 92vw);
-  max-height: 62vh;
+  width: min(540px, 92vw);
+  max-height: 64vh;
   overflow: auto;
   background: var(--stock);
   border: 1px solid var(--rule);
@@ -612,6 +711,13 @@ body::before {
   margin: 0 0 12px;
 }
 
+.card-body p.note {
+  font-size: 0.86rem;
+  max-width: 58ch;
+  margin: 0 0 6px;
+}
+
+/* The node's own fields, then its relations by type. */
 .card-fields {
   margin: 0;
   display: grid;
@@ -639,6 +745,133 @@ body::before {
   word-break: break-word;
 }
 
+.rel-group {
+  margin-top: 12px;
+}
+
+.rel-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+
+.rel-group-type {
+  font-family: var(--sign);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rel-group-count {
+  font-family: var(--field);
+  font-size: 0.72rem;
+  color: var(--graphite);
+  white-space: nowrap;
+}
+
+/* One relation: a folded card. The summary is the other end and the
+   origin; the body is the fields and the sentence with its span. */
+.rel {
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.rel summary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.rel summary::-webkit-details-marker {
+  display: none;
+}
+
+.rel-dir {
+  flex: 0 0 auto;
+  font-family: var(--field);
+  color: var(--graphite);
+}
+
+.rel-other {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: var(--field);
+  font-size: 0.78rem;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+  word-break: break-word;
+}
+
+.rel-other:hover {
+  text-decoration-color: var(--ink);
+}
+
+.rel-origin {
+  flex: 0 0 auto;
+  font-family: var(--sign);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+.rel-origin[data-origin="inferred"] {
+  color: var(--pencil);
+}
+
+.rel-origin[data-origin="decided"] {
+  color: var(--decided);
+}
+
+.rel-body {
+  padding: 2px 0 10px;
+}
+
+.rel-body .card-fields {
+  border-top: 0;
+  grid-template-columns: 108px minmax(0, 1fr);
+}
+
+.rel-more {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font-family: var(--sign);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 6px 0;
+  background: transparent;
+  border: 1px dashed var(--rule);
+  color: var(--graphite);
+  cursor: pointer;
+}
+
+.rel-more:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.rel-more:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
 .card-note {
   margin-top: 12px;
   padding-top: 10px;
@@ -664,16 +897,65 @@ body::before {
   color: var(--decided);
 }
 
+/* --- the browser's own surfaces take the desk's colours -------------- */
+
+.rail,
+.search-results,
+.path-result,
+.card {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+.rail::-webkit-scrollbar,
+.search-results::-webkit-scrollbar,
+.path-result::-webkit-scrollbar,
+.card::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.rail::-webkit-scrollbar-track,
+.search-results::-webkit-scrollbar-track,
+.path-result::-webkit-scrollbar-track,
+.card::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rail::-webkit-scrollbar-thumb,
+.search-results::-webkit-scrollbar-thumb,
+.path-result::-webkit-scrollbar-thumb,
+.card::-webkit-scrollbar-thumb {
+  background: var(--rule);
+}
+
+.rail::-webkit-scrollbar-thumb:hover,
+.search-results::-webkit-scrollbar-thumb:hover,
+.path-result::-webkit-scrollbar-thumb:hover,
+.card::-webkit-scrollbar-thumb:hover {
+  background: var(--graphite);
+}
+
+/* --- narrow desks ----------------------------------------------------- */
+
 @media (max-width: 900px) {
   .desk {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "masthead"
-      "tray"
+      "explorer"
       "rail";
-    grid-template-rows: auto minmax(320px, 1fr) auto;
+    grid-template-rows: auto minmax(420px, 1fr) auto;
     height: auto;
     min-height: 100%;
+  }
+
+  .canvas-wrap {
+    min-height: 420px;
+  }
+
+  .pathbar {
+    flex-wrap: wrap;
   }
 
   .rail {
@@ -688,7 +970,7 @@ body::before {
     gap: 4px;
   }
 
-  .rail-tab {
+  .sel-item {
     width: auto;
     border-left: 1px solid var(--rule);
   }

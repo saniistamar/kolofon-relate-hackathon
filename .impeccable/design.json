@@ -8,15 +8,64 @@
         "role": "primary",
         "displayName": "Pencil blue",
         "canonical": "#3b5f92",
-        "purpose": "The one accent: what a model read, the focus ring, a failing law's state word.",
+        "purpose": "What a model read: the dashed inferred line, the marked span, the focus ring, a failing law's state word. Doubles as the Text stamp.",
         "tonalRamp": ["#000431", "#012351", "#1f4272", "#3e6295", "#5e84b9", "#80a7df", "#a3ccff", "#c7f1ff"]
+      },
+      "vermilion": {
+        "role": "primary",
+        "displayName": "Vermilion",
+        "canonical": "#b3402a",
+        "purpose": "The path, and nothing else: the chain's lines at 2.4px, the chain nodes' stroke, the hop count. Everything not on the path dims while it shows.",
+        "tonalRamp": ["#2b0602", "#57120a", "#821d12", "#ab2b1d", "#c24e2f", "#d37651", "#e3a184", "#f2cdb8"]
       },
       "decided": {
         "role": "tertiary",
         "displayName": "Decided",
         "canonical": "#6a6255",
-        "purpose": "What a column stated without a model read: declared reasons, column-stated origins, missed anchors.",
+        "purpose": "What a column stated without a model read: the solid decided line, declared reasons, column-stated origins. Doubles as the Script-adjacent warm brown; never a status colour.",
         "tonalRamp": ["#100a02", "#2b2419", "#484135", "#686053", "#8a8174", "#ada496", "#d1c8b9", "#f7edde"]
+      },
+      "stamp-manuscript": {
+        "role": "stamp",
+        "displayName": "Manuscript stamp",
+        "canonical": "#1b1c1e",
+        "purpose": "The ink itself: the Manuscript node's fill and chip swatch. Every relation runs from a manuscript, so the anchor colour is the ink."
+      },
+      "stamp-text": {
+        "role": "stamp",
+        "displayName": "Text stamp",
+        "canonical": "#3b5f92",
+        "purpose": "The Text node's fill and chip swatch; the pencil blue doing double duty as a stamp."
+      },
+      "stamp-place": {
+        "role": "stamp",
+        "displayName": "Place stamp",
+        "canonical": "#4a7a5e",
+        "purpose": "The Place node's fill and chip swatch. Green ink."
+      },
+      "stamp-name": {
+        "role": "stamp",
+        "displayName": "Name stamp",
+        "canonical": "#8a6d3b",
+        "purpose": "The Name node's fill and chip swatch. Ochre ink."
+      },
+      "stamp-collection": {
+        "role": "stamp",
+        "displayName": "Collection stamp",
+        "canonical": "#7a4a5e",
+        "purpose": "The Collection node's fill and chip swatch. Plum ink."
+      },
+      "stamp-language": {
+        "role": "stamp",
+        "displayName": "Language stamp",
+        "canonical": "#35707e",
+        "purpose": "The Language node's fill and chip swatch. Teal ink."
+      },
+      "stamp-script": {
+        "role": "stamp",
+        "displayName": "Script stamp",
+        "canonical": "#5d5470",
+        "purpose": "The Script node's fill and chip swatch. Violet ink."
       },
       "ground": {
         "role": "neutral",
@@ -29,28 +78,28 @@
         "role": "neutral",
         "displayName": "Card stock",
         "canonical": "#fafaf9",
-        "purpose": "Card stock: drawer, card, answer panels, inputs; drawn node fills and canvas label halos; the tray's paper.",
+        "purpose": "Card stock: drawer, card, search results, path result, inputs; the drawn labels' halo; the graph's ruled paper.",
         "tonalRamp": ["#0b0b0b", "#252524", "#424241", "#616160", "#828281", "#a5a5a4", "#c9c9c8", "#eeeeed"]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
         "canonical": "#1b1c1e",
-        "purpose": "Typed values, primary text, the hub's fill, the Run button's ground.",
+        "purpose": "Typed values, primary text, the Manuscript stamp, the Find path button's ground.",
         "tonalRamp": ["#0a0b0d", "#242527", "#414244", "#606164", "#818285", "#a4a5a8", "#c8c9cc", "#edeef1"]
       },
       "graphite": {
         "role": "neutral",
         "displayName": "Graphite",
         "canonical": "#5b6066",
-        "purpose": "Secondary text: labels, counts, placeholders, table headers.",
+        "purpose": "Secondary text: labels, counts, placeholders, chip counts, table headers; the fallback stamp for an undeclared label.",
         "tonalRamp": ["#080b10", "#21252b", "#3e4248", "#5d6268", "#7e8389", "#a0a6ac", "#c4cad1", "#e9eff6"]
       },
       "rule": {
         "role": "neutral",
         "displayName": "Rule",
         "canonical": "#c8cac9",
-        "purpose": "Card borders, the masthead underline, the rail's edge, scrollbar thumbs.",
+        "purpose": "Card borders, the masthead underline, the rail's edge, scrollbar thumbs, chip borders.",
         "tonalRamp": ["#0a0b0b", "#242525", "#414242", "#606261", "#818382", "#a3a5a4", "#c8cac9", "#edefee"]
       },
       "rule-soft": {
@@ -64,7 +113,7 @@
         "role": "neutral",
         "displayName": "Relation grey",
         "canonical": "#b9bcbb",
-        "purpose": "Canvas constant RELATION_STROKE: the spoke of a relation stated by a column, plain 1px.",
+        "purpose": "The solid line of a native relation, plain 1px.",
         "tonalRamp": ["#0a0c0b", "#232625", "#404342", "#5f6261", "#808382", "#a3a6a5", "#c7cac9", "#ecefee"]
       },
       "span-highlight": {
@@ -78,7 +127,7 @@
     "typographyMeta": {
       "sign": {
         "displayName": "The catalogue's hand",
-        "purpose": "Barlow Condensed sets headings, tab labels, uppercase labels and verdict words. Weights 400-700 ship; 500-700 are used. Never sets data."
+        "purpose": "Barlow Condensed sets headings, tab labels, uppercase labels, buttons and verdict words. Weights 400-700 ship; 500-700 are used. Never sets data."
       },
       "hand": {
         "displayName": "The prose face",
@@ -86,7 +135,7 @@
       },
       "field": {
         "displayName": "The typewriter",
-        "purpose": "Courier Prime sets data: typed values, counts, queries, tables, spans, canvas labels (11px). Weights 400 and 700 ship. Never sets prose."
+        "purpose": "Courier Prime sets data: typed values, counts, search fields and results, chips, path hops, tables, spans, canvas labels (11px). Weights 400 and 700 ship. Never sets prose."
       }
     },
     "shadows": [
@@ -98,26 +147,26 @@
       {
         "name": "card-lift",
         "value": "0 18px 40px -30px rgba(27, 28, 30, 0.6)",
-        "purpose": "The specimen card, fixed bottom-left; lifted at the bottom edge."
+        "purpose": "The overlays lifted at the bottom edge: the specimen card, the search results, the path result."
       }
     ],
     "motion": [
       {
-        "name": "tray-draw",
-        "value": "900ms, ease = 1 - (1 - t)^3, requestAnimationFrame",
-        "purpose": "The one authored moment: spokes grow hub-to-node, nodes and labels fade in on the same ease; body[data-ready=true] when it lands."
+        "name": "layout-settle",
+        "value": "force layout, alpha reheat 0.8, decay 0.982/tick, requestAnimationFrame while alpha > 0",
+        "purpose": "The one continuous motion: growth and lens changes reheat the layout; it settles to rest and the loop stops."
       },
       {
         "name": "reduced-motion",
-        "value": "JS duration 0 when (prefers-reduced-motion: reduce); CSS: * { animation: none !important; transition: none !important; }",
-        "purpose": "The tray draw lands in one frame; all other states already snap, there are no transitions to silence."
+        "value": "JS: run to rest in one frame (<= 320 ticks) when (prefers-reduced-motion: reduce); CSS: * { animation: none !important; transition: none !important; }",
+        "purpose": "The layout lands instantly; everything else already snaps."
       }
     ],
     "breakpoints": [
       {
         "name": "stack",
         "value": "max-width: 900px",
-        "purpose": "The desk becomes one column (masthead, tray minmax(320px,1fr), rail); the rail trades its left border for a top one and the tabs wrap as a row."
+        "purpose": "The desk becomes one column (masthead, explorer with a min 420px graph, rail); the path bar wraps; the rail trades its left border for a top one and the tabs wrap as a row."
       }
     ]
   },
@@ -126,24 +175,47 @@
       "name": "Drawer tab",
       "kind": "button",
       "refersTo": "rail-tab",
-      "description": "The only navigation: .rail-tab with its count .rail-count. Open state is aria-current=true; stock ground, ink left edge.",
+      "description": "The drawers beside the instrument: .rail-tab with its count .rail-count. Open state is aria-current=true; stock ground, ink left edge. Stages, laws, questions.",
       "html": "<nav class=\"rail\"><p class=\"rail-title\">Drawers</p><ul class=\"rail-list\"><li><button class=\"rail-tab\" type=\"button\" aria-current=\"true\"><span>Read</span><span class=\"rail-count\">1212</span></button></li><li><button class=\"rail-tab\" type=\"button\" aria-current=\"false\"><span>Normalise</span><span class=\"rail-count\">157898</span></button></li></ul></nav>",
       "css": ".rail-title { font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5b6066; margin: 14px 0 10px; } .rail-list { list-style: none; margin: 0; padding: 0; } .rail-tab { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; width: 100%; padding: 7px 8px 7px 10px; margin-bottom: 3px; background: transparent; border: 1px solid transparent; border-left: 2px solid #c8cac9; font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.02em; text-align: left; color: #1b1c1e; cursor: pointer; } .rail-tab:hover { background: rgba(255, 255, 255, 0.55); } .rail-tab:focus-visible { outline: 2px solid #3b5f92; outline-offset: 2px; } .rail-tab[aria-current='true'] { background: #fafaf9; border-color: #c8cac9; border-left-color: #1b1c1e; } .rail-count { font-family: 'Courier Prime', monospace; font-size: 0.72rem; color: #5b6066; font-variant-numeric: tabular-nums; }"
     },
     {
-      "name": "Ask row",
+      "name": "Search",
       "kind": "input",
-      "refersTo": "ask-input",
-      "description": "The Cypher box on the first screen: .ask with .ask-label, .ask-input, and the Run button .ask-button.",
-      "html": "<form class=\"ask\"><label class=\"ask-label\" for=\"ask\">Ask the store</label><input class=\"ask-input\" id=\"ask\" type=\"text\" spellcheck=\"false\" autocomplete=\"off\" placeholder=\"MATCH (m:Manuscript)-[r]->(x) RETURN m.name, type(r) LIMIT 5\"><button class=\"ask-button\" type=\"submit\">Run</button></form>",
-      "css": ".ask { display: flex; align-items: center; gap: 10px; } .ask-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5b6066; white-space: nowrap; } .ask-input { flex: 1; min-width: 0; font-family: 'Courier Prime', monospace; font-size: 0.82rem; padding: 7px 10px; background: #fafaf9; border: 1px solid #c8cac9; color: #1b1c1e; } .ask-input::placeholder { color: #5b6066; } .ask-input:focus-visible { outline: 2px solid #3b5f92; outline-offset: 2px; } .ask-button { font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 7px 14px; background: #1b1c1e; color: #fafaf9; border: 1px solid #1b1c1e; cursor: pointer; } .ask-button:hover { background: #34363a; } .ask-button:focus-visible { outline: 2px solid #3b5f92; outline-offset: 2px; }"
+      "refersTo": "search-input",
+      "description": "The jump: .search with .search-input and its .search-results listbox. Debounced 220ms; each result carries kind, name, relation count; arrow keys and Enter pick.",
+      "html": "<div class=\"search\"><input class=\"search-input\" id=\"search\" type=\"text\" spellcheck=\"false\" autocomplete=\"off\" placeholder=\"Search the vault — a manuscript, a name, a place…\" aria-expanded=\"true\"><div class=\"search-results\" role=\"listbox\"><button class=\"search-result\" role=\"option\" aria-selected=\"true\" type=\"button\"><span class=\"result-kind\">Name</span><span class=\"result-name\">John Crawfurd</span><span class=\"result-deg\">136 rel</span></button></div></div>",
+      "css": ".search { position: relative; } .search-input { width: 100%; font-family: 'Courier Prime', monospace; font-size: 0.78rem; padding: 7px 10px; background: #fafaf9; border: 1px solid #c8cac9; color: #1b1c1e; } .search-input::placeholder { color: #5b6066; } .search-input:focus-visible { outline: 2px solid #3b5f92; outline-offset: 2px; } .search-results { position: absolute; z-index: 8; top: calc(100% + 4px); left: 0; right: 0; max-height: 46vh; overflow: auto; background: #fafaf9; border: 1px solid #c8cac9; box-shadow: 0 18px 40px -30px rgba(27, 28, 30, 0.6); } .search-result { display: flex; align-items: baseline; gap: 8px; width: 100%; padding: 6px 10px; background: transparent; border: 0; border-bottom: 1px solid #dedfdf; font-family: 'Courier Prime', monospace; font-size: 0.78rem; text-align: left; color: #1b1c1e; cursor: pointer; } .search-result[aria-selected='true'], .search-result:hover { background: #eceff3; } .result-kind { font-family: 'Barlow Condensed', sans-serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #5b6066; min-width: 74px; } .result-deg { color: #5b6066; font-variant-numeric: tabular-nums; }"
     },
     {
-      "name": "Answer table",
+      "name": "Path bar",
       "kind": "custom",
-      "description": "The engine's answer as its own columns and rows: .ask-answer, Courier Prime, tabular-nums, rule-soft row lines, 50-row cap stated in words.",
-      "html": "<p class=\"ask-answer\"><table><tr><th>m.name</th><th>type(r)</th></tr><tr><td>Add. MS 12277</td><td>WRITTEN_IN</td></tr><tr><td>Add. MS 12277</td><td>HELD_BY</td></tr></table></p>",
-      "css": ".ask-answer { font-family: 'Courier Prime', monospace; font-size: 0.78rem; margin: 10px 0 0; padding: 10px 12px; background: #fafaf9; border: 1px solid #c8cac9; max-height: 30vh; overflow: auto; white-space: pre-wrap; } .ask-answer table { border-collapse: collapse; width: 100%; } .ask-answer th, .ask-answer td { text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid #dedfdf; font-variant-numeric: tabular-nums; } .ask-answer th { font-weight: 600; color: #5b6066; }"
+      "refersTo": "pathbar-run",
+      "description": "Two search ends and a run: .pathbar with .pathbar-label, two .path-end searches, an arrow, and .pathbar-run disabled until both ends carry a pick.",
+      "html": "<div class=\"pathbar\"><span class=\"pathbar-label\">Path</span><div class=\"search path-end\"><input class=\"search-input\" placeholder=\"from\"></div><span class=\"pathbar-arrow\">→</span><div class=\"search path-end\"><input class=\"search-input\" placeholder=\"to\"></div><button class=\"pathbar-run\" type=\"button\" disabled>Find path</button></div>",
+      "css": ".pathbar { display: flex; align-items: center; gap: 8px; } .pathbar-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5b6066; white-space: nowrap; } .path-end { width: 180px; } .pathbar-arrow { color: #5b6066; font-family: 'Courier Prime', monospace; } .pathbar-run { font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 7px 14px; background: #1b1c1e; color: #fafaf9; border: 1px solid #1b1c1e; cursor: pointer; } .pathbar-run:disabled { opacity: 0.45; cursor: default; } .pathbar-run:focus-visible { outline: 2px solid #3b5f92; outline-offset: 2px; }"
+    },
+    {
+      "name": "Path result",
+      "kind": "custom",
+      "description": "The answer as a strip on the graph: .path-result with the .path-chain in vermilion arrows, one .path-hops row per hop with its evidence, and the word Clear top right. A miss prints its sentence.",
+      "html": "<div class=\"path-result\"><p class=\"path-chain\">Add MS 12277<b> → </b>Oriental Manuscripts<b> → </b>Add MS 12334<b>  (2 hops)</b></p><ul class=\"path-hops\"><li><p class=\"q-body\">HELD_BY · Add MS 12277 → Oriental Manuscripts</p><p class=\"q-body\">collection_area in bl_record · native</p></li></ul><button class=\"path-clear\" type=\"button\">Clear</button></div>",
+      "css": ".path-result { position: absolute; z-index: 5; top: 10px; left: 10px; max-width: min(620px, calc(100% - 20px)); max-height: 46%; overflow: auto; background: #fafaf9; border: 1px solid #c8cac9; box-shadow: 0 18px 40px -30px rgba(27, 28, 30, 0.6); padding: 10px 14px 12px; } .path-chain { font-family: 'Courier Prime', monospace; font-size: 0.8rem; margin: 0 26px 6px 0; word-break: break-word; } .path-chain b { color: #b3402a; font-weight: 400; } .path-hops { margin: 0; padding: 0; list-style: none; } .path-hops > li { border-top: 1px solid #dedfdf; padding: 6px 0 2px; } .path-miss { font-family: 'Courier Prime', monospace; font-size: 0.78rem; color: #6a6255; margin: 0; } .path-clear { position: absolute; top: 8px; right: 8px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; background: transparent; border: 1px solid #c8cac9; color: #5b6066; padding: 2px 8px; cursor: pointer; }"
+    },
+    {
+      "name": "Lens chip",
+      "kind": "button",
+      "refersTo": "chip",
+      "description": "The lens: .filter-group rows of .chip — swatch or line sample, name, live drawn count; store total in the tooltip. Toggled off strikes through at 0.4.",
+      "html": "<div class=\"filters\"><span class=\"filter-group\"><span class=\"filter-caption\">Labels</span><button class=\"chip\" aria-pressed=\"true\" type=\"button\" title=\"14 on the desk of 14314 in the store\"><i class=\"chip-swatch\" style=\"--chip: #1b1c1e\"></i>Manuscript<span class=\"chip-count\"> 14</span></button></span><span class=\"filter-group\"><span class=\"filter-caption\">Origins</span><button class=\"chip\" aria-pressed=\"true\" type=\"button\"><i class=\"chip-line\" data-line=\"inferred\"></i>inferred<span class=\"chip-count\"> 3</span></button></span></div>",
+      "css": ".filters { display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap; max-height: 6.2em; overflow: auto; padding: 2px 2px 4px; } .filter-group { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding-right: 14px; border-right: 1px solid #c8cac9; } .filter-caption { font-family: 'Barlow Condensed', sans-serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #5b6066; margin-right: 4px; } .chip { display: inline-flex; align-items: center; gap: 5px; font-family: 'Courier Prime', monospace; font-size: 0.72rem; padding: 2px 8px; background: #fafaf9; border: 1px solid #c8cac9; color: #1b1c1e; cursor: pointer; } .chip[aria-pressed='false'] { opacity: 0.4; text-decoration: line-through; } .chip-swatch { width: 9px; height: 9px; border-radius: 50%; background: var(--chip, #1b1c1e); } .chip-line { width: 16px; height: 0; border-top: 2px solid #b9bcbb; } .chip-line[data-line='inferred'] { border-top: 2px dashed #3b5f92; } .chip-line[data-line='decided'] { border-top-color: #6a6255; } .chip-count { color: #5b6066; font-variant-numeric: tabular-nums; } .chip:focus-visible { outline: 2px solid #3b5f92; outline-offset: 2px; }"
+    },
+    {
+      "name": "Graph surface",
+      "kind": "custom",
+      "description": "The desk's working surface: .canvas-wrap on ruled stock, #graph-canvas below the .graph-nodes keyboard surface (one transparent .graph-node per drawn node) and the .hud (zoom, Fit, typed status line).",
+      "html": "<div class=\"canvas-wrap\"><canvas id=\"graph-canvas\"></canvas><div class=\"graph-nodes\"><button class=\"graph-node\" type=\"button\" aria-label=\"Manuscript: Add MS 12277, focused\"></button></div><div class=\"hud\"><button class=\"hud-button\" type=\"button\" aria-label=\"Zoom in\">+</button><button class=\"hud-button\" type=\"button\" aria-label=\"Zoom out\">−</button><button class=\"hud-button\" type=\"button\">Fit</button><span class=\"hud-line\">31 nodes · 34 relations on the desk</span></div></div>",
+      "css": ".canvas-wrap { position: relative; min-height: 0; border: 1px solid #c8cac9; background: repeating-linear-gradient(to bottom, transparent 0 27px, #dedfdf 27px 28px) #fafaf9; overflow: hidden; } #graph-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; } .graph-nodes { position: absolute; inset: 0; pointer-events: none; } .graph-node { position: absolute; width: 18px; height: 18px; transform: translate(-50%, -50%); padding: 0; background: transparent; border: 0; border-radius: 50%; cursor: pointer; pointer-events: auto; } .graph-node:focus-visible { outline: 2px solid #3b5f92; outline-offset: 0; } .hud { position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; } .hud-button { font-family: 'Courier Prime', monospace; font-size: 0.85rem; width: 28px; height: 26px; background: #fafaf9; border: 1px solid #c8cac9; color: #1b1c1e; cursor: pointer; } .hud-line { font-family: 'Courier Prime', monospace; font-size: 0.72rem; color: #5b6066; background: #fafaf9; border: 1px solid #c8cac9; padding: 3px 10px; max-width: 46ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }"
     },
     {
       "name": "Drawer",
@@ -157,16 +229,16 @@
       "name": "Specimen card",
       "kind": "card",
       "refersTo": "card",
-      "description": "A node's card: .card fixed bottom-left, .card-name, .card-kind, .card-fields as one ruled row per field, .card-note carrying the sentence and origin.",
-      "html": "<aside class=\"card\"><button class=\"card-close\" type=\"button\" aria-label=\"Close the card\">Close</button><h2 class=\"card-name\">Buleleng</h2><p class=\"card-kind\">Place — MENTIONS</p><dl class=\"card-fields\"><dt>origin</dt><dd>inferred</dd><dt>confidence</dt><dd>0.93</dd></dl><div class=\"card-note\"><p>… the whole <span class=\"span\">verbatim span of the prose</span> rides on the edge.</p><p class=\"origin-read\">read from the prose — the span is marked; confidence 0.93</p></div></aside>",
-      "css": ".card { position: fixed; z-index: 6; left: 26px; bottom: 26px; width: min(520px, 92vw); max-height: 62vh; overflow: auto; background: #fafaf9; border: 1px solid #c8cac9; box-shadow: 0 18px 40px -30px rgba(27, 28, 30, 0.6); padding: 16px 18px 18px; } .card-close { position: absolute; top: 12px; right: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; background: transparent; border: 1px solid #c8cac9; color: #5b6066; padding: 4px 10px; cursor: pointer; } .card-close:hover { color: #1b1c1e; border-color: #1b1c1e; } .card-name { font-family: 'Barlow Condensed', sans-serif; font-size: 1.15rem; font-weight: 600; margin: 0 88px 2px 0; word-break: break-word; } .card-kind { font-family: 'Courier Prime', monospace; font-size: 0.76rem; color: #5b6066; margin: 0 0 12px; } .card-fields { margin: 0; display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 0; border-top: 1px solid #c8cac9; } .card-fields dt { font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; letter-spacing: 0.03em; text-transform: uppercase; color: #5b6066; padding: 6px 10px 6px 0; border-bottom: 1px solid #dedfdf; } .card-fields dd { font-family: 'Courier Prime', monospace; font-size: 0.78rem; margin: 0; padding: 6px 0; border-bottom: 1px solid #dedfdf; word-break: break-word; } .card-note { margin-top: 12px; padding-top: 10px; border-top: 1px solid #c8cac9; font-size: 0.86rem; max-width: 58ch; } .card-note p { margin: 0 0 6px; }"
+      "description": "A node's card: .card fixed bottom-left, .card-name, .card-kind ('label · N relations'), the node's fields, then one .rel-group per type with folded .rel rows and a .rel-more pager.",
+      "html": "<aside class=\"card\"><button class=\"card-close\" type=\"button\" aria-label=\"Close the card\">Close</button><h2 class=\"card-name\">Add MS 12277</h2><p class=\"card-kind\">Manuscript · 16 relations</p><div class=\"card-body\"><dl class=\"card-fields\"><dt>dataset</dt><dd>british-library</dd></dl><div class=\"rel-group\"><div class=\"rel-group-head\"><span class=\"rel-group-type\">MENTIONS</span><span class=\"rel-group-count\">10 of 10</span></div><details class=\"rel\"><summary><span class=\"rel-dir\">→</span><span class=\"rel-other-name\">Name: John Crawfurd</span><span class=\"rel-origin\" data-origin=\"inferred\">inferred</span></summary><div class=\"rel-body\"><p>… Presented to <span class=\"span\">John Crawfurd</span> by the Raja of Buleleng, 1814.</p><p class=\"origin-read\">read from the prose — the span is marked; confidence 0.93</p><button class=\"rel-other\" type=\"button\">Walk to John Crawfurd</button></div></details></div></div></aside>",
+      "css": ".card { position: fixed; z-index: 6; left: 26px; bottom: 26px; width: min(540px, 92vw); max-height: 64vh; overflow: auto; background: #fafaf9; border: 1px solid #c8cac9; box-shadow: 0 18px 40px -30px rgba(27, 28, 30, 0.6); padding: 16px 18px 18px; } .card-close { position: absolute; top: 12px; right: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; background: transparent; border: 1px solid #c8cac9; color: #5b6066; padding: 4px 10px; cursor: pointer; } .card-name { font-family: 'Barlow Condensed', sans-serif; font-size: 1.15rem; font-weight: 600; margin: 0 88px 2px 0; word-break: break-word; } .card-kind { font-family: 'Courier Prime', monospace; font-size: 0.76rem; color: #5b6066; margin: 0 0 12px; } .card-fields { margin: 0; display: grid; grid-template-columns: 116px minmax(0, 1fr); border-top: 1px solid #c8cac9; } .card-fields dt { font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; letter-spacing: 0.03em; text-transform: uppercase; color: #5b6066; padding: 6px 10px 6px 0; border-bottom: 1px solid #dedfdf; } .card-fields dd { font-family: 'Courier Prime', monospace; font-size: 0.78rem; margin: 0; padding: 6px 0; border-bottom: 1px solid #dedfdf; word-break: break-word; } .rel-group { margin-top: 12px; } .rel-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-top: 1px solid #c8cac9; padding-top: 8px; } .rel-group-type { font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; } .rel-group-count { font-family: 'Courier Prime', monospace; font-size: 0.72rem; color: #5b6066; } .rel { border-bottom: 1px solid #dedfdf; } .rel summary { display: flex; align-items: baseline; gap: 8px; padding: 6px 0; cursor: pointer; list-style: none; } .rel-dir { font-family: 'Courier Prime', monospace; color: #5b6066; } .rel-other-name { flex: 1; font-family: 'Courier Prime', monospace; font-size: 0.78rem; word-break: break-word; } .rel-origin { font-family: 'Barlow Condensed', sans-serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5b6066; } .rel-origin[data-origin='inferred'] { color: #3b5f92; } .rel-more { width: 100%; margin-top: 6px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 6px 0; background: transparent; border: 1px dashed #c8cac9; color: #5b6066; cursor: pointer; }"
     },
     {
       "name": "Evidence marks",
       "kind": "custom",
-      "description": "The span and the two origins: .span marks the verbatim text; .origin-read is pencil, .origin-decided is decided. The words ride beside the colour.",
-      "html": "<div class=\"card-note\"><p>… the whole <span class=\"span\">verbatim span of the prose</span> rides on the edge.</p><p class=\"origin-read\">read from the prose — the span is marked; confidence 0.93</p><p class=\"origin-decided\">stated by a column — held_by in data/normalized/holding.csv</p></div>",
-      "css": ".card-note { font-size: 0.86rem; max-width: 58ch; } .card-note p { margin: 0 0 6px; } .span { background: #dbe4f2; border-bottom: 1px solid #3b5f92; } .origin-read { color: #3b5f92; } .origin-decided { color: #6a6255; }"
+      "description": "The span and the origins: .span marks the verbatim text; .origin-read is pencil, .origin-decided is decided. The words ride beside the colour.",
+      "html": "<div><p>… Presented to <span class=\"span\">John Crawfurd</span> by the Raja of Buleleng, 1814.</p><p class=\"origin-read\">read from the prose — the span is marked; confidence 0.93</p><p class=\"origin-decided\">stated by a column — held_by in bl_record</p></div>",
+      "css": ".span { background: #dbe4f2; border-bottom: 1px solid #3b5f92; } .origin-read { color: #3b5f92; } .origin-decided { color: #6a6255; }"
     },
     {
       "name": "Law row",
@@ -179,44 +251,31 @@
       "name": "Question row",
       "kind": "custom",
       "description": ".q with .q-id, .q-question, .q-body (rows and statement), .q-why (the declared reason, in decided), and the .q-sample table.",
-      "html": "<div class=\"q\"><div class=\"q-head\"><span class=\"q-id\">q07</span><p class=\"q-question\">Who held a manuscript, as the catalogue states it?</p></div><p class=\"q-body\">142 rows — MATCH (h)-[r:HELD_BY]->(m) RETURN h.name, m.name</p><div class=\"q-sample\"><table><tr><th>h.name</th><th>m.name</th></tr><tr><td>Bibliothèque nationale</td><td>Add. MS 12277</td></tr></table></div><p class=\"q-why\">held_by states the holding institution the table publishes.</p></div>",
+      "html": "<div class=\"q\"><div class=\"q-head\"><span class=\"q-id\">q07</span><p class=\"q-question\">Who held a manuscript, as the catalogue states it?</p></div><p class=\"q-body\">142 rows — MATCH (h)-[r:HELD_BY]->(m) RETURN h.name, m.name</p><div class=\"q-sample\"><table><tr><th>h.name</th><th>m.name</th></tr><tr><td>Bibliothèque nationale</td><td>Add MS 12277</td></tr></table></div><p class=\"q-why\">held_by states the holding institution the table publishes.</p></div>",
       "css": ".q { padding: 9px 0; border-bottom: 1px solid #dedfdf; } .q-head { display: flex; gap: 12px; align-items: baseline; } .q-id { font-family: 'Courier Prime', monospace; font-size: 0.76rem; color: #5b6066; white-space: nowrap; } .q-question { margin: 0; font-weight: 500; } .q-body { font-family: 'Courier Prime', monospace; font-size: 0.76rem; color: #5b6066; margin: 4px 0 0 0; white-space: pre-wrap; } .q-why { font-family: 'Courier Prime', monospace; font-size: 0.76rem; margin: 6px 0 0 0; color: #6a6255; } .q-sample { margin: 8px 0 2px; border: 1px solid #dedfdf; overflow: auto; } .q-sample table { border-collapse: collapse; width: 100%; font-family: 'Courier Prime', monospace; font-size: 0.72rem; } .q-sample th, .q-sample td { text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid #dedfdf; font-variant-numeric: tabular-nums; word-break: break-word; } .q-sample th { font-weight: 600; color: #5b6066; }"
-    },
-    {
-      "name": "Story anchor mark",
-      "kind": "custom",
-      "description": ".anchor-mark: the verdict words hit and miss, uppercase; hit graphite (data-hit=true), miss decided (data-hit=false).",
-      "html": "<p><span class=\"anchor-mark\" data-hit=\"true\">hit</span>The store holds the holding institution for the manuscript.</p><p><span class=\"anchor-mark\" data-hit=\"false\">miss</span>7,562 validated leaves.</p>",
-      "css": ".anchor-mark { font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-right: 8px; } .anchor-mark[data-hit='true'] { color: #5b6066; } .anchor-mark[data-hit='false'] { color: #6a6255; }"
-    },
-    {
-      "name": "Tray node control",
-      "kind": "custom",
-      "description": "The graph's keyboard surface: one transparent button per drawn node (.tray-node, 18x18; .hub 24x24) at the node's coordinates. The canvas itself draws hub and spokes — hub 9px filled #1b1c1e, nodes 5px filled #fafaf9 stroked #1b1c1e, spokes #b9bcbb at 1px or #3b5f92 at 1.3px when origin=inferred — labels in 11px Courier Prime over a 3px stock halo, skipped when they would clash.",
-      "html": "<div class=\"tray-canvas-wrap\"><div class=\"tray-nodes\"><button class=\"tray-node hub\" type=\"button\" aria-label=\"Manuscript Add. MS 12277\"></button><button class=\"tray-node\" type=\"button\" aria-label=\"Buleleng — MENTIONS\"></button></div></div>",
-      "css": ".tray-canvas-wrap { position: relative; border: 1px solid #c8cac9; background: repeating-linear-gradient(to bottom, transparent 0 27px, #dedfdf 27px 28px) #fafaf9; } .tray-nodes { position: absolute; inset: 0; pointer-events: none; } .tray-node { position: absolute; width: 18px; height: 18px; transform: translate(-50%, -50%); padding: 0; background: transparent; border: 0; cursor: pointer; pointer-events: auto; } .tray-node.hub { width: 24px; height: 24px; } .tray-node:focus-visible { outline: 2px solid #3b5f92; outline-offset: 2px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Card Catalogue",
-    "overview": "The diorama is a card catalogue, not a dashboard. The ground is a grey desk ruled at 28px; everything the reader touches is card stock (#fafaf9) lying on it. Typed values are set in a typewriter face in ink. One colour is spent: pencil-blue marks what a model read. Drawers are tabs on a right-hand rail; the index tray holds one manuscript's neighbourhood, drawn live by the engine that built the store.\n\nThe page carries no framework, no CDN, no network, no icon set. Verdicts are words — holds, fails, hit, miss, Close, Run — not glyphs. It does not render the vault: there is no renderer in the engine. The tray is the page's own drawing of one query's answer, a hub and its spokes; the store is never drawn whole.",
+    "northStar": "The Explorer's Desk",
+    "overview": "The diorama is a working desk, not a dashboard. The ground is a grey desk ruled at 28px; everything the visitor touches is card stock (#fafaf9) lying on it. Typed values are set in a typewriter face in ink. The visitor arrives to a live graph of one manuscript's neighbourhood and works from there: a search field to jump anywhere, a lens of chips to narrow what the desk draws, a path bar to find how two nodes connect, and a specimen card that states the evidence for every relation it shows.\n\nThe page carries no framework, no CDN, no network, no icon set. The visitor's mode is Operate. Buttons are words — Close, Find path, Fit, Show 40 more of 3,881 — not glyphs. The desk never draws the vault whole: growth caps at a 400-node budget, 40 neighbours per relation type, and the desk says so when it stops.",
     "keyCharacteristics": [
-      "Card stock on a ruled grey desk; the ruling is a 28px rhythm shared by the desk and the tray.",
-      "One accent: pencil-blue #3b5f92, spent on what a model read, the focus ring, and a failing law's state word.",
+      "Card stock on a ruled grey desk; the ruling is a 28px rhythm shared by the desk and the graph's paper.",
+      "Stamps name what a thing is: seven muted ink stamps, one per declared label, on node fills and chip swatches only.",
+      "Marks name what happened: pencil-blue for what a model read, vermilion for the path and nothing else.",
       "Three faces with a strict division of labour: Courier Prime sets data, Barlow Condensed sets labels and verdict words, Barlow sets sentences.",
       "Square corners everywhere; separation by 1px rules, not radius or shadow.",
-      "One authored motion: the spokes grow from the hub over 900ms; every other state snaps.",
+      "One continuous motion: the force layout settling, alpha decaying to rest; every other state snaps.",
       "Evidence is text: the sentence with its span marked, and the origin stated in words beside the colour."
     ],
     "rules": [
       {
-        "name": "The One Mark Rule",
-        "body": "Pencil-blue is the only accent. It marks what a model read, the focus ring, and a failing law's state word. Nothing decorative carries it.",
+        "name": "The Stamp Rule",
+        "body": "A stamp says what a thing is; a mark says what happened. Stamps never set text or carry status; vermilion never appears off the path; pencil never appears on a column-stated relation.",
         "section": "colors"
       },
       {
         "name": "The Words-Beside-the-Colour Rule",
-        "body": "No meaning by colour alone. Every colour signal rides a word: origin lines say \"read from the prose\" or \"stated by a column\"; laws print holds/fails; anchors print hit/miss.",
+        "body": "No meaning by colour alone. Origin lines say \"read from the prose\" or \"stated by a column\"; laws print holds/fails; the lens prints each label and type's name beside its swatch; the path result spells every hop.",
         "section": "colors"
       },
       {
@@ -226,31 +285,37 @@
       },
       {
         "name": "The One Field per Line Rule",
-        "body": "On the canvas, a label that would clash with a placed label is skipped, never overlapped; a label too near the edge is pulled back inside, never clipped; the hub's label always draws. In the card, fields are one ruled row each — 116px label column, value column — and nothing sits over another field.",
+        "body": "On the canvas, a label that would clash with a placed label is skipped, never overlapped; a label too near the edge is pulled back inside, never clipped; the focus's label always draws. In the card, fields are one ruled row each — 116px label column, value column — and nothing sits over another field.",
+        "section": "layout"
+      },
+      {
+        "name": "The Budget in Words Rule",
+        "body": "When growth stops — at the 400-node desk budget or because the engine refused — the HUD line says so in words. The desk never goes quiet at its own limit.",
         "section": "layout"
       },
       {
         "name": "The Card-on-the-Desk Rule",
-        "body": "No shadow outside the drawer and the card. A surface that needs lift is a new overlay; surfaces on the desk get rules, not shadows.",
+        "body": "No shadow outside the overlays. A surface that needs lift is a new overlay; surfaces on the desk get rules, not shadows.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep the one-accent discipline: pencil #3b5f92 only for what a model read, the focus ring, and a failing law's state word.",
-      "Do state every verdict in words beside its colour — origin lines, holds/fails, hit/miss. Never colour alone.",
+      "Do keep the stamp discipline: stamps for labels only, on node fills and chip swatches; pencil for what a model read, the focus ring and a failing law; vermilion for the path only.",
+      "Do state every verdict in words beside its colour — origin lines, holds/fails, the lens's names, the path's hops. Never colour alone.",
       "Do keep the focus ring: :focus-visible outline 2px solid --pencil, offset 2px — and keep one focusable control per drawn node.",
       "Do keep the 28px ruled rhythm on any new ground surface; reuse the two-stop repeating gradient.",
-      "Do keep [hidden] { display: none !important; }: the drawer and card are toggled by the attribute, and a class display rule must not outvote it.",
+      "Do keep [hidden] { display: none !important; }: the overlays are toggled by the attribute, and a class display rule must not outvote it.",
       "Do keep the measures: 68ch drawer prose, 62ch law text, 58ch card note.",
-      "Do keep counts in Courier Prime with tabular-nums."
+      "Do keep counts in Courier Prime with tabular-nums.",
+      "Do say it in words when the desk stops: the budget, a refused statement, a path that found nothing."
     ],
     "donts": [
-      "Don't add a framework, a CDN, a network call, or an icon set. The file is the whole app; buttons are words (\"Close\", \"Run\"), verdicts are words.",
-      "Don't add a second accent. Graphite means holds/hit; pencil means model-read/fails; decided means stated-by-a-column/miss. No red/green status pair.",
-      "Don't round a corner or add a shadow outside the drawer and the card.",
-      "Don't render the vault. There is no renderer in the engine; the tray draws one query's answer — a hub and its spokes.",
+      "Don't add a framework, a CDN, a network call, or an icon set. The file is the whole app; buttons are words, verdicts are words.",
+      "Don't add a status colour pair. Graphite means holds; pencil means model-read or fails; decided means stated-by-a-column. The stamps are identity, not status.",
+      "Don't round a corner or add a shadow outside the drawer, the card, the search results and the path result.",
+      "Don't draw the vault whole. Growth works from a node outward, the desk holds a 400-node budget, and the HUD says when growth stopped.",
       "Don't overlap one canvas label with another; skip the label instead, and pull labels back inside the edge rather than clipping them.",
-      "Don't add transitions. The system snaps; the only timed motion is the tray draw, and it must keep honouring prefers-reduced-motion in both the JS duration and the CSS kill-switch.",
+      "Don't add transitions. The system snaps; the only continuous motion is the layout settling, and it must keep honouring prefers-reduced-motion in both the JS path and the CSS kill-switch.",
       "Don't put a number on the page the engine did not answer. Every count is the store's own."
     ]
   }

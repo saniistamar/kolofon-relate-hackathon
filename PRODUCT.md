@@ -19,38 +19,38 @@ from the downloaded zip.
 
 ## Users
 
-The primary reader is a designer on the team who has never opened the
-repository and does not want to. They need to understand what the
-project actually did — where the data came from, what was withheld and
-why, how the prose was read into relations, how the graph was built,
-and what the questions found — from one file, in a few minutes.
+The primary reader is whoever needs the graph itself: a researcher, a
+teammate, or an agent. They open one file from the downloaded zip and
+work the vault — search a name, grow a node's neighbourhood, narrow
+what the desk draws, read the sentence and span behind a relation, find
+how two nodes connect. The project's owners rule this surface a
+technical utility, not one of the project's main deliverables.
 
-The second reader is a person who wants the graph itself: a
-researcher, or an agent, who opens the same file and queries the vault
-in Cypher and watches the answers come from the same engine that
-built the store.
+The second reader is the same person reading the build's own account:
+the pipeline's stages, the ten laws and the twenty-three questions live
+in the repository's commands and docs (`mise run check`, `mise run
+query`, `docs/`), not on this page. The page is the instrument.
 
 ## Product Purpose
 
 The project turns five open manuscript datasets into one graph an agent
 can search, where every fact carries its evidence and every claim read
-from prose is a verbatim span of the prose. The diorama is that
-project's own account of itself: the pipeline, the laws, the graph with
-its evidence, and the analysis, in one file.
+from prose is a verbatim span of the prose. The diorama is that graph's
+workmanlike door: an explorer over the whole vault, in one file.
 
-Success is a reader who can explain the project — and show the
-evidence for a claim — after one sitting with the file, without opening
-the code.
+Success is a person finding what they need in the vault — a node, a
+neighbourhood, a path — and seeing the evidence for every relation on
+the way, without opening the code.
 
 ## Positioning
 
-The vault runs in the page. The page does not draw a picture of the
-graph; it carries the same engine that built the store and the store's
-own rows, so every number on the page is an answer the engine gave,
-and every relation on the page carries the sentence and the span it
-was read from. Nothing in the file is a mock-up: if the file says a
-manuscript was given away in 1814, that is the sentence in the
-catalogue with its span marked.
+The vault runs in the page. Every gesture answers with a query to the
+engine the page boots — the same engine that built the store — so
+every number on the page is an answer the engine gave, and every
+relation shown carries the sentence and the span it was read from.
+Nothing in the file is a mock-up: if the page says a manuscript was
+given away in 1814, that is the sentence in the catalogue with its span
+marked.
 
 ## Operating Context
 
@@ -67,13 +67,26 @@ where it can be, and what remains ships.
 - One HTML file, opened from `file://`; no server, no install step.
 - The Relate engine runs in the page's thread; the store's rows travel
   as data, because the engine cannot open a bundle.
+- The explorer searches any node, selects nodes, and holds on the desk
+  exactly one hop from the selection: each selected node plus the far
+  end of every visible relation that touches it. The rail lists the
+  selection; clicking a row takes the node off and the desk
+  recomputes. Nothing selected: an empty desk.
+- Every relation on the desk carries its evidence: the sentence with
+  its span marked, the origin, the table and the field.
+- The shortest path between two nodes is found, drawn and spelled out
+  hop by hop with each hop's evidence; a path that finds nothing says
+  so.
+- Growth is bounded and honest: one hop per selected node, forty
+  relations per type in the card, paged from the pool. The budgets are
+  words in the status line: the layout stands still above 400 drawn
+  nodes, lines above 3,000 drawn relations, labels above 2,000 drawn
+  nodes.
 - Every number on the page is the store's own count, and the page
   states where it came from.
 - The build is deterministic: two builds, the same bytes.
 - Verified in Chromium (Edge, headless). Firefox and Safari are
   untested.
-- The page answers the project's twenty-three questions and checks the
-  eight story blocks' anchors; a claim that misses says so.
 - Open: the store's vocabulary of relations and properties changes
   with the model, and the page follows the model, not a copy of it.
 
@@ -91,7 +104,7 @@ not a brochure.
 
 ## Evidence on Hand
 
-- The store: 122,494 nodes, 121,297 relations, 14 relation types, 7
+- The store: 122,487 nodes, 121,290 relations, 14 relation types, 7
   labels, every relation carrying its origin and, where it came from
   prose, its sentence and span.
 - The declared model: `ontology.yaml`, 7 labels, 14 relations, with
@@ -100,9 +113,7 @@ not a brochure.
 - The pipeline's stages and their counts: ten normalized tables, 1,212
   model reads, 2,819 reading rows, 187,020 native rows, one import.
 - The ten laws, with their live counts.
-- The twenty-three questions with their results, and the eight story
-  blocks with their anchors (six hit, one short of its expected count,
-  one whose figure the store cannot answer).
+- The twenty-three questions with their results.
 - The earning notes: what each dataset means by each column.
 
 Absent, and not to be fabricated: the verbs and dates that most
