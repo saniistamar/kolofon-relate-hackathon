@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kolofon · Where the Books Went</title>
+    <meta
+      name="description"
+      content="A king on Bali gave away two palm-leaf books, and twenty-eight years later a shelf in London held them. Five open catalogues and one graph measure what happened in between."
+    />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  </head>
+  <body>
+    <noscript>
+      <p class="noscript">
+        This page is an interactive reading and needs JavaScript. The same
+        article exists as plain text, with one line per piece of evidence:
+        <a href="read.html">the text edition</a>.
+      </p>
+    </noscript>
+
+    <canvas class="plate" id="plate" aria-hidden="true"></canvas>
+
+    <header id="masthead">
+      <a class="logo" href="#cover"><img src="/mark.svg" alt="" />Kolofon</a>
+      <button class="current" id="current" hidden>
+        <span id="current-num"></span><i></i><span id="current-title"></span>
+      </button>
+      <div class="actions">
+        <button class="sound" id="sound" aria-pressed="false" aria-label="Enable sound">
+          <svg width="25" height="24" viewBox="0 0 25 24" aria-hidden="true">
+            <path d="M2 9v6" /><path d="M6 5v14" /><path d="M10 8v8" /><path d="M14 3v18" /><path d="M18 7v10" /><path d="M22 10v4" />
+          </svg>
+          <span>Sound off</span>
+        </button>
+        <button class="about" id="about">About</button>
+        <button class="chapters" id="chapters">
+          Chapters
+          <svg viewBox="0 0 26 14" width="24" height="16" aria-hidden="true">
+            <path d="M0 3H26M0 11H26" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </button>
+      </div>
+      <i class="progress" id="progress"></i>
+    </header>
+
+    <main>
+      <section class="hero" id="cover">
+        <div class="intro" id="intro">
+          <h1 class="title" id="title"></h1>
+          <p class="deck" id="deck"></p>
+        </div>
+        <button class="begin" id="begin">
+          <svg width="36" height="36" viewBox="0 0 38 38" aria-hidden="true">
+            <circle cx="19" cy="19" r="18" />
+            <path d="M19 10V27M12.5 20L19 27L25.5 20" />
+          </svg>
+          Scroll to read
+        </button>
+        <button class="info" id="to-object">
+          <span>Kutāra Mānawa</span>
+          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+            <circle cx="12" cy="12" r="10.5" />
+            <path d="M6 12H18M12 6V18" />
+          </svg>
+        </button>
+      </section>
+
+      <article id="walk"></article>
+
+      <footer id="sources">
+        <h2>Sources &amp; notes</h2>
+        <div class="refs" id="refs"></div>
+        <div class="end">
+          <button id="to-top">Back to the beginning</button>
+          <button id="to-about">About Kolofon</button>
+          <a href="read.html">Text edition</a>
+        </div>
+      </footer>
+    </main>
+
+    <dialog id="sheet">
+      <div class="sheet" id="sheet-body"></div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
