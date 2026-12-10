@@ -1,0 +1,21 @@
+{
+ "query": "Q01-citations.cypher",
+ "question": "Which records cite each other?",
+ "params": {
+  "limit": "50"
+ },
+ "result": {
+  "data": [],
+  "timings": {
+   "elapsed_ms": 3.5474,
+   "parse_ms": 0.48250000000000004,
+   "plan_ms": 0.3453,
+   "execute_ms": 2.6616,
+   "lex_parse_ms": 0.1144,
+   "rewrite_ms": 0.022699999999999998,
+   "lower_ms": 0.21509999999999999,
+   "result_generation_ms": 0.0029000000000000002
+  },
+  "planCache": "miss"
+ }
+}
