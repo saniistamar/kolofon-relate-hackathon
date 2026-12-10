@@ -184,7 +184,12 @@ body::before {
   position: relative;
   min-height: 0;
   border: 1px solid var(--rule);
-  background: var(--stock);
+  /* The catalogue's ruled ground shows under the graph: the desk's own
+     28px rhythm, quiet on the card stock. The drawn nodes are filled
+     with stock, so they sit on the ruling like pasted labels. */
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule-soft) 27px 28px)
+    var(--stock);
 }
 
 #tray-canvas {
@@ -192,6 +197,32 @@ body::before {
   width: 100%;
   height: 100%;
   cursor: pointer;
+}
+
+/* The graph's keyboard surface: one transparent control per drawn
+   node, sitting on the node the canvas drew. The ring on keyboard
+   focus is the global focus-visible rule. */
+.tray-nodes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tray-node {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.tray-node.hub {
+  width: 24px;
+  height: 24px;
 }
 
 .tray-foot {
@@ -226,7 +257,7 @@ body::before {
 }
 
 .ask-input::placeholder {
-  color: #9a9d9f;
+  color: var(--graphite);
 }
 
 .ask-button {
@@ -274,6 +305,45 @@ body::before {
 .ask-answer th {
   font-weight: 600;
   color: var(--graphite);
+}
+
+/* The browser's own surfaces take the desk's colours: the rail, the
+   drawer body, the ask answer and the card. */
+.rail,
+.drawer-body,
+.ask-answer,
+.card {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+.rail::-webkit-scrollbar,
+.drawer-body::-webkit-scrollbar,
+.ask-answer::-webkit-scrollbar,
+.card::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.rail::-webkit-scrollbar-track,
+.drawer-body::-webkit-scrollbar-track,
+.ask-answer::-webkit-scrollbar-track,
+.card::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rail::-webkit-scrollbar-thumb,
+.drawer-body::-webkit-scrollbar-thumb,
+.ask-answer::-webkit-scrollbar-thumb,
+.card::-webkit-scrollbar-thumb {
+  background: var(--rule);
+}
+
+.rail::-webkit-scrollbar-thumb:hover,
+.drawer-body::-webkit-scrollbar-thumb:hover,
+.ask-answer::-webkit-scrollbar-thumb:hover,
+.card::-webkit-scrollbar-thumb:hover {
+  background: var(--graphite);
 }
 
 /* --- the drawer rail ------------------------------------------------ */
@@ -478,6 +548,52 @@ body::before {
   color: var(--decided);
 }
 
+/* A question's answer: the result's own columns and sample rows. */
+.q-sample {
+  margin: 8px 0 2px;
+  border: 1px solid var(--rule-soft);
+  overflow: auto;
+}
+
+.q-sample table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: var(--field);
+  font-size: 0.72rem;
+}
+
+.q-sample th,
+.q-sample td {
+  text-align: left;
+  padding: 3px 10px 3px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.q-sample th {
+  font-weight: 600;
+  color: var(--graphite);
+}
+
+/* An anchor's verdict, typed in words rather than glyphs. */
+.anchor-mark {
+  font-family: var(--sign);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-right: 8px;
+}
+
+.anchor-mark[data-hit="true"] {
+  color: var(--graphite);
+}
+
+.anchor-mark[data-hit="false"] {
+  color: var(--decided);
+}
+
 /* --- the specimen card ----------------------------------------------- */
 
 .card {
@@ -504,7 +620,8 @@ body::before {
   font-family: var(--sign);
   font-size: 1.15rem;
   font-weight: 600;
-  margin: 0 40px 2px 0;
+  /* The Close button is a word now, not a glyph; clear it. */
+  margin: 0 88px 2px 0;
   word-break: break-word;
 }
 
@@ -628,6 +745,7 @@ body::before {
         </div>
         <div class="tray-canvas-wrap">
           <canvas id="tray-canvas" role="img" aria-label="The vault's graph, drawn live by the engine"></canvas>
+          <div class="tray-nodes" id="tray-nodes"></div>
         </div>
         <div class="tray-foot">
           <form class="ask" id="ask-form">
@@ -660,7 +778,7 @@ body::before {
       </section>
 
       <aside class="card" id="card" hidden aria-live="polite">
-        <button class="card-close" id="card-close" type="button" aria-label="Close the card">×</button>
+        <button class="card-close" id="card-close" type="button" aria-label="Close the card">Close</button>
         <h2 class="card-name" id="card-name"></h2>
         <p class="card-kind" id="card-kind"></p>
         <dl class="card-fields" id="card-fields"></dl>
@@ -1745,11 +1863,9 @@ function layout(nodes) {
     { label: hub?.label ?? "Manuscript", name: hub?.name ?? "", props: hub?.props ?? {}, x: cx, y: cy }
   ];
   const relations = [];
-  const perType = /* @__PURE__ */ new Map();
-  for (const node of others) {
+  for (let index = 0; index < others.length; index++) {
+    const node = others[index];
     const type = String(node.props["relationType"] ?? node.label);
-    const index = perType.get(type) ?? 0;
-    perType.set(type, index + 1);
     const total = others.length;
     const angle = index / Math.max(total, 1) * Math.PI * 2 - Math.PI / 2;
     const ring = radius * (0.78 + 0.22 * (index % 3 / 2));
@@ -1776,17 +1892,22 @@ function drawTray(payload) {
   if (ctx === null) return;
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.clearRect(0, 0, width, height);
-  const statement = payload.meta.focus.label === "Manuscript" ? "MATCH (m:Manuscript {name: $n})-[r]->(x) RETURN labels(x)[0] AS label, x.name AS name, type(r) AS type, properties(r) AS props ORDER BY type, name" : "MATCH (m {name: $n})-[r]->(x) RETURN labels(m)[0] AS label, x.name AS name, type(r) AS type, properties(r) AS props ORDER BY type, name";
+  const statement = payload.meta.focus.label === "Manuscript" ? "MATCH (m:Manuscript {name: $n})-[r]->(x) RETURN labels(x)[0] AS label, x.name AS name, type(r) AS relType, r.origin AS origin, properties(r) AS props ORDER BY relType, name" : "MATCH (m {name: $n})-[r]->(x) RETURN labels(m)[0] AS label, x.name AS name, type(r) AS relType, r.origin AS origin, properties(r) AS props ORDER BY relType, name";
   const answer = ask(statement, { n: payload.meta.focus.name });
   const rows = answer.rows.map((row) => ({
     label: String(row["label"]),
     name: String(row["name"]),
     props: row["props"] ?? {},
-    relationType: String(row["type"])
+    relationType: String(row["relType"]),
+    origin: typeof row["origin"] === "string" ? row["origin"] : ""
   }));
   const shape = layout([
     { label: payload.meta.focus.label, name: payload.meta.focus.name, props: {} },
-    ...rows.map((row) => ({ label: row.label, name: row.name, props: { ...row.props, relationType: row.relationType } }))
+    ...rows.map((row) => ({
+      label: row.label,
+      name: row.name,
+      props: { ...row.props, relationType: row.relationType, ...row.origin === "" ? {} : { origin: row.origin } }
+    }))
   ]);
   drawn = shape.nodes.map((node, index) => ({
     label: node.label,
@@ -1796,6 +1917,19 @@ function drawTray(payload) {
     hub: index === 0,
     relation: index === 0 ? void 0 : { type: String(node.props["relationType"]), props: node.props }
   }));
+  const controls = $("tray-nodes");
+  controls.innerHTML = "";
+  for (const node of drawn) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = node.hub ? "tray-node hub" : "tray-node";
+    button.style.left = `${node.x}px`;
+    button.style.top = `${node.y}px`;
+    button.setAttribute("aria-label", node.hub ? `${node.label} ${node.name}` : `${node.name} — ${node.relation?.type ?? ""}`);
+    button.addEventListener("click", () => showCard(node));
+    button.addEventListener("focus", () => showCard(node));
+    controls.append(button);
+  }
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const started = performance.now();
   const duration = reduced ? 0 : 900;
@@ -1923,6 +2057,7 @@ function fillRail(payload) {
     button.className = "rail-tab";
     button.type = "button";
     button.setAttribute("aria-current", "false");
+    button.dataset["drawer"] = drawer.id;
     const label = document.createElement("span");
     label.textContent = drawer.label;
     const count = document.createElement("span");
@@ -1940,7 +2075,7 @@ function openDrawer(id, payload) {
   const body = $("drawer-body");
   body.innerHTML = "";
   for (const tab of document.querySelectorAll(".rail-tab")) tab.setAttribute("aria-current", "false");
-  const heading = document.createElement("h3");
+  document.querySelector(`.rail-tab[data-drawer="${CSS.escape(id)}"]`)?.setAttribute("aria-current", "true");
   const paragraph = (text) => {
     const p = document.createElement("p");
     p.textContent = text;
@@ -1990,6 +2125,8 @@ function openDrawer(id, payload) {
       body2.className = "q-body";
       body2.textContent = `${question.rows} rows — ${question.statement}`;
       wrap.append(head, body2);
+      const answer = sampleTable(question);
+      if (answer !== null) wrap.append(answer);
       if (question.reason !== void 0 && question.reason !== "") {
         const why = document.createElement("p");
         why.className = "q-why";
@@ -2003,11 +2140,16 @@ function openDrawer(id, payload) {
   if (id === "blocks") {
     $("drawer-title").textContent = "The story";
     for (const block of payload.meta.blocks) {
+      const heading = document.createElement("h3");
       heading.textContent = `${block.id} — ${block.title}`;
       body.append(heading);
       for (const anchor of block.anchors) {
         const p = document.createElement("p");
-        p.textContent = anchor.hit ? `✓ ${anchor.claim}` : `✗ ${anchor.claim}`;
+        const mark = document.createElement("span");
+        mark.className = "anchor-mark";
+        mark.dataset["hit"] = String(anchor.hit);
+        mark.textContent = anchor.hit ? "hit" : "miss";
+        p.append(mark, document.createTextNode(anchor.claim));
         if (!anchor.hit && anchor.reason !== void 0) {
           const why = document.createElement("span");
           why.className = "q-why";
@@ -2028,10 +2170,35 @@ function openDrawer(id, payload) {
   const stage = payload.meta.stages.find((entry) => entry.id === id);
   $("drawer-title").textContent = stage?.label ?? id;
   if (stage !== void 0) {
+    const heading = document.createElement("h3");
     heading.textContent = `${stage.count}`;
     body.append(heading);
     paragraph(stage.note);
   }
+}
+function sampleTable(question) {
+  if (question.sample.length === 0) return null;
+  const wrap = document.createElement("div");
+  wrap.className = "q-sample";
+  const table = document.createElement("table");
+  const head = document.createElement("tr");
+  for (const column of question.columns) {
+    const th = document.createElement("th");
+    th.textContent = column;
+    head.append(th);
+  }
+  table.append(head);
+  for (const row of question.sample) {
+    const tr = document.createElement("tr");
+    for (const cell of row) {
+      const td = document.createElement("td");
+      td.textContent = cell;
+      tr.append(td);
+    }
+    table.append(tr);
+  }
+  wrap.append(table);
+  return wrap;
 }
 function renderAnswer(element, columns, rows, error) {
   element.innerHTML = "";
@@ -2108,6 +2275,7 @@ async function boot() {
     });
     $("drawer-close").addEventListener("click", () => {
       $("drawer").hidden = true;
+      for (const tab of document.querySelectorAll(".rail-tab")) tab.setAttribute("aria-current", "false");
     });
     $("ask-form").addEventListener("submit", (event) => {
       event.preventDefault();

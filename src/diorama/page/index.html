@@ -34,6 +34,7 @@
         </div>
         <div class="tray-canvas-wrap">
           <canvas id="tray-canvas" role="img" aria-label="The vault's graph, drawn live by the engine"></canvas>
+          <div class="tray-nodes" id="tray-nodes"></div>
         </div>
         <div class="tray-foot">
           <form class="ask" id="ask-form">
@@ -66,7 +67,7 @@
       </section>
 
       <aside class="card" id="card" hidden aria-live="polite">
-        <button class="card-close" id="card-close" type="button" aria-label="Close the card">×</button>
+        <button class="card-close" id="card-close" type="button" aria-label="Close the card">Close</button>
         <h2 class="card-name" id="card-name"></h2>
         <p class="card-kind" id="card-kind"></p>
         <dl class="card-fields" id="card-fields"></dl>

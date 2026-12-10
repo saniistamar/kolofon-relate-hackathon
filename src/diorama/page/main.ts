@@ -188,11 +188,13 @@ function layout(nodes: ReadonlyArray<{ label: string; name: string; props: Props
     { label: hub?.label ?? "Manuscript", name: hub?.name ?? "", props: hub?.props ?? {}, x: cx, y: cy }
   ]
   const relations: Array<{ type: string; from: string; to: string; props: Props }> = []
-  const perType = new Map<string, number>()
-  for (const node of others) {
+  // The angle comes from the spoke's place among all spokes. A per-type
+  // counter stacks every single-count type on one ray, where a grey
+  // line overdraws a blue one; the ring still alternates by three so
+  // the wreath keeps its depth.
+  for (let index = 0; index < others.length; index++) {
+    const node = others[index]!
     const type = String(node.props["relationType"] ?? node.label)
-    const index = perType.get(type) ?? 0
-    perType.set(type, index + 1)
     const total = others.length
     const angle = (index / Math.max(total, 1)) * Math.PI * 2 - Math.PI / 2
     const ring = radius * (0.78 + 0.22 * ((index % 3) / 2))
@@ -221,20 +223,28 @@ function drawTray(payload: Payload): void {
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
   ctx.clearRect(0, 0, width, height)
 
+  // r.origin and type(r) ride as their own columns: the provenance
+  // colour and the specimen card must read one explicit column, and
+  // the engine's envelope does not carry a cell keyed "type".
   const statement = payload.meta.focus.label === "Manuscript"
-    ? "MATCH (m:Manuscript {name: $n})-[r]->(x) RETURN labels(x)[0] AS label, x.name AS name, type(r) AS type, properties(r) AS props ORDER BY type, name"
-    : "MATCH (m {name: $n})-[r]->(x) RETURN labels(m)[0] AS label, x.name AS name, type(r) AS type, properties(r) AS props ORDER BY type, name"
+    ? "MATCH (m:Manuscript {name: $n})-[r]->(x) RETURN labels(x)[0] AS label, x.name AS name, type(r) AS relType, r.origin AS origin, properties(r) AS props ORDER BY relType, name"
+    : "MATCH (m {name: $n})-[r]->(x) RETURN labels(m)[0] AS label, x.name AS name, type(r) AS relType, r.origin AS origin, properties(r) AS props ORDER BY relType, name"
   const answer = ask(statement, { n: payload.meta.focus.name })
   const rows = answer.rows.map((row) => ({
     label: String(row["label"]),
     name: String(row["name"]),
     props: (row["props"] ?? {}) as Props,
-    relationType: String(row["type"])
-  })) as Array<{ label: string; name: string; props: Props; relationType: string }>
+    relationType: String(row["relType"]),
+    origin: typeof row["origin"] === "string" ? row["origin"] : ""
+  })) as Array<{ label: string; name: string; props: Props; relationType: string; origin: string }>
 
   const shape = layout([
     { label: payload.meta.focus.label, name: payload.meta.focus.name, props: {} },
-    ...rows.map((row) => ({ label: row.label, name: row.name, props: { ...row.props, relationType: row.relationType } }))
+    ...rows.map((row) => ({
+      label: row.label,
+      name: row.name,
+      props: { ...row.props, relationType: row.relationType, ...(row.origin === "" ? {} : { origin: row.origin }) }
+    }))
   ])
 
   drawn = shape.nodes.map((node, index) => ({
@@ -245,6 +255,26 @@ function drawTray(payload: Payload): void {
     hub: index === 0,
     relation: index === 0 ? undefined : { type: String(node.props["relationType"]), props: node.props }
   }))
+
+  // Every drawn node gets a focusable control at its coordinates:
+  // keyboard focus reaches the graph and opens the same card a click
+  // does. Rebuilt with the layout, so a resize keeps them on their
+  // nodes.
+  const controls = $("tray-nodes")
+  controls.innerHTML = ""
+  for (const node of drawn) {
+    const button = document.createElement("button")
+    button.type = "button"
+    button.className = node.hub ? "tray-node hub" : "tray-node"
+    button.style.left = `${node.x}px`
+    button.style.top = `${node.y}px`
+    button.setAttribute("aria-label", node.hub
+      ? `${node.label} ${node.name}`
+      : `${node.name} — ${node.relation?.type ?? ""}`)
+    button.addEventListener("click", () => showCard(node))
+    button.addEventListener("focus", () => showCard(node))
+    controls.append(button)
+  }
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
   const started = performance.now()
@@ -259,7 +289,9 @@ function drawTray(payload: Payload): void {
       if (node.hub) continue
       const hub = drawn[0]!
       // A relation a model read wears the pencil mark; a relation a
-      // column states is plain. The specimen card says which, in words.
+      // column states is plain. The colour reads r.origin, the column
+      // the tray statement returns explicitly, and the specimen card
+      // reads the same column.
       const read = node.relation?.props["origin"] === "inferred"
       ctx.strokeStyle = read ? RELATION_INK : RELATION_STROKE
       ctx.lineWidth = read ? 1.3 : 1
@@ -403,6 +435,7 @@ function fillRail(payload: Payload): void {
     button.className = "rail-tab"
     button.type = "button"
     button.setAttribute("aria-current", "false")
+    button.dataset["drawer"] = drawer.id
     const label = document.createElement("span")
     label.textContent = drawer.label
     const count = document.createElement("span")
@@ -420,9 +453,11 @@ function openDrawer(id: string, payload: Payload): void {
   drawer.hidden = false
   const body = $("drawer-body")
   body.innerHTML = ""
+  // The opened drawer's tab carries the styled current state; the
+  // others lose it.
   for (const tab of document.querySelectorAll(".rail-tab")) tab.setAttribute("aria-current", "false")
+  document.querySelector(`.rail-tab[data-drawer="${CSS.escape(id)}"]`)?.setAttribute("aria-current", "true")
 
-  const heading = document.createElement("h3")
   const paragraph = (text: string): void => {
     const p = document.createElement("p")
     p.textContent = text
@@ -474,6 +509,8 @@ function openDrawer(id: string, payload: Payload): void {
       body2.className = "q-body"
       body2.textContent = `${question.rows} rows — ${question.statement}`
       wrap.append(head, body2)
+      const answer = sampleTable(question)
+      if (answer !== null) wrap.append(answer)
       if (question.reason !== undefined && question.reason !== "") {
         const why = document.createElement("p")
         why.className = "q-why"
@@ -488,11 +525,18 @@ function openDrawer(id: string, payload: Payload): void {
   if (id === "blocks") {
     $("drawer-title").textContent = "The story"
     for (const block of payload.meta.blocks) {
+      // One heading per block: an element is moved by append, so a
+      // reused heading would leave every block but the last untitled.
+      const heading = document.createElement("h3")
       heading.textContent = `${block.id} — ${block.title}`
       body.append(heading)
       for (const anchor of block.anchors) {
         const p = document.createElement("p")
-        p.textContent = anchor.hit ? `✓ ${anchor.claim}` : `✗ ${anchor.claim}`
+        const mark = document.createElement("span")
+        mark.className = "anchor-mark"
+        mark.dataset["hit"] = String(anchor.hit)
+        mark.textContent = anchor.hit ? "hit" : "miss"
+        p.append(mark, document.createTextNode(anchor.claim))
         if (!anchor.hit && anchor.reason !== undefined) {
           const why = document.createElement("span")
           why.className = "q-why"
@@ -514,6 +558,7 @@ function openDrawer(id: string, payload: Payload): void {
   const stage = payload.meta.stages.find((entry) => entry.id === id)
   $("drawer-title").textContent = stage?.label ?? id
   if (stage !== undefined) {
+    const heading = document.createElement("h3")
     heading.textContent = `${stage.count}`
     body.append(heading)
     paragraph(stage.note)
@@ -521,6 +566,33 @@ function openDrawer(id: string, payload: Payload): void {
 }
 
 /* --- the ask box ------------------------------------------------------ */
+
+/** A question's answer, as its own columns and sample rows. Render only:
+ * the payload already carries them; this just puts them on the page. */
+function sampleTable(question: Payload["meta"]["questions"][number]): HTMLElement | null {
+  if (question.sample.length === 0) return null
+  const wrap = document.createElement("div")
+  wrap.className = "q-sample"
+  const table = document.createElement("table")
+  const head = document.createElement("tr")
+  for (const column of question.columns) {
+    const th = document.createElement("th")
+    th.textContent = column
+    head.append(th)
+  }
+  table.append(head)
+  for (const row of question.sample) {
+    const tr = document.createElement("tr")
+    for (const cell of row) {
+      const td = document.createElement("td")
+      td.textContent = cell
+      tr.append(td)
+    }
+    table.append(tr)
+  }
+  wrap.append(table)
+  return wrap
+}
 
 function renderAnswer(element: HTMLElement, columns: ReadonlyArray<string>, rows: ReadonlyArray<Record<string, unknown>>, error: string | null): void {
   element.innerHTML = ""
@@ -609,6 +681,7 @@ async function boot(): Promise<void> {
     })
     $("drawer-close").addEventListener("click", () => {
       $("drawer").hidden = true
+      for (const tab of document.querySelectorAll(".rail-tab")) tab.setAttribute("aria-current", "false")
     })
     $("ask-form").addEventListener("submit", (event) => {
       event.preventDefault()

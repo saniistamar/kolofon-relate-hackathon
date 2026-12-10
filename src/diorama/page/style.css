@@ -164,7 +164,12 @@ body::before {
   position: relative;
   min-height: 0;
   border: 1px solid var(--rule);
-  background: var(--stock);
+  /* The catalogue's ruled ground shows under the graph: the desk's own
+     28px rhythm, quiet on the card stock. The drawn nodes are filled
+     with stock, so they sit on the ruling like pasted labels. */
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule-soft) 27px 28px)
+    var(--stock);
 }
 
 #tray-canvas {
@@ -172,6 +177,32 @@ body::before {
   width: 100%;
   height: 100%;
   cursor: pointer;
+}
+
+/* The graph's keyboard surface: one transparent control per drawn
+   node, sitting on the node the canvas drew. The ring on keyboard
+   focus is the global focus-visible rule. */
+.tray-nodes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tray-node {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.tray-node.hub {
+  width: 24px;
+  height: 24px;
 }
 
 .tray-foot {
@@ -206,7 +237,7 @@ body::before {
 }
 
 .ask-input::placeholder {
-  color: #9a9d9f;
+  color: var(--graphite);
 }
 
 .ask-button {
@@ -254,6 +285,45 @@ body::before {
 .ask-answer th {
   font-weight: 600;
   color: var(--graphite);
+}
+
+/* The browser's own surfaces take the desk's colours: the rail, the
+   drawer body, the ask answer and the card. */
+.rail,
+.drawer-body,
+.ask-answer,
+.card {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+.rail::-webkit-scrollbar,
+.drawer-body::-webkit-scrollbar,
+.ask-answer::-webkit-scrollbar,
+.card::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.rail::-webkit-scrollbar-track,
+.drawer-body::-webkit-scrollbar-track,
+.ask-answer::-webkit-scrollbar-track,
+.card::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rail::-webkit-scrollbar-thumb,
+.drawer-body::-webkit-scrollbar-thumb,
+.ask-answer::-webkit-scrollbar-thumb,
+.card::-webkit-scrollbar-thumb {
+  background: var(--rule);
+}
+
+.rail::-webkit-scrollbar-thumb:hover,
+.drawer-body::-webkit-scrollbar-thumb:hover,
+.ask-answer::-webkit-scrollbar-thumb:hover,
+.card::-webkit-scrollbar-thumb:hover {
+  background: var(--graphite);
 }
 
 /* --- the drawer rail ------------------------------------------------ */
@@ -458,6 +528,52 @@ body::before {
   color: var(--decided);
 }
 
+/* A question's answer: the result's own columns and sample rows. */
+.q-sample {
+  margin: 8px 0 2px;
+  border: 1px solid var(--rule-soft);
+  overflow: auto;
+}
+
+.q-sample table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: var(--field);
+  font-size: 0.72rem;
+}
+
+.q-sample th,
+.q-sample td {
+  text-align: left;
+  padding: 3px 10px 3px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.q-sample th {
+  font-weight: 600;
+  color: var(--graphite);
+}
+
+/* An anchor's verdict, typed in words rather than glyphs. */
+.anchor-mark {
+  font-family: var(--sign);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-right: 8px;
+}
+
+.anchor-mark[data-hit="true"] {
+  color: var(--graphite);
+}
+
+.anchor-mark[data-hit="false"] {
+  color: var(--decided);
+}
+
 /* --- the specimen card ----------------------------------------------- */
 
 .card {
@@ -484,7 +600,8 @@ body::before {
   font-family: var(--sign);
   font-size: 1.15rem;
   font-weight: 600;
-  margin: 0 40px 2px 0;
+  /* The Close button is a word now, not a glyph; clear it. */
+  margin: 0 88px 2px 0;
   word-break: break-word;
 }
 
