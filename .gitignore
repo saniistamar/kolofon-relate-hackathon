@@ -3,6 +3,9 @@ node_modules/
 dist/
 *.tsbuildinfo
 
+# The design review's captures, and any browser profile a tool leaves.
+.impeccable/review/.profile-*
+
 # The projection's CSVs: they are the store's input, not the record.
 data/import/
 
