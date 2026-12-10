@@ -114,11 +114,19 @@ export function initSheet(
   }
   function object(): HTMLElement[] {
     const doc = parseDoc(docs.object)
-    return doc.paragraphs.map((p) => {
+    const paras = doc.paragraphs.map((p) => {
       const node = el("p")
       fillParagraph(node, p)
       return node
     })
+    /* F4: the page says which proportions the plate used. */
+    const plate = data.plate
+    const which = el("p", "note")
+    which.textContent = plate
+      ? `The model reads its proportions from the baked row of ${plate.record}, field ${plate.source}: ${plate.leaves} leaves, ${plate.leafMm[0]} by ${plate.leafMm[1]} millimetres, ${plate.linesPerLeaf} lines to a leaf, ${plate.holes} holes.`
+      : `The model falls back to the designer's constants — 63 leaves, 35 by 280 millimetres, 4 lines to a leaf, 3 holes — because the bake carries no row for the plate yet.`
+    paras.push(which)
+    return paras
   }
   function statement(q: Query): HTMLElement[] {
     const h3 = el("h3", undefined, q.question)
@@ -128,10 +136,17 @@ export function initSheet(
     code.textContent = q.statement
     pre.append(code)
     const count = el("p", "note")
-    count.textContent =
-      q.rows === 0
-        ? `The statement ran against the graph and returned no rows: ${q.empty ?? "no reason recorded"}.`
-        : `The statement ran against the graph, in the dialect of relate, and returned ${q.rows} row${q.rows === 1 ? "" : "s"}. The panel shows the recorded finding with its editorial context.`
+    if (data.fixture) {
+      count.textContent =
+        q.provisional === true
+          ? `A placeholder, written by hand while the bake is still to run: the bake replaces it with the query file's statement, and the query book's lint checks that statement against the declared model. The fixture records ${q.rows} row${q.rows === 1 ? "" : "s"} behind this panel. This sheet makes no claim that the placeholder ran against the graph.`
+          : `The fixture records ${q.rows} row${q.rows === 1 ? "" : "s"} behind this panel. This sheet makes no claim that the statement ran against the graph.`
+    } else {
+      count.textContent =
+        q.rows === 0
+          ? `The statement ran against the graph and returned no rows: ${q.empty ?? "no reason recorded"}.`
+          : `The statement ran against the graph, in the dialect of relate, and returned ${q.rows} row${q.rows === 1 ? "" : "s"}. The panel shows the recorded finding with its editorial context.`
+    }
     const back = el("button", "inspect", "Back")
     back.addEventListener("click", close)
     return [h3, source, pre, count, back]

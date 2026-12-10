@@ -44,6 +44,9 @@ export interface Query {
   /** The confidence of a resolution lead, when the query reads one.
       A reading under 0.50 is named weak in the panel's note (K06). */
   confidence?: number
+  /** Marks a statement as a placeholder until the bake copies the
+      query file's statement in (F1a). */
+  provisional?: true
 }
 
 export interface Result {
@@ -74,14 +77,17 @@ export interface Result {
   steps?: { name: string; small?: string; kind?: string }[]
   /* quote */
   records?: number
-  [key: string]: unknown
 }
 
 export interface Act {
   id: string
   movement: string
   title: string
-  prose: string[]
+  /* The prose lives once, in article/content/prose/act-*.md (F2).
+      The page reads the files at build time. A bake may still carry
+      prose for an act, but it must equal the file's text, and the
+      article's lint says so. */
+  prose?: string[]
   queries: Query[]
   thread: { pin: string; target: string }
 }
@@ -99,12 +105,25 @@ export interface RevealPath {
   path: string[]
 }
 
+/* The plate's dimensions, read from the catalogue row (F4). The
+   designer's constants are the fallback for a bake that does not
+   carry them, and the page says which it used. */
+export interface PlateSpec {
+  record: string
+  source: string
+  leaves: number
+  leafMm: [number, number]
+  linesPerLeaf: number
+  holes: number
+}
+
 export interface ActsData {
   digest: string
   attribution: Attribution[]
   acts: Act[]
   reveal: { questions: RevealQuestion[]; paths: RevealPath[] }
   fixture?: boolean
+  plate?: PlateSpec
 }
 
 export interface Doc {

@@ -8,21 +8,23 @@
     { "dataset": "Wikidata", "licence": "CC0 1.0" },
     { "dataset": "The gazetteer", "licence": "CC BY 4.0" }
   ],
+  "plate": {
+    "record": "Add MS 12277",
+    "source": "physical_characteristics",
+    "leaves": 63,
+    "leafMm": [35, 280],
+    "linesPerLeaf": 4,
+    "holes": 3
+  },
   "acts": [
     {
       "id": "act-1",
       "movement": "I. One book",
       "title": "The book",
-      "prose": [
-        "Start with one book. Not a story about a book — the book itself: British Library Add MS 12277, a book of law written on strips of palm leaf, in Balinese script, in Old Javanese, and dated 1814.",
-        "The catalogue gives its body in one line: sixty-three leaves, each 35 by 280 millimetres, four lines of writing to a leaf, two carved wooden covers, three holes, one cord. Those numbers come from a catalogue row, not from our eyes — nobody in this project has held the thing. The object floating behind this page is drawn from that row, at those proportions, and the page says so.",
-        "The book has a name, and the name is a fact with a shape: *Kutāra Mānawa*, a Javanese book of law that claims descent from the Institutes of Manu. On the inside of the front cover, in the owner's own hand, the book says what happened to it.",
-        "That sentence — the inscription the catalogue transcribes — is the reason this article exists. One book, one gift, one year: and a shelf in London that holds it today.",
-        "So one question, which a stranger can hold: what does a graph of five open catalogues see, when it looks at this one book? The evidence on the right is the graph's answer, with the question it was asked printed on top."
-      ],
       "queries": [
         {
           "id": "N01-the-record-whole",
+          "provisional": true,
           "question": "What does the store hold about one record?",
           "statement": "MATCH (r:Record)-[:IDENTIFIED_BY]->(:Name {name: 'Add MS 12277'})\nOPTIONAL MATCH (r)-[:READ_FROM]->(t:Table)-[:TABLE_OF]->(d:Dataset)\nRETURN properties(r), d.name LIMIT 1",
           "rows": 1,
@@ -30,19 +32,19 @@
           "result": {
             "rows": [
               ["Shelfmark", "Add MS 12277"],
-              ["Title", "Kutāra Mānawa"],
+              ["Title", "Kutara Manawa"],
               ["Script", "Balinese"],
-              ["Language", "Old Javanese"],
+              ["Language", "Old (or Middle) Javanese"],
               ["Date", "1814"],
-              ["Extent", "63 folios"],
+              ["Extent", "1 item; 63 folios"],
               ["Acquired", "Purchased from John Crawfurd, 1842"]
             ]
           },
           "quote": {
-            "text": "Cuntara Manawa Sastra, a paraphrase of the Institutes of Menu, in the Kawi or ancient Javanese language. Presented to J. Crawfurd, Esq., by the Rajah of Blilling [Buleleng, in Bali], 1814.",
+            "text": "Cuntara Manawa Sastra, a paraphrase of the Institutes of Menu, in the Kawi or ancient Javanese language. Presented to J. Crawfurd, Esq., by the Rajah of Blilling [Buleleng,  in Bali], 1814.",
             "record": "Add MS 12277",
-            "field": "note on the inside front cover",
-            "place": "inside front cover"
+            "field": "scope_and_content",
+            "place": "inside cover"
           },
           "numbers": [
             { "value": 7, "rule": "fields the store reads off the catalogue row" }
@@ -52,13 +54,14 @@
         },
         {
           "id": "Q14-contains",
+          "provisional": true,
           "question": "What texts does this manuscript contain?",
           "statement": "MATCH (r:Record)-[:IDENTIFIED_BY]->(:Name {name: 'Add MS 12277'})\nMATCH (r)-[:CONTAINS]->(t:Name)\nRETURN t.name, t.kind",
           "rows": 1,
           "shape": "rows",
           "result": {
             "rows": [
-              ["Text", "Kutāra Mānawa"],
+              ["Text", "Kutara Manawa"],
               ["Leaves", "63"],
               ["Lines", "4 to a leaf"]
             ]
@@ -68,8 +71,9 @@
         },
         {
           "id": "N02-the-title-elsewhere",
+          "provisional": true,
           "question": "Where else does the title of this record appear?",
-          "statement": "MATCH (t:Name {name: 'Kutāra Mānawa'})<-[m:MENTIONS]-(:Mention)<-[:MENTIONS]-(r:Record)\nRETURN DISTINCT r, m.field",
+          "statement": "MATCH (t:Name {name: 'Kutara Manawa'})<-[m:MENTIONS]-(:Mention)<-[:MENTIONS]-(r:Record)\nRETURN DISTINCT r, m.field",
           "rows": 3,
           "shape": "rows",
           "result": {
@@ -81,7 +85,7 @@
             ]
           },
           "note": "A mention joins the records; it does not establish that one manuscript was copied from another.",
-          "source": "British Library catalogue · 4 records"
+          "source": "British Library catalogue · 3 records"
         }
       ],
       "thread": {
@@ -93,16 +97,10 @@
       "id": "act-2",
       "movement": "II. The gift",
       "title": "The gift",
-      "prose": [
-        "Two sentences, one year. Add MS 12277: “Presented to John Crawfurd by the Raja of Buleleng, 1814.” Add MS 12278, the second book of the same gift — a fragment of the Rāmāyana whose text begins, the catalogue notes, at canto nineteen: “Given to John Crawfurd by the Raja of Buleleng, 1814.”",
-        "Notice what the record does not say. The giver has a title — the Raja of Buleleng — and no name. The catalogue's related-names field is empty on both records. We hold an act, a role, and a year. That is all.",
-        "The two verbs hide the fact from a search: one book was “presented”, the other “given”. Ask instead who gave, who received, and in what year, and the two sentences answer as one event — which is an inference, and the evidence panel says so.",
-        "Britain had taken Java in 1811, three years before this gift and not one. The gift is not a coin passed under a new flag; it is one book moving in the first years of a five-year interregnum. What moved with it: a second book — and, the same year, on another island, two paper copies. Hold that thought. Act four measures it.",
-        "The question under this scene is plain: who gave, who received, and in what year? The graph answers with the sentences themselves, each traced to its record, its field, and its dataset."
-      ],
       "queries": [
         {
           "id": "Q04-who-gave",
+          "provisional": true,
           "question": "Who gave, who received, and in what year?",
           "statement": "MATCH (r:Record)-[g:GIVEN_TO]->(n:Name)\nRETURN g.kind, g.year, count(r) ORDER BY g.year",
           "rows": 2,
@@ -123,15 +121,16 @@
         },
         {
           "id": "Q10-records-naming-the-giver",
+          "provisional": true,
           "question": "Every record that names the giver: the sentence, the field, the source",
           "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(n:Name)\nWHERE n.name STARTS WITH 'Raja of Buleleng'\nRETURN r, m.field, m.start, m.end",
           "rows": 2,
           "shape": "quote",
           "quote": {
-            "text": "Presented to John Crawfurd by the Raja of Buleleng, 1814.",
+            "text": "Presented to John Crawfurd by the Raja of Buleleng, 1814",
             "record": "Add MS 12277",
-            "field": "source_of_acquisition",
-            "place": "first sentence"
+            "field": "custodial_history",
+            "place": "whole field"
           },
           "result": {
             "records": 2
@@ -141,6 +140,7 @@
         },
         {
           "id": "N03-a-year-across-the-store",
+          "provisional": true,
           "question": "What does the store date in 1814?",
           "statement": "MATCH (r:Record)-[:READ_FROM]->(t:Table)-[:TABLE_OF]->(d:Dataset)\nWHERE r.date CONTAINS '1814'\nRETURN d.name, count(r)",
           "rows": 3,
@@ -164,6 +164,62 @@
         "pin": "The two verbs hide the fact from a search: one book was “presented”, the other “given”.",
         "target": "Q04-who-gave"
       }
+    },
+    {
+      "id": "act-3",
+      "movement": "III. One man, one court",
+      "title": "The same man under other names",
+      "queries": [],
+      "thread": { "pin": "", "target": "" }
+    },
+    {
+      "id": "act-4",
+      "movement": "III. One man, one court",
+      "title": "The two notes",
+      "queries": [],
+      "thread": { "pin": "", "target": "" }
+    },
+    {
+      "id": "act-5",
+      "movement": "III. One man, one court",
+      "title": "The court at Sumenep",
+      "queries": [],
+      "thread": { "pin": "", "target": "" }
+    },
+    {
+      "id": "act-6",
+      "movement": "IV. One shelf",
+      "title": "The second book travels",
+      "queries": [],
+      "thread": { "pin": "", "target": "" }
+    },
+    {
+      "id": "act-7",
+      "movement": "IV. One shelf",
+      "title": "One shelf in London",
+      "queries": [],
+      "thread": { "pin": "", "target": "" }
+    },
+    {
+      "id": "act-8",
+      "movement": "V. The wide world",
+      "title": "The hands keep writing",
+      "queries": [],
+      "thread": { "pin": "", "target": "" }
+    },
+    {
+      "id": "act-9",
+      "movement": "V. The wide world",
+      "title": "The world in one graph",
+      "queries": [],
+      "thread": { "pin": "", "target": "" }
+    },
+    {
+      "id": "act-10",
+      "movement": "Coda. What the graph cannot say",
+      "title": "The name we do not know",
+      "queries": [],
+      "thread": { "pin": "", "target": "" }
     }
   ],
   "reveal": {
@@ -179,22 +235,22 @@
       {
         "id": "N01-the-record-whole",
         "note": "one record, whole",
-        "path": ["Dataset · British Library", "Table · bl_record", "Record · Add MS 12277", "Name · Kutāra Mānawa"]
+        "path": ["Dataset · British Library", "Table · bl_record", "Record · Add MS 12277", "Name · Kutara Manawa"]
       },
       {
         "id": "Q14-contains",
         "note": "what the book holds",
-        "path": ["Record · Add MS 12277", "CONTAINS", "Name · Kutāra Mānawa", "Text · one"]
+        "path": ["Record · Add MS 12277", "CONTAINS", "Name · Kutara Manawa", "Text · one"]
       },
       {
         "id": "N02-the-title-elsewhere",
         "note": "the title, mentioned",
-        "path": ["Name · Kutāra Mānawa", "Mention · prose", "Record · Add MS 12336", "Record · Add MS 12321"]
+        "path": ["Name · Kutara Manawa", "Mention · prose", "Record · Add MS 12336", "Record · Add MS 12321"]
       },
       {
         "id": "Q04-who-gave",
         "note": "the gift, grouped",
-        "path": ["Mention · source_of_acquisition", "Name · Raja of Buleleng", "Name · John Crawfurd", "Year · 1814"]
+        "path": ["Mention · custodial_history", "Name · Raja of Buleleng", "Name · John Crawfurd", "Year · 1814"]
       },
       {
         "id": "N03-a-year-across-the-store",

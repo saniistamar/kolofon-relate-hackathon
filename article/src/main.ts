@@ -22,6 +22,16 @@ import aboutSource from "../content/prose/about.md?raw"
 import objectSource from "../content/prose/object.md?raw"
 import footerSource from "../content/prose/footer.md?raw"
 import afterwordSource from "../content/prose/afterword.md?raw"
+import act01Source from "../content/prose/act-01.md?raw"
+import act02Source from "../content/prose/act-02.md?raw"
+import act03Source from "../content/prose/act-03.md?raw"
+import act04Source from "../content/prose/act-04.md?raw"
+import act05Source from "../content/prose/act-05.md?raw"
+import act06Source from "../content/prose/act-06.md?raw"
+import act07Source from "../content/prose/act-07.md?raw"
+import act08Source from "../content/prose/act-08.md?raw"
+import act09Source from "../content/prose/act-09.md?raw"
+import act10Source from "../content/prose/act-10.md?raw"
 import { initPlate } from "./plate"
 import { initThread, type Thread } from "./thread"
 import { initPanel, type Panel } from "./panel"
@@ -33,6 +43,27 @@ import { parseDoc, slot, fillParagraph } from "./prose"
 import type { ActsData, Act, Query } from "./types"
 
 const acts = data as unknown as ActsData
+
+/* The prose lives once, in the files (F2): the page reads them at
+   build time, the text edition reads the same files, and acts.json
+   does not carry prose. */
+const proseById = new Map<string, string[]>()
+for (const source of [
+  act01Source,
+  act02Source,
+  act03Source,
+  act04Source,
+  act05Source,
+  act06Source,
+  act07Source,
+  act08Source,
+  act09Source,
+  act10Source,
+]) {
+  const doc = parseDoc(source)
+  const id = doc.fields.get("id")
+  if (id) proseById.set(id, doc.paragraphs)
+}
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -92,7 +123,8 @@ function renderAct(act: Act, actIndex: number): void {
   prose.append(h2)
 
   let pin: HTMLElement | null = null
-  act.prose.forEach((paragraphText) => {
+  const paragraphs = proseById.get(act.id) ?? act.prose ?? []
+  paragraphs.forEach((paragraphText) => {
     const p = el("p")
     fillParagraph(p, paragraphText)
     if (act.thread.pin.length > 0 && paragraphText.includes(act.thread.pin)) {
@@ -103,7 +135,10 @@ function renderAct(act: Act, actIndex: number): void {
     }
     prose.append(p)
   })
-  if (!pin) {
+  if (paragraphs.length === 0) {
+    prose.append(el("p", undefined, "This act's prose has not been written yet."))
+  }
+  if (!pin && paragraphs.length > 0 && (act.queries.length > 0 || act.thread.pin.length > 0)) {
     const last = prose.querySelector("p:last-of-type")
     pin = el("sup")
     pin.setAttribute("aria-label", `Evidence ${pad(actIndex + 1)}`)
@@ -189,7 +224,7 @@ function startPlate(): void {
   destroyPlate?.()
   const canvas = document.getElementById("plate")
   if (canvas instanceof HTMLCanvasElement) {
-    destroyPlate = initPlate(canvas, still)
+    destroyPlate = initPlate(canvas, still, acts.plate)
   }
 }
 

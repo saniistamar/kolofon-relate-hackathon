@@ -157,7 +157,7 @@ function textEdition(): Plugin {
           (acts.acts ?? [])
             .map((a) =>
               (a.queries ?? [])
-                .map((q) => `<div class="panel-line"><span class="panel-id">${esc(a.id)}</span> ${esc(q.question)} · ${esc(q.rows === 0 ? "no rows" : `${q.rows ?? 0} rows`)} · ${esc(q.source ?? "")}</div>`)
+                .map((q) => `<div class="panel-line"><span class="panel-id">${esc(q.id)}</span> ${esc(q.question)} · ${esc(q.rows === 0 ? "no rows" : `${q.rows ?? 0} rows`)} · ${esc(q.source ?? "")}</div>`)
                 .join("\n"),
             )
             .join("\n"),
