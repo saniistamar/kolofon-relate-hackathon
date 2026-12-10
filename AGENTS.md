@@ -56,7 +56,7 @@ Two sit above the ten, because no program can check them:
   it. Its key is the sha256 of `schema.toml`.
 - `data/decisions/mapping.csv` — column to relation, with the note
   that earns it. `docs/fields.md` holds the notes in full.
-- `kolofon.rl` — the store: 122,494 nodes, 121,297 relations.
+- `kolofon.rl` - the store: 122,487 nodes, 121,290 relations.
 - `queries/` — the twenty-three questions, their results, and the
   lint that refuses a statement the model does not declare.
 - `analysis/blocks.yaml` — the eight story blocks and their anchors.

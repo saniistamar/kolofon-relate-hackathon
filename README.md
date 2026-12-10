@@ -36,8 +36,8 @@ every property — 163 constraints say so.
 ## The vault
 
 `kolofon.rl` is the vault: a Relate store, built by one streaming
-`relate import` from the projected rows, committed here. 122,494
-nodes, 121,297 relations, 3.7 MB.
+`relate import` from the projected rows, committed here. 122,487
+nodes, 121,290 relations, 3.7 MB.
 
     relate query "MATCH (m:Manuscript)-[r]->(x) RETURN m.name, type(r) LIMIT 5" --database kolofon.rl --read-only
 
