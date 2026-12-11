@@ -1,424 +1,964 @@
 {
+ "act": 2,
  "columns": [
   "record",
   "dataset",
-  "role",
-  "kind",
   "field",
-  "sentence"
+  "place_start",
+  "place_end"
  ],
+ "expectation": "about 130 places where the hub is named, on about 127 records",
+ "id": "Q10",
  "lint": {
   "findings": [],
   "ok": true
  },
  "params": {
-  "limit": "50",
-  "who": "John Crawfurd"
+  "name": "John Crawfurd"
  },
- "query": "Q10-the-mention.cypher",
  "question": "Every record that names X: the sentence, the field, the source, the dataset",
- "rowCount": 50,
+ "rowCount": 134,
  "rows": [
   {
    "dataset": "british-library",
-   "field": "persons",
-   "kind": "person",
-   "record": "Mss Eur Mack Private 43",
-   "role": null,
-   "sentence": "At the beginning it is described as the property of the 'Toean Gezaghebber' [John Crawfurd?] and it is dated Alip A.J. 1731 (A.D. 1804), but this is inconsistent with the date 1814 above."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12273"
   },
   {
    "dataset": "british-library",
-   "field": "persons",
-   "kind": "person",
-   "record": "Add MS 18578",
-   "role": null,
-   "sentence": "Javanese-English dictionary, by John Crawfurd."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12274"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 18578",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd in 1842, but received in the British Museum on 25 March 1851."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12275"
   },
   {
    "dataset": "british-library",
-   "field": "persons",
-   "kind": "person",
-   "record": "Add MS 14397",
-   "role": null,
-   "sentence": "A note by John Crawfurd (f. 1r) says: 'I send the Javanese MSS which I promised, one of them is a good piece of penmanship and consists of a scarce poem which I had copied ...'."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12276"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 14397",
-   "role": "transfer_from",
-   "sentence": "Presented by John Crawfurd, 1843."
+   "field": "custodial_history",
+   "place_end": 26,
+   "place_start": 13,
+   "record": "british-library:Add MS 12277"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12399",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12277"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12398",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "custodial_history",
+   "place_end": 22,
+   "place_start": 9,
+   "record": "british-library:Add MS 12278"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12397",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12278"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12396",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12279"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12395",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12280"
   },
   {
    "dataset": "british-library",
-   "field": "to_party",
-   "kind": "party",
-   "record": "Add MS 12394",
-   "role": "transfer_to",
-   "sentence": "On f.43v is a note:  'Bahwa inilah surat Jon Kerafat Resden Singapura adanya sanat 1825' , indicating John Crawfurd's possession of the MS in 1825."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12281"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12394",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12282"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12393",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12283"
   },
   {
    "dataset": "british-library",
-   "field": "persons",
-   "kind": "person",
-   "record": "Add MS 12392",
-   "role": null,
-   "sentence": "According to a note on f.1r, this MS was copied from an original in the possession of the ruler of Kota Ringin, and was sent by the Sultan of Pontianak (then Sultan Syarif Kasim, r.1808-1819) via Captain William Scott to John Crawfurd, Resident of Yogyakarta, with the intention that it be handed by Crawfurd to T.S.Raffles."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12284"
   },
   {
    "dataset": "british-library",
-   "field": "persons",
-   "kind": "person",
-   "record": "Add MS 12392",
-   "role": null,
-   "sentence": "According to a note on f.1r, this MS was copied from an original in the possession of the ruler of Kota Ringin, and was sent by the Sultan of Pontianak (then Sultan Syarif Kasim, r.1808-1819) via Captain William Scott to John Crawfurd, Resident of Yogyakarta, with the intention that it be handed by Crawfurd to T.S.Raffles."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12285"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12392",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12286"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12391",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12287"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12390",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12288"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12389",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12289"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12388",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "scope_and_content",
+   "place_end": 166,
+   "place_start": 153,
+   "record": "british-library:Add MS 12290"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12387",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12290"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12386",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12291"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12385*",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12292"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12385",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12293"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12384",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12294"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12383",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12295"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12382",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12296"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12381",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12297"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12380",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12298"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12379",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12299"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12378",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12300"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12377",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12301"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12376",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842"
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12302"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12375",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12304"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12374",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12305"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12373",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12306"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12372",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12307"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12371",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12308"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12370",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12309"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12368",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12310"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12367",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12311"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12366",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12312"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12365",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12313"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12364",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12314"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12363",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12315"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12362",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12316"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12361",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12317"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12360",
-   "role": "transfer_from",
-   "sentence": "Puchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12318"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12359",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12319"
   },
   {
    "dataset": "british-library",
-   "field": "from_party",
-   "kind": "party",
-   "record": "Add MS 12358",
-   "role": "transfer_from",
-   "sentence": "Purchased from John Crawfurd, 1842."
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12320"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12321"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12322"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12323"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12324"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12325"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12326"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12327"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12328"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12329"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 27,
+   "place_start": 14,
+   "record": "british-library:Add MS 12330"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12331"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12332"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12333"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12334"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12335"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12336"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12337"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12338"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12339"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12340"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 13,
+   "place_start": 0,
+   "record": "british-library:Add MS 12341"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 13,
+   "place_start": 0,
+   "record": "british-library:Add MS 12342"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12343"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12345"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12346"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12347"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12348"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12349"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12350"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12351"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12352"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12353"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12355"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12356"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12357"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12358"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12359"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 27,
+   "place_start": 14,
+   "record": "british-library:Add MS 12360"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12361"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12362"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12363"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12364"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12365"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12366"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12367"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12368"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12370"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12371"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12372"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12373"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12374"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12375"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12376"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12377"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12378"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12379"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12380"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12381"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12382"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12383"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12384"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12385"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12385*"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12386"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12387"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12388"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12389"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12390"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12391"
+  },
+  {
+   "dataset": "british-library",
+   "field": "scope_and_content",
+   "place_end": 574,
+   "place_start": 561,
+   "record": "british-library:Add MS 12392"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12392"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12393"
+  },
+  {
+   "dataset": "british-library",
+   "field": "custodial_history",
+   "place_end": 297,
+   "place_start": 284,
+   "record": "british-library:Add MS 12394"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12394"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12395"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12396"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12397"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12398"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 12399"
+  },
+  {
+   "dataset": "british-library",
+   "field": "scope_and_content",
+   "place_end": 208,
+   "place_start": 195,
+   "record": "british-library:Add MS 14397"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 26,
+   "place_start": 13,
+   "record": "british-library:Add MS 14397"
+  },
+  {
+   "dataset": "british-library",
+   "field": "scope_and_content",
+   "place_end": 45,
+   "place_start": 32,
+   "record": "british-library:Add MS 18578"
+  },
+  {
+   "dataset": "british-library",
+   "field": "source_of_acquisition",
+   "place_end": 28,
+   "place_start": 15,
+   "record": "british-library:Add MS 18578"
+  },
+  {
+   "dataset": "british-library",
+   "field": "scope_and_content",
+   "place_end": 458,
+   "place_start": 445,
+   "record": "british-library:Mss Eur Mack Private 43"
   }
  ],
+ "shape": "list",
+ "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(s:Name {name: \"John Crawfurd\"})\nMATCH (r)-[:READ_FROM]->(:Table)-[:TABLE_OF]->(d:Dataset)\nRETURN r.name AS record, d.name AS dataset, m.field AS field, m.start AS place_start, m.end AS place_end\nORDER BY record, field, place_start\nLIMIT 200",
  "status": "ok"
 }

@@ -1,0 +1,30 @@
+{
+ "act": 7,
+ "columns": [
+  "by_the_sentence",
+  "by_a_mention",
+  "by_a_variant"
+ ],
+ "expectation": "121 by the sentence, 127 by a mention, and a few more once every spelling is in",
+ "id": "N09",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "hub": "John Crawfurd"
+ },
+ "question": "How many records name the collector, under each rule?",
+ "rowCount": 1,
+ "rows": [
+  {
+   "by_a_mention": 127,
+   "by_a_variant": 9,
+   "by_the_sentence": 121
+  }
+ ],
+ "rule": "the three counts are three rules. By the sentence: the record also names the verb Purchased and the year 1842. By a mention: any mention of the string. By a variant: the string or a name that joins it by the resolution layer.",
+ "shape": "value",
+ "statement": "MATCH (hub:Name {name: \"John Crawfurd\"})\nOPTIONAL MATCH (r1:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(hub)\n  WHERE (r1)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(:Name {name: \"Purchased\"})\n    AND (r1)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(:Name {name: \"1842\"})\nOPTIONAL MATCH (r2:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(hub)\nOPTIONAL MATCH (h2:Name)-[:VARIANT_OF|GLOSS_OF|FOLDS_TO]->(hub)\nOPTIONAL MATCH (r3:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(h2)\nRETURN count(DISTINCT r1) AS by_the_sentence, count(DISTINCT r2) AS by_a_mention,\n       count(DISTINCT r3) AS by_a_variant\nLIMIT 5",
+ "status": "ok"
+}

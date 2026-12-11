@@ -1,20 +1,95 @@
 {
+ "act": 6,
  "columns": [
   "work",
   "datasets",
-  "manuscripts"
+  "records"
  ],
+ "expectation": "a short list, the Balinese tutur titles among them, each with its datasets",
+ "id": "Q08",
  "lint": {
   "findings": [],
   "ok": true
  },
- "params": {
-  "limit": "25"
- },
- "query": "Q08-shared-works.cypher",
+ "params": {},
  "question": "Which works are in three or more datasets?",
- "reason": "no row in the store matches this statement as written",
- "rowCount": 0,
- "rows": [],
- "status": "empty"
+ "rowCount": 8,
+ "rows": [
+  {
+   "datasets": [
+    "dreamsea",
+    "wikidata",
+    "wikisource"
+   ],
+   "records": 4,
+   "work": "Pangunyan Sasih"
+  },
+  {
+   "datasets": [
+    "dreamsea",
+    "wikidata",
+    "wikisource"
+   ],
+   "records": 4,
+   "work": "Pangusadan"
+  },
+  {
+   "datasets": [
+    "dreamsea",
+    "wikidata",
+    "wikisource"
+   ],
+   "records": 4,
+   "work": "Sang Hyang Lokanata"
+  },
+  {
+   "datasets": [
+    "british-library",
+    "dreamsea",
+    "wikidata"
+   ],
+   "records": 4,
+   "work": "Usada"
+  },
+  {
+   "datasets": [
+    "dreamsea",
+    "wikidata",
+    "wikisource"
+   ],
+   "records": 4,
+   "work": "Wariga"
+  },
+  {
+   "datasets": [
+    "dreamsea",
+    "wikidata",
+    "wikisource"
+   ],
+   "records": 4,
+   "work": "Wariga Dewasa"
+  },
+  {
+   "datasets": [
+    "dreamsea",
+    "wikidata",
+    "wikisource"
+   ],
+   "records": 3,
+   "work": "Tutur Aji Saraswati"
+  },
+  {
+   "datasets": [
+    "dreamsea",
+    "wikidata",
+    "wikisource"
+   ],
+   "records": 3,
+   "work": "Tutur Gong Bĕsi"
+  }
+ ],
+ "rule": "a work is one Name, taken with every Name that folds to it; the datasets are those its records read from",
+ "shape": "rows",
+ "statement": "MATCH (r:Record)-[:TITLED|CONTAINS]->(n:Name)\nMATCH (n)-[:FOLDS_TO*0..1]->(x:Name)\nMATCH (r)-[:READ_FROM]->(:Table)-[:TABLE_OF]->(d:Dataset)\nWITH x, collect(DISTINCT d.name) AS datasets, count(DISTINCT r) AS records\nWHERE size(datasets) >= 3\nRETURN x.name AS work, datasets, records\nORDER BY records DESC, work\nLIMIT 30",
+ "status": "ok"
 }

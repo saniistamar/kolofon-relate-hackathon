@@ -1,0 +1,66 @@
+{
+ "act": 9,
+ "columns": [
+  "identifier",
+  "record_one",
+  "dataset_one",
+  "record_two",
+  "dataset_two"
+ ],
+ "expectation": "six Wikidata records carry a Library identifier as printed",
+ "id": "N13",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {},
+ "question": "Which records of two datasets share an identifier?",
+ "rowCount": 6,
+ "rows": [
+  {
+   "dataset_one": "british-library",
+   "dataset_two": "wikidata",
+   "identifier": "Add MS 12273",
+   "record_one": "british-library:Add MS 12273",
+   "record_two": "wikidata:Q136803011"
+  },
+  {
+   "dataset_one": "british-library",
+   "dataset_two": "wikidata",
+   "identifier": "MSS Jav 13",
+   "record_one": "british-library:MSS Jav 13",
+   "record_two": "wikidata:Q136803011"
+  },
+  {
+   "dataset_one": "british-library",
+   "dataset_two": "wikidata",
+   "identifier": "MSS Jav 16",
+   "record_one": "british-library:MSS Jav 16",
+   "record_two": "wikidata:Q136803011"
+  },
+  {
+   "dataset_one": "british-library",
+   "dataset_two": "wikidata",
+   "identifier": "MSS Jav 53 d",
+   "record_one": "british-library:MSS Jav 53 d",
+   "record_two": "wikidata:Q136803830"
+  },
+  {
+   "dataset_one": "british-library",
+   "dataset_two": "wikidata",
+   "identifier": "MSS Jav 53 e",
+   "record_one": "british-library:MSS Jav 53 e",
+   "record_two": "wikidata:Q132159815"
+  },
+  {
+   "dataset_one": "british-library",
+   "dataset_two": "wikidata",
+   "identifier": "Or 12579",
+   "record_one": "british-library:Or 12579",
+   "record_two": "wikidata:Q136773420"
+  }
+ ],
+ "shape": "pair",
+ "statement": "MATCH (i:Name)<-[:IDENTIFIED_BY]-(a:Record)-[:READ_FROM]->(t1:Table)-[:TABLE_OF]->(d1:Dataset),\n      (i)<-[:IDENTIFIED_BY]-(b:Record)-[:READ_FROM]->(t2:Table)-[:TABLE_OF]->(d2:Dataset)\nWHERE d1.name < d2.name\nRETURN DISTINCT i.name AS identifier, a.name AS record_one, d1.name AS dataset_one,\n       b.name AS record_two, d2.name AS dataset_two\nORDER BY identifier\nLIMIT 30",
+ "status": "ok"
+}

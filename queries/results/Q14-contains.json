@@ -1,29 +1,27 @@
 {
+ "act": 1,
  "columns": [
-  "record",
-  "text",
-  "item_no",
-  "script_variant",
-  "quality_level"
+  "how",
+  "text"
  ],
+ "expectation": "the law book returns as TITLED; a DREAMSEA record would return its items as CONTAINS",
+ "id": "Q14",
  "lint": {
   "findings": [],
   "ok": true
  },
  "params": {
-  "which": "Add MS 12278"
+  "record": "british-library:Add MS 12277"
  },
- "query": "Q14-contains.cypher",
- "question": "What texts does a manuscript contain, with their folio ranges?",
+ "question": "What texts does a manuscript contain?",
  "rowCount": 1,
  "rows": [
   {
-   "item_no": null,
-   "quality_level": null,
-   "record": "Add MS 12278",
-   "script_variant": null,
-   "text": "Rāmāyana"
+   "how": "TITLED",
+   "text": "Kutāra Mānawa"
   }
  ],
+ "shape": "rows",
+ "statement": "MATCH (r:Record {name: \"british-library:Add MS 12277\"})-[rel:TITLED|CONTAINS]->(n:Name)\nRETURN type(rel) AS how, n.name AS text\nORDER BY how, text\nLIMIT 60",
  "status": "ok"
 }

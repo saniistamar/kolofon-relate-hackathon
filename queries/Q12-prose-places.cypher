@@ -1,8 +1,12 @@
-// Q12 - every place a record's prose names
-// question: Every place a record's prose names
-// param: limit=40
-MATCH (m:Manuscript)-[r:MENTIONS]->(n:Name)
-WHERE r.kind = 'place'
-RETURN n.name AS place, count(DISTINCT m.name) AS records
-ORDER BY records DESC
-LIMIT $limit
+// Q12 - every place the prose of the records names
+// id: Q12
+// act: 5
+// shape: rows
+// question: Every place the prose of the records names
+// expectation: Yogyakarta, Java and Aceh lead; the count is by record
+// reason: no mention carries a places reading
+MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:INTERPRETED_AS]->(:Term {name: "places"})
+MATCH (m)-[:HAS_STRING]->(s:Name)
+RETURN s.name AS place, count(DISTINCT r) AS records
+ORDER BY records DESC, place
+LIMIT 40

@@ -1,0 +1,399 @@
+{
+ "act": 1,
+ "columns": [
+  "kind",
+  "target_label",
+  "target",
+  "field",
+  "origin",
+  "place_start",
+  "place_end",
+  "string"
+ ],
+ "expectation": "the relations of Add MS 12277 with their origin and field, and its mentions with their places",
+ "id": "N01",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "record": "british-library:Add MS 12277"
+ },
+ "question": "What does the store hold about one record?",
+ "rowCount": 37,
+ "rows": [
+  {
+   "field": "publications_about_described_materials",
+   "kind": "DESCRIBED_IN",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "J.C. G. Jonker,  Een Oud-Javaansch wetboek vergeleken met Indische rechtsbronnen . Leiden, 1885.",
+   "target_label": "Publication"
+  },
+  {
+   "field": "publications_about_described_materials",
+   "kind": "DESCRIBED_IN",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "M.C. Ricklefs and P. Voorhoeve,  Indonesian manuscripts in Great Britain (Oxford: Oxford University Press, 1977), p. 177.",
+   "target_label": "Publication"
+  },
+  {
+   "field": "publications_about_described_materials",
+   "kind": "DESCRIBED_IN",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "Mason C. Hoadley & M. B. Hooker.  An Introduction to Javanese Law: A Translation of and Commentary on the Agama . Tucson, AZ: Published for the Association for Asian Studies by the University of Arizona Press, 1981.",
+   "target_label": "Publication"
+  },
+  {
+   "field": "publications_about_described_materials",
+   "kind": "DESCRIBED_IN",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "Peter Carey, Review of:  An Introduction to Javanese Law: A Translation and Commentary of the Agama , by M. C. Hoadley and M. B. Hooker.  Journal of Southeast Asian Studies , 1983,  14 (2): 432–35.",
+   "target_label": "Publication"
+  },
+  {
+   "field": "reference",
+   "kind": "IDENTIFIED_BY",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "Add MS 12277",
+   "target_label": "Name"
+  },
+  {
+   "field": "ancestor",
+   "kind": "IN_COLLECTION",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "032-002042030",
+   "target_label": "Name"
+  },
+  {
+   "field": "hierarchy",
+   "kind": "IN_COLLECTION",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "032-002042030[0005]/040-002042035",
+   "target_label": "Name"
+  },
+  {
+   "field": "ancestor",
+   "kind": "IN_COLLECTION",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "040-002042035",
+   "target_label": "Name"
+  },
+  {
+   "field": "sets",
+   "kind": "IN_COLLECTION",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "10_total_jav_oj_balinese",
+   "target_label": "Name"
+  },
+  {
+   "field": "sets",
+   "kind": "IN_COLLECTION",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "1_total_indonesian_malay_mss",
+   "target_label": "Name"
+  },
+  {
+   "field": "sets",
+   "kind": "IN_COLLECTION",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "8_jav_mss_palmleaf_efeo",
+   "target_label": "Name"
+  },
+  {
+   "field": "ancestor_title",
+   "kind": "IN_COLLECTION",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "Add MS 12273-12401  :  Collection of Oriental Manuscripts purchased from John Crawford, Esq., author of the \" History of the Indian…",
+   "target_label": "Name"
+  },
+  {
+   "field": "ancestor_title",
+   "kind": "IN_COLLECTION",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "Add MS 12277  :  Kutāra Mānawa",
+   "target_label": "Name"
+  },
+  {
+   "field": "project_collections",
+   "kind": "IN_COLLECTION",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "Additional Manuscripts and Javanese manuscripts",
+   "target_label": "Name"
+  },
+  {
+   "field": "collection_area",
+   "kind": "IN_COLLECTION",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "Oriental Manuscripts",
+   "target_label": "Name"
+  },
+  {
+   "field": "script",
+   "kind": "IN_SCRIPT",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "Balinese",
+   "target_label": "Name"
+  },
+  {
+   "field": "custodial_history",
+   "kind": "MENTIONS",
+   "origin": "inferred",
+   "place_end": 9,
+   "place_start": 0,
+   "string": "Presented",
+   "target": "british-library:Add MS 12277|custodial_history|0|9",
+   "target_label": "Mention"
+  },
+  {
+   "field": "custodial_history",
+   "kind": "MENTIONS",
+   "origin": "inferred",
+   "place_end": 26,
+   "place_start": 13,
+   "string": "John Crawfurd",
+   "target": "british-library:Add MS 12277|custodial_history|13|26",
+   "target_label": "Mention"
+  },
+  {
+   "field": "custodial_history",
+   "kind": "MENTIONS",
+   "origin": "inferred",
+   "place_end": 50,
+   "place_start": 34,
+   "string": "Raja of Buleleng",
+   "target": "british-library:Add MS 12277|custodial_history|34|50",
+   "target_label": "Mention"
+  },
+  {
+   "field": "custodial_history",
+   "kind": "MENTIONS",
+   "origin": "inferred",
+   "place_end": 56,
+   "place_start": 52,
+   "string": "1814",
+   "target": "british-library:Add MS 12277|custodial_history|52|56",
+   "target_label": "Mention"
+  },
+  {
+   "field": "scope_and_content",
+   "kind": "MENTIONS",
+   "origin": "inferred",
+   "place_end": 24,
+   "place_start": 0,
+   "string": "Kutāra Mānawa , law book",
+   "target": "british-library:Add MS 12277|scope_and_content|0|24",
+   "target_label": "Mention"
+  },
+  {
+   "field": "scope_and_content",
+   "kind": "MENTIONS",
+   "origin": "inferred",
+   "place_end": 187,
+   "place_start": 176,
+   "string": "J. Crawfurd",
+   "target": "british-library:Add MS 12277|scope_and_content|176|187",
+   "target_label": "Mention"
+  },
+  {
+   "field": "scope_and_content",
+   "kind": "MENTIONS",
+   "origin": "inferred",
+   "place_end": 206,
+   "place_start": 202,
+   "string": "Raja",
+   "target": "british-library:Add MS 12277|scope_and_content|202|206",
+   "target_label": "Mention"
+  },
+  {
+   "field": "scope_and_content",
+   "kind": "MENTIONS",
+   "origin": "inferred",
+   "place_end": 229,
+   "place_start": 221,
+   "string": "Buleleng",
+   "target": "british-library:Add MS 12277|scope_and_content|221|229",
+   "target_label": "Mention"
+  },
+  {
+   "field": "scope_and_content",
+   "kind": "MENTIONS",
+   "origin": "inferred",
+   "place_end": 246,
+   "place_start": 242,
+   "string": "1814",
+   "target": "british-library:Add MS 12277|scope_and_content|242|246",
+   "target_label": "Mention"
+  },
+  {
+   "field": "scope_and_content",
+   "kind": "MENTIONS",
+   "origin": "inferred",
+   "place_end": 268,
+   "place_start": 262,
+   "string": "Jonker",
+   "target": "british-library:Add MS 12277|scope_and_content|262|268",
+   "target_label": "Mention"
+  },
+  {
+   "field": "scope_and_content",
+   "kind": "MENTIONS",
+   "origin": "inferred",
+   "place_end": 274,
+   "place_start": 270,
+   "string": "1885",
+   "target": "british-library:Add MS 12277|scope_and_content|270|274",
+   "target_label": "Mention"
+  },
+  {
+   "field": "scope_and_content",
+   "kind": "MENTIONS",
+   "origin": "inferred",
+   "place_end": 346,
+   "place_start": 332,
+   "string": "Leiden Or 2215",
+   "target": "british-library:Add MS 12277|scope_and_content|332|346",
+   "target_label": "Mention"
+  },
+  {
+   "field": "scope_and_content",
+   "kind": "MENTIONS",
+   "origin": "inferred",
+   "place_end": 384,
+   "place_start": 371,
+   "string": "Add. MS 12321",
+   "target": "british-library:Add MS 12277|scope_and_content|371|384",
+   "target_label": "Mention"
+  },
+  {
+   "field": "source_of_acquisition",
+   "kind": "MENTIONS",
+   "origin": "inferred",
+   "place_end": 9,
+   "place_start": 0,
+   "string": "Purchased",
+   "target": "british-library:Add MS 12277|source_of_acquisition|0|9",
+   "target_label": "Mention"
+  },
+  {
+   "field": "source_of_acquisition",
+   "kind": "MENTIONS",
+   "origin": "inferred",
+   "place_end": 28,
+   "place_start": 15,
+   "string": "John Crawfurd",
+   "target": "british-library:Add MS 12277|source_of_acquisition|15|28",
+   "target_label": "Mention"
+  },
+  {
+   "field": "source_of_acquisition",
+   "kind": "MENTIONS",
+   "origin": "inferred",
+   "place_end": 34,
+   "place_start": 30,
+   "string": "1842",
+   "target": "british-library:Add MS 12277|source_of_acquisition|30|34",
+   "target_label": "Mention"
+  },
+  {
+   "field": "place_of_origin",
+   "kind": "ORIGINATED_IN",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "Bali",
+   "target_label": "Name"
+  },
+  {
+   "field": null,
+   "kind": "READ_FROM",
+   "origin": null,
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "british-library:bl_record",
+   "target_label": "Table"
+  },
+  {
+   "field": "title",
+   "kind": "TITLED",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "Kutāra Mānawa",
+   "target_label": "Name"
+  },
+  {
+   "field": "language",
+   "kind": "WRITTEN_IN",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "Javanese",
+   "target_label": "Name"
+  },
+  {
+   "field": "language",
+   "kind": "WRITTEN_IN",
+   "origin": "native",
+   "place_end": null,
+   "place_start": null,
+   "string": null,
+   "target": "Old Javanese",
+   "target_label": "Name"
+  }
+ ],
+ "shape": "rows",
+ "statement": "MATCH (r:Record {name: \"british-library:Add MS 12277\"})-[rel]->(x)\nOPTIONAL MATCH (x)-[:HAS_STRING]->(str:Name)\nRETURN type(rel) AS kind, labels(x)[0] AS target_label, x.name AS target, rel.field AS field,\n       rel.origin AS origin, x.start AS place_start, x.end AS place_end, str.name AS string\nORDER BY kind, target, place_start\nLIMIT 200",
+ "status": "ok"
+}

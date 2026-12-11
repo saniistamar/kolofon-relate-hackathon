@@ -1,35 +1,27 @@
 {
+ "act": 4,
  "columns": [
   "one",
-  "other"
+  "two",
+  "three"
  ],
+ "expectation": "exactly one cluster: the three records of the law book",
+ "id": "Q02",
  "lint": {
   "findings": [],
   "ok": true
  },
- "params": {
-  "limit": "50"
- },
- "query": "Q02-mutual-citations.cypher",
- "question": "Which clusters of citing records are fully joined?",
- "rowCount": 4,
+ "params": {},
+ "question": "Which clusters of records reach one another every way? The finder",
+ "rowCount": 1,
  "rows": [
   {
-   "one": "IO Islamic 2906",
-   "other": "MSS Malay C 7"
-  },
-  {
-   "one": "MSS Malay C 7",
-   "other": "IO Islamic 2906"
-  },
-  {
-   "one": "Or 15510 A",
-   "other": "Or 15510 B"
-  },
-  {
-   "one": "Or 15510 B",
-   "other": "Or 15510 A"
+   "one": "british-library:Add MS 12277",
+   "three": "british-library:Add MS 12336",
+   "two": "british-library:Add MS 12321"
   }
  ],
+ "shape": "list",
+ "statement": "MATCH (a:Record)-[:MENTIONS]->(m1:Mention)-[:INTERPRETED_AS]->(:Term {name: \"cited_shelfmarks\"})\nMATCH (m1)-[:HAS_STRING]->(s1:Name)-[:FORMS_TO*0..1]->(i1:Name)<-[:IDENTIFIED_BY]-(b:Record)\nWHERE b <> a\nMATCH (b)-[:MENTIONS]->(m2:Mention)-[:INTERPRETED_AS]->(:Term {name: \"cited_shelfmarks\"})\nMATCH (m2)-[:HAS_STRING]->(s2:Name)-[:FORMS_TO*0..1]->(i2:Name)<-[:IDENTIFIED_BY]-(c:Record)\nWHERE c <> a AND c <> b\nMATCH (c)-[:MENTIONS]->(m3:Mention)-[:INTERPRETED_AS]->(:Term {name: \"cited_shelfmarks\"})\nMATCH (m3)-[:HAS_STRING]->(s3:Name)-[:FORMS_TO*0..1]->(i3:Name)<-[:IDENTIFIED_BY]-(a)\nWHERE a.name < b.name AND a.name < c.name\nRETURN DISTINCT a.name AS one, b.name AS two, c.name AS three\nLIMIT 10",
  "status": "ok"
 }

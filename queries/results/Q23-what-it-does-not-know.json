@@ -1,0 +1,164 @@
+{
+ "act": 10,
+ "columns": [
+  "record",
+  "field",
+  "place_start",
+  "place_end",
+  "as_written"
+ ],
+ "expectation": "the two notes of act 4 say a leaf belongs elsewhere; the misbound and the upside down follow",
+ "id": "Q23",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {},
+ "question": "What does a record say it does not know?",
+ "rowCount": 20,
+ "rows": [
+  {
+   "as_written": "Wrongly identified",
+   "field": "scope_and_content",
+   "place_end": 46,
+   "place_start": 28,
+   "record": "british-library:Add MS 12310"
+  },
+  {
+   "as_written": "actually belongs on Add. 12336",
+   "field": "scope_and_content",
+   "place_end": 214,
+   "place_start": 184,
+   "record": "british-library:Add MS 12321"
+  },
+  {
+   "as_written": "actually belongs on Add MS 12321",
+   "field": "scope_and_content",
+   "place_end": 295,
+   "place_start": 263,
+   "record": "british-library:Add MS 12336"
+  },
+  {
+   "as_written": "not belonging",
+   "field": "scope_and_content",
+   "place_end": 201,
+   "place_start": 188,
+   "record": "british-library:Add MS 12348"
+  },
+  {
+   "as_written": "not belonging to the diary",
+   "field": "scope_and_content",
+   "place_end": 462,
+   "place_start": 436,
+   "record": "british-library:Add MS 12350"
+  },
+  {
+   "as_written": "Supposed to be a Javan Cherita or story from Solo",
+   "field": "scope_and_content",
+   "place_end": 127,
+   "place_start": 78,
+   "record": "british-library:MSS Jav 101"
+  },
+  {
+   "as_written": "Upside down",
+   "field": "scope_and_content",
+   "place_end": 522,
+   "place_start": 511,
+   "record": "british-library:MSS Jav 21"
+  },
+  {
+   "as_written": "Upside down",
+   "field": "scope_and_content",
+   "place_end": 715,
+   "place_start": 704,
+   "record": "british-library:MSS Jav 21"
+  },
+  {
+   "as_written": "misbound",
+   "field": "scope_and_content",
+   "place_end": 532,
+   "place_start": 524,
+   "record": "british-library:MSS Jav 36"
+  },
+  {
+   "as_written": "Leaves out of order",
+   "field": "scope_and_content",
+   "place_end": 240,
+   "place_start": 221,
+   "record": "british-library:MSS Jav 53 cc"
+  },
+  {
+   "as_written": "perhaps from an unrelated MS",
+   "field": "scope_and_content",
+   "place_end": 303,
+   "place_start": 275,
+   "record": "british-library:MSS Jav 79"
+  },
+  {
+   "as_written": "misbound",
+   "field": "scope_and_content",
+   "place_end": 579,
+   "place_start": 571,
+   "record": "british-library:MSS Malay B 10"
+  },
+  {
+   "as_written": "wrongly described",
+   "field": "scope_and_content",
+   "place_end": 66,
+   "place_start": 49,
+   "record": "british-library:Mss Eur Mack Private 42"
+  },
+  {
+   "as_written": "Part of a larger work",
+   "field": "scope_and_content",
+   "place_end": 168,
+   "place_start": 147,
+   "record": "british-library:Or 13828"
+  },
+  {
+   "as_written": "inscribed erroneously",
+   "field": "scope_and_content",
+   "place_end": 882,
+   "place_start": 861,
+   "record": "british-library:Or 15510 A"
+  },
+  {
+   "as_written": "inscribed erroneously",
+   "field": "scope_and_content",
+   "place_end": 702,
+   "place_start": 681,
+   "record": "british-library:Or 15510 B"
+  },
+  {
+   "as_written": "misbound",
+   "field": "scope_and_content",
+   "place_end": 519,
+   "place_start": 511,
+   "record": "british-library:Or 16678"
+  },
+  {
+   "as_written": "upside down",
+   "field": "scope_and_content",
+   "place_end": 976,
+   "place_start": 965,
+   "record": "british-library:Or 16767"
+  },
+  {
+   "as_written": "upside down",
+   "field": "scope_and_content",
+   "place_end": 1115,
+   "place_start": 1104,
+   "record": "british-library:Or 16767"
+  },
+  {
+   "as_written": "originally assumed to be part of Or 16997",
+   "field": "scope_and_content",
+   "place_end": 285,
+   "place_start": 244,
+   "record": "british-library:Or 16999"
+  }
+ ],
+ "shape": "rows",
+ "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:INTERPRETED_AS]->(:Term {name: \"defect_note\"})\nMATCH (m)-[:HAS_STRING]->(s:Name)\nRETURN r.name AS record, m.field AS field, m.start AS place_start, m.end AS place_end, s.name AS as_written\nORDER BY record, place_start\nLIMIT 30",
+ "status": "ok"
+}

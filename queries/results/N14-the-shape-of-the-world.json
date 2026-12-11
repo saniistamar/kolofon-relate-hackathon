@@ -1,0 +1,67 @@
+{
+ "act": 9,
+ "columns": [
+  "dataset",
+  "country",
+  "records"
+ ],
+ "expectation": "DREAMSEA over five countries; the Library and the Wikisource carry no country column",
+ "id": "N14",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {},
+ "question": "What is in the store, by dataset and by country?",
+ "rowCount": 9,
+ "rows": [
+  {
+   "country": null,
+   "dataset": "british-library",
+   "records": 482
+  },
+  {
+   "country": "Indonesia",
+   "dataset": "dreamsea",
+   "records": 3881
+  },
+  {
+   "country": "Laos",
+   "dataset": "dreamsea",
+   "records": 2442
+  },
+  {
+   "country": "Malaysia",
+   "dataset": "dreamsea",
+   "records": 82
+  },
+  {
+   "country": "Thailand",
+   "dataset": "dreamsea",
+   "records": 2166
+  },
+  {
+   "country": "Vietnam",
+   "dataset": "dreamsea",
+   "records": 220
+  },
+  {
+   "country": "Q252",
+   "dataset": "wikidata",
+   "records": 267
+  },
+  {
+   "country": null,
+   "dataset": "wikidata",
+   "records": 945
+  },
+  {
+   "country": null,
+   "dataset": "wikisource",
+   "records": 3884
+  }
+ ],
+ "shape": "bars",
+ "statement": "MATCH (r:Record)-[:READ_FROM]->(:Table)-[:TABLE_OF]->(d:Dataset)\nOPTIONAL MATCH (r)-[l:LOCATED_IN]->(c:Name)\nWHERE l.level = \"country\"\nRETURN d.name AS dataset, c.name AS country, count(DISTINCT r) AS records\nORDER BY dataset, country\nLIMIT 40",
+ "status": "ok"
+}

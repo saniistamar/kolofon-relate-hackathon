@@ -1,270 +1,222 @@
 {
+ "act": 6,
  "columns": [
   "record",
-  "said_as_printed",
-  "of_text"
+  "field",
+  "as_written"
  ],
+ "expectation": "about 68 version readings; the phrases name the epic and its kin",
+ "id": "Q09",
  "lint": {
   "findings": [],
   "ok": true
  },
- "params": {
-  "limit": "50"
- },
- "query": "Q09-versions.cypher",
- "question": "Which texts does a record call a version, translation or copy of another?",
- "rowCount": 50,
+ "params": {},
+ "question": "Which texts does a record call a version, a translation or a copy of another?",
+ "rowCount": 40,
  "rows": [
   {
-   "of_text": "the date of the original of which this is a copy",
-   "record": "Add MS 12282",
-   "said_as_printed": "the date of the original of which this is a copy"
+   "as_written": "the date of the original of which this is a copy",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12282"
   },
   {
-   "of_text": "the Javanese version of the Ramayana",
-   "record": "Add MS 12284",
-   "said_as_printed": "the Javanese version of the Ramayana"
+   "as_written": "the Javanese version of the Ramayana",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12284"
   },
   {
-   "of_text": "a version of the Baron Sakender stories",
-   "record": "Add MS 12289",
-   "said_as_printed": "a version of the Baron Sakender stories"
+   "as_written": "This is a copy of Add. 12320",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12287"
   },
   {
-   "of_text": "a Javanese translation of the  Tufa  by Ibn Hajar al-Haytami",
-   "record": "Add MS 12290",
-   "said_as_printed": "a Javanese translation of the  Tufa  by Ibn Hajar al-Haytami"
+   "as_written": "a version of the Baron Sakender stories",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12289"
   },
   {
-   "of_text": "Javanese verse translation of al-Rānīrī's Bustān al-Salāṭīn",
-   "record": "Add MS 12305",
-   "said_as_printed": "Javanese verse translation of al-Rānīrī's Bustān al-Salāṭīn"
+   "as_written": "a Javanese translation of the  Tufa  by Ibn Hajar al-Haytami",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12290"
   },
   {
-   "of_text": "a copy from Java",
-   "record": "Add MS 12312",
-   "said_as_printed": "a copy from Java"
+   "as_written": "transcript (or a copy of a transcript) of Add. 12294 (A)",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12295"
   },
   {
-   "of_text": "‘from a copy on palm leaves given to me [Crawford] in 1814 by the Raja of Blilling [Boleleng]’",
-   "record": "Add MS 12321",
-   "said_as_printed": "‘from a copy on palm leaves given to me [Crawford] in 1814 by the Raja of Blilling [Boleleng]’"
+   "as_written": "Javanese verse translation of al-Rānīrī's Bustān al-Salāṭīn",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12305"
   },
   {
-   "of_text": "Said to be a translation of an inscription",
-   "record": "Add MS 12323",
-   "said_as_printed": "Said to be a translation of an inscription"
+   "as_written": "a copy from Java",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12312"
   },
   {
-   "of_text": "Apparently copied from RAS Javanese 48",
-   "record": "Add MS 12324",
-   "said_as_printed": "Apparently copied from RAS Javanese 48"
+   "as_written": "A copy of the same text as Add. 12333 (A)",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12313"
   },
   {
-   "of_text": "a copy from Java",
-   "record": "Add MS 12343",
-   "said_as_printed": "a copy from Java"
+   "as_written": "Another copy of Add. 12283",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12318"
   },
   {
-   "of_text": "Fragment of a Makasar version of the Malay  Hikayat Amir Hamzah",
-   "record": "Add MS 12347",
-   "said_as_printed": "Fragment of a Makasar version of the Malay  Hikayat Amir Hamzah"
+   "as_written": "‘from a copy on palm leaves given to me [Crawford] in 1814 by the Raja of Blilling [Boleleng]’",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12321"
   },
   {
-   "of_text": "a copy",
-   "record": "Add MS 12356",
-   "said_as_printed": "a copy"
+   "as_written": "Said to be a translation of an inscription",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12323"
   },
   {
-   "of_text": "A Buginese translation from a Makasarese translation of the original treatise",
-   "record": "Add MS 12358",
-   "said_as_printed": "A Buginese translation from a Makasarese translation of the original treatise"
+   "as_written": "Apparently copied from RAS Javanese 48",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12324"
   },
   {
-   "of_text": "Fragment of a Buginese translation or version of the Malay  Hikayat Cekel Wanengpati",
-   "record": "Add MS 12362",
-   "said_as_printed": "Fragment of a Buginese translation or version of the Malay  Hikayat Cekel Wanengpati"
+   "as_written": "A copy of the same textas Add. 12313 (B)",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12333"
   },
   {
-   "of_text": "Fragment of a Buginese translation or version of the Malay  Hikayat Muhammad Hanafiah",
-   "record": "Add MS 12364",
-   "said_as_printed": "Fragment of a Buginese translation or version of the Malay  Hikayat Muhammad Hanafiah"
+   "as_written": "this manuscript is a paper copy of Add MS 12277",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12336"
   },
   {
-   "of_text": "Fragment of a Buginese translation of the Malay  Hikayat Isma Yatim",
-   "record": "Add MS 12366",
-   "said_as_printed": "Fragment of a Buginese translation of the Malay  Hikayat Isma Yatim"
+   "as_written": "a copy from Java",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12343"
   },
   {
-   "of_text": "Buginese translation of a part of the Arabic work  Tanbīh al-Ghāfilīn  by Abu'l-Laith as-Samarkandī",
-   "record": "Add MS 12370",
-   "said_as_printed": "Buginese translation of a part of the Arabic work  Tanbīh al-Ghāfilīn  by Abu'l-Laith as-Samarkandī"
+   "as_written": "Fragment of a Makasar version of the Malay  Hikayat Amir Hamzah",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12347"
   },
   {
-   "of_text": "A Buginese translation of  Akhbár al-ákhira  by Nūr ad-Dīn ar-Rānīrī",
-   "record": "Add MS 12371",
-   "said_as_printed": "A Buginese translation of  Akhbár al-ákhira  by Nūr ad-Dīn ar-Rānīrī"
+   "as_written": "a copy",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12356"
   },
   {
-   "of_text": "A shortened version of the text",
-   "record": "Add MS 12378",
-   "said_as_printed": "A shortened version of the text"
+   "as_written": "a copy",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12356"
   },
   {
-   "of_text": "Probably a versification of the  Hikayat Mesa Gumitar",
-   "record": "Add MS 12380",
-   "said_as_printed": "Probably a versification of the  Hikayat Mesa Gumitar"
+   "as_written": "A Buginese translation from a Makasarese translation of the original treatise",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12358"
   },
   {
-   "of_text": "translated from Javanese into Malay",
-   "record": "Add MS 12383",
-   "said_as_printed": "translated from Javanese into Malay"
+   "as_written": "Fragment of a Buginese translation or version of the Malay  Hikayat Cekel Wanengpati",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12362"
   },
   {
-   "of_text": "this MS was copied in the port of Kedah from a MS belonging to the Sultan",
-   "record": "Add MS 12384",
-   "said_as_printed": "this MS was copied in the port of Kedah from a MS belonging to the Sultan"
+   "as_written": "Fragment of a Buginese translation or version of the Malay  Hikayat Muhammad Hanafiah",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12364"
   },
   {
-   "of_text": "Malay translations from the Bugis",
-   "record": "Add MS 12389",
-   "said_as_printed": "Malay translations from the Bugis"
+   "as_written": "Fragment of a Buginese translation of the Malay  Hikayat Isma Yatim",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12366"
   },
   {
-   "of_text": "translated from Javanese",
-   "record": "Add MS 12391",
-   "said_as_printed": "translated from Javanese"
+   "as_written": "Buginese translation of a part of the Arabic work  Tanbīh al-Ghāfilīn  by Abu'l-Laith as-Samarkandī",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12370"
   },
   {
-   "of_text": "this MS was copied from an original in the possession of the ruler of Kota Ringin",
-   "record": "Add MS 12392",
-   "said_as_printed": "this MS was copied from an original in the possession of the ruler of Kota Ringin"
+   "as_written": "A Buginese translation of  Akhbár al-ákhira  by Nūr ad-Dīn ar-Rānīrī",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12371"
   },
   {
-   "of_text": "Translations from Makassar and Bugis texts, in Malay in Jawi script",
-   "record": "Add MS 12396",
-   "said_as_printed": "Translations from Makassar and Bugis texts, in Malay in Jawi script"
+   "as_written": "A shortened version of the text",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12378"
   },
   {
-   "of_text": "eyecopy from lines 1–11 of the front face of the Baru charter",
-   "record": "Add MS 12399",
-   "said_as_printed": "eyecopy from lines 1–11 of the front face of the Baru charter"
+   "as_written": "Probably a versification of the  Hikayat Mesa Gumitar",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12380"
   },
   {
-   "of_text": "Transcript by J.H. Hindley of a 'Grammatica Mallayo-Anglica' by William Mainstone, 1682, from MS Ashmole 1808 in the Bodleian Library",
-   "record": "Add MS 7043",
-   "said_as_printed": "Transcript by J.H. Hindley of a 'Grammatica Mallayo-Anglica' by William Mainstone, 1682, from MS Ashmole 1808 in the Bodleian Library"
+   "as_written": "translated from Javanese into Malay",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12383"
   },
   {
-   "of_text": "Copied by Guru So Halompoan",
-   "record": "MSS Batak 6",
-   "said_as_printed": "Copied by Guru So Halompoan"
+   "as_written": "this MS was copied in the port of Kedah from a MS belonging to the Sultan",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12384"
   },
   {
-   "of_text": "‘Supposed to be a Javan Cherita or story from Solo [Surakarta].'",
-   "record": "MSS Jav 101",
-   "said_as_printed": "‘Supposed to be a Javan Cherita or story from Solo [Surakarta].'"
+   "as_written": "Malay translations from the Bugis",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12389"
   },
   {
-   "of_text": "A brief fragment or abstract from a Sĕrat Kanda",
-   "record": "MSS Jav 103",
-   "said_as_printed": "A brief fragment or abstract from a Sĕrat Kanda"
+   "as_written": "translated from Javanese",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12391"
   },
   {
-   "of_text": "A copy made in the Majapahit period (1293 -  ca .1500)",
-   "record": "MSS Jav 106",
-   "said_as_printed": "A copy made in the Majapahit period (1293 -  ca .1500)"
+   "as_written": "this MS was copied from an original in the possession of the ruler of Kota Ringin",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12392"
   },
   {
-   "of_text": "The original from which this MS was copied was done in Sĕmarang by Mĕrtadirana",
-   "record": "MSS Jav 17",
-   "said_as_printed": "The original from which this MS was copied was done in Sĕmarang by Mĕrtadirana"
+   "as_written": "Translations from Makassar and Bugis texts, in Malay in Jawi script",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12396"
   },
   {
-   "of_text": "The text is identical to MSS Jav. 10",
-   "record": "MSS Jav 33",
-   "said_as_printed": "The text is identical to MSS Jav. 10"
+   "as_written": "eyecopy from lines 1–11 of the front face of the Baru charter",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 12399"
   },
   {
-   "of_text": "A copy of  Sifat al-nabī  in Arabic",
-   "record": "MSS Jav 41",
-   "said_as_printed": "A copy of  Sifat al-nabī  in Arabic"
+   "as_written": "Transcript by J.H. Hindley of a 'Grammatica Mallayo-Anglica' by William Mainstone, 1682, from MS Ashmole 1808 in the Bodleian Library",
+   "field": "scope_and_content",
+   "record": "british-library:Add MS 7043"
   },
   {
-   "of_text": "A version of  Kidung Lalĕmbut",
-   "record": "MSS Jav 48",
-   "said_as_printed": "A version of  Kidung Lalĕmbut"
+   "as_written": "Copied by Guru So Halompoan",
+   "field": "scope_and_content",
+   "record": "british-library:MSS Batak 6"
   },
   {
-   "of_text": "Balinese redaction of theTantri",
-   "record": "MSS Jav 53 a",
-   "said_as_printed": "Balinese redaction of theTantri"
+   "as_written": "‘Supposed to be a Javan Cherita or story from Solo [Surakarta].'",
+   "field": "scope_and_content",
+   "record": "british-library:MSS Jav 101"
   },
   {
-   "of_text": "Version of the  Sang Hyang Hayu",
-   "record": "MSS Jav 53 gg",
-   "said_as_printed": "Version of the  Sang Hyang Hayu"
+   "as_written": "A brief fragment or abstract from a Sĕrat Kanda",
+   "field": "scope_and_content",
+   "record": "british-library:MSS Jav 103"
   },
   {
-   "of_text": "This MS appears to be a copy made in Sĕmarang of the missing original(s)",
-   "record": "MSS Jav 71",
-   "said_as_printed": "This MS appears to be a copy made in Sĕmarang of the missing original(s)"
+   "as_written": "A copy made in the Majapahit period (1293 -  ca .1500)",
+   "field": "scope_and_content",
+   "record": "british-library:MSS Jav 106"
   },
   {
-   "of_text": "A Javanese translation in verse of the Arabic  Fath ar-Rahmán",
-   "record": "MSS Jav 83",
-   "said_as_printed": "A Javanese translation in verse of the Arabic  Fath ar-Rahmán"
-  },
-  {
-   "of_text": "from Tĕlaga Ĕning",
-   "record": "MSS Jav 93",
-   "said_as_printed": "from Tĕlaga Ĕning"
-  },
-  {
-   "of_text": "Copy of an inscription on stone in the kawi character and language with a translation in Modern Javan - in the eastern part of the island",
-   "record": "MSS Jav 95",
-   "said_as_printed": "Copy of an inscription on stone in the kawi character and language with a translation in Modern Javan - in the eastern part of the island"
-  },
-  {
-   "of_text": "‘Transcript of an ancient Manuscript found in Cheribon [Cirĕbon]—and three [sic] others, whence & subject unknown.’",
-   "record": "MSS Jav 96",
-   "said_as_printed": "‘Transcript of an ancient Manuscript found in Cheribon [Cirĕbon]—and three [sic] others, whence & subject unknown.’"
-  },
-  {
-   "of_text": "Apparently copied from Edinburgh University Library manuscript New College 132",
-   "record": "MSS Malay B 11",
-   "said_as_printed": "Apparently copied from Edinburgh University Library manuscript New College 132"
-  },
-  {
-   "of_text": "A shortened prose version of the Javanese  Bratayuda",
-   "record": "MSS Malay B 4",
-   "said_as_printed": "A shortened prose version of the Javanese  Bratayuda"
-  },
-  {
-   "of_text": "Said to be taken from a Javanese  kakawin",
-   "record": "MSS Malay B 9",
-   "said_as_printed": "Said to be taken from a Javanese  kakawin"
-  },
-  {
-   "of_text": "translated into Malay",
-   "record": "MSS Malay C 8",
-   "said_as_printed": "translated into Malay"
-  },
-  {
-   "of_text": "this is a copy of  Syair Jaran Tamasa , MSS Malay B 9",
-   "record": "MSS Malay D 6",
-   "said_as_printed": "this is a copy of  Syair Jaran Tamasa , MSS Malay B 9"
-  },
-  {
-   "of_text": "Johannes Gabriel Vincents copy, dated Aug 1812, of Papakem Watu Gunung by Kyahi Adipati Sura dimanggala",
-   "record": "Mss Eur Mack Private 42",
-   "said_as_printed": "Johannes Gabriel Vincents copy, dated Aug 1812, of Papakem Watu Gunung by Kyahi Adipati Sura dimanggala"
-  },
-  {
-   "of_text": "a Javanese version of the Malay work  Mahkota sĕgala Raja-raja  or  Taj al-salatin",
-   "record": "Or 13826",
-   "said_as_printed": "a Javanese version of the Malay work  Mahkota sĕgala Raja-raja  or  Taj al-salatin"
+   "as_written": "The original from which this MS was copied was done in Sĕmarang by Mĕrtadirana",
+   "field": "scope_and_content",
+   "record": "british-library:MSS Jav 17"
   }
  ],
+ "shape": "rows",
+ "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:INTERPRETED_AS]->(:Term {name: \"versions\"})\nMATCH (m)-[:HAS_STRING]->(s:Name)\nRETURN r.name AS record, m.field AS field, s.name AS as_written\nORDER BY record\nLIMIT 40",
  "status": "ok"
 }

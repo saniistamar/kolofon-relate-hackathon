@@ -1,0 +1,29 @@
+{
+ "act": 8,
+ "columns": [
+  "record",
+  "colophon_key",
+  "colophon_as_written"
+ ],
+ "expectation": "the colophon of dreamsea:1011, quoted as written",
+ "id": "N11",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "record": "dreamsea:1011"
+ },
+ "question": "What does one colophon say?",
+ "rowCount": 1,
+ "rows": [
+  {
+   "colophon_as_written": "Folio 43 on the verso side: In Culasakkarat hundred 67 (should be CS 1167), a hap pao year, on the ninth day of the waning moon of the twelfth [lunar] month, on Saturday, in the morning (6:00–7:30), Chao Khana (Mr. ex-monk) Anosa inscribed this manu-script. Thao (Mr.) Khün had the ardent religious faith to sponsor the palm leaves and brought them to the monastery for making the manuscript entitled Patimoka to support the Teachings of the Buddha to last until the end of 5000 years. Nibbāna paccayo hotu (May this be a condition to reach Nirvana).",
+   "colophon_key": "dreamsea:1011",
+   "record": "dreamsea:1011"
+  }
+ ],
+ "shape": "quote",
+ "statement": "MATCH (r:Record {name: \"dreamsea:1011\"})-[:HAS_COLOPHON]->(c:Colophon)\nRETURN r.name AS record, c.name AS colophon_key, c.text_as_written AS colophon_as_written\nLIMIT 5",
+ "status": "ok"
+}

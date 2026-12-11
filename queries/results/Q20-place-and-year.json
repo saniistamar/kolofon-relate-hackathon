@@ -1,31 +1,36 @@
 {
+ "act": 5,
  "columns": [
   "record",
-  "place",
-  "verb",
-  "date_as_written",
-  "sentence"
+  "field",
+  "place_start",
+  "place_end",
+  "place_as_written",
+  "year_as_written"
  ],
+ "expectation": "Add MS 12336 names Sumenep and 1814 together; the panel cuts the sentence around the place",
+ "id": "Q20",
  "lint": {
   "findings": [],
   "ok": true
  },
  "params": {
-  "limit": "30",
-  "which": "Sumenep",
+  "place": "Sumenep",
   "year": "1814"
  },
- "query": "Q20-place-and-year.cypher",
- "question": "What happened at one place between two years?",
+ "question": "What happened at one place in one year?",
  "rowCount": 1,
  "rows": [
   {
-   "date_as_written": "A.J. 1742 [A.D. 1814]",
-   "place": "Sumenep",
-   "record": "Add MS 12336",
-   "sentence": "Dated in Sumenep, A.J. 1742 [A.D. 1814].",
-   "verb": null
+   "field": "scope_and_content",
+   "place_as_written": "Sumenep",
+   "place_end": 350,
+   "place_start": 343,
+   "record": "british-library:Add MS 12336",
+   "year_as_written": "1814"
   }
  ],
+ "shape": "rows",
+ "statement": "MATCH (r:Record)-[:MENTIONS]->(mp:Mention)-[:HAS_STRING]->(p:Name {name: \"Sumenep\"})\nMATCH (r)-[:MENTIONS]->(my:Mention)-[:HAS_STRING]->(y:Name {name: \"1814\"})\nRETURN DISTINCT r.name AS record, mp.field AS field, mp.start AS place_start, mp.end AS place_end,\n       p.name AS place_as_written, y.name AS year_as_written\nORDER BY record, place_start\nLIMIT 40",
  "status": "ok"
 }

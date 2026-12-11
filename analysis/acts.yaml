@@ -1,0 +1,74 @@
+# The ten acts in five movements, with the coda and the afterword, as
+# `NARRATIVE.md` rules them (kolofon/004 D3, R12, D10). Each act owns a
+# collection of named queries from the book; this file holds the names
+# and the order. The act's prose, its shapes and the numbers it prints
+# stay in the narrative.
+#
+# The blocks of the first build and their anchors are gone: the query
+# book replaces them (D10). Where an act's scene rests on one record or
+# one string, the query that serves it carries that anchor as a param —
+# a story anchor may name a record; a story finder may not.
+
+version: 1
+source: >-
+  NARRATIVE.md, ruled 2026-12-11: ten acts in five movements, a coda
+  and an afterword.
+
+movements:
+  - id: I
+    title: One book
+    acts:
+      - act: 1
+        title: The book
+        queries: [N01, Q14, N02]
+
+  - id: II
+    title: The gift
+    acts:
+      - act: 2
+        title: The gift
+        queries: [Q04, Q10, N03]
+
+  - id: III
+    title: One man, one court
+    acts:
+      - act: 3
+        title: The same man under other names
+        queries: [Q10, N04, N05]
+      - act: 4
+        title: The two notes
+        queries: [Q01, Q02, Q03, N06]
+      - act: 5
+        title: The court at Sumenep
+        queries: [Q05, Q12, Q19, Q20, Q13, N07]
+
+  - id: IV
+    title: One shelf
+    acts:
+      - act: 6
+        title: The second book travels
+        queries: [Q09, Q08, N08]
+      - act: 7
+        title: One shelf in London
+        queries: [Q06, Q10, Q11, Q18, N09, N17]
+
+  - id: V
+    title: The wide world
+    acts:
+      - act: 8
+        title: The hands keep writing
+        queries: [Q07, Q15, Q16, Q17, N10, N11]
+      - act: 9
+        title: The world in one graph
+        queries: [Q08, Q13, Q19, N12, N13, N14]
+
+  - id: Coda
+    title: What the graph cannot say
+    acts:
+      - act: 10
+        title: The name we do not know
+        queries: [Q18, Q21, Q22, Q23, N15, N16]
+
+afterword:
+  title: The reveal
+  queries: []

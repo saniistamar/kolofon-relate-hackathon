@@ -1,0 +1,184 @@
+{
+ "act": 2,
+ "columns": [
+  "kind",
+  "record",
+  "as_printed"
+ ],
+ "expectation": "the readings of the gift year, the Library records whose date range holds it, and any DREAMSEA copying date that starts with it",
+ "id": "N03",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "year": "1814"
+ },
+ "question": "What does the store date in one year?",
+ "rowCount": 32,
+ "rows": [
+  {
+   "as_printed": "1814",
+   "kind": "a reading carries the year",
+   "record": "british-library:Or 15932"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "a reading carries the year",
+   "record": "british-library:Or 13826"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "a reading carries the year",
+   "record": "british-library:Or 13576"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "a reading carries the year",
+   "record": "british-library:Mss Eur Mack Private 43"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "a reading carries the year",
+   "record": "british-library:MSS Jav 98"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "a reading carries the year",
+   "record": "british-library:Add MS 12399"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "a reading carries the year",
+   "record": "british-library:Add MS 12389"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "a reading carries the year",
+   "record": "british-library:Add MS 12354"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "a reading carries the year",
+   "record": "british-library:Add MS 12336"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "a reading carries the year",
+   "record": "british-library:Add MS 12334"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "a reading carries the year",
+   "record": "british-library:Add MS 12325"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "a reading carries the year",
+   "record": "british-library:Add MS 12321"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "a reading carries the year",
+   "record": "british-library:Add MS 12284"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "a reading carries the year",
+   "record": "british-library:Add MS 12279"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "a reading carries the year",
+   "record": "british-library:Add MS 12278"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "a reading carries the year",
+   "record": "british-library:Add MS 12277"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "date_range",
+   "record": "british-library:Add MS 12277"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "date_range",
+   "record": "british-library:Add MS 12279"
+  },
+  {
+   "as_printed": "1812-1814",
+   "kind": "date_range",
+   "record": "british-library:Add MS 12282"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "date_range",
+   "record": "british-library:Add MS 12284"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "date_range",
+   "record": "british-library:Add MS 12321"
+  },
+  {
+   "as_printed": "between 1808-1814",
+   "kind": "date_range",
+   "record": "british-library:Add MS 12326"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "date_range",
+   "record": "british-library:Add MS 12334"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "date_range",
+   "record": "british-library:Add MS 12336"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "date_range",
+   "record": "british-library:Add MS 12340"
+  },
+  {
+   "as_printed": "1806-1814",
+   "kind": "date_range",
+   "record": "british-library:Add MS 12356"
+  },
+  {
+   "as_printed": "1795-1814",
+   "kind": "date_range",
+   "record": "british-library:Add MS 12357"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "date_range",
+   "record": "british-library:Add MS 12385*"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "date_range",
+   "record": "british-library:Add MS 12389"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "date_range",
+   "record": "british-library:Mss Eur Mack Private 43"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "date_range",
+   "record": "british-library:Or 13576"
+  },
+  {
+   "as_printed": "1814",
+   "kind": "date_range",
+   "record": "british-library:Or 15932"
+  }
+ ],
+ "shape": "rows",
+ "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:INTERPRETED_AS]->(:Term {name: \"date_as_written\"})\nMATCH (m)-[:HAS_STRING]->(s:Name)\nWHERE s.name CONTAINS \"1814\"\nRETURN \"a reading carries the year\" AS kind, r.name AS record, s.name AS as_printed\nLIMIT 30\nUNION\nMATCH (r:Record)\nWHERE r.copied_on_gregorian STARTS WITH \"1814\"\nRETURN \"copied_on_gregorian\" AS kind, r.name AS record, r.copied_on_gregorian AS as_printed\nLIMIT 30\nUNION\nMATCH (r:Record)\nWHERE r.date_range CONTAINS \"1814\"\nRETURN \"date_range\" AS kind, r.name AS record, r.date_range AS as_printed\nLIMIT 30",
+ "status": "ok"
+}

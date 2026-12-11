@@ -1,234 +1,277 @@
 {
+ "act": 7,
  "columns": [
   "party",
   "role",
   "records",
-  "some_dates"
+  "years_in_the_field"
  ],
+ "expectation": "John Crawfurd and the Mackenzie collection lead; the years come from the same field",
+ "id": "Q06",
  "lint": {
   "findings": [],
   "ok": true
  },
- "params": {
-  "limit": "30"
- },
- "query": "Q06-transfer-parties.cypher",
+ "params": {},
  "question": "Who is named as a party to a transfer, on how many records, in which years?",
- "rowCount": 30,
+ "rowCount": 25,
  "rows": [
   {
    "party": "John Crawfurd",
    "records": 126,
-   "role": "transfer_from",
-   "some_dates": [
+   "role": "from_party",
+   "years_in_the_field": [
+    "1851",
     "25 March 1851",
-    "1843",
-    "1842"
+    "1842",
+    "1843"
    ]
   },
   {
    "party": "Mackenzie Collection",
    "records": 61,
-   "role": "transfer_to",
-   "some_dates": [
+   "role": "to_party",
+   "years_in_the_field": [
     "1823"
    ]
   },
   {
    "party": "Mackenzie collection",
    "records": 58,
-   "role": "transfer_from",
-   "some_dates": [
+   "role": "from_party",
+   "years_in_the_field": [
     "1823"
    ]
   },
   {
    "party": "Mackenzie Collection",
    "records": 37,
-   "role": "transfer_from",
-   "some_dates": [
+   "role": "from_party",
+   "years_in_the_field": [
     "1823"
    ]
   },
   {
    "party": "Col.",
    "records": 34,
-   "role": "transfer_to",
-   "some_dates": []
+   "role": "to_party",
+   "years_in_the_field": [
+    "1813",
+    "1811"
+   ]
   },
   {
    "party": "India Office Library",
    "records": 27,
-   "role": "transfer_to",
-   "some_dates": [
-    "1824"
+   "role": "to_party",
+   "years_in_the_field": [
+    "1968",
+    "1824",
+    "1993"
    ]
   },
   {
-   "party": "John Leyden",
-   "records": 15,
-   "role": "transfer_from",
-   "some_dates": [
-    "1824"
+   "party": "Ricklefs",
+   "records": 20,
+   "role": "persons",
+   "years_in_the_field": [
+    "1708",
+    "1747",
+    "1703",
+    "1873",
+    "1977",
+    "1913",
+    "1974",
+    "1957"
    ]
   },
   {
    "party": "John Leyden collection",
    "records": 15,
-   "role": "transfer_from",
-   "some_dates": [
+   "role": "from_party",
+   "years_in_the_field": [
+    "1824",
+    "1977"
+   ]
+  },
+  {
+   "party": "John Leyden",
+   "records": 15,
+   "role": "from_party",
+   "years_in_the_field": [
     "1824"
    ]
   },
   {
    "party": "Arthur Probsthain",
    "records": 13,
-   "role": "transfer_from",
-   "some_dates": []
+   "role": "from_party",
+   "years_in_the_field": [
+    "2004"
+   ]
+  },
+  {
+   "party": "Dr. A. A. Cense",
+   "records": 12,
+   "role": "persons",
+   "years_in_the_field": [
+    "1790",
+    "1795",
+    "1797",
+    "1800",
+    "1799",
+    "1793",
+    "1875",
+    "1759"
+   ]
   },
   {
    "party": "Raffles collection",
    "records": 9,
-   "role": "transfer_from",
-   "some_dates": []
+   "role": "from_party",
+   "years_in_the_field": [
+    "1973"
+   ]
+  },
+  {
+   "party": "Voorhoeve",
+   "records": 8,
+   "role": "persons",
+   "years_in_the_field": [
+    "1957",
+    "1790",
+    "1977",
+    "1740",
+    "1665",
+    "1965",
+    "1956"
+   ]
+  },
+  {
+   "party": "van der Tuuk",
+   "records": 8,
+   "role": "persons",
+   "years_in_the_field": [
+    "1806",
+    "1805",
+    "1848",
+    "1927",
+    "1968",
+    "1973",
+    "1975",
+    "1826"
+   ]
   },
   {
    "party": "Dr. E. G. Latham",
    "records": 7,
-   "role": "transfer_from",
-   "some_dates": [
+   "role": "from_party",
+   "years_in_the_field": [
     "1881",
     "1853"
    ]
   },
   {
+   "party": "Sloane collection",
+   "records": 6,
+   "role": "from_party",
+   "years_in_the_field": [
+    "1753"
+   ]
+  },
+  {
+   "party": "Weatherbee",
+   "records": 6,
+   "role": "persons",
+   "years_in_the_field": [
+    "1814",
+    "1815",
+    "1742",
+    "1977",
+    "1755",
+    "1677",
+    "1973",
+    "1764"
+   ]
+  },
+  {
+   "party": "Adam",
+   "records": 6,
+   "role": "persons",
+   "years_in_the_field": [
+    "1725",
+    "1650",
+    "1764",
+    "1689",
+    "1916",
+    "1822",
+    "1794",
+    "1720"
+   ]
+  },
+  {
+   "party": "Sloane collection",
+   "records": 6,
+   "role": "to_party",
+   "years_in_the_field": [
+    "1753"
+   ]
+  },
+  {
    "party": "Mackenzie",
    "records": 6,
-   "role": "transfer_to",
-   "some_dates": [
+   "role": "to_party",
+   "years_in_the_field": [
     "1823"
    ]
   },
   {
-   "party": "Sloane collection",
-   "records": 6,
-   "role": "transfer_to",
-   "some_dates": [
-    "1753"
-   ]
-  },
-  {
-   "party": "Sloane collection",
-   "records": 6,
-   "role": "transfer_from",
-   "some_dates": [
-    "1753"
+   "party": "Brian Corrigan",
+   "records": 5,
+   "role": "from_party",
+   "years_in_the_field": [
+    "2019",
+    "April 2019"
    ]
   },
   {
    "party": "Alexander family",
    "records": 5,
-   "role": "transfer_from",
-   "some_dates": []
-  },
-  {
-   "party": "B",
-   "records": 5,
-   "role": "transfer_to",
-   "some_dates": []
-  },
-  {
-   "party": "Brian Corrigan",
-   "records": 5,
-   "role": "transfer_from",
-   "some_dates": [
-    "April 2019"
+   "role": "from_party",
+   "years_in_the_field": [
+    "2018",
+    "20 Nov 2018",
+    "1944",
+    "1850",
+    "1800"
    ]
   },
   {
    "party": "Raffles",
    "records": 5,
-   "role": "transfer_from",
-   "some_dates": []
-  },
-  {
-   "party": "Baron Oscar von Kessel",
-   "records": 4,
-   "role": "transfer_to",
-   "some_dates": []
-  },
-  {
-   "party": "Baron Oscar von Kessel",
-   "records": 4,
-   "role": "transfer_from",
-   "some_dates": []
-  },
-  {
-   "party": "Dr.",
-   "records": 4,
-   "role": "transfer_from",
-   "some_dates": []
-  },
-  {
-   "party": "Leiden University",
-   "records": 4,
-   "role": "transfer_to",
-   "some_dates": []
-  },
-  {
-   "party": "Raffles collection",
-   "records": 4,
-   "role": "transfer_to",
-   "some_dates": []
-  },
-  {
-   "party": "Russell Jones",
-   "records": 4,
-   "role": "transfer_from",
-   "some_dates": [
-    "2013"
+   "role": "from_party",
+   "years_in_the_field": [
+    "1823"
    ]
   },
   {
-   "party": "book seller",
-   "records": 4,
-   "role": "transfer_from",
-   "some_dates": []
-  },
-  {
-   "party": "ex-Sultan of the Tidore Islands (D.E.I.)",
-   "records": 4,
-   "role": "transfer_from",
-   "some_dates": []
-  },
-  {
-   "party": "E.J. Brill, Leiden",
-   "records": 3,
-   "role": "transfer_from",
-   "some_dates": [
-    "May 1978"
+   "party": "U. Kozok",
+   "records": 5,
+   "role": "persons",
+   "years_in_the_field": [
+    "2019"
    ]
   },
   {
-   "party": "India Office Library",
-   "records": 3,
-   "role": "transfer_from",
-   "some_dates": []
-  },
-  {
-   "party": "John Crawfurd",
-   "records": 3,
-   "role": "transfer_to",
-   "some_dates": [
-    "1814"
+   "party": "Ben Arps",
+   "records": 5,
+   "role": "persons",
+   "years_in_the_field": [
+    "1895"
    ]
-  },
-  {
-   "party": "John Leyden",
-   "records": 3,
-   "role": "transfer_to",
-   "some_dates": []
   }
  ],
+ "shape": "rows",
+ "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:INTERPRETED_AS]->(t:Term)\nWHERE t.name IN [\"persons\", \"from_party\", \"to_party\"]\nMATCH (m)-[:HAS_STRING]->(s:Name)\nOPTIONAL MATCH (r)-[:MENTIONS]->(md:Mention)-[:HAS_STRING]->(y:Name)\nWHERE (md)-[:INTERPRETED_AS]->(:Term {name: \"date_as_written\"}) AND md.field = m.field\nWITH s.name AS party, t.name AS role, count(DISTINCT r) AS records, collect(DISTINCT y.name) AS years\nRETURN party, role, records, years[..8] AS years_in_the_field\nORDER BY records DESC\nLIMIT 25",
  "status": "ok"
 }

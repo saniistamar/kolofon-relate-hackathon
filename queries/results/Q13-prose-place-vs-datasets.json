@@ -1,23 +1,41 @@
 {
+ "act": 5,
  "columns": [
   "place",
-  "records_naming_it",
-  "manuscripts_there"
+  "record_in_prose",
+  "dataset_there",
+  "records_there"
  ],
+ "expectation": "the prose places of the Library that reach a DREAMSEA or Wikidata location",
+ "id": "Q13",
  "lint": {
   "findings": [],
   "ok": true
  },
  "params": {},
- "query": "Q13-prose-place-vs-datasets.cypher",
- "question": "Which records name a place that another dataset holds manuscripts from?",
- "rowCount": 1,
+ "question": "Which records name a place where another dataset holds manuscripts?",
+ "rowCount": 3,
  "rows": [
   {
-   "manuscripts_there": 3881,
+   "dataset_there": "dreamsea",
    "place": "Indonesia",
-   "records_naming_it": 3
+   "record_in_prose": "british-library:Or 12986",
+   "records_there": 3881
+  },
+  {
+   "dataset_there": "dreamsea",
+   "place": "Indonesia",
+   "record_in_prose": "british-library:Egerton MS 933",
+   "records_there": 3881
+  },
+  {
+   "dataset_there": "dreamsea",
+   "place": "Indonesia",
+   "record_in_prose": "british-library:Add MS 12399",
+   "records_there": 3881
   }
  ],
+ "shape": "rows",
+ "statement": "MATCH (a:Record)-[:MENTIONS]->(m:Mention)-[:INTERPRETED_AS]->(:Term {name: \"places\"})\nMATCH (m)-[:HAS_STRING]->(s:Name)\nMATCH (s)-[:FOLDS_TO*0..1]->(x:Name)\nMATCH (b:Record)-[:LOCATED_IN]->(x)\nWHERE b <> a\nMATCH (b)-[:READ_FROM]->(:Table)-[:TABLE_OF]->(d:Dataset)\nWITH x.name AS place, a.name AS record_in_prose, d.name AS dataset_there, count(DISTINCT b) AS records_there\nRETURN place, record_in_prose, dataset_there, records_there\nORDER BY records_there DESC, place\nLIMIT 30",
  "status": "ok"
 }

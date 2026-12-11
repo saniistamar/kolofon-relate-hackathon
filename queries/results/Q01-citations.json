@@ -1,110 +1,437 @@
 {
+ "act": 4,
  "columns": [
   "from_record",
-  "sentence",
-  "cites"
+  "cited_as",
+  "identifier",
+  "to_record"
  ],
+ "expectation": "the notes and the Cf. citations return rows; the three records of the law book are among them",
+ "id": "Q01",
  "lint": {
   "findings": [],
   "ok": true
  },
- "params": {
-  "limit": "50"
- },
- "query": "Q01-citations.cypher",
- "question": "Which records cite each other?",
- "rowCount": 18,
+ "params": {},
+ "question": "Which records reach one another through a shelfmark in their prose?",
+ "rowCount": 69,
  "rows": [
   {
-   "cites": "Add MS 12280",
-   "from_record": "Add MS 12290",
-   "sentence": "Add MS 12280, 12287). 359 sections."
+   "cited_as": "Add. MS 12321",
+   "from_record": "british-library:Add MS 12277",
+   "identifier": "Add MS 12321",
+   "to_record": "british-library:Add MS 12321"
   },
   {
-   "cites": "MSS Jav 24",
-   "from_record": "Add MS 12310",
-   "sentence": "Compare with MSS Jav 24 of the same work, which is very similar in hand and style, and may have been decorated by the same artist."
+   "cited_as": "Add. 12287",
+   "from_record": "british-library:Add MS 12280",
+   "identifier": "Add MS 12287",
+   "to_record": "british-library:Add MS 12287"
   },
   {
-   "cites": "Add MS 12321",
-   "from_record": "Add MS 12336",
-   "sentence": "The note on f.1r describing this as Undang Wangsul 'Cuntara Manawa Sastra, rendered into modern  Javanese  by the Prince of Sumanap' actually belongs on Add MS 12321 (A)"
+   "cited_as": "Add. 12286",
+   "from_record": "british-library:Add MS 12282",
+   "identifier": "Add MS 12286",
+   "to_record": "british-library:Add MS 12286"
   },
   {
-   "cites": "Add MS 12277",
-   "from_record": "Add MS 12336",
-   "sentence": "According to Jonker (1885: 33), this manuscript is a paper copy of Add MS 12277, which is on palm leaf."
+   "cited_as": "Add. 12296",
+   "from_record": "british-library:Add MS 12283",
+   "identifier": "Add MS 12296",
+   "to_record": "british-library:Add MS 12296"
   },
   {
-   "cites": "MSS Batak 5",
-   "from_record": "Add MS 4726",
-   "sentence": "MSS Batak 5], a man of the clan Haraan)."
+   "cited_as": "Add. 12318",
+   "from_record": "british-library:Add MS 12283",
+   "identifier": "Add MS 12318",
+   "to_record": "british-library:Add MS 12318"
   },
   {
-   "cites": "MSS Malay C 7",
-   "from_record": "IO Islamic 2906",
-   "sentence": "Islamic catechism, by Abū al-Laith Muḥammad b. Abī Naṣr b. Ibrāhīm al-Samarqandī. In Arabic with interlinear translation in Malay in Jawi script.\nFurther Malay texts in this MS have been detached and recatalogued as MSS Malay C 7, together with the colophon for the whole MS which names the owner as Tuan Alperes of Kampung Salemba in Batavia, and names the scribe as Duljabar, originally from Cerebon.\nAnnotated on f.1r:  Sumarcandee  [i.e. al-Samarqandi], with a statement in Malay naming the owner as Tuan Alperes of Kampung Salemba in Batavia, and the scribe as Duljabar, who had come to Batavia from Cirebon; he apologises for his handwriting 'like hens' scratchings'.  Alamat surat kitab Samarqandi Tuan Alperes yang empunya dia yang telah duduk dalam daerah Kampung Salemba adanya. Dan yang menyurat kitab ini Enci' Du al-Jabar anak Cerebon, kecil ia datang di Betawi baharu belajar menyurat daripada Tuan Alperes menyurat apakan dia dengan seboleh2 hamba suratkan takut hamba dikatakan tiada mau serta malas inilah akan rupanya melainkan maaf jua perbanyak2 kepada tuan2 yang membaca dia karena suratannya bagai cakar hayam demikian adanya.   This appears to be the colophon referred to in Ricklefs & Voorhoeve (1977: 121) as belonging to IO Islamic 2906 (old number Arab. 2906; Loth 381), from which MSS Malay C 7 was extracted."
+   "cited_as": "Add. 12282",
+   "from_record": "british-library:Add MS 12286",
+   "identifier": "Add MS 12282",
+   "to_record": "british-library:Add MS 12282"
   },
   {
-   "cites": "MSS Jav 12",
-   "from_record": "MSS Jav 24",
-   "sentence": "In a kind of epilogue it is stated that the  kanda Sukma Ngumbara  is the sequel (see MSS Jav 12)."
+   "cited_as": "Add. 12280",
+   "from_record": "british-library:Add MS 12287",
+   "identifier": "Add MS 12280",
+   "to_record": "british-library:Add MS 12280"
   },
   {
-   "cites": "MSS Malay B 6",
-   "from_record": "MSS Malay B 12",
-   "sentence": "Copied by the same scribe as MSS Malay B 6,  Hikayat Muhammad Hanafiah , dated 1805."
+   "cited_as": "Add. 12320",
+   "from_record": "british-library:Add MS 12287",
+   "identifier": "Add MS 12320",
+   "to_record": "british-library:Add MS 12320"
   },
   {
-   "cites": "MSS Malay B 7",
-   "from_record": "MSS Malay B 8",
-   "sentence": "Containing only the first ten stories of those told in MSS Malay B 7, and with a different introduction."
+   "cited_as": "Add MS 12280",
+   "from_record": "british-library:Add MS 12290",
+   "identifier": "Add MS 12280",
+   "to_record": "british-library:Add MS 12280"
   },
   {
-   "cites": "MSS Malay C 1",
-   "from_record": "MSS Malay C 2",
-   "sentence": "Contains the same text as MSS Malay C 1, without the second chapter."
+   "cited_as": "Add. 12282",
+   "from_record": "british-library:Add MS 12292",
+   "identifier": "Add MS 12282",
+   "to_record": "british-library:Add MS 12282"
   },
   {
-   "cites": "IO Islamic 2906",
-   "from_record": "MSS Malay C 7",
-   "sentence": "This appears to be the colophon referred to in Ricklefs & Voorhoeve (1977: 121) as belonging to IO Islamic 2906 (old number Arab. 2906; Loth 381), from which MSS Malay C 7 was extracted."
+   "cited_as": "Add. 12295",
+   "from_record": "british-library:Add MS 12294",
+   "identifier": "Add MS 12295",
+   "to_record": "british-library:Add MS 12295"
   },
   {
-   "cites": "MSS Malay B 9",
-   "from_record": "MSS Malay D 6",
-   "sentence": "In fact, this is a copy of  Syair Jaran Tamasa , MSS Malay B 9, copied by Ismail in 1804; the present copy probably dates from 1806 like the second item below."
+   "cited_as": "Add. 12283",
+   "from_record": "british-library:Add MS 12296",
+   "identifier": "Add MS 12283",
+   "to_record": "british-library:Add MS 12283"
   },
   {
-   "cites": "Mss Eur Mack Private 42",
-   "from_record": "Mss Eur Mack Private 42",
-   "sentence": "Both the original and Mss Eur Mack Private 42 have water colour illustrations of the attributes of the wukus."
+   "cited_as": "Add. 12302",
+   "from_record": "british-library:Add MS 12297",
+   "identifier": "Add MS 12302",
+   "to_record": "british-library:Add MS 12302"
   },
   {
-   "cites": "Or 15510 B",
-   "from_record": "Or 15510 A",
-   "sentence": "With Or 15510 B within a folder, inscribed erroneously on front in brown ink:  Documentos Originales del Sultan de Jolo en las Islas Filipinas, en Arabe ."
+   "cited_as": "Add. 12333",
+   "from_record": "british-library:Add MS 12300",
+   "identifier": "Add MS 12333",
+   "to_record": "british-library:Add MS 12333"
   },
   {
-   "cites": "Or 15510 A",
-   "from_record": "Or 15510 B",
-   "sentence": "With Or 15510 A within a folder, inscribed erroneously on front in brown ink:  Documentos Originales del Sultan de Jolo en las Islas Filipinas, en Arabe ."
+   "cited_as": "Add. 12297",
+   "from_record": "british-library:Add MS 12302",
+   "identifier": "Add MS 12297",
+   "to_record": "british-library:Add MS 12297"
   },
   {
-   "cites": "MSS Jav 67",
-   "from_record": "Or 15932",
-   "sentence": "Papakĕm Pawukon  according to the title page (f. 1v.).\nThe work is said to have come from Kyai Suradimanggala,  Bupati sĕpuh  of Dĕmak, in ‘Bagor’ (Bogor) in AJ 1742 AD 1814-15. This information clearly links this MS to Mackenzie Private 42, MSS Jav 67 and MSS Jav 55. See also the RAS MSS Raffles Malay 43, 44, 45, 46, 51, 52, 53, 54, 55, 58, 59, 69, 61, 67, all said to have come from Kyai Suradimanggala, Bupati sĕpuh of Dĕmak, in ‘Bagor’ (Bogor) in AJ 1742.\nThere are several texts, all but D below in Javanese in Javanese script with parallel romanised Malay translations:\nA: ff. 1v.-5r. text beginning  Anĕnggih wontĕn cariyos kadhapur saking Canthaka Parwa pinangkane . The Malay translation understands this as  Bahoewa inie adanja swatoe tjarieta ijang asalnja darie die tana bezar tjantaka proema adanja , which shows that the Malay translations in this volume are unreliable. The text mentions Maharaja Gilingwĕsi, Dewi Sinta, Dewi Landĕp, etc.\nB: ff. 5v.-64r.  Pawukon , with pencil and watercolour illustrations of the attributes of the 30  wukus . The style is comparable to that of Mackenzie Private 42, MSS Jav 67 and MSS Jav 55.\nC: ff. 64v.-70r. Text on the  wukus , described as  pituturipun wuwukon ingkang tigang dasa . Ends with a passage about  sidĕkahipun titiyang pĕjah.\nD: ff. 71v.-72r. Romanised genealogy of the rulers of Java, beginning with ‘Nurchayo’ and extending to Susuhunan Pakubuwana IV (1788-1820) of Surakarta and Hamĕngkubuwana IV (1814-22) of Yogyakarta. An English note says that this was ‘Written at Bogor in the Javanese year 1742’ CE 1814-15. On f. 72r. a coloured genealogical chart in the form of a tree of the rulers of Java, from Adam to  Sasunan Pakubuwana kĕĕmpat  (of Surakarta) and  Mataram kĕĕmpat  (Sultan Hamengkubuwana IV of Yogyakarta), in Malay in Jawi script, entitled  Adapun ini suatu masyal pohon riwayat tahta kĕrajaan tanah Jawa,  with colophon:  tĕrsurat di nĕgĕri Bogor 1742 ."
+   "cited_as": "MSS Jav 24",
+   "from_record": "british-library:Add MS 12310",
+   "identifier": "MSS Jav 24",
+   "to_record": "british-library:MSS Jav 24"
   },
   {
-   "cites": "MSS Jav 67",
-   "from_record": "Or 15932",
-   "sentence": "Papakĕm Pawukon  according to the title page (f. 1v.).\nThe work is said to have come from Kyai Suradimanggala,  Bupati sĕpuh  of Dĕmak, in ‘Bagor’ (Bogor) in AJ 1742 AD 1814-15. This information clearly links this MS to Mackenzie Private 42, MSS Jav 67 and MSS Jav 55. See also the RAS MSS Raffles Malay 43, 44, 45, 46, 51, 52, 53, 54, 55, 58, 59, 69, 61, 67, all said to have come from Kyai Suradimanggala, Bupati sĕpuh of Dĕmak, in ‘Bagor’ (Bogor) in AJ 1742.\nThere are several texts, all but D below in Javanese in Javanese script with parallel romanised Malay translations:\nA: ff. 1v.-5r. text beginning  Anĕnggih wontĕn cariyos kadhapur saking Canthaka Parwa pinangkane . The Malay translation understands this as  Bahoewa inie adanja swatoe tjarieta ijang asalnja darie die tana bezar tjantaka proema adanja , which shows that the Malay translations in this volume are unreliable. The text mentions Maharaja Gilingwĕsi, Dewi Sinta, Dewi Landĕp, etc.\nB: ff. 5v.-64r.  Pawukon , with pencil and watercolour illustrations of the attributes of the 30  wukus . The style is comparable to that of Mackenzie Private 42, MSS Jav 67 and MSS Jav 55.\nC: ff. 64v.-70r. Text on the  wukus , described as  pituturipun wuwukon ingkang tigang dasa . Ends with a passage about  sidĕkahipun titiyang pĕjah.\nD: ff. 71v.-72r. Romanised genealogy of the rulers of Java, beginning with ‘Nurchayo’ and extending to Susuhunan Pakubuwana IV (1788-1820) of Surakarta and Hamĕngkubuwana IV (1814-22) of Yogyakarta. An English note says that this was ‘Written at Bogor in the Javanese year 1742’ CE 1814-15. On f. 72r. a coloured genealogical chart in the form of a tree of the rulers of Java, from Adam to  Sasunan Pakubuwana kĕĕmpat  (of Surakarta) and  Mataram kĕĕmpat  (Sultan Hamengkubuwana IV of Yogyakarta), in Malay in Jawi script, entitled  Adapun ini suatu masyal pohon riwayat tahta kĕrajaan tanah Jawa,  with colophon:  tĕrsurat di nĕgĕri Bogor 1742 ."
+   "cited_as": "Add. 12333",
+   "from_record": "british-library:Add MS 12313",
+   "identifier": "Add MS 12333",
+   "to_record": "british-library:Add MS 12333"
   },
   {
-   "cites": "Or 16997",
-   "from_record": "Or 16999",
-   "sentence": "Kozok, 1.3.2019\n[This MS was originally assumed to be part of Or 16997 but is of different dimensions and in a different hand.]"
+   "cited_as": "Add. 12297",
+   "from_record": "british-library:Add MS 12317",
+   "identifier": "Add MS 12297",
+   "to_record": "british-library:Add MS 12297"
+  },
+  {
+   "cited_as": "Add. 12283",
+   "from_record": "british-library:Add MS 12318",
+   "identifier": "Add MS 12283",
+   "to_record": "british-library:Add MS 12283"
+  },
+  {
+   "cited_as": "Add. 12336",
+   "from_record": "british-library:Add MS 12321",
+   "identifier": "Add MS 12336",
+   "to_record": "british-library:Add MS 12336"
+  },
+  {
+   "cited_as": "Add. 12282",
+   "from_record": "british-library:Add MS 12322",
+   "identifier": "Add MS 12282",
+   "to_record": "british-library:Add MS 12282"
+  },
+  {
+   "cited_as": "Add. 12282",
+   "from_record": "british-library:Add MS 12323",
+   "identifier": "Add MS 12282",
+   "to_record": "british-library:Add MS 12282"
+  },
+  {
+   "cited_as": "MSS Jav. 58",
+   "from_record": "british-library:Add MS 12325",
+   "identifier": "MSS Jav 58",
+   "to_record": "british-library:MSS Jav 58"
+  },
+  {
+   "cited_as": "Add. 12297",
+   "from_record": "british-library:Add MS 12332",
+   "identifier": "Add MS 12297",
+   "to_record": "british-library:Add MS 12297"
+  },
+  {
+   "cited_as": "Add. 12313",
+   "from_record": "british-library:Add MS 12333",
+   "identifier": "Add MS 12313",
+   "to_record": "british-library:Add MS 12313"
+  },
+  {
+   "cited_as": "Add. 12278",
+   "from_record": "british-library:Add MS 12334",
+   "identifier": "Add MS 12278",
+   "to_record": "british-library:Add MS 12278"
+  },
+  {
+   "cited_as": "Add MS 12277",
+   "from_record": "british-library:Add MS 12336",
+   "identifier": "Add MS 12277",
+   "to_record": "british-library:Add MS 12277"
+  },
+  {
+   "cited_as": "Add MS 12321",
+   "from_record": "british-library:Add MS 12336",
+   "identifier": "Add MS 12321",
+   "to_record": "british-library:Add MS 12321"
+  },
+  {
+   "cited_as": "Add. 12332",
+   "from_record": "british-library:Add MS 12339",
+   "identifier": "Add MS 12332",
+   "to_record": "british-library:Add MS 12332"
+  },
+  {
+   "cited_as": "MSS Jav. 96",
+   "from_record": "british-library:Add MS 12340",
+   "identifier": "MSS Jav 96",
+   "to_record": "british-library:MSS Jav 96"
+  },
+  {
+   "cited_as": "Add. 12353",
+   "from_record": "british-library:Add MS 12346",
+   "identifier": "Add MS 12353",
+   "to_record": "british-library:Add MS 12353"
+  },
+  {
+   "cited_as": "Add. 12373",
+   "from_record": "british-library:Add MS 12346",
+   "identifier": "Add MS 12373",
+   "to_record": "british-library:Add MS 12373"
+  },
+  {
+   "cited_as": "Add. 12357",
+   "from_record": "british-library:Add MS 12354",
+   "identifier": "Add MS 12357",
+   "to_record": "british-library:Add MS 12357"
+  },
+  {
+   "cited_as": "Add. 12354",
+   "from_record": "british-library:Add MS 12356",
+   "identifier": "Add MS 12354",
+   "to_record": "british-library:Add MS 12354"
+  },
+  {
+   "cited_as": "Add. 12365",
+   "from_record": "british-library:Add MS 12358",
+   "identifier": "Add MS 12365",
+   "to_record": "british-library:Add MS 12365"
+  },
+  {
+   "cited_as": "Add. 12371",
+   "from_record": "british-library:Add MS 12360",
+   "identifier": "Add MS 12371",
+   "to_record": "british-library:Add MS 12371"
+  },
+  {
+   "cited_as": "Add. 12357",
+   "from_record": "british-library:Add MS 12361",
+   "identifier": "Add MS 12357",
+   "to_record": "british-library:Add MS 12357"
+  },
+  {
+   "cited_as": "Add. 12367",
+   "from_record": "british-library:Add MS 12364",
+   "identifier": "Add MS 12367",
+   "to_record": "british-library:Add MS 12367"
+  },
+  {
+   "cited_as": "Add. 12358",
+   "from_record": "british-library:Add MS 12365",
+   "identifier": "Add MS 12358",
+   "to_record": "british-library:Add MS 12358"
+  },
+  {
+   "cited_as": "Add. 12360",
+   "from_record": "british-library:Add MS 12372",
+   "identifier": "Add MS 12360",
+   "to_record": "british-library:Add MS 12360"
+  },
+  {
+   "cited_as": "Or. 8154",
+   "from_record": "british-library:Add MS 12373",
+   "identifier": "Or 8154",
+   "to_record": "british-library:Or 8154"
+  },
+  {
+   "cited_as": "Or. 2445",
+   "from_record": "british-library:Add MS 19382",
+   "identifier": "Or 2445",
+   "to_record": "british-library:Or 2445"
+  },
+  {
+   "cited_as": "MSS Batak 5",
+   "from_record": "british-library:Add MS 4726",
+   "identifier": "MSS Batak 5",
+   "to_record": "british-library:MSS Batak 5"
+  },
+  {
+   "cited_as": "MSS Malay C 7",
+   "from_record": "british-library:IO Islamic 2906",
+   "identifier": "MSS Malay C 7",
+   "to_record": "british-library:MSS Malay C 7"
+  },
+  {
+   "cited_as": "Add. 4726",
+   "from_record": "british-library:MSS Batak 5",
+   "identifier": "Add MS 4726",
+   "to_record": "british-library:Add MS 4726"
+  },
+  {
+   "cited_as": "MSS Jav. 33",
+   "from_record": "british-library:MSS Jav 10",
+   "identifier": "MSS Jav 33",
+   "to_record": "british-library:MSS Jav 33"
+  },
+  {
+   "cited_as": "MSS Jav. 53 gg",
+   "from_record": "british-library:MSS Jav 105",
+   "identifier": "MSS Jav 53 gg",
+   "to_record": "british-library:MSS Jav 53 gg"
+  },
+  {
+   "cited_as": "MSS Jav 12",
+   "from_record": "british-library:MSS Jav 24",
+   "identifier": "MSS Jav 12",
+   "to_record": "british-library:MSS Jav 12"
+  },
+  {
+   "cited_as": "MSS Jav. 10",
+   "from_record": "british-library:MSS Jav 33",
+   "identifier": "MSS Jav 10",
+   "to_record": "british-library:MSS Jav 10"
+  },
+  {
+   "cited_as": "MSS Jav. 41",
+   "from_record": "british-library:MSS Jav 43",
+   "identifier": "MSS Jav 41",
+   "to_record": "british-library:MSS Jav 41"
+  },
+  {
+   "cited_as": "MSS Jav. 77",
+   "from_record": "british-library:MSS Jav 50",
+   "identifier": "MSS Jav 77",
+   "to_record": "british-library:MSS Jav 77"
+  },
+  {
+   "cited_as": "MSS Jav. 60",
+   "from_record": "british-library:MSS Jav 71",
+   "identifier": "MSS Jav 60",
+   "to_record": "british-library:MSS Jav 60"
+  },
+  {
+   "cited_as": "Add. 12340",
+   "from_record": "british-library:MSS Jav 96",
+   "identifier": "Add MS 12340",
+   "to_record": "british-library:Add MS 12340"
+  },
+  {
+   "cited_as": "93",
+   "from_record": "british-library:MSS Jav 99",
+   "identifier": "93",
+   "to_record": "dreamsea:93"
+  },
+  {
+   "cited_as": "MSS Malay B 6",
+   "from_record": "british-library:MSS Malay B 12",
+   "identifier": "MSS Malay B 6",
+   "to_record": "british-library:MSS Malay B 6"
+  },
+  {
+   "cited_as": "MSS Malay B 7",
+   "from_record": "british-library:MSS Malay B 8",
+   "identifier": "MSS Malay B 7",
+   "to_record": "british-library:MSS Malay B 7"
+  },
+  {
+   "cited_as": "MSS Malay C 1",
+   "from_record": "british-library:MSS Malay C 2",
+   "identifier": "MSS Malay C 1",
+   "to_record": "british-library:MSS Malay C 1"
+  },
+  {
+   "cited_as": "IO Islamic 2906",
+   "from_record": "british-library:MSS Malay C 7",
+   "identifier": "IO Islamic 2906",
+   "to_record": "british-library:IO Islamic 2906"
+  },
+  {
+   "cited_as": "MSS Malay B 9",
+   "from_record": "british-library:MSS Malay D 6",
+   "identifier": "MSS Malay B 9",
+   "to_record": "british-library:MSS Malay B 9"
+  },
+  {
+   "cited_as": "Add. 12289",
+   "from_record": "british-library:Mss Eur Mack Private 43",
+   "identifier": "Add MS 12289",
+   "to_record": "british-library:Add MS 12289"
+  },
+  {
+   "cited_as": "Or 15510 B",
+   "from_record": "british-library:Or 15510 A",
+   "identifier": "Or 15510 B",
+   "to_record": "british-library:Or 15510 B"
+  },
+  {
+   "cited_as": "Or 15510 A",
+   "from_record": "british-library:Or 15510 B",
+   "identifier": "Or 15510 A",
+   "to_record": "british-library:Or 15510 A"
+  },
+  {
+   "cited_as": "MSS Jav 67",
+   "from_record": "british-library:Or 15932",
+   "identifier": "MSS Jav 67",
+   "to_record": "british-library:MSS Jav 67"
+  },
+  {
+   "cited_as": "44",
+   "from_record": "british-library:Or 15932",
+   "identifier": "44",
+   "to_record": "dreamsea:44"
+  },
+  {
+   "cited_as": "51",
+   "from_record": "british-library:Or 15932",
+   "identifier": "51",
+   "to_record": "dreamsea:51"
+  },
+  {
+   "cited_as": "53",
+   "from_record": "british-library:Or 15932",
+   "identifier": "53",
+   "to_record": "dreamsea:53"
+  },
+  {
+   "cited_as": "Or 16997",
+   "from_record": "british-library:Or 16999",
+   "identifier": "Or 16997",
+   "to_record": "british-library:Or 16997"
+  },
+  {
+   "cited_as": "Add. MS 12373",
+   "from_record": "british-library:Or 8154",
+   "identifier": "Add MS 12373",
+   "to_record": "british-library:Add MS 12373"
+  },
+  {
+   "cited_as": "Or. 8154",
+   "from_record": "british-library:Or 8154*",
+   "identifier": "Or 8154",
+   "to_record": "british-library:Or 8154"
   }
  ],
+ "shape": "pair",
+ "statement": "MATCH (a:Record)-[:MENTIONS]->(m:Mention)-[:INTERPRETED_AS]->(:Term {name: \"cited_shelfmarks\"})\nMATCH (m)-[:HAS_STRING]->(s:Name)\nMATCH (s)-[:FORMS_TO*0..1]->(i:Name)\nMATCH (i)<-[:IDENTIFIED_BY]-(b:Record)\nWHERE a <> b\nRETURN DISTINCT a.name AS from_record, s.name AS cited_as, i.name AS identifier, b.name AS to_record\nORDER BY from_record, to_record\nLIMIT 100",
  "status": "ok"
 }

@@ -36,9 +36,9 @@ Counts are of the current store; `mise run build` refreshes them.
 | `COPIED_BY` | A column names the copyist. Fed by DREAMSEA copyist. "Anonymous" makes no relation. Layer 1. | `field`, `origin` |
 | `DESCRIBED_IN` | A field cites a work of scholarship that describes the record. Fed by the Library publications_about_described_materials, one citation on each line, and by DREAMSEA catalog_reference where the value holds a four-digit year (item 35). Layer 1. | `field`, `origin` |
 | `EXHIBITED_IN` | An exhibition showed the record. Fed by the Library exhibitions (item 32). Layer 1. | `field`, `origin` |
-| `FOLDS_TO` | The first string folds to the second: equal under the fold of case, the diacritics of Latin letters, the ASCII full stop and runs of whitespace. Declared here; no code writes it yet. Resolution. | `basis`, `heuristic` |
-| `FORMS_TO` | The first string has the form of the second under the notation of its dataset. Declared here; no code writes it yet. Resolution. | `basis`, `heuristic` |
-| `GLOSS_OF` | The first string is the gloss of the second in one value. Declared here; no code writes it yet. Resolution. | `basis`, `heuristic` |
+| `FOLDS_TO` | The first string folds to the second: equal under the fold of case, the diacritics of Latin letters, the ASCII full stop and runs of whitespace. Written by the resolution layer. Resolution. | `basis`, `heuristic` |
+| `FORMS_TO` | The first string has the form of the second under the notation of its dataset. Written by the resolution layer. Resolution. | `basis`, `heuristic` |
+| `GLOSS_OF` | The first string is the gloss of the second in one value. Written by the resolution layer. Resolution. | `basis`, `heuristic` |
 | `HAS_COLOPHON` | A field named colophon holds this text. Layer 1. | `field`, `origin` |
 | `HAS_PAGE` | A page title puts the page under the scan. The join is the file name, which Wikisource publishes. Layer 1. | `field`, `origin` |
 | `HAS_STRING` | The string at this place is this string. Declared here; the interpretation step writes the rows. Layer 1. | `field`, `origin` |

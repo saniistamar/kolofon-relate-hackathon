@@ -1,37 +1,381 @@
 {
+ "act": 5,
  "columns": [
-  "giver",
-  "records"
+  "record",
+  "giver"
  ],
+ "expectation": "about 89 records; the Raja of Buleleng and the Pangeran of Samanap are among the givers",
+ "id": "Q05",
  "lint": {
   "findings": [],
   "ok": true
  },
  "params": {},
- "query": "Q05-titled-givers.cypher",
  "question": "Which manuscripts came from a giver who holds a title?",
- "rowCount": 5,
+ "rowCount": 90,
  "rows": [
   {
-   "giver": "ex-Sultan of the Tidore Islands (D.E.I.)",
-   "records": 4
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12277"
   },
   {
    "giver": "Raja of Buleleng",
-   "records": 2
+   "record": "british-library:Add MS 12277"
   },
   {
-   "giver": "son of the Panembahan of Sumenep",
-   "records": 2
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12278"
   },
   {
-   "giver": "Pangeran Suta Adiningrat of Madura",
-   "records": 1
+   "giver": "Raja of Buleleng",
+   "record": "british-library:Add MS 12278"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12288"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12298"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12304"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12306"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12308"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12309"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12313"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12316"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12317"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12321"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12325"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12330"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12333"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12334"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12337"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12347"
+  },
+  {
+   "giver": "Crawfurd collection",
+   "record": "british-library:Add MS 12354"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12356"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12357"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12362"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12367"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12376"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12379"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12384"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12387"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12392"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12393"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12394"
+  },
+  {
+   "giver": "the author",
+   "record": "british-library:Add MS 12394"
+  },
+  {
+   "giver": "John Crawfurd",
+   "record": "british-library:Add MS 12396"
+  },
+  {
+   "giver": "Mrs. Drake",
+   "record": "british-library:Add MS 45271"
+  },
+  {
+   "giver": "Mrs. Drake",
+   "record": "british-library:Add MS 45273"
+  },
+  {
+   "giver": "Alexander Hall",
+   "record": "british-library:Add MS 4726"
+  },
+  {
+   "giver": "Mrs. Rust",
+   "record": "british-library:Add MS 4828*"
   },
   {
    "giver": "Sultan Cutchell",
-   "records": 1
+   "record": "british-library:Add MS 4828*"
+  },
+  {
+   "giver": "Mrs.",
+   "record": "british-library:Add MS 4828*"
+  },
+  {
+   "giver": "John Leyden collection",
+   "record": "british-library:IO Islamic 2446"
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "record": "british-library:IO Islamic 2617"
+  },
+  {
+   "giver": "R. Parry Esqr",
+   "record": "british-library:MSS Batak 5"
+  },
+  {
+   "giver": "Raffles collection",
+   "record": "british-library:MSS Jav 100"
+  },
+  {
+   "giver": "Raffles collection",
+   "record": "british-library:MSS Jav 101"
+  },
+  {
+   "giver": "Mackenzie collection",
+   "record": "british-library:MSS Jav 12"
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 15"
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 19"
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 21"
+  },
+  {
+   "giver": "son of the Panembahan of Sumenep",
+   "record": "british-library:MSS Jav 25"
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 31"
+  },
+  {
+   "giver": "son of the Panembahan of Sumenep",
+   "record": "british-library:MSS Jav 31"
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 36"
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 40"
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 42"
+  },
+  {
+   "giver": "Mackenzie collection",
+   "record": "british-library:MSS Jav 57"
+  },
+  {
+   "giver": "Mackenzie collection",
+   "record": "british-library:MSS Jav 61"
+  },
+  {
+   "giver": "Mackenzie collection",
+   "record": "british-library:MSS Jav 67"
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 71"
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 86"
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 87"
+  },
+  {
+   "giver": "Raffles collection",
+   "record": "british-library:MSS Jav 92"
+  },
+  {
+   "giver": "Raffles collection",
+   "record": "british-library:MSS Jav 97"
+  },
+  {
+   "giver": "Raffles",
+   "record": "british-library:MSS Jav 98"
+  },
+  {
+   "giver": "T.S. Raffles",
+   "record": "british-library:MSS Malay A 3"
+  },
+  {
+   "giver": "Pangeran Suta Adiningrat of Madura",
+   "record": "british-library:MSS Malay A 3"
+  },
+  {
+   "giver": "John Leyden",
+   "record": "british-library:MSS Malay B 10"
+  },
+  {
+   "giver": "Phillips",
+   "record": "british-library:MSS Malay B 11"
+  },
+  {
+   "giver": "John Leyden",
+   "record": "british-library:MSS Malay B 4"
+  },
+  {
+   "giver": "John Leyden",
+   "record": "british-library:MSS Malay D 1"
+  },
+  {
+   "giver": "John Leyden",
+   "record": "british-library:MSS Malay D 2"
+  },
+  {
+   "giver": "John Leyden",
+   "record": "british-library:MSS Malay D 3"
+  },
+  {
+   "giver": "John Leyden",
+   "record": "british-library:MSS Malay D 4"
+  },
+  {
+   "giver": "John Leyden",
+   "record": "british-library:MSS Malay D 5"
+  },
+  {
+   "giver": "Raffles",
+   "record": "british-library:MSS Malay D 9"
+  },
+  {
+   "giver": "Brill, Leiden",
+   "record": "british-library:MSS Malay F 1"
+  },
+  {
+   "giver": "Raffles collection",
+   "record": "british-library:Mss Eur E110"
+  },
+  {
+   "giver": "E.J. Brill",
+   "record": "british-library:Or 13572"
+  },
+  {
+   "giver": "P.B.R. Carey",
+   "record": "british-library:Or 13826"
+  },
+  {
+   "giver": "P.B.R. Carey",
+   "record": "british-library:Or 13828"
+  },
+  {
+   "giver": "David Loman",
+   "record": "british-library:Or 14350"
+  },
+  {
+   "giver": "David Loman",
+   "record": "british-library:Or 14549"
+  },
+  {
+   "giver": "ex-Sultan of the Tidore Islands (D.E.I.)",
+   "record": "british-library:Or 14606"
+  },
+  {
+   "giver": "book seller",
+   "record": "british-library:Or 14606"
+  },
+  {
+   "giver": "ex-Sultan of the Tidore Islands (D.E.I.)",
+   "record": "british-library:Or 14607"
+  },
+  {
+   "giver": "book seller",
+   "record": "british-library:Or 14607"
+  },
+  {
+   "giver": "ex-Sultan of the Tidore Islands (D.E.I.)",
+   "record": "british-library:Or 14608"
+  },
+  {
+   "giver": "book seller",
+   "record": "british-library:Or 14608"
+  },
+  {
+   "giver": "ex-Sultan of the Tidore Islands (D.E.I.)",
+   "record": "british-library:Or 14609"
+  },
+  {
+   "giver": "book seller",
+   "record": "british-library:Or 14609"
   }
  ],
+ "shape": "rows",
+ "statement": "MATCH (r:Record)-[:MENTIONS]->(mf:Mention)-[:INTERPRETED_AS]->(:Term {name: \"from_party\"})\nMATCH (mf)-[:HAS_STRING]->(g:Name)\nMATCH (r)-[:MENTIONS]->(:Mention)-[:INTERPRETED_AS]->(:Term {name: \"ruler_title\"})\nRETURN DISTINCT r.name AS record, g.name AS giver\nORDER BY record\nLIMIT 90",
  "status": "ok"
 }

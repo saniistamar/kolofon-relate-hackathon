@@ -1,12 +1,15 @@
-// Q18 - manuscripts that carry no provenance at all
+// Q18 - which manuscripts carry no provenance at all
+// id: Q18
+// act: 7
+// shape: rows
 // question: Which manuscripts carry no provenance at all?
-// param: limit=50
-MATCH (m:Manuscript)
-WHERE m.dataset = 'british-library'
-  AND NOT (m)-[:MENTIONS]->()
-  AND NOT (m)-[:CITES]->()
-  AND NOT (m)-[:SAID_TO_BE]->()
-  AND NOT (m)-[:SAME_HAND]->()
-  AND NOT (m)-[:COPIED_BY]->()
-RETURN m.name AS record
-LIMIT $limit
+// expectation: about 21 Library records; the value is the count of these rows
+// rule: a Library record with no mention at all in its two provenance fields, custodial_history and source_of_acquisition
+// reason: every Library record carries a mention in a provenance field
+MATCH (r:Record)
+WHERE r.name STARTS WITH "british-library:"
+  AND NOT ((r)-[:MENTIONS]->(:Mention {field: "custodial_history"}))
+  AND NOT ((r)-[:MENTIONS]->(:Mention {field: "source_of_acquisition"}))
+RETURN r.name AS record
+ORDER BY record
+LIMIT 100

@@ -1,50 +1,286 @@
 {
+ "act": 10,
  "columns": [
+  "string_as_written",
+  "forms_in_the_notation",
   "kind",
-  "field",
-  "failed"
+  "cited_by"
  ],
+ "expectation": "two kinds: no identifier under the notation, and the notation reaches no record",
+ "id": "Q22",
  "lint": {
   "findings": [],
   "ok": true
  },
- "params": {
-  "limit": "30"
- },
- "query": "Q22-failed-joins.cypher",
+ "params": {},
  "question": "Which joins failed, and of which kind?",
- "rowCount": 6,
+ "rowCount": 30,
  "rows": [
   {
-   "failed": 204,
-   "field": "places",
-   "kind": "place"
+   "cited_by": [
+    "british-library:MSS Batak 6",
+    "british-library:MSS Batak 4",
+    "british-library:MSS Batak 3",
+    "british-library:MSS Batak 2",
+    "british-library:MSS Batak 1"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Leiden Or 3395"
   },
   {
-   "failed": 76,
-   "field": "persons",
-   "kind": "person"
+   "cited_by": [
+    "british-library:Add MS 12323",
+    "british-library:Add MS 12322",
+    "british-library:Add MS 12286",
+    "british-library:Add MS 12282"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "12292"
   },
   {
-   "failed": 29,
-   "field": "copied_place",
-   "kind": "place"
+   "cited_by": [
+    "british-library:Add MS 12323",
+    "british-library:Add MS 12292",
+    "british-library:Add MS 12286",
+    "british-library:Add MS 12282"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "12322"
   },
   {
-   "failed": 21,
-   "field": "cited_shelfmarks",
-   "kind": "shelfmark"
+   "cited_by": [
+    "british-library:Add MS 12322",
+    "british-library:Add MS 12292",
+    "british-library:Add MS 12286",
+    "british-library:Add MS 12282"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "12323"
   },
   {
-   "failed": 4,
-   "field": "same_scribe_with",
-   "kind": "shelfmark"
+   "cited_by": [
+    "british-library:Add MS 12323",
+    "british-library:Add MS 12322",
+    "british-library:Add MS 12292"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "12286"
   },
   {
-   "failed": 1,
-   "field": "to_party",
-   "kind": "party"
+   "cited_by": [
+    "british-library:Add MS 12332",
+    "british-library:Add MS 12302",
+    "british-library:Add MS 12297"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "12317"
+  },
+  {
+   "cited_by": [
+    "british-library:Add MS 12317",
+    "british-library:Add MS 12302",
+    "british-library:Add MS 12297"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "12332"
+  },
+  {
+   "cited_by": [
+    "british-library:Add MS 12357",
+    "british-library:Add MS 12355",
+    "british-library:Add MS 12350"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Add. 12354-7"
+  },
+  {
+   "cited_by": [
+    "british-library:Add MS 12332",
+    "british-library:Add MS 12317"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "12302"
+  },
+  {
+   "cited_by": [
+    "british-library:Add MS 12290"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "12287"
+  },
+  {
+   "cited_by": [
+    "british-library:Add MS 12280"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "12290"
+  },
+  {
+   "cited_by": [
+    "british-library:Or 15932"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "58"
+  },
+  {
+   "cited_by": [
+    "british-library:Add MS 12295"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Add. 12294 (A)"
+  },
+  {
+   "cited_by": [
+    "british-library:Add MS 12353"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Add. 12346 (B)"
+  },
+  {
+   "cited_by": [
+    "british-library:Add MS 12373"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Add. 12346 (G"
+  },
+  {
+   "cited_by": [
+    "british-library:Add MS 12373"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Add. 12346 (G)"
+  },
+  {
+   "cited_by": [
+    "british-library:Add MS 12323"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Add. 30353"
+  },
+  {
+   "cited_by": [
+    "british-library:MSS Malay B 10"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Add.12386"
+  },
+  {
+   "cited_by": [
+    "british-library:Add MS 12354"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Add.] 12354-12356"
+  },
+  {
+   "cited_by": [
+    "british-library:IO Islamic 2617"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Berlin MS Ahlwardt 6218"
+  },
+  {
+   "cited_by": [
+    "british-library:Add MS 45271"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Eg. MS. 3299"
+  },
+  {
+   "cited_by": [
+    "british-library:MSS Jav 88"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "IO 2484"
+  },
+  {
+   "cited_by": [
+    "british-library:MSS Jav 83"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "IOL MSS Eur. D. 518"
+  },
+  {
+   "cited_by": [
+    "british-library:MSS Jav 36"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Jav 36 A"
+  },
+  {
+   "cited_by": [
+    "british-library:MSS Jav 99"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Jav 90"
+  },
+  {
+   "cited_by": [
+    "british-library:MSS Jav 12"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Jav. 24"
+  },
+  {
+   "cited_by": [
+    "british-library:MSS Jav 68"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Jav. 28"
+  },
+  {
+   "cited_by": [
+    "british-library:MSS Jav 28"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Jav. 68"
+  },
+  {
+   "cited_by": [
+    "british-library:MSS Jav 60"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Jav. 71"
+  },
+  {
+   "cited_by": [
+    "british-library:MSS Jav 79"
+   ],
+   "forms_in_the_notation": 0,
+   "kind": "no identifier under the notation",
+   "string_as_written": "Leiden Cod. Or. 3260t"
   }
  ],
+ "rule": "a cited shelfmark join fails when the string reaches no identifier, by the literal or by its form",
+ "shape": "rows",
+ "statement": "MATCH (a:Record)-[:MENTIONS]->(m:Mention)-[:INTERPRETED_AS]->(:Term {name: \"cited_shelfmarks\"})\nMATCH (m)-[:HAS_STRING]->(s:Name)\nWHERE NOT ((s)-[:FORMS_TO*0..1]->(:Name)<-[:IDENTIFIED_BY]-(:Record))\nOPTIONAL MATCH (s)-[:FORMS_TO]->(f:Name)\nWITH s, collect(DISTINCT f.name) AS forms, collect(DISTINCT a.name)[..5] AS cited_by\nRETURN s.name AS string_as_written, size(forms) AS forms_in_the_notation,\n       CASE WHEN size(forms) = 0 THEN \"no identifier under the notation\" ELSE \"the notation reaches no record\" END AS kind,\n       cited_by\nORDER BY size(cited_by) DESC, string_as_written\nLIMIT 30",
  "status": "ok"
 }

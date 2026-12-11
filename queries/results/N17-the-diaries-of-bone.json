@@ -1,0 +1,46 @@
+{
+ "act": 7,
+ "columns": [
+  "record",
+  "title",
+  "described_in",
+  "scripts"
+ ],
+ "expectation": "two records, each titled with Diary and Bone, with the works that describe them",
+ "id": "N17",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "word_one": "Diary",
+  "word_two": "Bone"
+ },
+ "question": "Which records are the diaries of the court of Bone?",
+ "rowCount": 2,
+ "rows": [
+  {
+   "described_in": [
+    "M.C. Ricklefs and P. Voorhoeve,  Indonesian manuscripts in Great Britain  (Oxford: Oxford University Press, 1977), p.28; A.T. Gallop with B. Arps,  Golden letters: writing traditions of Indonesia  (London: British Library; Jakarta: Lontar, 1991), p.108; Rahilah Omar, 'The history of Boné A.D. 1775-1795 : the diary of Sultan Ahmed as-Salleh Syamsuddin', Ph.D. thesis, University of Hull, 2003."
+   ],
+   "record": "british-library:Add MS 12354",
+   "scripts": [
+    "Buginese"
+   ],
+   "title": "Diary of Sultan Ahmad al-Salih of Bone, 1775 to 1795"
+  },
+  {
+   "described_in": [
+    "M.C. Ricklefs and P. Voorhoeve,  Indonesian manuscripts in Great Britain  (Oxford: Oxford University Press, 1977), p. 34."
+   ],
+   "record": "british-library:Or 8154",
+   "scripts": [
+    "Buginese"
+   ],
+   "title": "Diary of a Bone court official"
+  }
+ ],
+ "shape": "rows",
+ "statement": "MATCH (r:Record)-[:TITLED]->(n:Name)\nWHERE n.name CONTAINS \"Diary\" AND n.name CONTAINS \"Bone\"\nOPTIONAL MATCH (r)-[:DESCRIBED_IN]->(p:Publication)\nOPTIONAL MATCH (r)-[:IN_SCRIPT]->(sc:Name)\nRETURN r.name AS record, n.name AS title, collect(DISTINCT p.name)[..2] AS described_in,\n       collect(DISTINCT sc.name) AS scripts\nORDER BY record\nLIMIT 20",
+ "status": "ok"
+}

@@ -1,232 +1,222 @@
 {
+ "act": 8,
  "columns": [
   "record",
-  "to_kind",
-  "to_name",
-  "gregorian",
-  "native_date"
+  "copied_on_gregorian",
+  "copied_on_native"
  ],
+ "expectation": "about 3,595 DREAMSEA records carry both dates; the first forty stand for the field",
+ "id": "Q17",
  "lint": {
   "findings": [],
   "ok": true
  },
- "params": {
-  "limit": "30"
- },
- "query": "Q17-two-calendars.cypher",
- "question": "Which colophons date themselves on two calendars?",
- "rowCount": 30,
+ "params": {},
+ "question": "Which manuscripts date their copying on two calendars?",
+ "rowCount": 40,
  "rows": [
   {
-   "gregorian": "1910 January 07",
-   "native_date": "ແຮມ 13 ຄໍ່າ ວັນ 5 ເດືອນຈຽງ ສັງກາດໄດ້ 1272 ຕົວ ປີເປິກເສັດ",
-   "record": "DREAMSEA msid 1000",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1910 January 07",
+   "copied_on_native": "ແຮມ 13 ຄໍ່າ ວັນ 5 ເດືອນຈຽງ ສັງກາດໄດ້ 1272 ຕົວ ປີເປິກເສັດ",
+   "record": "dreamsea:1000"
   },
   {
-   "gregorian": "1863 September 26",
-   "native_date": "ອອກໃໝ່ 14 ຄໍ່າ ວັນ 6 10 ຈຸນລະສັງກາດໄດ້ 1225 ຕົວ ປີກາໃຄ້",
-   "record": "DREAMSEA msid 1002",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1863 September 26",
+   "copied_on_native": "ອອກໃໝ່ 14 ຄໍ່າ ວັນ 6 10 ຈຸນລະສັງກາດໄດ້ 1225 ຕົວ ປີກາໃຄ້",
+   "record": "dreamsea:1002"
   },
   {
-   "gregorian": "1861 November 15",
-   "native_date": "ຂຶ້ນ 13 ຄໍ່າ ວັນ 6 ເດືອນ 2 ສັງກາດໄດ້ 1223 ຕົວ ປີຮ້ວງເຮົ້າ",
-   "record": "DREAMSEA msid 1005",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1861 November 15",
+   "copied_on_native": "ຂຶ້ນ 13 ຄໍ່າ ວັນ 6 ເດືອນ 2 ສັງກາດໄດ້ 1223 ຕົວ ປີຮ້ວງເຮົ້າ",
+   "record": "dreamsea:1005"
   },
   {
-   "gregorian": "1918 May 27",
-   "native_date": "ແຮມ 2 ຄໍ່າ ເດືອນ 7 ຈຸນລະສັງກາດຣາຊະໄດ້ 1280 ຕົວ ປີກັດມົດ",
-   "record": "DREAMSEA msid 1008",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1918 May 27",
+   "copied_on_native": "ແຮມ 2 ຄໍ່າ ເດືອນ 7 ຈຸນລະສັງກາດຣາຊະໄດ້ 1280 ຕົວ ປີກັດມົດ",
+   "record": "dreamsea:1008"
   },
   {
-   "gregorian": "1932 April 24",
-   "native_date": "ແຮມ 4 ຄໍ່າ ວັນ 2 ເດືອນ 5 ຈຸນລະສັງກາດຣາຊະໄດ້ 1294 ຕົວ ປີເຕົາເສັດ",
-   "record": "DREAMSEA msid 1010",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1932 April 24",
+   "copied_on_native": "ແຮມ 4 ຄໍ່າ ວັນ 2 ເດືອນ 5 ຈຸນລະສັງກາດຣາຊະໄດ້ 1294 ຕົວ ປີເຕົາເສັດ",
+   "record": "dreamsea:1010"
   },
   {
-   "gregorian": "1805 December 15",
-   "native_date": "ແຮມ 9 ຄໍ່າ ວັນເສົາ ເດືອນ 12 ຈຸນລະສັງກາດຣາຊະໄດ້ 1167 ຕົວ ປີຮັບເປົ້າ",
-   "record": "DREAMSEA msid 1011",
-   "to_kind": "Name",
-   "to_name": "Chao Khana Anosa"
+   "copied_on_gregorian": "1805 December 15",
+   "copied_on_native": "ແຮມ 9 ຄໍ່າ ວັນເສົາ ເດືອນ 12 ຈຸນລະສັງກາດຣາຊະໄດ້ 1167 ຕົວ ປີຮັບເປົ້າ",
+   "record": "dreamsea:1011"
   },
   {
-   "gregorian": "1805 December 15",
-   "native_date": "ແຮມ 9 ຄໍ່າ ວັນເສົາ ເດືອນ 12 ຈຸນລະສັງກາດຣາຊະໄດ້ 1167 ຕົວ ປີຮັບເປົ້າ",
-   "record": "DREAMSEA msid 1011",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1867 February 17",
+   "copied_on_native": "ອອກໃໝ່ 13 ຄໍ່າ ວັນ 5 ເດືອນ 3 ສັງກາດ 1229 ຕົວ ປີເມິ່ງເໝົ້າ",
+   "record": "dreamsea:1012"
   },
   {
-   "gregorian": "1867 February 17",
-   "native_date": "ອອກໃໝ່ 13 ຄໍ່າ ວັນ 5 ເດືອນ 3 ສັງກາດ 1229 ຕົວ ປີເມິ່ງເໝົ້າ",
-   "record": "DREAMSEA msid 1012",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1808 May 18",
+   "copied_on_native": "ແຮມ 9 ຄໍ່າ ວັນ 2 ເດືອນ 6 ຈຸນລະສັງກາດ 1170 ຕົວ ປີກັດໃສ້",
+   "record": "dreamsea:1014"
   },
   {
-   "gregorian": "1808 May 18",
-   "native_date": "ແຮມ 9 ຄໍ່າ ວັນ 2 ເດືອນ 6 ຈຸນລະສັງກາດ 1170 ຕົວ ປີກັດໃສ້",
-   "record": "DREAMSEA msid 1014",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1869 December 28",
+   "copied_on_native": "ຂຶ້ນ 15 ຄໍ່າ ວັນ 5 ເດືອນຍີ່  ຈຸນລະສັງກາດຣາຊະ 1231 ຕົວ ປີກົດສະງ້າ",
+   "record": "dreamsea:1016"
   },
   {
-   "gregorian": "1869 December 28",
-   "native_date": "ຂຶ້ນ 15 ຄໍ່າ ວັນ 5 ເດືອນຍີ່  ຈຸນລະສັງກາດຣາຊະ 1231 ຕົວ ປີກົດສະງ້າ",
-   "record": "DREAMSEA msid 1016",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1869 December 28",
+   "copied_on_native": "ຂຶ້ນ 15 ຄໍ່າ ວັນ 5 ເດືອນຍີ່  ຈຸນລະສັງກາດຣາຊະ 1231 ຕົວ ປີກົດສະງ້າ",
+   "record": "dreamsea:1017"
   },
   {
-   "gregorian": "1869 December 28",
-   "native_date": "ຂຶ້ນ 15 ຄໍ່າ ວັນ 5 ເດືອນຍີ່  ຈຸນລະສັງກາດຣາຊະ 1231 ຕົວ ປີກົດສະງ້າ",
-   "record": "DREAMSEA msid 1017",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1869 December 28",
+   "copied_on_native": "ຂຶ້ນ 15 ຄໍ່າ ວັນ 5 ເດືອນຍີ່  ຈຸນລະສັງກາດຣາຊະ 1231 ຕົວ ປີກົດສະງ້າ",
+   "record": "dreamsea:1018"
   },
   {
-   "gregorian": "1869 December 28",
-   "native_date": "ຂຶ້ນ 15 ຄໍ່າ ວັນ 5 ເດືອນຍີ່  ຈຸນລະສັງກາດຣາຊະ 1231 ຕົວ ປີກົດສະງ້າ",
-   "record": "DREAMSEA msid 1018",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1869 December 28",
+   "copied_on_native": "ຂຶ້ນ 15 ຄໍ່າ ວັນ 5 ເດືອນຍີ່  ຈຸນລະສັງກາດຣາຊະ 1231 ຕົວ ປີກົດສະງ້າ",
+   "record": "dreamsea:1019"
   },
   {
-   "gregorian": "1869 December 28",
-   "native_date": "ຂຶ້ນ 15 ຄໍ່າ ວັນ 5 ເດືອນຍີ່  ຈຸນລະສັງກາດຣາຊະ 1231 ຕົວ ປີກົດສະງ້າ",
-   "record": "DREAMSEA msid 1019",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1865 July 15",
+   "copied_on_native": "ແຮມ 7 ຄໍ່າ ວັນ 6 ເດືອນ 8 ສັງກາດ 1227 ຕົວ ປີຮັບເປົ້າ",
+   "record": "dreamsea:1024"
   },
   {
-   "gregorian": "1865 July 15",
-   "native_date": "ແຮມ 7 ຄໍ່າ ວັນ 6 ເດືອນ 8 ສັງກາດ 1227 ຕົວ ປີຮັບເປົ້າ",
-   "record": "DREAMSEA msid 1024",
-   "to_kind": "Name",
-   "to_name": "Chao Khanan Chanthapanya"
+   "copied_on_gregorian": "1865 April 19",
+   "copied_on_native": "ແຮມ 9 ຄໍ່າ ວັນ 2 ເດືອນ 5 ຈຸນລະສັງກາດຣາຊະໄດ້ 1227 ຕົວ ປີຮັບເປົ້າ",
+   "record": "dreamsea:1025"
   },
   {
-   "gregorian": "1865 July 15",
-   "native_date": "ແຮມ 7 ຄໍ່າ ວັນ 6 ເດືອນ 8 ສັງກາດ 1227 ຕົວ ປີຮັບເປົ້າ",
-   "record": "DREAMSEA msid 1024",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1865 April 19",
+   "copied_on_native": "ແຮມ 9 ຄໍ່າ ວັນ 2 ເດືອນ 5 ຈຸນລະສັງກາດຣາຊະໄດ້ 1227 ຕົວ ປີຮັບເປົ້າ",
+   "record": "dreamsea:1026"
   },
   {
-   "gregorian": "1865 April 19",
-   "native_date": "ແຮມ 9 ຄໍ່າ ວັນ 2 ເດືອນ 5 ຈຸນລະສັງກາດຣາຊະໄດ້ 1227 ຕົວ ປີຮັບເປົ້າ",
-   "record": "DREAMSEA msid 1025",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1865 April 19",
+   "copied_on_native": "ແຮມ 9 ຄໍ່າ ວັນ 2 ເດືອນ 5 ຈຸນລະສັງກາດຣາຊະໄດ້ 1227 ຕົວ ປີຮັບເປົ້າ",
+   "record": "dreamsea:1027"
   },
   {
-   "gregorian": "1865 April 19",
-   "native_date": "ແຮມ 9 ຄໍ່າ ວັນ 2 ເດືອນ 5 ຈຸນລະສັງກາດຣາຊະໄດ້ 1227 ຕົວ ປີຮັບເປົ້າ",
-   "record": "DREAMSEA msid 1026",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1865 April 19",
+   "copied_on_native": "ແຮມ 9 ຄໍ່າ ວັນ 2 ເດືອນ 5 ຈຸນລະສັງກາດຣາຊະໄດ້ 1227 ຕົວ ປີຮັບເປົ້າ",
+   "record": "dreamsea:1028"
   },
   {
-   "gregorian": "1865 April 19",
-   "native_date": "ແຮມ 9 ຄໍ່າ ວັນ 2 ເດືອນ 5 ຈຸນລະສັງກາດຣາຊະໄດ້ 1227 ຕົວ ປີຮັບເປົ້າ",
-   "record": "DREAMSEA msid 1027",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1799 February 28",
+   "copied_on_native": "ແຮມ 9 ຄໍ່າ ວັນ 3 ເດືອນ 3 ຈຸນລະສັງກາດຣາຊະໄດ້ 1161 ຕົວ ປີກັດໃຄ້",
+   "record": "dreamsea:1032"
   },
   {
-   "gregorian": "1865 April 19",
-   "native_date": "ແຮມ 9 ຄໍ່າ ວັນ 2 ເດືອນ 5 ຈຸນລະສັງກາດຣາຊະໄດ້ 1227 ຕົວ ປີຮັບເປົ້າ",
-   "record": "DREAMSEA msid 1028",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1800 April 25",
+   "copied_on_native": "ຂຶ້ນ 2 ຄໍ່າ ວັນ 1 ເດືອນ 6 ຈຸນລະສັງກາດຣາຊະໄດ້ 1162 ຕົວ ປີກົດສັນ",
+   "record": "dreamsea:1033"
   },
   {
-   "gregorian": "1799 February 28",
-   "native_date": "ແຮມ 9 ຄໍ່າ ວັນ 3 ເດືອນ 3 ຈຸນລະສັງກາດຣາຊະໄດ້ 1161 ຕົວ ປີກັດໃຄ້",
-   "record": "DREAMSEA msid 1032",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1856 October 01",
+   "copied_on_native": "ອອກໃໝ່ 2 ຄໍ່າ ວັນ 4 ເດືອນ 11 ສັງກາດ 1218 ຕົວ ປີຮວາຍສີ່",
+   "record": "dreamsea:1034"
   },
   {
-   "gregorian": "1800 April 25",
-   "native_date": "ຂຶ້ນ 2 ຄໍ່າ ວັນ 1 ເດືອນ 6 ຈຸນລະສັງກາດຣາຊະໄດ້ 1162 ຕົວ ປີກົດສັນ",
-   "record": "DREAMSEA msid 1033",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1933 January 14",
+   "copied_on_native": "ແຮມ 4 ຄໍ່າ ວັນ 4 ເດືອນຍີ່ ສັງກາດລາຊະໄດ້ 1295 ຕົວ ປີກາບເສັດ",
+   "record": "dreamsea:1040"
   },
   {
-   "gregorian": "1856 October 01",
-   "native_date": "ອອກໃໝ່ 2 ຄໍ່າ ວັນ 4 ເດືອນ 11 ສັງກາດ 1218 ຕົວ ປີຮວາຍສີ່",
-   "record": "DREAMSEA msid 1034",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1848 November 27",
+   "copied_on_native": "ອອກໃໝ່ 2 ຄ່ຳ ວັນຈັນ ເດືອນຈຽງ ສັງກາດໄດ້ ພັນ 2 ຮ້ອຍ 9 ຕົວ ປີເມິ່ງມົດ",
+   "record": "dreamsea:1043"
   },
   {
-   "gregorian": "1933 January 14",
-   "native_date": "ແຮມ 4 ຄໍ່າ ວັນ 4 ເດືອນຍີ່ ສັງກາດລາຊະໄດ້ 1295 ຕົວ ປີກາບເສັດ",
-   "record": "DREAMSEA msid 1040",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1840 February 15",
+   "copied_on_native": "ແຮມ 9 ຄໍ່າ ວັນ 2 ເດືອນ 3 ສັງກາດຣາຊະໄດ້ 1202 ຕົວ ປີກົດໃຈ້",
+   "record": "dreamsea:1044"
   },
   {
-   "gregorian": "1848 November 27",
-   "native_date": "ອອກໃໝ່ 2 ຄ່ຳ ວັນຈັນ ເດືອນຈຽງ ສັງກາດໄດ້ ພັນ 2 ຮ້ອຍ 9 ຕົວ ປີເມິ່ງມົດ",
-   "record": "DREAMSEA msid 1043",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1840 February 15",
+   "copied_on_native": "ແຮມ 9 ຄໍ່າ ວັນ 2 ເດືອນ 3 ສັງກາດຣາຊະໄດ້ 1202 ຕົວ ປີກົດໃຈ້",
+   "record": "dreamsea:1045"
   },
   {
-   "gregorian": "1840 February 15",
-   "native_date": "ແຮມ 9 ຄໍ່າ ວັນ 2 ເດືອນ 3 ສັງກາດຣາຊະໄດ້ 1202 ຕົວ ປີກົດໃຈ້",
-   "record": "DREAMSEA msid 1044",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1840 February 15",
+   "copied_on_native": "ແຮມ 9 ຄໍ່າ ວັນ 2 ເດືອນ 3 ສັງກາດຣາຊະໄດ້ 1202 ຕົວ ປີກົດໃຈ້",
+   "record": "dreamsea:1046"
   },
   {
-   "gregorian": "1840 February 15",
-   "native_date": "ແຮມ 9 ຄໍ່າ ວັນ 2 ເດືອນ 3 ສັງກາດຣາຊະໄດ້ 1202 ຕົວ ປີກົດໃຈ້",
-   "record": "DREAMSEA msid 1045",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1857 August 07",
+   "copied_on_native": "ແຮມ 2 ຄໍ່າ ວັນ 5 ເດືອນ 9 ຈຸນລະສັງກາດຣາຊະໄດ້ 1219 ຕົວ ປີເມິ່ງໃສ້",
+   "record": "dreamsea:1047"
   },
   {
-   "gregorian": "1840 February 15",
-   "native_date": "ແຮມ 9 ຄໍ່າ ວັນ 2 ເດືອນ 3 ສັງກາດຣາຊະໄດ້ 1202 ຕົວ ປີກົດໃຈ້",
-   "record": "DREAMSEA msid 1046",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1857 August 07",
+   "copied_on_native": "ແຮມ 2 ຄໍ່າ ວັນ 5 ເດືອນ 9 ຈຸນລະສັງກາດຣາຊະໄດ້ 1219 ຕົວ ປີເມິ່ງໃສ້",
+   "record": "dreamsea:1048"
   },
   {
-   "gregorian": "1857 August 07",
-   "native_date": "ແຮມ 2 ຄໍ່າ ວັນ 5 ເດືອນ 9 ຈຸນລະສັງກາດຣາຊະໄດ້ 1219 ຕົວ ປີເມິ່ງໃສ້",
-   "record": "DREAMSEA msid 1047",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1857 August 07",
+   "copied_on_native": "ແຮມ 2 ຄໍ່າ ວັນ 5 ເດືອນ 9 ຈຸນລະສັງກາດຣາຊະໄດ້ 1219 ຕົວ ປີເມິ່ງໃສ້",
+   "record": "dreamsea:1049"
   },
   {
-   "gregorian": "1857 August 07",
-   "native_date": "ແຮມ 2 ຄໍ່າ ວັນ 5 ເດືອນ 9 ຈຸນລະສັງກາດຣາຊະໄດ້ 1219 ຕົວ ປີເມິ່ງໃສ້",
-   "record": "DREAMSEA msid 1048",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1857 August 07",
+   "copied_on_native": "ແຮມ 2 ຄໍ່າ ວັນ 5 ເດືອນ 9 ຈຸນລະສັງກາດຣາຊະໄດ້ 1219 ຕົວ ປີເມິ່ງໃສ້",
+   "record": "dreamsea:1050"
   },
   {
-   "gregorian": "1857 August 07",
-   "native_date": "ແຮມ 2 ຄໍ່າ ວັນ 5 ເດືອນ 9 ຈຸນລະສັງກາດຣາຊະໄດ້ 1219 ຕົວ ປີເມິ່ງໃສ້",
-   "record": "DREAMSEA msid 1049",
-   "to_kind": "Place",
-   "to_name": "Luang Prabang"
+   "copied_on_gregorian": "1840 March 19",
+   "copied_on_native": "ແຮມຄ່ຳ 1 ວັນ 2 ເດືອນ 4 ສັງກາດຣາຊະໄດ້ 1202 ຕົວ ປີກົດໃຈ້",
+   "record": "dreamsea:1051"
+  },
+  {
+   "copied_on_gregorian": "1840 March 19",
+   "copied_on_native": "ແຮມຄ່ຳ 1 ວັນ 2 ເດືອນ 4 ສັງກາດຣາຊະໄດ້ 1202 ຕົວ ປີກົດໃຈ້",
+   "record": "dreamsea:1052"
+  },
+  {
+   "copied_on_gregorian": "1840 March 19",
+   "copied_on_native": "ແຮມຄ່ຳ 1 ວັນ 2 ເດືອນ 4 ສັງກາດຣາຊະໄດ້ 1202 ຕົວ ປີກົດໃຈ້",
+   "record": "dreamsea:1053"
+  },
+  {
+   "copied_on_gregorian": "1863 November 09",
+   "copied_on_native": "ແຮມ 13 ຄ່ຳ ເດືອນ 11 ສັງກາດໄດ້ 1225 ຕົວ ປີກາໃຄ້",
+   "record": "dreamsea:1054"
+  },
+  {
+   "copied_on_gregorian": "1863 November 09",
+   "copied_on_native": "ແຮມ 13 ຄ່ຳ ເດືອນ 11 ສັງກາດໄດ້ 1225 ຕົວ ປີກາໃຄ້",
+   "record": "dreamsea:1055"
+  },
+  {
+   "copied_on_gregorian": "1863 November 09",
+   "copied_on_native": "ແຮມ 13 ຄ່ຳ ເດືອນ 11 ສັງກາດໄດ້ 1225 ຕົວ ປີກາໃຄ້",
+   "record": "dreamsea:1056"
+  },
+  {
+   "copied_on_gregorian": "1875/76 September 24",
+   "copied_on_native": "ແຮມ 11 ຄໍ່າ ວັນ 5 ເດືອນ 10 ສັງກາດ 1237 ຕົວ ປີຮັບໃຄ້",
+   "record": "dreamsea:1060"
+  },
+  {
+   "copied_on_gregorian": "1815 July 25",
+   "copied_on_native": "ແຮມ 4 ຄໍ່າ ວັນ 3 ເດືອນ 8  ສັງກາດ 1177 ຕົວ ປີຮັບໃຄ້",
+   "record": "dreamsea:1061"
+  },
+  {
+   "copied_on_gregorian": "1905 August 11",
+   "copied_on_native": "ອອກ 11 ຄໍ່າ ວັນ 7 ເດືອນ 9 ຈຸນລະສັງກາດຣາຊະໄດ້ 1267 ຕົວ ປີຮັບໃສ້",
+   "record": "dreamsea:1062"
+  },
+  {
+   "copied_on_gregorian": "1905 August 11",
+   "copied_on_native": "ອອກ 11 ຄໍ່າ ວັນ 7 ເດືອນ 9 ຈຸນລະສັງກາດຣາຊະໄດ້ 1267 ຕົວ ປີຮັບໃສ້",
+   "record": "dreamsea:1067"
+  },
+  {
+   "copied_on_gregorian": "1951 April 20",
+   "copied_on_native": "ຂຶ້ນ 14 ຄໍ່າ ວັນ 3 ເດືອນ 5 ພ.ສ. 2494 ປີຮ້ວງເໝົ້າ",
+   "record": "dreamsea:1070"
   }
  ],
+ "shape": "rows",
+ "statement": "MATCH (r:Record)\nWHERE r.copied_on_gregorian IS NOT NULL AND r.copied_on_native IS NOT NULL\nRETURN r.name AS record, r.copied_on_gregorian AS copied_on_gregorian, r.copied_on_native AS copied_on_native\nORDER BY record\nLIMIT 40",
  "status": "ok"
 }

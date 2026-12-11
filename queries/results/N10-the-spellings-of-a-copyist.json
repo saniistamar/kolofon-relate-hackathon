@@ -1,0 +1,40 @@
+{
+ "act": 8,
+ "columns": [
+  "spelling",
+  "records",
+  "resolves_in",
+  "why_in",
+  "resolves_to",
+  "why_to"
+ ],
+ "expectation": "the abbot of Vat Hat Khò holds three spellings, joined by the fold; Liem's two spellings hold no lead yet",
+ "id": "N10",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "copyist": "Sathu Phò Foei, abbot of Vat Hat Khò"
+ },
+ "question": "Which spellings of a copyist resolve, and why?",
+ "rowCount": 1,
+ "rows": [
+  {
+   "records": 2,
+   "resolves_in": [
+    "Sathu Phò Foei, abbot of Vat Hat Khò.",
+    "Sathu Phò Foei, Abbot of Vat Hat Khò"
+   ],
+   "resolves_to": [],
+   "spelling": "Sathu Phò Foei, abbot of Vat Hat Khò",
+   "why_in": [
+    "sathu pho foei, abbot of vat hat kho"
+   ],
+   "why_to": []
+  }
+ ],
+ "shape": "tree",
+ "statement": "MATCH (n:Name {name: \"Sathu Phò Foei, abbot of Vat Hat Khò\"})\nOPTIONAL MATCH (n)<-[:COPIED_BY]-(r:Record)\nWITH n, count(DISTINCT r) AS records\nOPTIONAL MATCH (a:Name)-[f1:FOLDS_TO|VARIANT_OF]->(n)\nOPTIONAL MATCH (n)-[f2:FOLDS_TO|VARIANT_OF]->(b:Name)\nRETURN n.name AS spelling, records, collect(DISTINCT a.name) AS resolves_in,\n       collect(DISTINCT f1.basis) AS why_in, collect(DISTINCT b.name) AS resolves_to,\n       collect(DISTINCT f2.basis) AS why_to\nLIMIT 10",
+ "status": "ok"
+}

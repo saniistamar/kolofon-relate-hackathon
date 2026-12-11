@@ -1,372 +1,108 @@
 {
+ "act": 8,
  "columns": [
   "record",
   "copyist",
-  "gregorian",
-  "native_date",
-  "field"
+  "copied_on",
+  "copied_at",
+  "colophon_as_written"
  ],
+ "expectation": "DREAMSEA records with a copyist and a date, the colophon quoted whole",
+ "id": "Q15",
  "lint": {
   "findings": [],
   "ok": true
  },
- "params": {
-  "limit": "50"
- },
- "query": "Q15-copying.cypher",
+ "params": {},
  "question": "Who copied a text, when and where, by its own ending?",
- "rowCount": 50,
+ "rowCount": 12,
  "rows": [
   {
-   "copyist": "(Mr) Nai Nan (ex-monk) Wong",
-   "field": "copyist",
-   "gregorian": "1892",
-   "native_date": null,
-   "record": "DREAMSEA msid 4900"
+   "colophon_as_written": "Folio 43 on the verso side: In Culasakkarat hundred 67 (should be CS 1167), a hap pao year, on the ninth day of the waning moon of the twelfth [lunar] month, on Saturday, in the morning (6:00–7:30), Chao Khana (Mr. ex-monk) Anosa inscribed this manu-script. Thao (Mr.) Khün had the ardent religious faith to sponsor the palm leaves and brought them to the monastery for making the manuscript entitled Patimoka to support the Teachings of the Buddha to last until the end of 5000 years. Nibbāna paccayo hotu (May this be a condition to reach Nirvana).",
+   "copied_at": "Luang Prabang",
+   "copied_on": "1805 December 15",
+   "copyist": "Chao Khana Anosa",
+   "record": "dreamsea:1011"
   },
   {
-   "copyist": "(Novice) Wutthiphon",
-   "field": "copyist",
-   "gregorian": "1900-1930",
-   "native_date": null,
-   "record": "DREAMSEA msid 4946"
+   "colophon_as_written": "Folio 32 on the recto side: The writing of this manuscript was finished in Culasakkarat (CS) 1227, a hap pao year, on the seventh day of the waning moon of the eighth [lunar] month, the sixth day of the week (Friday), a hap hao day, at the time of the sunset drum (13:30–15:00). Chao Khanan (Mr. ex-monk) Chanthapanya was the scribe. Sathu Mae Chao Saiyakumman was the sponsor of the making of this manuscript.",
+   "copied_at": "Luang Prabang",
+   "copied_on": "1865 July 15",
+   "copyist": "Chao Khanan Chanthapanya",
+   "record": "dreamsea:1024"
   },
   {
-   "copyist": "(Nāi) Khing Lāk Sa Mā Khoe Nīm",
-   "field": "copyist",
-   "gregorian": "1916 October 16",
-   "native_date": "5th (waning) 11th (lunar) Cūḷasakarāja 1278",
-   "record": "DREAMSEA msid 3818"
+   "colophon_as_written": "Folio 2 on the recto side: The writing of this manuscript was finished in BE 2494, a huang mao year, on the four-teenth day of the waxing moon of the fifth [lunar] month, the third day of the week (Tuesday), in the late morning at 11:00. I, Thit (ex-monk) Phao Saen Kumphon, wrote this manuscript at my house, Ban Phonsai. Sabbanyuttayānaṃ nibbānaṃ  sukkhaṃ.",
+   "copied_at": "Luang Prabang",
+   "copied_on": "1951 April 20",
+   "copyist": "Thit (ex-monk) Phao Saenkumphon, Ban Phonxai village",
+   "record": "dreamsea:1070"
   },
   {
-   "copyist": "(novice) Adha",
-   "field": "copyist",
-   "gregorian": "1886 August 16",
-   "native_date": "1, 11 (lunar) Cuḷasakarāja 1248",
-   "record": "DREAMSEA msid 4991"
+   "colophon_as_written": "Folio 14 on the recto side: In Culasakkarat 2 hundred 816 (should be CS 1286), a hwai nyi year, in the sixth [lunar] month, a kot sanga day, the sixth day of the week (Friday), at the time of the morning drum (7:30–9:00), the writing of this manuscript was finished. Somdet Tissapanya from Vat That copied the manuscript entitled Munlatevatphasat to support the Teachings of the Buddha to last until the end of 5 thousand years. May my wishes and desires be fulfilled. Niccaṃ dhuvaṃ dhuvaṃ.",
+   "copied_at": "Luang Prabang",
+   "copied_on": "1924",
+   "copyist": "Somdet Tissapanya from Vat Maha That",
+   "record": "dreamsea:1089"
   },
   {
-   "copyist": "A novice",
-   "field": "copyist",
-   "gregorian": "1913 August 22",
-   "native_date": "แรม ๕ ฅ่ำ ๑๑ ศักราช ๑๒๗๕ ปีก่าเป้า",
-   "record": "DREAMSEA msid 2913"
+   "colophon_as_written": "Folio 25 on the recto side: In Cula-sakkarat (CS) 1222, a kot san year, on the fifth day of the waxing moon of the sixth [lunar] month, the third day of the week (Tuesday), a poek set day, at the noon (10:30–12:00), the writing of this manuscript was finished. Saṅgharājā Phutthapanya had the religious faith to sponsor the making of this manuscript entitled Visaiyabanha to support the Teaching of Gotama Buddha to last until the end of 5 thousand years. [The manu-script was written to be] dedicated [the merit] to my older brother named Thit (Mr.) Phomma who has passed away to the other world. May the benefit derived from this merit be a golden vehicle taking my older brother to reach the three stages of happiness with the Nirvana as the ultimate goal. Niccaṃ dhuvaṃ dhuvaṃ. Chua (novice) Mi was the scribe. May my wishes and desires be fulfilled. Sādhu sādhu",
+   "copied_at": "Luang Prabang",
+   "copied_on": "1860 May 09",
+   "copyist": "Chua (novice) Mi",
+   "record": "dreamsea:1091"
   },
   {
-   "copyist": "A novice from Vat Ban Khoi",
-   "field": "copyist",
-   "gregorian": "1975",
-   "native_date": "BE 2518, a hap mao year",
-   "record": "DREAMSEA msid 3218"
+   "colophon_as_written": "Folio 25 on the recto side: In Culasakkarat (CS) 1222, a kot san year, on the fifth day of the waxing moon of the sixth [lunar] month, the third day of the week (Tuesday), a poek set day, at the time at noon (10:30–12:00), the writing of this manuscript was finished. Saṅgharājā Phutthapanya had the religious faith to sponsor the making of this manuscript entitled Visaiyabanha to support the Teaching of Gotama Buddha to last until the end of 5 thousand years. [This manuscript was written to be] dedicated [the merit] to my older brother named Thit (Mr.) Phomma who has passed away to the other world. May the benefit derived from this merit be a golden vehicle taking my older brother to reach the three stages of happiness with Nirvana as the ultimate goal. Niccaṃ dhuvaṃ dhuvaṃ.",
+   "copied_at": "Luang Prabang",
+   "copied_on": "1860 May 09",
+   "copyist": "Chua (novice) Mi",
+   "record": "dreamsea:1092"
   },
   {
-   "copyist": "A. Basori",
-   "field": "copyist",
-   "gregorian": "1970 March 9",
-   "native_date": null,
-   "record": "DREAMSEA msid 1986"
+   "colophon_as_written": "Folio 25 on the recto side: In Culasakkarat (CS) 1222, a kot san year, on the fifth day of the waxing moon of the sixth [lunar] month, the third day of the week (Tuesday), a poek set day, at noon (10:30–12:00), the writing of this manuscript was finished. Saṅgharājā Phutthapanya had the religious faith to sponsor the making of this manuscript entitled Visaiyabanha to support the Teaching of Gotama Buddha to last until the end of 5 thousand years. [This manuscript was written to be] dedicated [the merit] to my older brother named Thit (Mr.) Phomma who has passed away to the other world. May the benefit derived from this merit be a golden vehicle taking my older brother to reach the three stages of happiness with Nirvana as the ultimate goal. Niccaṃ dhuvaṃ dhuvaṃ.",
+   "copied_at": "Luang Prabang",
+   "copied_on": "1860 May 09",
+   "copyist": "Chua (novice) Mi",
+   "record": "dreamsea:1093"
   },
   {
-   "copyist": "Abas bin Sayid Salih",
-   "field": "copied_by",
-   "gregorian": null,
-   "native_date": null,
-   "record": "Or 16447"
+   "colophon_as_written": "Folio 25 on the recto side: In Culasakkarat (CS) 1222, a kot san year, on the fifth day of the waxing moon of the sixth [lunar] month, the third day of the week (Tuesday), a poek set day, at the time before noon between 10:30–12:00, the writing of this manuscript was finished. Saṅgharājā Phutthapanya had the religious faith to sponsor the making of this manuscript entitled Visaiyabanha to support the Teaching of Gotama Buddha to last until the end of 5 thousand years. [This manuscript was written to be] dedicated [the merit] to my older brother named Thit (Mr.) Phomma who has passed away to the other world. May the benefit derived from this merit be a golden vehicle taking my older brother to reach the three stages of happiness with Nirvana as the ultimate goal. Niccaṃ dhuvaṃ dhuvaṃ.",
+   "copied_at": "Luang Prabang",
+   "copied_on": "1860 May 09",
+   "copyist": "Chua (novice) Mi",
+   "record": "dreamsea:1094"
   },
   {
-   "copyist": "Abd al-Latif",
-   "field": "copied_by",
-   "gregorian": null,
-   "native_date": null,
-   "record": "Or 15877"
+   "colophon_as_written": "Folio 25 on the recto side: In Cula-sakkarat (CS) 1222, a kot san year, on the fifth day of the waxing moon of the sixth [lunar] month, the third day of the week (Tuesday), a poek set day, at at noon (10:30–12:00), the writing of this manuscript was finished. Saṅgharājā Phutthapanya had the religious faith to sponsor the making of this manuscript entitled Visaiyabanha to support the Teaching of Gotama Buddha to last until the end of 5 thousand years. [This manuscript was written to be] dedi-cated [the merit] to my older brother named Thit (Mr.) Phomma who has passed away to the other world. May the benefit derived from this merit be a golden vehicle taking my older brother to reach the three stages of happiness with the Nirvana as the ultimate goal. Niccaṃ dhuvaṃ dhuvaṃ.",
+   "copied_at": "Luang Prabang",
+   "copied_on": "1860 May 09",
+   "copyist": "Chua (novice) Mi",
+   "record": "dreamsea:1095"
   },
   {
-   "copyist": "Abdul Husain",
-   "field": "copyist",
-   "gregorian": null,
-   "native_date": null,
-   "record": "DREAMSEA msid 16"
+   "colophon_as_written": "Folio 25 on the recto side: In Cula-sakkarat (CS) 1222, a kot san year, on the fifth day of the waxing moon of the sixth [lunar] month, the third day of the week (Tuesday), a poek set day, at noon (10:30–12:00), the writing of this manuscript was finished. Saṅgharājā Phutthapanya had the religious faith to sponsor the making of this manuscript entitled Visaiyabanha to support the Teaching of Gotama Buddha to last until the end of 5 thousand years. [The manu-script was written to be] dedicated [the merit] to my older brother named Thit (Mr.) Phomma who has passes away to the other world. May the benefit derived from this merit be a golden vehicle taking my older brother to reach the three stages of happiness with the Nirvana as the ultimate goal. Niccaṃ dhuvaṃ dhuvaṃ. Chua (novice) Mi was the scribe. May I share the benefit of this merit, please. My handwriting is not so beautiful. Teachers, please consider [the manuscript] by yourselves whether there are some mistake left. -",
+   "copied_at": "Luang Prabang",
+   "copied_on": "1860 May 09",
+   "copyist": "Chua (novice) Mi",
+   "record": "dreamsea:1096"
   },
   {
-   "copyist": "Abdul Majid Bin Abdul Haayi Al-Jawi Al-Bugisiy",
-   "field": "copyist",
-   "gregorian": "1842 January",
-   "native_date": "Dzulhijjah 1257 H",
-   "record": "DREAMSEA msid 7780"
+   "colophon_as_written": "Folio 25 on the recto side: In Cula-sakkarat (CS) 1222, a kot san year, on the fifth day of the waxing moon of the sixth [lunar] month, the third day of the week (Tuesday), a poek set day, at noon (10:30–12:00), the writing of this manuscript was finished. Saṅgharājā Phutthapanya had the religious faith to sponsor the making of this manuscript entitled Visaiyabanha to support the Teaching of Gotama Buddha to last until the end of 5 thousand years. [This manuscript was written to be] dedi-cated [the merit] to my older brother named Thit (Mr.) Phomma who has passes away to the other world. May the benefit derived from this merit be a golden vehicle taking my older brother to reach the three stages of happiness with the Nirvana as the ultimate goal. Niccaṃ dhuvaṃ dhuvaṃ.",
+   "copied_at": "Luang Prabang",
+   "copied_on": "1860 May 09",
+   "copyist": "Chua (novice) Mi",
+   "record": "dreamsea:1097"
   },
   {
-   "copyist": "Abdul Muin Malin Batuah",
-   "field": "copyist",
-   "gregorian": "1954 March 31 and 1983 December 1983",
-   "native_date": "26 Rajab 1373 AH and 14 Rabī‘ al-Awwal 1404 AH",
-   "record": "DREAMSEA msid 1472"
-  },
-  {
-   "copyist": "Abdul Mun’im Syaraf al-Manitini",
-   "field": "copyist",
-   "gregorian": "1783 July 09",
-   "native_date": "9 Sha‘ban 1197",
-   "record": "DREAMSEA msid 8000"
-  },
-  {
-   "copyist": "Abdul Qadir Irbili",
-   "field": "copyist",
-   "gregorian": null,
-   "native_date": null,
-   "record": "DREAMSEA msid 6480"
-  },
-  {
-   "copyist": "Abdul Wahab Ibnu Ibrahim Ambun",
-   "field": "copyist",
-   "gregorian": "1855 December 17",
-   "native_date": "7 Rabī’u al-Akhīr 1272 AH",
-   "record": "DREAMSEA msid 8154"
-  },
-  {
-   "copyist": "Abdul Yakhah",
-   "field": "copyist",
-   "gregorian": "1841",
-   "native_date": "4 Ramadhan 1257",
-   "record": "DREAMSEA msid 8297"
-  },
-  {
-   "copyist": "Abdullah Adi Manggala",
-   "field": "copyist",
-   "gregorian": "1910 April 09",
-   "native_date": "29 Rabī'u al-Awwāl 1328 AH",
-   "record": "DREAMSEA msid 4530"
-  },
-  {
-   "copyist": "Abdullah bin Murhum Haji Muhammad Khalifah",
-   "field": "copyist",
-   "gregorian": null,
-   "native_date": null,
-   "record": "DREAMSEA msid 7809"
-  },
-  {
-   "copyist": "Abdurrahman Ambodalle",
-   "field": "copyist",
-   "gregorian": "1958 July 14",
-   "native_date": "26 Dhū al-Ḥijjah 1377",
-   "record": "DREAMSEA msid 7804"
-  },
-  {
-   "copyist": "Abdurrahman bin Umar Baridhwan",
-   "field": "copyist",
-   "gregorian": "1822 July 15",
-   "native_date": "1237 Shawwal 25",
-   "record": "DREAMSEA msid 95"
-  },
-  {
-   "copyist": "Abhijaya",
-   "field": "copyist",
-   "gregorian": "1891 August 30",
-   "native_date": "10, 11 (lunar) Cuḷasakarāja 1253",
-   "record": "DREAMSEA msid 6384"
-  },
-  {
-   "copyist": "Abu Bakar",
-   "field": "copyist",
-   "gregorian": "1960 April 04",
-   "native_date": "24 Syawal 1379",
-   "record": "DREAMSEA msid 7845"
-  },
-  {
-   "copyist": "Abū Isma’īl al-Rāmawy Mas’ūd ibn ‘Abd al-Ghaffūr ibn al-Ḥabīb al-Qīrānī",
-   "field": "copyist",
-   "gregorian": null,
-   "native_date": null,
-   "record": "DREAMSEA msid 7538"
-  },
-  {
-   "copyist": "Acan (teacher) Nan (ex-monk) Chu",
-   "field": "copyist",
-   "gregorian": "1946 December 20",
-   "native_date": "12, 03 (lunar) Buddhist Era 2489",
-   "record": "DREAMSEA msid 6000"
-  },
-  {
-   "copyist": "Achan (ex-monk) Phan Phonphibun Theppha-akson",
-   "field": "copyist",
-   "gregorian": null,
-   "native_date": null,
-   "record": "DREAMSEA msid 166"
-  },
-  {
-   "copyist": "Achan (ex-monk) Phan Phonphibun Theppha-akson",
-   "field": "copyist",
-   "gregorian": null,
-   "native_date": null,
-   "record": "DREAMSEA msid 165"
-  },
-  {
-   "copyist": "Achan Chanpheng from Ban Nadaet village",
-   "field": "copyist",
-   "gregorian": "2002",
-   "native_date": "BE 2545",
-   "record": "DREAMSEA msid 3387"
-  },
-  {
-   "copyist": "Achan Chanpheng from Ban Nadaet village",
-   "field": "copyist",
-   "gregorian": "2002",
-   "native_date": "BE 2545",
-   "record": "DREAMSEA msid 3386"
-  },
-  {
-   "copyist": "Achan Khanan Chansili, Phò Khamsòn",
-   "field": "copyist",
-   "gregorian": "1960 September 26",
-   "native_date": "ຂຶ້ນ 6 ຄໍ່າ ວັນ 2 ເດືອນ 12 ປີ ກົດໄຈ້ ຈຸນລະສັງກາດໄດ້ 1322",
-   "record": "DREAMSEA msid 2480"
-  },
-  {
-   "copyist": "Achan Khanan Chansri, Phò Khamsòn (father of Khamsòn)",
-   "field": "copyist",
-   "gregorian": null,
-   "native_date": null,
-   "record": "DREAMSEA msid 2205"
-  },
-  {
-   "copyist": "Achan Khanan Kamphian",
-   "field": "copyist",
-   "gregorian": "1962 May 15",
-   "native_date": "ຂຶ້ນ 12 ຄໍ່າ ວັນອັງຄານ ເດືອນ 7 ປີ ເຕົ່າຍີ່ ສັງກາດໄດ້ 1324",
-   "record": "DREAMSEA msid 2200"
-  },
-  {
-   "copyist": "Achan Khanan Kamphian",
-   "field": "copyist",
-   "gregorian": "1962 May 15",
-   "native_date": "ຂຶ້ນ 12 ຄໍ່າ ວັນອັງຄານ ເດືອນ 7 ປີ ເຕົ່າຍີ່ ສັງກາດໄດ້ 1324",
-   "record": "DREAMSEA msid 2197"
-  },
-  {
-   "copyist": "Achan Khanan Nantha",
-   "field": "copyist",
-   "gregorian": "1939 March 12",
-   "native_date": "ແຮມ 7 ຄໍ່າ ວັນທິດ ເດືອນ 5 ປີ ເຕົ່າຍີ່ ຈຸນລະສັງກາດ 1300",
-   "record": "DREAMSEA msid 2520"
-  },
-  {
-   "copyist": "Achan Khanan Nantha",
-   "field": "copyist",
-   "gregorian": null,
-   "native_date": null,
-   "record": "DREAMSEA msid 2519"
-  },
-  {
-   "copyist": "Achan Khanan Nantha",
-   "field": "copyist",
-   "gregorian": "AD 1967",
-   "native_date": "ປີ ເມິ່ງເມດ (ມົດ) ສັງກາດຣາຊະໄດ້ ພັນ 3 ຮ້ອຍ 29",
-   "record": "DREAMSEA msid 2429"
-  },
-  {
-   "copyist": "Achan Khanan Nantha",
-   "field": "copyist",
-   "gregorian": "AD 1967",
-   "native_date": "ປີ ເມິ່ງມົດ ສັງກາດໄດ້ 1329, 1967",
-   "record": "DREAMSEA msid 2427"
-  },
-  {
-   "copyist": "Achan Khanan Nantha",
-   "field": "copyist",
-   "gregorian": "AD 1967",
-   "native_date": "ປີ ເມິ່ງມົດ ສັງກາດໄດ້ 1329, 196",
-   "record": "DREAMSEA msid 2426"
-  },
-  {
-   "copyist": "Achan Kongkaeo Yotpanya; Achan Sanoe Yotpanya; Achan Khamthun",
-   "field": "copyist",
-   "gregorian": "2015",
-   "native_date": "BE 2557",
-   "record": "DREAMSEA msid 3439"
-  },
-  {
-   "copyist": "Achan Kongkaeo Yotpanya; Achan Sanoe Yotpanya; Achan Khamthun",
-   "field": "copyist",
-   "gregorian": "2015",
-   "native_date": "BE 2557",
-   "record": "DREAMSEA msid 3438"
-  },
-  {
-   "copyist": "Achan Nakamkiang",
-   "field": "copyist",
-   "gregorian": null,
-   "native_date": null,
-   "record": "DREAMSEA msid 2280"
-  },
-  {
-   "copyist": "Achan Nakamkiang",
-   "field": "copyist",
-   "gregorian": "AD 1845",
-   "native_date": "ປີ ເມິ່ງເຮົ້າ ສັງກາດຣາຊະໄດ້ ພັນ 2 ຮ້ອຍ 07",
-   "record": "DREAMSEA msid 2261"
-  },
-  {
-   "copyist": "Achan Nan Inthapanya",
-   "field": "copyist",
-   "gregorian": "1981 September 08",
-   "native_date": "ຂຶ້ນ 10 ຄໍ່າ ວັນພຸດ ເດືອນ 11 ປີ 1981, ພ.ສ. 2524, ສັງກາດໄດ້ 1344",
-   "record": "DREAMSEA msid 2308"
-  },
-  {
-   "copyist": "Achan Nan Inthapanya, or Phò Ī Nang Yat, and or Phò Thao Ī Somphan",
-   "field": "copyist",
-   "gregorian": "1983 June 04",
-   "native_date": "ແຮມ 9 ຄໍ່າ ວັນ 7 ເດືອນ 8 ປີ ກາໄຄ້, ປີ 1983, ພ.ສ. 2526, 1324",
-   "record": "DREAMSEA msid 2610"
-  },
-  {
-   "copyist": "Achan Pha from Ban Paeo village, Chomphet district, Luang Prabang province",
-   "field": "copyist",
-   "gregorian": null,
-   "native_date": null,
-   "record": "DREAMSEA msid 3371"
-  },
-  {
-   "copyist": "Achan Phan",
-   "field": "copyist",
-   "gregorian": null,
-   "native_date": null,
-   "record": "DREAMSEA msid 3530"
-  },
-  {
-   "copyist": "Achan Phan Phibun Theppha-akson",
-   "field": "copyist",
-   "gregorian": "1979",
-   "native_date": "BE 2522",
-   "record": "DREAMSEA msid 3242"
-  },
-  {
-   "copyist": "Achan Phan Phonphibun Theppha-akson from Ban Pa Kham village",
-   "field": "copyist",
-   "gregorian": "1975",
-   "native_date": "BE 2518, a ma rong year (the year of the Serpent)",
-   "record": "DREAMSEA msid 3189"
-  },
-  {
-   "copyist": "Achan Phò Ī Yang",
-   "field": "copyist",
-   "gregorian": "AD 2013",
-   "native_date": "ປີ ເຕົ່າສີ່, ຄ.ສ. 2013",
-   "record": "DREAMSEA msid 2769"
-  },
-  {
-   "copyist": "Achan Singkha Wannasai",
-   "field": "copyist",
-   "gregorian": "1949 September 15",
-   "native_date": "๑๕ กันยายน ๒๔๙๒",
-   "record": "DREAMSEA msid 3100"
-  },
-  {
-   "copyist": "Achan Thammapanya",
-   "field": "copyist",
-   "gregorian": "1933 September",
-   "native_date": "ມື້ ເປິກໃຈ້ ວັນ 3 ເດືອນ 10 ຈຸນລະສັງກາດລາຊະໄດ້ 2 ພັນ 476 (ພ.ສ.2476) ຕົວປີ ກ່າເຮົ້າ",
-   "record": "DREAMSEA msid 554"
+   "colophon_as_written": "Folio 25 on the recto side: In Cula-sakkarat (CS) 1222, a kot san year, on the fifth day of the waxing moon of the sixth [lunar] month, the third day of the week (Tuesday), a poek set day, at noon (10:30–12:00), the writing of this manu-script was finished. Saṅgharājā Phuttha-panya had the religious faith to sponsor the making of this manuscript entitled Visaiyabanha to support the Teaching of Gotama Buddha to last until the end of 5 thousand years. [This manuscript was written to be] dedicated [the merit] to my older brother named Thit (Mr.) Phomma who has passed away to the other world. May the benefit derived from this merit be a golden vehicle taking my older brother to reach the three stages of happiness with the Nirvana as the ultimate goal. Niccaṃ dhuvaṃ dhuvaṃ.",
+   "copied_at": "Luang Prabang",
+   "copied_on": "1860 May 09",
+   "copyist": "Chua (novice) Mi",
+   "record": "dreamsea:1098"
   }
  ],
+ "shape": "rows",
+ "statement": "MATCH (r:Record)-[:COPIED_BY]->(c:Name)\nWHERE r.copied_on_gregorian IS NOT NULL\nOPTIONAL MATCH (r)-[:COPIED_AT]->(p:Name)\nOPTIONAL MATCH (r)-[:HAS_COLOPHON]->(col:Colophon)\nRETURN r.name AS record, c.name AS copyist, r.copied_on_gregorian AS copied_on, p.name AS copied_at,\n       col.text_as_written AS colophon_as_written\nORDER BY record\nLIMIT 12",
  "status": "ok"
 }

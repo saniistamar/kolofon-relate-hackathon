@@ -1,182 +1,207 @@
 {
+ "act": 8,
  "columns": [
   "copyist",
-  "manuscripts",
-  "some_dates"
+  "records",
+  "places",
+  "copied_on"
  ],
+ "expectation": "the Lao monks lead; Monk Mahavamsa near 48 records",
+ "id": "Q07",
  "lint": {
   "findings": [],
   "ok": true
  },
- "params": {
-  "limit": "15"
- },
- "query": "Q07-top-copyists.cypher",
+ "params": {},
  "question": "Which copyist wrote the most, where and when?",
- "rowCount": 15,
+ "rowCount": 12,
  "rows": [
   {
+   "copied_on": [
+    "1919 January 07",
+    "1935 November 29",
+    "1936 September 8",
+    "1936/ 1937",
+    "1936 December 06",
+    "1936 December 21"
+   ],
    "copyist": "Monk Mahāvaṃsa",
-   "manuscripts": 48,
-   "some_dates": [
-    "1924 March 31",
-    "1924 April 12",
-    "1925 November 25",
-    "1926 November 26",
-    "1926 August 23"
-   ]
+   "places": [
+    "Wat Ban Hong, Lamphun",
+    "Wat Ban Hong Luang, Lamphun"
+   ],
+   "records": 48
   },
   {
+   "copied_on": [
+    "1989 May 08",
+    "1989 May 10",
+    "1989 May 14",
+    "1989 August 08",
+    "1989 August 10",
+    "1989 August 12"
+   ],
    "copyist": "Bhikkhu Inthapanyosalo, abbot of Vat Pak Chaek monastery",
-   "manuscripts": 39,
-   "some_dates": [
-    "AD 1990",
-    "AD 1992",
-    "AD 1991",
-    "AD 1995",
-    "AD 1998"
-   ]
+   "places": [
+    "Pak Chaek village, Pak U district, Luang Prabang province",
+    "Pak Chaek Monastery, Pak U district, Luang Prabang province"
+   ],
+   "records": 39
   },
   {
+   "copied_on": [
+    "1957 November 19",
+    "1957 December 01",
+    "1962 March 20",
+    "1962 April 01",
+    "1956 December 12",
+    "1961 December 22"
+   ],
    "copyist": "Phò Thao Saen Sitthinavòn",
-   "manuscripts": 35,
-   "some_dates": [
-    "AD 1963",
-    "1962 November 05",
-    "AD 1958",
-    "1962 July 16",
-    "AD 1962"
-   ]
+   "places": [
+    "Pak Chaek village, Pak U district, Luang Prabang province",
+    "Pak Chaek Village, Pak U District, Luang Prabang Province"
+   ],
+   "records": 35
   },
   {
-   "copyist": "Bhikkhu Inthapanyo",
-   "manuscripts": 34,
-   "some_dates": [
-    "1998 December 08",
-    "1993 September 06",
+   "copied_on": [
+    "AD 1995",
     "AD 1998",
-    "AD 1995"
-   ]
+    "1993 September 06",
+    "1998 December 08"
+   ],
+   "copyist": "Bhikkhu Inthapanyo",
+   "places": [
+    "Pak Chaek village, Pak U district, Luang Prabang province",
+    "Vat Pak Chaek Monastery, Pak U district, Luang Prabang province"
+   ],
+   "records": 34
   },
   {
+   "copied_on": [
+    "1891 August 10",
+    "1885 September 06",
+    "1885 October 01",
+    "1885 October 06",
+    "1886 September 19",
+    "1886 September 25"
+   ],
    "copyist": "Monk Sommana",
-   "manuscripts": 32,
-   "some_dates": [
-    "1891 September 07",
-    "1891 August 26",
-    "1902 July 02",
-    "1902 June 19",
-    "1902 May 11"
-   ]
+   "places": [
+    "Wat Ban Hong, Lamphun",
+    "Wat Ban Hong Luang, Lamphun"
+   ],
+   "records": 33
   },
   {
-   "copyist": "Bhikkhu Inthapanyosalo",
-   "manuscripts": 31,
-   "some_dates": [
-    "1990 April 20",
-    "1990 April 13",
-    "1990 April 06",
-    "AD 1991",
-    "1992 April 12"
-   ]
-  },
-  {
-   "copyist": "Phra (monk) Maniwan",
-   "manuscripts": 27,
-   "some_dates": [
-    "1856 September 26",
-    "1851",
-    "1864 December 13",
-    "1863 October 2",
-    "1863 October 8"
-   ]
-  },
-  {
-   "copyist": "Raden Amir",
-   "manuscripts": 19,
-   "some_dates": [
-    "1924 July 15",
-    "1924 June 14",
-    "1924 August 15",
-    "1924 July 05",
-    "1924 July 12"
-   ]
-  },
-  {
-   "copyist": "Bhikkhu Chansili",
-   "manuscripts": 18,
-   "some_dates": [
-    "AD 1958",
-    "1958 Juny 24",
-    "AD 1957"
-   ]
-  },
-  {
-   "copyist": "Monk Candimā",
-   "manuscripts": 17,
-   "some_dates": [
-    "1934 September 28",
-    "1934 September 21",
-    "1934 September 12",
-    "1934 September 08",
-    "1934 September 02"
-   ]
-  },
-  {
-   "copyist": "Monk Dhanañjaya",
-   "manuscripts": 17,
-   "some_dates": [
-    "1926 August 17",
-    "1929 September 19",
-    "1926 September 22",
-    "1926 September 17",
-    "1926 September 14"
-   ]
-  },
-  {
-   "copyist": "Phra (monk) Aphichai",
-   "manuscripts": 17,
-   "some_dates": [
-    "1859 August 8",
-    "1836 December 4",
-    "1836",
-    "1880",
-    "1837"
-   ]
-  },
-  {
-   "copyist": "Novice Paññā",
-   "manuscripts": 16,
-   "some_dates": [
-    "1908",
-    "1899",
-    "1901 June 15",
-    "1900 November 09",
-    "1903 August 22"
-   ]
-  },
-  {
-   "copyist": "Saen Sitthinavòn",
-   "manuscripts": 16,
-   "some_dates": [
-    "AD 1962",
-    "AD 1958",
-    "1958 September 20",
-    "1962 May 17",
-    "1960 September 18"
-   ]
-  },
-  {
-   "copyist": "Bhikkhu Inthapanyo, abbot of Vat Pak Chaek",
-   "manuscripts": 15,
-   "some_dates": [
+   "copied_on": [
     "AD 1993",
-    "1993 April 27",
-    "1993 April 20",
-    "1993 April 15",
-    "1994 June 19"
-   ]
+    "1993 November 04",
+    "1991 March 26",
+    "1990 November 11",
+    "1990 November 14",
+    "1990 November 17"
+   ],
+   "copyist": "Bhikkhu Inthapanyosalo",
+   "places": [
+    "Pak Chaek village, Pak U district, Luang Prabang province",
+    "Vat Pak Chaek Monastery, Pak U district, Luang Prabang province",
+    "Pak Chaek monastery, Pak U district, Luang Prabang province",
+    "Pak Chaek Monastery, Pak U district, Luang Prabang province"
+   ],
+   "records": 31
+  },
+  {
+   "copied_on": [
+    "1869 October 17",
+    "1869 October 28",
+    "1900-1930",
+    "1861",
+    "1861 October 30",
+    "1861 November 12"
+   ],
+   "copyist": "Phra (monk) Maniwan",
+   "places": [
+    "Wat Monthian, Nan"
+   ],
+   "records": 28
+  },
+  {
+   "copied_on": [
+    "1924 August 15",
+    "1924 July 03",
+    "1924 June 22",
+    "1924 August 17",
+    "1924 July 26",
+    "1924 July 28"
+   ],
+   "copyist": "Raden Amir",
+   "places": [
+    "Cigugur"
+   ],
+   "records": 19
+  },
+  {
+   "copied_on": [
+    "AD 1957",
+    "1958 Juny 24",
+    "AD 1958"
+   ],
+   "copyist": "Bhikkhu Chansili",
+   "places": [
+    "Pak Chaek village, Pak U district, Luang Prabang province"
+   ],
+   "records": 18
+  },
+  {
+   "copied_on": [
+    "1937 August 27",
+    "1937 September 18",
+    "1937 September 30",
+    "1935",
+    "1933 January 01",
+    "1933 August 06"
+   ],
+   "copyist": "Monk Candimā",
+   "places": [
+    "Wat Ban Hong Luang, Lamphun"
+   ],
+   "records": 18
+  },
+  {
+   "copied_on": [
+    "1910 August 29",
+    "1835",
+    "1835 August 19",
+    "1835 August 22",
+    "1835 August 26",
+    "1835 August 30"
+   ],
+   "copyist": "Monk Dhanañjaya",
+   "places": [
+    "Wat Ban Hong Luang, Lamphun"
+   ],
+   "records": 18
+  },
+  {
+   "copied_on": [
+    "1882",
+    "1837 October 18",
+    "1837",
+    "1837 December 15",
+    "1880",
+    "1836"
+   ],
+   "copyist": "Phra (monk) Aphichai",
+   "places": [
+    "Wat Phai Lüang, Nan",
+    "Wat Phaen Lüang, Nan"
+   ],
+   "records": 17
   }
  ],
+ "shape": "rows",
+ "statement": "MATCH (r:Record)-[:COPIED_BY]->(n:Name)\nOPTIONAL MATCH (r)-[:COPIED_AT]->(p:Name)\nWITH n, count(DISTINCT r) AS records, collect(DISTINCT p.name) AS places,\n     collect(DISTINCT r.copied_on_gregorian)[..6] AS copied_on\nRETURN n.name AS copyist, records, places, copied_on\nORDER BY records DESC, copyist\nLIMIT 12",
  "status": "ok"
 }

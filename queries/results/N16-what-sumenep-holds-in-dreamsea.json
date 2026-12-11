@@ -1,0 +1,949 @@
+{
+ "act": 10,
+ "columns": [
+  "record",
+  "copied_on",
+  "located_in",
+  "items",
+  "subjects",
+  "epic_titles",
+  "law_book_titles"
+ ],
+ "expectation": "59 records; the epic and the law book counts are zero on every row",
+ "id": "N16",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "epic": "Ramayana",
+  "law_book": "Kutāra Mānawa",
+  "place": "Sumenep"
+ },
+ "question": "What do the manuscripts at Sumenep hold?",
+ "rowCount": 59,
+ "rows": [
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "Prayer",
+    "Doa"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7365",
+   "subjects": [
+    "Prayers (doa)"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "[چريت شيخ مجنون]",
+    "[كمفولان دعاء]",
+    "[شهادة إيمان]",
+    "[تفسير جز عم]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7366",
+   "subjects": [
+    "Sufism",
+    "Qur’an",
+    "Prayers (doa)"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "بهجة العلوم في شرح بيان عقيدة الأصول",
+    "الستين",
+    "al-Sittīn",
+    "Bahjatu al-‘Ulūm fī Sharḥi Bayāni ‘Aqīdatu al-Uṣūl"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7367",
+   "subjects": [
+    "Islamic jurisprudence",
+    "Islamic Theology (tauhid)"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "[نحو]",
+    "[كلمتي الشهادة]",
+    "[باب سكرة الموت]",
+    "[Naḥw]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7368",
+   "subjects": [
+    "Islamic Theology (tauhid)",
+    "Arabic Syntax (naḥw) and Morphology (ṣarf)"
+   ]
+  },
+  {
+   "copied_on": "1878 December 09",
+   "epic_titles": 0,
+   "items": [
+    "المختصر الصغير في ما لابد لكل مسلم من معرفته في العبادات",
+    "al-Mukhtaṣar al-ṣaghīr fī mā lā budda li kulli muslimin min ma’rifatihī fī al-‘ibādāt",
+    "[Prayer]",
+    "[Kewajiban manusia]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7369",
+   "subjects": [
+    "Sufism",
+    "Prayers (doa)",
+    "Islamic Jurisprudence (fiqh)"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "بهجة العلوم في شرح بيان عقيدة الأصول",
+    "[Primbon]",
+    "Bahjatu al-‘Ulūm fī Sharḥi Bayāni ‘Aqīdatu al-Uṣūl"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7370",
+   "subjects": [
+    "Islamic Theology (tauhid)",
+    "Divination"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "شرح أم البراهين",
+    "Sharḥ Umm al-Barāhīn"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7371",
+   "subjects": [
+    "Islamic Theology (tauhid)"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "[سلوك للانا]",
+    "[Suluk Lelana]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7372",
+   "subjects": [
+    "Sufism"
+   ]
+  },
+  {
+   "copied_on": "1888",
+   "epic_titles": 0,
+   "items": [
+    "[ꦱꦼꦫꦠ꧀ꦗꦠꦶꦧꦮꦤ]",
+    "[Serat Jatibawana]",
+    "[Primbon]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7373",
+   "subjects": [
+    "Ethics",
+    "Divination"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "بهجة العلوم في شرح بيان عقيدة الأصول",
+    "[Kalimatay al-Shahādah]",
+    "[Furuḍ al-wājibah ‘alā madhhab al-Imām al-Shāfi‘ī]",
+    "Bahjatu al-‘Ulūm fī Sharḥi Bayāni ‘Aqīdatu al-Uṣūl"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7374",
+   "subjects": [
+    "Islamic jurisprudence",
+    "Islamic Theology (tauhid)"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "المصباح",
+    "al-Miṣbāḥ"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7375",
+   "subjects": [
+    "Arabic Syntax (naḥw)"
+   ]
+  },
+  {
+   "copied_on": "1857 September 24",
+   "epic_titles": 0,
+   "items": [
+    "چريت فنديت ماجي إڠ ديس",
+    "شرح العوامل",
+    "العوامل الجرجاني",
+    "التركيب"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7376",
+   "subjects": [
+    "Literature",
+    "Islamic Theology (tauhid)",
+    "Arabic Grammar"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "تفسير الجلالين",
+    "[سرت يوسف]",
+    "[Serat Yusup]",
+    "Tafsīr Jalālayn"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7377",
+   "subjects": [
+    "Quranic Exegesis (tafsir)",
+    "Literature"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "[Do’a, azimat, rajah]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7378",
+   "subjects": [
+    "Prayers (doa), Divination"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "رسالة في المنطق",
+    "المصباح",
+    "al-Miṣbāḥ",
+    "[أفضل العلم]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7379",
+   "subjects": [
+    "Linguistics",
+    "Arabic Syntax (naḥw)"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "al-Sāghūjī",
+    "[Risalah fi al-Mantīq]",
+    "[Bayān alif]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7380",
+   "subjects": [
+    "Sufism",
+    "Logic (mantiq)",
+    "Islamic Theology (tauhid)"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "محرر",
+    "سراج الكبير",
+    "Sirāj al-kabīr",
+    "Muḥarar"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7381",
+   "subjects": [
+    "Islamic Jurisprudence (fiqh)",
+    "Arabic Syntax (naḥw)",
+    "Arabic Morphology (ṣarf)"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "[Primbon]",
+    "[Ajaran Ketuhanan dan Doa-Doa]",
+    "(Serat Pembabaran)"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7382",
+   "subjects": [
+    "Prayers (doa)",
+    "Islamic Theology (tauhid)",
+    "Didactics"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "Al-Qur’ān"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7383",
+   "subjects": [
+    "Qur’an"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "[Niat Salat lan Donga]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7384",
+   "subjects": [
+    "Prayers (doa)",
+    "Islamic Jurisprudence (fiqh)"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "Cerita Jamal-Jalal (Puspajati)"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7385",
+   "subjects": [
+    "Prayers (doa)",
+    "Literature"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "Cerita Yamani"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7386",
+   "subjects": [
+    "Literature"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "متن السنوسية",
+    "بيان الفروض الواجبة",
+    "بهجة العلوم في شرح بيان عقيدة الأصول",
+    "[كلمتي الشهادة]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7387",
+   "subjects": [
+    "Islamic Theology (tauhid)",
+    "Islamic Jurisprudence (fiqh)"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "بهجة العلوم في شرح بيان عقيدة الأصول",
+    "الستين",
+    "[Kalimatay al-shahādat]",
+    "Bahjatu al-‘Ulūm fī Sharḥi Bayāni ‘Aqīdatu al-Uṣūl"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7388",
+   "subjects": [
+    "Islamic Jurisprudence (fiqh), Islamic Theology (tauhid)"
+   ]
+  },
+  {
+   "copied_on": "1876",
+   "epic_titles": 0,
+   "items": [
+    "Serat Penanggalan (Javansche AlManak voor 1866)"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7389",
+   "subjects": [
+    "Almanac"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "[Serat Jatma Jatmika]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7390",
+   "subjects": [
+    "Prayers (doa)",
+    "Literature"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "[مجموعة الدعاء]",
+    "[Majmū’atu al-du’ā’]",
+    "[Collection of Prayers]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7391",
+   "subjects": [
+    "Prayers (doa)"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "بهجة العلوم في شرح بيان عقيدة الأصول",
+    "الستين",
+    "[Primbon]",
+    "Bahjatu al-‘Ulūm fī Sharḥi Bayāni ‘Aqīdatu al-Uṣūl"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7392",
+   "subjects": [
+    "Islamic jurisprudence (fiqh)",
+    "Islamic Theology (tauhid)"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "بهجة العلوم في شرح بيان عقيدة الأصول",
+    "أم البراهين",
+    "Umm al-Barāhin",
+    "Bahjatu al-‘Ulūm fī Sharḥi Bayāni ‘Aqīdatu al-Uṣūl"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7393",
+   "subjects": [
+    "Islamic jurisprudence (fiqh)",
+    "Islamic Theology (tauhid)"
+   ]
+  },
+  {
+   "copied_on": "1915 October 24",
+   "epic_titles": 0,
+   "items": [
+    "[Surat]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7394",
+   "subjects": [
+    "Letter"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "[Surat Permintaan Kitab]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7395",
+   "subjects": [
+    "Letter"
+   ]
+  },
+  {
+   "copied_on": "1951",
+   "epic_titles": 0,
+   "items": [
+    "[Letter fragment]",
+    "[Fragmen Surat]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7396",
+   "subjects": [
+    "Letter"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "[النحو]",
+    "[al-Naḥw]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7397",
+   "subjects": [
+    "Arabic syntax (naḥw)"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "[نحو]",
+    "[العوامل]",
+    "[التصريف]",
+    "[al-‘Awāmil]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7398",
+   "subjects": [
+    "Arabic Syntax (naḥw)",
+    "Arabic Morphology (ṣarf)"
+   ]
+  },
+  {
+   "copied_on": "1866",
+   "epic_titles": 0,
+   "items": [
+    "Kitab Bayan (Puspawarna)",
+    "Ilmu Sejati (Syekh Darojat)",
+    "(Serat Wedaran)"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7399",
+   "subjects": [
+    "Prayers (doa)",
+    "Ethics"
+   ]
+  },
+  {
+   "copied_on": null,
+   "epic_titles": 0,
+   "items": [
+    "[الفقه]",
+    "[Fiqh]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:7400",
+   "subjects": [
+    "Islamic Jurisprudence (Fiqh)"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "بيان التصديق",
+    "العقيدة النسفية",
+    "[Prayers]",
+    "[Islamic Prayers]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8122",
+   "subjects": [
+    "Prayers",
+    "Islamic Theology"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "معرفة الإسلام",
+    "كتاب صفات الله",
+    "كتاب تبارك",
+    "[Zakat, azimat, Quran]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8123",
+   "subjects": [
+    "Prayers",
+    "Islamic Theology",
+    "Islamic Jurisprudence"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "كتاب الإيضاح في الفقه الشافعي",
+    "شروع الصلات",
+    "[Ṣalawah dan Qur’an]",
+    "Shurū‘ al-Ṣalāt"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8124",
+   "subjects": [
+    "Islamic Jurisprudence"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "[Tafsir al-Qur’an]",
+    "[Quranic Exegesis]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8125",
+   "subjects": [
+    "Quranic Exegesis"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "كتاب العوامل المائة",
+    "[Kitāb al-Taṣrīf]",
+    "[Kitab al-Ḍamīr]",
+    "Kitāb al-’Awāmil al-Mi’ah"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8126",
+   "subjects": [
+    "Arabic Grammar"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "المصباح في علم النحو",
+    "al-Miṣbāḥ fī ‘Ilm al-Naḥw",
+    "[Prayers]",
+    "[Kitāb al-Naḥw]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8127",
+   "subjects": [
+    "Prayers",
+    "Arabic Grammar"
+   ]
+  },
+  {
+   "copied_on": "1879",
+   "epic_titles": 0,
+   "items": [
+    "[Teachings and the Prophet’s Last Will to Ali]",
+    "[Sual dan Jawab]",
+    "[Shahādah, Sharī‘ah dan Ṭarīqah]",
+    "[Salinan dari ‘Ajā’ib al-Malakūt]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8128",
+   "subjects": [
+    "Hadith"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "كتاب الإيضاح في الفقه الشافعي",
+    "[Notes on Islamic Jurisprudence, the names of Prophets, Primbon]",
+    "[Islamic Jurisprudence and Commentary]",
+    "[Fikih dan Tafsir]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8129",
+   "subjects": [
+    "Islamic Jurisprudence"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "[بيان ما لا بدّ من الفروض الواجبات]",
+    "[Hadith and Prayers]",
+    "[Hadis dan Doa]",
+    "[Bayān Mā Lā Budda min al-Furūḍ al-Wājibāt]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8130",
+   "subjects": [
+    "Eschatology"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "مختصر في علم النحو",
+    "كتاب الزوج",
+    "كتاب التصريف",
+    "شرح المدخل في المعاني"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8131",
+   "subjects": [
+    "Islamic Jurisprudence"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "كتاب الإيضاح في الفقه الشافعي",
+    "[Fragments of Prayers]",
+    "[Fragment of a Sermon on Marriage and Divination]",
+    "[Fragmen Khutbah Nikah dan Primbon]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8132",
+   "subjects": [
+    "Islamic Jurisprudence (Fiqh)"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "كتاب التصريف",
+    "[Taṣrīf dan Tarkīb]",
+    "[Prayers]",
+    "[Prayers and Charms]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8133",
+   "subjects": [
+    "Arabic Grammar"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "كتاب عوامل المائة",
+    "[Kitāb al-Naḥw]",
+    "[Fragment on the History of the Ṣalat]",
+    "[Fragmen Sejarah Sholat]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8134",
+   "subjects": [
+    "Prophetology",
+    "Arabic Grammar"
+   ]
+  },
+  {
+   "copied_on": "1810 August 29",
+   "epic_titles": 0,
+   "items": [
+    "[Tasawuf dan Kebatinan Jawa]",
+    "[Sufism and Javanese Mysticism]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8135",
+   "subjects": [
+    "Sufism"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "[Sufism of the Shaṭṭarīyah Sufi Order]",
+    "[Kitab Tasawuf Tarekat Shaṭṭarīyah]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8136",
+   "subjects": [
+    "Sufism"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "مسائل السمرقندي",
+    "بيان ما لا بدّ منه من الفروض الواجبة",
+    "بيان كلمتي الشهادة",
+    "Masā’il al-Samarqandī"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8137",
+   "subjects": [
+    "Islamic Theology (tawḥīd)",
+    "Islamic Jurisprudence (fiqh)"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "كتاب عوامل المائة",
+    "الآجرومية",
+    "[Penjelasan Ilmu Nahwu]",
+    "[Arabaic Syntax]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8138",
+   "subjects": [
+    "Arabic Grammar"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "كتاب الإيضاح في الفقه الشافعي",
+    "[Notes on Islamic Jurisprudence, Prayers, Divination]",
+    "[Fragments about Zakat, Inheritance, Islamic Jurisprudence]",
+    "[Fragment on the Way to Perfom ṣalat]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8139",
+   "subjects": [
+    "Islamic Jurisprudence (Fiqh)"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "بيان ما لا بدّ منه من الفروض الواجبة",
+    "بيان كلمتي الشهادة",
+    "[Al-Ḥukm al-’Aqlī]",
+    "Bayān Mā Lā Budda Minu min al-Furūḍ al-Wājibah"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8140",
+   "subjects": [
+    "Theology",
+    "Islamic Jurisprudence (Fiqh)"
+   ]
+  },
+  {
+   "copied_on": "1850-1950",
+   "epic_titles": 0,
+   "items": [
+    "[Surat untuk Kiyai Khatib Abdul Jabbar Masjid Agung Keraton Sumenep]",
+    "[Letter for Kiyai Khatib Abdul Jabbar of the Masjid Agung of Keraton Sumenep]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8141",
+   "subjects": [
+    "Correspondence Letter"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "[Story of the Prophets]",
+    "[Cerita Nabi-Nabi]"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8142",
+   "subjects": [
+    "Prophetology"
+   ]
+  },
+  {
+   "copied_on": "1800-1900",
+   "epic_titles": 0,
+   "items": [
+    "‘Īd al-Fiṭr Sermon",
+    "خطبة عيد الفطر",
+    "Khutbah ‘Īd al-Fiṭr"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8143",
+   "subjects": [
+    "Sermon"
+   ]
+  },
+  {
+   "copied_on": "2000-2025",
+   "epic_titles": 0,
+   "items": [
+    "Surat",
+    "Letter"
+   ],
+   "law_book_titles": 0,
+   "located_in": "Sumenep (Jawa Timur)",
+   "record": "dreamsea:8144",
+   "subjects": [
+    "Correspondence Letter"
+   ]
+  }
+ ],
+ "rule": "the two counts ride the fold: a title counts when it, or a name that folds to it, is the epic or the law book",
+ "shape": "rows",
+ "statement": "MATCH (r:Record)-[:LOCATED_IN]->(n:Name)\nWHERE r.name STARTS WITH \"dreamsea:\" AND n.name CONTAINS \"Sumenep\"\nOPTIONAL MATCH (r)-[:CONTAINS]->(x:Name)\nWITH r, n, collect(DISTINCT x.name)[..4] AS items\nOPTIONAL MATCH (r)-[:HAS_SUBJECT]->(sub:Name)\nWITH r, n, items, collect(DISTINCT sub.name)[..3] AS subjects\nOPTIONAL MATCH (r)-[:CONTAINS|TITLED]->(e:Name)-[:FOLDS_TO*0..1]->(:Name {name: \"Ramayana\"})\nWITH r, n, items, subjects, count(DISTINCT e) AS epic_titles\nOPTIONAL MATCH (r)-[:CONTAINS|TITLED]->(w:Name)-[:FOLDS_TO*0..1]->(:Name {name: \"Kutāra Mānawa\"})\nWITH r, n, items, subjects, epic_titles, count(DISTINCT w) AS law_book_titles\nRETURN r.name AS record, r.copied_on_gregorian AS copied_on, n.name AS located_in,\n       items, subjects, epic_titles, law_book_titles\nORDER BY record\nLIMIT 60",
+ "status": "ok"
+}

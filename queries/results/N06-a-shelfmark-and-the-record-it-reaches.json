@@ -1,0 +1,37 @@
+{
+ "act": 4,
+ "columns": [
+  "citing_record",
+  "field",
+  "place_start",
+  "place_end",
+  "cited_as",
+  "identifier",
+  "reaches"
+ ],
+ "expectation": "the de-form of the 12321 shelfmark, cited by Add MS 12277, reaches the record of Add MS 12321",
+ "id": "N06",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "cited_as": "Add. MS 12321"
+ },
+ "question": "Which shelfmark in the prose reaches which record?",
+ "rowCount": 1,
+ "rows": [
+  {
+   "cited_as": "Add. MS 12321",
+   "citing_record": "british-library:Add MS 12277",
+   "field": "scope_and_content",
+   "identifier": "Add MS 12321",
+   "place_end": 384,
+   "place_start": 371,
+   "reaches": "british-library:Add MS 12321"
+  }
+ ],
+ "shape": "pair",
+ "statement": "MATCH (s:Name {name: \"Add. MS 12321\"})-[:FORMS_TO]->(i:Name)\nMATCH (m:Mention)-[:HAS_STRING]->(s)\nMATCH (r:Record)-[:MENTIONS]->(m)\nMATCH (t:Record)-[:IDENTIFIED_BY]->(i)\nRETURN r.name AS citing_record, m.field AS field, m.start AS place_start, m.end AS place_end,\n       s.name AS cited_as, i.name AS identifier, t.name AS reaches\nORDER BY citing_record, place_start\nLIMIT 20",
+ "status": "ok"
+}

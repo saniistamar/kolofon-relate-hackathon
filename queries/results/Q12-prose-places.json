@@ -1,22 +1,22 @@
 {
+ "act": 5,
  "columns": [
   "place",
   "records"
  ],
+ "expectation": "Yogyakarta, Java and Aceh lead; the count is by record",
+ "id": "Q12",
  "lint": {
   "findings": [],
   "ok": true
  },
- "params": {
-  "limit": "40"
- },
- "query": "Q12-prose-places.cypher",
- "question": "Every place a record's prose names",
+ "params": {},
+ "question": "Every place the prose of the records names",
  "rowCount": 40,
  "rows": [
   {
    "place": "Yogyakarta",
-   "records": 30
+   "records": 29
   },
   {
    "place": "Java",
@@ -35,19 +35,11 @@
    "records": 11
   },
   {
-   "place": "Melaka",
-   "records": 10
-  },
-  {
    "place": "Bali",
    "records": 9
   },
   {
    "place": "Ngastina",
-   "records": 8
-  },
-  {
-   "place": "Penang",
    "records": 8
   },
   {
@@ -72,6 +64,14 @@
   },
   {
    "place": "Mataram",
+   "records": 7
+  },
+  {
+   "place": "Melaka",
+   "records": 7
+  },
+  {
+   "place": "Penang",
    "records": 7
   },
   {
@@ -104,10 +104,6 @@
   },
   {
    "place": "Sigompulon",
-   "records": 5
-  },
-  {
-   "place": "Singapore",
    "records": 5
   },
   {
@@ -147,6 +143,10 @@
    "records": 4
   },
   {
+   "place": "Singapore",
+   "records": 4
+  },
+  {
    "place": "Daha",
    "records": 3
   },
@@ -175,5 +175,7 @@
    "records": 3
   }
  ],
+ "shape": "rows",
+ "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:INTERPRETED_AS]->(:Term {name: \"places\"})\nMATCH (m)-[:HAS_STRING]->(s:Name)\nRETURN s.name AS place, count(DISTINCT r) AS records\nORDER BY records DESC, place\nLIMIT 40",
  "status": "ok"
 }

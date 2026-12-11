@@ -1,13 +1,15 @@
 // Q20 - what happened at one place in one year
-// question: What happened at one place between two years?
-// param: which=Sumenep
+// id: Q20
+// act: 5
+// shape: rows
+// question: What happened at one place in one year?
+// expectation: Add MS 12336 names Sumenep and 1814 together; the panel cuts the sentence around the place
+// reason: no record names both the place and the year
+// param: place=Sumenep
 // param: year=1814
-// param: limit=30
-// $which substitutes as a quoted string; $year sits inside single
-// quotes because a number substitutes bare, and the year must stay a
-// string for CONTAINS
-MATCH (m:Manuscript)-[r:MENTIONS]->(n:Name)
-WHERE n.name CONTAINS $which AND r.dateAsWritten CONTAINS '$year'
-RETURN m.name AS record, n.name AS place, r.verb AS verb,
-       r.dateAsWritten AS date_as_written, r.sentence AS sentence
-LIMIT $limit
+MATCH (r:Record)-[:MENTIONS]->(mp:Mention)-[:HAS_STRING]->(p:Name {name: $place})
+MATCH (r)-[:MENTIONS]->(my:Mention)-[:HAS_STRING]->(y:Name {name: $year})
+RETURN DISTINCT r.name AS record, mp.field AS field, mp.start AS place_start, mp.end AS place_end,
+       p.name AS place_as_written, y.name AS year_as_written
+ORDER BY record, place_start
+LIMIT 40

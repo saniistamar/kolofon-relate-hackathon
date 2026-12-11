@@ -1,0 +1,34 @@
+{
+ "act": 6,
+ "columns": [
+  "dataset",
+  "as_written",
+  "records"
+ ],
+ "expectation": "the epic under its ASCII spelling is held by the Library and DREAMSEA; the Wikisource titles fold differently",
+ "id": "N08",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "title": "Ramayana"
+ },
+ "question": "Which datasets hold one title?",
+ "rowCount": 2,
+ "rows": [
+  {
+   "as_written": "Rāmāyana",
+   "dataset": "british-library",
+   "records": 1
+  },
+  {
+   "as_written": "Ramayana",
+   "dataset": "dreamsea",
+   "records": 1
+  }
+ ],
+ "shape": "rows",
+ "statement": "MATCH (t:Name {name: \"Ramayana\"})\nOPTIONAL MATCH (t)<-[:FOLDS_TO]-(v:Name)\nWITH collect(DISTINCT t) + collect(DISTINCT v) AS forms\nUNWIND forms AS groups\nUNWIND groups AS n\nMATCH (r:Record)-[:TITLED|CONTAINS]->(n)\nMATCH (r)-[:READ_FROM]->(:Table)-[:TABLE_OF]->(d:Dataset)\nRETURN d.name AS dataset, n.name AS as_written, count(DISTINCT r) AS records\nORDER BY dataset, records DESC\nLIMIT 30",
+ "status": "ok"
+}

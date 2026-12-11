@@ -53,9 +53,9 @@ run = "node dist/cli/main.js query"
 description = "Run every named question with the lint; writes queries/results/"
 run = "node dist/cli/main.js query --all"
 
-[tasks.blocks]
-description = "Check the story blocks' anchors; writes docs/outline-check.md"
-run = "node dist/cli/main.js blocks"
+[tasks.outline]
+description = "Check the acts' named queries against the book and the store; writes docs/outline-check.md"
+run = "node dist/cli/main.js outline"
 
 [tasks.read]
 description = "Model reads of the prose; needs OPENROUTER_API_KEY"

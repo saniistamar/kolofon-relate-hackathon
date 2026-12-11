@@ -1,270 +1,254 @@
 {
+ "act": 10,
  "columns": [
-  "record",
   "cited_shelfmark",
-  "sentence"
+  "citations",
+  "cited_by"
  ],
+ "expectation": "the Leiden shelfmarks lead; a Leiden item is not in the store",
+ "id": "Q21",
  "lint": {
   "findings": [],
   "ok": true
  },
- "params": {
-  "limit": "50"
- },
- "query": "Q21-outside-shelfmarks.cypher",
+ "params": {},
  "question": "Which cited shelfmarks sit in a collection we have not read?",
- "rowCount": 50,
+ "rowCount": 30,
  "rows": [
   {
-   "cited_shelfmark": "12286",
-   "record": "Add MS 12323",
-   "sentence": "Add. 12282, 12286, 12292, 12322)."
+   "citations": 5,
+   "cited_by": [
+    "british-library:MSS Batak 6",
+    "british-library:MSS Batak 4",
+    "british-library:MSS Batak 3",
+    "british-library:MSS Batak 2",
+    "british-library:MSS Batak 1"
+   ],
+   "cited_shelfmark": "Leiden Or 3395"
   },
   {
-   "cited_shelfmark": "12286",
-   "record": "Add MS 12322",
-   "sentence": "Add. 12282, 12286, 12292, 12323)."
+   "citations": 4,
+   "cited_by": [
+    "british-library:Add MS 12323",
+    "british-library:Add MS 12322",
+    "british-library:Add MS 12286",
+    "british-library:Add MS 12282"
+   ],
+   "cited_shelfmark": "12292"
   },
   {
-   "cited_shelfmark": "12286",
-   "record": "Add MS 12292",
-   "sentence": "Add. 12282, 12286, 12322, 12323)."
+   "citations": 4,
+   "cited_by": [
+    "british-library:Add MS 12323",
+    "british-library:Add MS 12292",
+    "british-library:Add MS 12286",
+    "british-library:Add MS 12282"
+   ],
+   "cited_shelfmark": "12322"
   },
   {
-   "cited_shelfmark": "12287",
-   "record": "Add MS 12290",
-   "sentence": "Add MS 12280, 12287). 359 sections."
+   "citations": 4,
+   "cited_by": [
+    "british-library:Add MS 12322",
+    "british-library:Add MS 12292",
+    "british-library:Add MS 12286",
+    "british-library:Add MS 12282"
+   ],
+   "cited_shelfmark": "12323"
   },
   {
-   "cited_shelfmark": "12290",
-   "record": "Add MS 12280",
-   "sentence": "Add. 12287, 12290)."
+   "citations": 3,
+   "cited_by": [
+    "british-library:Add MS 12323",
+    "british-library:Add MS 12322",
+    "british-library:Add MS 12292"
+   ],
+   "cited_shelfmark": "12286"
   },
   {
-   "cited_shelfmark": "12292",
-   "record": "Add MS 12323",
-   "sentence": "Add. 12282, 12286, 12292, 12322)."
+   "citations": 3,
+   "cited_by": [
+    "british-library:Add MS 12332",
+    "british-library:Add MS 12302",
+    "british-library:Add MS 12297"
+   ],
+   "cited_shelfmark": "12317"
   },
   {
-   "cited_shelfmark": "12292",
-   "record": "Add MS 12322",
-   "sentence": "Add. 12282, 12286, 12292, 12323)."
+   "citations": 3,
+   "cited_by": [
+    "british-library:Add MS 12317",
+    "british-library:Add MS 12302",
+    "british-library:Add MS 12297"
+   ],
+   "cited_shelfmark": "12332"
   },
   {
-   "cited_shelfmark": "12292",
-   "record": "Add MS 12286",
-   "sentence": "Add. 12282, 12292, 12322, 12323)."
+   "citations": 3,
+   "cited_by": [
+    "british-library:Add MS 12357",
+    "british-library:Add MS 12355",
+    "british-library:Add MS 12350"
+   ],
+   "cited_shelfmark": "Add. 12354-7"
   },
   {
-   "cited_shelfmark": "12292",
-   "record": "Add MS 12282",
-   "sentence": "Add. 12286, 12292, 12322, 12323)."
+   "citations": 2,
+   "cited_by": [
+    "british-library:Add MS 12332",
+    "british-library:Add MS 12317"
+   ],
+   "cited_shelfmark": "12302"
   },
   {
-   "cited_shelfmark": "12302",
-   "record": "Add MS 12332",
-   "sentence": "Add. 12297, 12302, 12317)."
+   "citations": 1,
+   "cited_by": [
+    "british-library:Add MS 12290"
+   ],
+   "cited_shelfmark": "12287"
   },
   {
-   "cited_shelfmark": "12302",
-   "record": "Add MS 12317",
-   "sentence": "Add. 12297, 12302, 12332)."
+   "citations": 1,
+   "cited_by": [
+    "british-library:Add MS 12280"
+   ],
+   "cited_shelfmark": "12290"
   },
   {
-   "cited_shelfmark": "12317",
-   "record": "Add MS 12332",
-   "sentence": "Add. 12297, 12302, 12317)."
+   "citations": 1,
+   "cited_by": [
+    "british-library:Or 15932"
+   ],
+   "cited_shelfmark": "58"
   },
   {
-   "cited_shelfmark": "12317",
-   "record": "Add MS 12302",
-   "sentence": "Add. 12297, 12317, 12332)."
+   "citations": 1,
+   "cited_by": [
+    "british-library:Add MS 12295"
+   ],
+   "cited_shelfmark": "Add. 12294 (A)"
   },
   {
-   "cited_shelfmark": "12317",
-   "record": "Add MS 12297",
-   "sentence": "Add. 12302, 12317, 12332)."
+   "citations": 1,
+   "cited_by": [
+    "british-library:Add MS 12353"
+   ],
+   "cited_shelfmark": "Add. 12346 (B)"
   },
   {
-   "cited_shelfmark": "12322",
-   "record": "Add MS 12323",
-   "sentence": "Add. 12282, 12286, 12292, 12322)."
+   "citations": 1,
+   "cited_by": [
+    "british-library:Add MS 12373"
+   ],
+   "cited_shelfmark": "Add. 12346 (G"
   },
   {
-   "cited_shelfmark": "12322",
-   "record": "Add MS 12292",
-   "sentence": "Add. 12282, 12286, 12322, 12323)."
+   "citations": 1,
+   "cited_by": [
+    "british-library:Add MS 12373"
+   ],
+   "cited_shelfmark": "Add. 12346 (G)"
   },
   {
-   "cited_shelfmark": "12322",
-   "record": "Add MS 12286",
-   "sentence": "Add. 12282, 12292, 12322, 12323)."
+   "citations": 1,
+   "cited_by": [
+    "british-library:Add MS 12323"
+   ],
+   "cited_shelfmark": "Add. 30353"
   },
   {
-   "cited_shelfmark": "12322",
-   "record": "Add MS 12282",
-   "sentence": "Add. 12286, 12292, 12322, 12323)."
+   "citations": 1,
+   "cited_by": [
+    "british-library:MSS Malay B 10"
+   ],
+   "cited_shelfmark": "Add.12386"
   },
   {
-   "cited_shelfmark": "12323",
-   "record": "Add MS 12322",
-   "sentence": "Add. 12282, 12286, 12292, 12323)."
+   "citations": 1,
+   "cited_by": [
+    "british-library:Add MS 12354"
+   ],
+   "cited_shelfmark": "Add.] 12354-12356"
   },
   {
-   "cited_shelfmark": "12323",
-   "record": "Add MS 12292",
-   "sentence": "Add. 12282, 12286, 12322, 12323)."
+   "citations": 1,
+   "cited_by": [
+    "british-library:IO Islamic 2617"
+   ],
+   "cited_shelfmark": "Berlin MS Ahlwardt 6218"
   },
   {
-   "cited_shelfmark": "12323",
-   "record": "Add MS 12286",
-   "sentence": "Add. 12282, 12292, 12322, 12323)."
+   "citations": 1,
+   "cited_by": [
+    "british-library:Add MS 45271"
+   ],
+   "cited_shelfmark": "Eg. MS. 3299"
   },
   {
-   "cited_shelfmark": "12323",
-   "record": "Add MS 12282",
-   "sentence": "Add. 12286, 12292, 12322, 12323)."
+   "citations": 1,
+   "cited_by": [
+    "british-library:MSS Jav 88"
+   ],
+   "cited_shelfmark": "IO 2484"
   },
   {
-   "cited_shelfmark": "12332",
-   "record": "Add MS 12317",
-   "sentence": "Add. 12297, 12302, 12332)."
+   "citations": 1,
+   "cited_by": [
+    "british-library:MSS Jav 83"
+   ],
+   "cited_shelfmark": "IOL MSS Eur. D. 518"
   },
   {
-   "cited_shelfmark": "12332",
-   "record": "Add MS 12302",
-   "sentence": "Add. 12297, 12317, 12332)."
+   "citations": 1,
+   "cited_by": [
+    "british-library:MSS Jav 36"
+   ],
+   "cited_shelfmark": "Jav 36 A"
   },
   {
-   "cited_shelfmark": "12332",
-   "record": "Add MS 12297",
-   "sentence": "Add. 12302, 12317, 12332)."
+   "citations": 1,
+   "cited_by": [
+    "british-library:MSS Jav 99"
+   ],
+   "cited_shelfmark": "Jav 90"
   },
   {
-   "cited_shelfmark": "44",
-   "record": "Or 15932",
-   "sentence": "See also the RAS MSS Raffles Malay 43, 44, 45, 46, 51, 52, 53, 54, 55, 58, 59, 69, 61, 67, all said to have come from Kyai Suradimanggala, Bupati sĕpuh of Dĕmak, in ‘Bagor’ (Bogor) in AJ 1742."
+   "citations": 1,
+   "cited_by": [
+    "british-library:MSS Jav 12"
+   ],
+   "cited_shelfmark": "Jav. 24"
   },
   {
-   "cited_shelfmark": "51",
-   "record": "Or 15932",
-   "sentence": "See also the RAS MSS Raffles Malay 43, 44, 45, 46, 51, 52, 53, 54, 55, 58, 59, 69, 61, 67, all said to have come from Kyai Suradimanggala, Bupati sĕpuh of Dĕmak, in ‘Bagor’ (Bogor) in AJ 1742."
+   "citations": 1,
+   "cited_by": [
+    "british-library:MSS Jav 68"
+   ],
+   "cited_shelfmark": "Jav. 28"
   },
   {
-   "cited_shelfmark": "51",
-   "record": "Or 15932",
-   "sentence": "See also the RAS MSS Raffles Malay 43, 44, 45, 46, 51, 52, 53, 54, 55, 58, 59, 69, 61, 67, all said to have come from Kyai Suradimanggala, Bupati sĕpuh of Dĕmak, in ‘Bagor’ (Bogor) in AJ 1742."
+   "citations": 1,
+   "cited_by": [
+    "british-library:MSS Jav 28"
+   ],
+   "cited_shelfmark": "Jav. 68"
   },
   {
-   "cited_shelfmark": "51",
-   "record": "Or 15932",
-   "sentence": "See also the RAS MSS Raffles Malay 43, 44, 45, 46, 51, 52, 53, 54, 55, 58, 59, 69, 61, 67, all said to have come from Kyai Suradimanggala, Bupati sĕpuh of Dĕmak, in ‘Bagor’ (Bogor) in AJ 1742."
+   "citations": 1,
+   "cited_by": [
+    "british-library:MSS Jav 60"
+   ],
+   "cited_shelfmark": "Jav. 71"
   },
   {
-   "cited_shelfmark": "53",
-   "record": "Or 15932",
-   "sentence": "See also the RAS MSS Raffles Malay 43, 44, 45, 46, 51, 52, 53, 54, 55, 58, 59, 69, 61, 67, all said to have come from Kyai Suradimanggala, Bupati sĕpuh of Dĕmak, in ‘Bagor’ (Bogor) in AJ 1742."
-  },
-  {
-   "cited_shelfmark": "58",
-   "record": "Or 15932",
-   "sentence": "See also the RAS MSS Raffles Malay 43, 44, 45, 46, 51, 52, 53, 54, 55, 58, 59, 69, 61, 67, all said to have come from Kyai Suradimanggala, Bupati sĕpuh of Dĕmak, in ‘Bagor’ (Bogor) in AJ 1742."
-  },
-  {
-   "cited_shelfmark": "58",
-   "record": "Or 15932",
-   "sentence": "See also the RAS MSS Raffles Malay 43, 44, 45, 46, 51, 52, 53, 54, 55, 58, 59, 69, 61, 67, all said to have come from Kyai Suradimanggala, Bupati sĕpuh of Dĕmak, in ‘Bagor’ (Bogor) in AJ 1742."
-  },
-  {
-   "cited_shelfmark": "93",
-   "record": "MSS Jav 99",
-   "sentence": "Similar in format and in the same hand as MSS Jav 90 and 93."
-  },
-  {
-   "cited_shelfmark": "Add MS 12280, 12287",
-   "record": "Add MS 12290",
-   "sentence": "Add MS 12280, 12287). 359 sections."
-  },
-  {
-   "cited_shelfmark": "Add. 11546",
-   "record": "Add MS 11546",
-   "sentence": "According to Add. 11546, the first human teacher of this divination came ‘from the country of Simalungun in days gone by, from lower Angkola'."
-  },
-  {
-   "cited_shelfmark": "Add. 12278",
-   "record": "Add MS 12334",
-   "sentence": "Add. 12278."
-  },
-  {
-   "cited_shelfmark": "Add. 12280",
-   "record": "Add MS 12287",
-   "sentence": "Add. 12280, 12290)."
-  },
-  {
-   "cited_shelfmark": "Add. 12282",
-   "record": "Add MS 12323",
-   "sentence": "Add. 12282, 12286, 12292, 12322)."
-  },
-  {
-   "cited_shelfmark": "Add. 12282",
-   "record": "Add MS 12322",
-   "sentence": "Add. 12282, 12286, 12292, 12323)."
-  },
-  {
-   "cited_shelfmark": "Add. 12282",
-   "record": "Add MS 12292",
-   "sentence": "Add. 12282, 12286, 12322, 12323)."
-  },
-  {
-   "cited_shelfmark": "Add. 12282",
-   "record": "Add MS 12286",
-   "sentence": "Add. 12282, 12292, 12322, 12323)."
-  },
-  {
-   "cited_shelfmark": "Add. 12283",
-   "record": "Add MS 12318",
-   "sentence": "Sĕrat Babad Pakunĕgaran . Another copy of Add. 12283. Dated in Surakarta in A.J. 1705 [A.D. 1779], the same as Add. 12283.\nIn Javanese language and script. In verse; 90 cantos. See Ricklefs, 1969, p. 251."
-  },
-  {
-   "cited_shelfmark": "Add. 12283",
-   "record": "Add MS 12296",
-   "sentence": "Add. 12283)."
-  },
-  {
-   "cited_shelfmark": "Add. 12283",
-   "record": "Add MS 12296",
-   "sentence": "Add. 12283)."
-  },
-  {
-   "cited_shelfmark": "Add. 12286",
-   "record": "Add MS 12282",
-   "sentence": "Add. 12286, 12292, 12322, 12323)."
-  },
-  {
-   "cited_shelfmark": "Add. 12287",
-   "record": "Add MS 12287",
-   "sentence": "Babad Sĕjarah M  ĕ  ntaram . Historical chronicle from Adam to the fall of Kartasura. This is a copy of Add. 12320, without the earlier ending discussed in Ricklefs, 1974, pp. 214-16, and without the colophon at the end. The copy seems to be exact, as far as could be determined by a rapid comparison, except on f. 572r. of Add. 12287 where the copy ceases to follow Add. 12320's text, hut later returns to it. Both texts have 170 cantos because of this divergence of Add. 12287, although Add. 12287 lacks Add. 12320's final canto. Copyist ( sĕratanipun ) Sĕtradirana (cf. Add. 12280, 12290). Dated  damar muluk wikujagat  [A.J. 1703/A.D. 1777], like Add. 12320. Ricklefs, 1969, p. 246, wrongly converts this date.\nIn Javanese language and script. In verse; 170 cantos. See Ricklefs, 1969, p. 246."
-  },
-  {
-   "cited_shelfmark": "Add. 12287",
-   "record": "Add MS 12280",
-   "sentence": "Add. 12287, 12290)."
-  },
-  {
-   "cited_shelfmark": "Add. 12289",
-   "record": "Mss Eur Mack Private 43",
-   "sentence": "Babat Sekandar, in Malay in Romanized script.  This is apparently a Malay translation of Javanese manuscript Add. 12289, Serat Sekandar, a version of the Baron Sakender stories.\nMss Eur Macken Private 43 lacks the final canto of Add. 12289, and seems to contain many misreadings of the original Javanese manuscript.  Said to have been 'copied at Surabaya Febry 1814'. At the beginning it is described as the property of the 'Toean Gezaghebber' [John Crawfurd?] and it is dated Alip A.J. 1731 (A.D. 1804), but this is inconsistent with the date 1814 above. Perhaps Alip 1731 is a mistake for Jimawal A.J. 1741 (A.D. 1813-14)."
-  },
-  {
-   "cited_shelfmark": "Add. 12294 (A)",
-   "record": "Add MS 12295",
-   "sentence": "This is a transcript (or a copy of a transcript) of Add. 12294 (A), although a quick comparison revealed a number of inaccuracies and omissions."
-  },
-  {
-   "cited_shelfmark": "Add. 12295",
-   "record": "Add MS 12294",
-   "sentence": "Add. 12295."
+   "citations": 1,
+   "cited_by": [
+    "british-library:MSS Jav 79"
+   ],
+   "cited_shelfmark": "Leiden Cod. Or. 3260t"
   }
  ],
+ "shape": "rows",
+ "statement": "MATCH (a:Record)-[:MENTIONS]->(m:Mention)-[:INTERPRETED_AS]->(:Term {name: \"cited_shelfmarks\"})\nMATCH (m)-[:HAS_STRING]->(s:Name)\nWHERE NOT ((s)-[:FORMS_TO*0..1]->(:Name)<-[:IDENTIFIED_BY]-(:Record))\nWITH s.name AS cited_shelfmark, collect(DISTINCT a.name) AS cited_by, count(DISTINCT a) AS citations\nRETURN cited_shelfmark, citations, cited_by\nORDER BY citations DESC, cited_shelfmark\nLIMIT 30",
  "status": "ok"
 }

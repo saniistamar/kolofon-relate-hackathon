@@ -1,63 +1,84 @@
 {
+ "act": 7,
  "columns": [
   "record"
  ],
+ "expectation": "about 21 Library records; the value is the count of these rows",
+ "id": "Q18",
  "lint": {
   "findings": [],
   "ok": true
  },
- "params": {
-  "limit": "50"
- },
- "query": "Q18-no-provenance.cypher",
+ "params": {},
  "question": "Which manuscripts carry no provenance at all?",
- "rowCount": 15,
+ "rowCount": 21,
  "rows": [
   {
-   "record": "MSS Batak 7"
+   "record": "british-library:Add MS 12369"
   },
   {
-   "record": "MSS Batak 8"
+   "record": "british-library:Add MS 7043"
   },
   {
-   "record": "MSS Batak 9"
+   "record": "british-library:IO Islamic 3048"
   },
   {
-   "record": "MSS Jav 91"
+   "record": "british-library:MSS Batak 10"
   },
   {
-   "record": "MSS Jav 94"
+   "record": "british-library:MSS Batak 6"
   },
   {
-   "record": "Or 11365"
+   "record": "british-library:MSS Jav 90"
   },
   {
-   "record": "Or 11761"
+   "record": "british-library:MSS Jav 91"
   },
   {
-   "record": "Or 11762"
+   "record": "british-library:MSS Jav 93"
   },
   {
-   "record": "Or 13326"
+   "record": "british-library:MSS Jav 94"
   },
   {
-   "record": "Or 13330"
+   "record": "british-library:MSS Jav 95"
   },
   {
-   "record": "Or 13379"
+   "record": "british-library:MSS Malay A 4"
   },
   {
-   "record": "Or 14610"
+   "record": "british-library:MSS Malay B 14"
   },
   {
-   "record": "Or 15933"
+   "record": "british-library:MSS Malay C 7"
   },
   {
-   "record": "Or 16665"
+   "record": "british-library:MSS Malay D 11"
   },
   {
-   "record": "Or 9333"
+   "record": "british-library:MSS Malay D 12"
+  },
+  {
+   "record": "british-library:Mss Eur B37"
+  },
+  {
+   "record": "british-library:Mss Eur Mack Private 42"
+  },
+  {
+   "record": "british-library:Mss Eur Mack Private 43"
+  },
+  {
+   "record": "british-library:Or 11761"
+  },
+  {
+   "record": "british-library:Or 11762"
+  },
+  {
+   "record": "british-library:Or 12587"
   }
  ],
+ "rule": "a Library record with no mention at all in its two provenance fields, custodial_history and source_of_acquisition",
+ "shape": "rows",
+ "statement": "MATCH (r:Record)\nWHERE r.name STARTS WITH \"british-library:\"\n  AND NOT ((r)-[:MENTIONS]->(:Mention {field: \"custodial_history\"}))\n  AND NOT ((r)-[:MENTIONS]->(:Mention {field: \"source_of_acquisition\"}))\nRETURN r.name AS record\nORDER BY record\nLIMIT 100",
  "status": "ok"
 }

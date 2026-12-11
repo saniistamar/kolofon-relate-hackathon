@@ -1,53 +1,265 @@
 {
+ "act": 4,
  "columns": [
-  "from_record",
-  "cited",
-  "defect_as_printed"
+  "record",
+  "field",
+  "place_start",
+  "place_end",
+  "cited_as",
+  "belongs_to"
  ],
+ "expectation": "Add MS 12321 and Add MS 12336 say it of each other, each with its place",
+ "id": "Q03",
  "lint": {
   "findings": [],
   "ok": true
  },
  "params": {},
- "query": "Q03-defect-citations.cypher",
- "question": "Which record says a note on another belongs elsewhere?",
- "rowCount": 7,
+ "question": "Which record says that a note on another belongs elsewhere?",
+ "rowCount": 30,
  "rows": [
   {
-   "cited": "MSS Jav 24",
-   "defect_as_printed": "Wrongly identified",
-   "from_record": "Add MS 12310"
+   "belongs_to": "british-library:Add MS 12321",
+   "cited_as": "Add. MS 12321",
+   "field": "scope_and_content",
+   "place_end": 384,
+   "place_start": 371,
+   "record": "british-library:Add MS 12277"
   },
   {
-   "cited": "Add MS 12321",
-   "defect_as_printed": "actually belongs on Add MS 12321",
-   "from_record": "Add MS 12336"
+   "belongs_to": "british-library:Add MS 12287",
+   "cited_as": "Add. 12287",
+   "field": "scope_and_content",
+   "place_end": 409,
+   "place_start": 399,
+   "record": "british-library:Add MS 12280"
   },
   {
-   "cited": "Add MS 12277",
-   "defect_as_printed": "actually belongs on Add MS 12321",
-   "from_record": "Add MS 12336"
+   "belongs_to": "british-library:Add MS 12286",
+   "cited_as": "Add. 12286",
+   "field": "scope_and_content",
+   "place_end": 305,
+   "place_start": 295,
+   "record": "british-library:Add MS 12282"
   },
   {
-   "cited": "Mss Eur Mack Private 42",
-   "defect_as_printed": "wrongly described",
-   "from_record": "Mss Eur Mack Private 42"
+   "belongs_to": "british-library:Add MS 12296",
+   "cited_as": "Add. 12296",
+   "field": "scope_and_content",
+   "place_end": 234,
+   "place_start": 224,
+   "record": "british-library:Add MS 12283"
   },
   {
-   "cited": "Or 15510 B",
-   "defect_as_printed": "inscribed erroneously",
-   "from_record": "Or 15510 A"
+   "belongs_to": "british-library:Add MS 12318",
+   "cited_as": "Add. 12318",
+   "field": "scope_and_content",
+   "place_end": 466,
+   "place_start": 456,
+   "record": "british-library:Add MS 12283"
   },
   {
-   "cited": "Or 15510 A",
-   "defect_as_printed": "inscribed erroneously",
-   "from_record": "Or 15510 B"
+   "belongs_to": "british-library:Add MS 12282",
+   "cited_as": "Add. 12282",
+   "field": "scope_and_content",
+   "place_end": 70,
+   "place_start": 60,
+   "record": "british-library:Add MS 12286"
   },
   {
-   "cited": "Or 16997",
-   "defect_as_printed": "originally assumed to be part of Or 16997",
-   "from_record": "Or 16999"
+   "belongs_to": "british-library:Add MS 12320",
+   "cited_as": "Add. 12320",
+   "field": "scope_and_content",
+   "place_end": 114,
+   "place_start": 104,
+   "record": "british-library:Add MS 12287"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12320",
+   "cited_as": "Add. 12320",
+   "field": "scope_and_content",
+   "place_end": 377,
+   "place_start": 367,
+   "record": "british-library:Add MS 12287"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12320",
+   "cited_as": "Add. 12320",
+   "field": "scope_and_content",
+   "place_end": 516,
+   "place_start": 506,
+   "record": "british-library:Add MS 12287"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12280",
+   "cited_as": "Add. 12280",
+   "field": "scope_and_content",
+   "place_end": 583,
+   "place_start": 573,
+   "record": "british-library:Add MS 12287"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12320",
+   "cited_as": "Add. 12320",
+   "field": "scope_and_content",
+   "place_end": 661,
+   "place_start": 651,
+   "record": "british-library:Add MS 12287"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12280",
+   "cited_as": "Add MS 12280",
+   "field": "scope_and_content",
+   "place_end": 301,
+   "place_start": 289,
+   "record": "british-library:Add MS 12290"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12282",
+   "cited_as": "Add. 12282",
+   "field": "scope_and_content",
+   "place_end": 177,
+   "place_start": 167,
+   "record": "british-library:Add MS 12292"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12295",
+   "cited_as": "Add. 12295",
+   "field": "scope_and_content",
+   "place_end": 161,
+   "place_start": 151,
+   "record": "british-library:Add MS 12294"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12283",
+   "cited_as": "Add. 12283",
+   "field": "scope_and_content",
+   "place_end": 271,
+   "place_start": 261,
+   "record": "british-library:Add MS 12296"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12302",
+   "cited_as": "Add. 12302",
+   "field": "scope_and_content",
+   "place_end": 65,
+   "place_start": 55,
+   "record": "british-library:Add MS 12297"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12333",
+   "cited_as": "Add. 12333",
+   "field": "scope_and_content",
+   "place_end": 138,
+   "place_start": 128,
+   "record": "british-library:Add MS 12300"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12297",
+   "cited_as": "Add. 12297",
+   "field": "scope_and_content",
+   "place_end": 134,
+   "place_start": 124,
+   "record": "british-library:Add MS 12302"
+  },
+  {
+   "belongs_to": "british-library:MSS Jav 24",
+   "cited_as": "MSS Jav 24",
+   "field": "scope_and_content",
+   "place_end": 124,
+   "place_start": 114,
+   "record": "british-library:Add MS 12310"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12333",
+   "cited_as": "Add. 12333",
+   "field": "scope_and_content",
+   "place_end": 347,
+   "place_start": 337,
+   "record": "british-library:Add MS 12313"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12297",
+   "cited_as": "Add. 12297",
+   "field": "scope_and_content",
+   "place_end": 247,
+   "place_start": 237,
+   "record": "british-library:Add MS 12317"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12283",
+   "cited_as": "Add. 12283",
+   "field": "scope_and_content",
+   "place_end": 52,
+   "place_start": 42,
+   "record": "british-library:Add MS 12318"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12283",
+   "cited_as": "Add. 12283",
+   "field": "scope_and_content",
+   "place_end": 121,
+   "place_start": 111,
+   "record": "british-library:Add MS 12318"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12336",
+   "cited_as": "Add. 12336",
+   "field": "scope_and_content",
+   "place_end": 214,
+   "place_start": 204,
+   "record": "british-library:Add MS 12321"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12282",
+   "cited_as": "Add. 12282",
+   "field": "scope_and_content",
+   "place_end": 270,
+   "place_start": 260,
+   "record": "british-library:Add MS 12322"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12282",
+   "cited_as": "Add. 12282",
+   "field": "scope_and_content",
+   "place_end": 119,
+   "place_start": 109,
+   "record": "british-library:Add MS 12323"
+  },
+  {
+   "belongs_to": "british-library:MSS Jav 58",
+   "cited_as": "MSS Jav. 58",
+   "field": "scope_and_content",
+   "place_end": 377,
+   "place_start": 366,
+   "record": "british-library:Add MS 12325"
+  },
+  {
+   "belongs_to": "british-library:MSS Jav 58",
+   "cited_as": "MSS Jav. 58",
+   "field": "scope_and_content",
+   "place_end": 589,
+   "place_start": 578,
+   "record": "british-library:Add MS 12325"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12297",
+   "cited_as": "Add. 12297",
+   "field": "scope_and_content",
+   "place_end": 125,
+   "place_start": 115,
+   "record": "british-library:Add MS 12332"
+  },
+  {
+   "belongs_to": "british-library:Add MS 12313",
+   "cited_as": "Add. 12313",
+   "field": "scope_and_content",
+   "place_end": 151,
+   "place_start": 141,
+   "record": "british-library:Add MS 12333"
   }
  ],
+ "shape": "quote",
+ "statement": "MATCH (a:Record)-[:MENTIONS]->(m:Mention)-[:INTERPRETED_AS]->(:Term {name: \"cited_shelfmarks\"})\nMATCH (m)-[:HAS_STRING]->(s:Name)\nMATCH (s)-[:FORMS_TO*0..1]->(i:Name)<-[:IDENTIFIED_BY]-(b:Record)\nWHERE a <> b\nRETURN DISTINCT a.name AS record, m.field AS field, m.start AS place_start, m.end AS place_end,\n       s.name AS cited_as, b.name AS belongs_to\nORDER BY record, place_start\nLIMIT 30",
  "status": "ok"
 }

@@ -1,0 +1,61 @@
+{
+ "act": 3,
+ "columns": [
+  "direction",
+  "spelling",
+  "records",
+  "heuristic",
+  "basis"
+ ],
+ "expectation": "Crawford, Crawfurd, J. Crawfurd and John Crawdurd resolve to the hub, each with its heuristic and basis",
+ "id": "N04",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "name": "John Crawfurd"
+ },
+ "question": "Which spellings resolve to one name, and why?",
+ "rowCount": 5,
+ "rows": [
+  {
+   "basis": "the frame: from_party | 1842",
+   "direction": "resolves_to",
+   "heuristic": "near_name",
+   "records": 1,
+   "spelling": "John Crawdurd"
+  },
+  {
+   "basis": "one record names both: british-library:Add MS 12277",
+   "direction": "resolves_to",
+   "heuristic": "near_name",
+   "records": 3,
+   "spelling": "J. Crawfurd"
+  },
+  {
+   "basis": "one record names both: british-library:Add MS 12279",
+   "direction": "resolves_to",
+   "heuristic": "near_name",
+   "records": 5,
+   "spelling": "Crawfurd"
+  },
+  {
+   "basis": "one record names both: british-library:Add MS 12321",
+   "direction": "resolves_to",
+   "heuristic": "near_name",
+   "records": 1,
+   "spelling": "Crawford"
+  },
+  {
+   "basis": null,
+   "direction": "the_name",
+   "heuristic": null,
+   "records": 127,
+   "spelling": "John Crawfurd"
+  }
+ ],
+ "shape": "tree",
+ "statement": "MATCH (n:Name {name: \"John Crawfurd\"})\nMATCH (a:Name)-[r1:FOLDS_TO|VARIANT_OF]->(n)\nOPTIONAL MATCH (a)<-[:HAS_STRING]-(:Mention)<-[:MENTIONS]-(ra:Record)\nRETURN \"resolves_to\" AS direction, a.name AS spelling, count(DISTINCT ra) AS records,\n       r1.heuristic AS heuristic, r1.basis AS basis\nUNION\nMATCH (n:Name {name: \"John Crawfurd\"})\nOPTIONAL MATCH (n)<-[:HAS_STRING]-(:Mention)<-[:MENTIONS]-(rn:Record)\nRETURN \"the_name\" AS direction, n.name AS spelling, count(DISTINCT rn) AS records,\n       null AS heuristic, null AS basis",
+ "status": "ok"
+}

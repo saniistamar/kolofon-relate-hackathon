@@ -1,0 +1,35 @@
+{
+ "act": 5,
+ "columns": [
+  "as_written",
+  "gloss",
+  "folded",
+  "identifiers_found",
+  "identifiers"
+ ],
+ "expectation": "Sumanap is glossed by Sumenep's diacritic spelling, which folds to the gazetteer label that Q11773508 is called by",
+ "id": "N07",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "word": "Sumanap"
+ },
+ "question": "How does a spelling reach an identifier?",
+ "rowCount": 1,
+ "rows": [
+  {
+   "as_written": "Sumanap",
+   "folded": "Sumenep",
+   "gloss": "Sumĕnĕp",
+   "identifiers": [
+    "Q11773508"
+   ],
+   "identifiers_found": 1
+  }
+ ],
+ "shape": "chain",
+ "statement": "MATCH (w:Name {name: \"Sumanap\"})<-[:GLOSS_OF]-(g:Name)\nOPTIONAL MATCH (g)<-[:FOLDS_TO]-(l:Name)\nOPTIONAL MATCH (q:Name)-[:CALLED]->(l)\nWITH w, g, l, collect(DISTINCT q.name) AS identifiers, count(DISTINCT q) AS identifiers_found\nRETURN w.name AS as_written, g.name AS gloss, l.name AS folded, identifiers_found, identifiers\nLIMIT 10",
+ "status": "ok"
+}

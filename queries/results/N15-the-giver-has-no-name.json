@@ -1,0 +1,46 @@
+{
+ "act": 10,
+ "columns": [
+  "record",
+  "field",
+  "place_start",
+  "as_written",
+  "read_as"
+ ],
+ "expectation": "the giver's mentions carry ruler_title and from_party, never persons: a title, not a name",
+ "id": "N15",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "giver": "Raja of Buleleng"
+ },
+ "question": "What does the store hold about the giver?",
+ "rowCount": 2,
+ "rows": [
+  {
+   "as_written": "Raja of Buleleng",
+   "field": "custodial_history",
+   "place_start": 34,
+   "read_as": [
+    "ruler_title",
+    "from_party"
+   ],
+   "record": "british-library:Add MS 12277"
+  },
+  {
+   "as_written": "Raja of Buleleng",
+   "field": "custodial_history",
+   "place_start": 30,
+   "read_as": [
+    "ruler_title",
+    "from_party"
+   ],
+   "record": "british-library:Add MS 12278"
+  }
+ ],
+ "shape": "rows",
+ "statement": "MATCH (m:Mention)-[:HAS_STRING]->(s:Name)\nWHERE s.name = \"Raja of Buleleng\" OR (s)-[:VARIANT_OF|GLOSS_OF|FOLDS_TO]->(:Name {name: \"Raja of Buleleng\"})\nMATCH (m)-[:INTERPRETED_AS]->(t:Term)\nMATCH (r:Record)-[:MENTIONS]->(m)\nWITH r.name AS record, m.field AS field, m.start AS place_start, s.name AS as_written,\n     collect(DISTINCT t.name) AS read_as\nRETURN record, field, place_start, as_written, read_as\nORDER BY record, place_start\nLIMIT 40",
+ "status": "ok"
+}

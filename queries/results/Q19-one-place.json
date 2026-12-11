@@ -1,27 +1,42 @@
 {
+ "act": 5,
  "columns": [
-  "kind",
-  "via",
-  "dataset",
-  "records"
+  "asked",
+  "near_spellings",
+  "joined_by",
+  "identifiers",
+  "prose_records"
  ],
+ "expectation": "the near spelling Mandura, several gazetteer identifiers, and the prose records",
+ "id": "Q19",
  "lint": {
   "findings": [],
   "ok": true
  },
  "params": {
-  "which": "Madura"
+  "place": "Madura"
  },
- "query": "Q19-one-place.cypher",
  "question": "A visitor says \"my home of Madura\". What comes back?",
  "rowCount": 1,
  "rows": [
   {
-   "dataset": "british-library",
-   "kind": "Name",
-   "records": 5,
-   "via": "MENTIONS"
+   "asked": "Madura",
+   "identifiers": [
+    "Q26739481",
+    "Q19728667",
+    "Q14640389",
+    "Q12496030"
+   ],
+   "joined_by": [
+    "VARIANT_OF"
+   ],
+   "near_spellings": [
+    "Mandura"
+   ],
+   "prose_records": 5
   }
  ],
+ "shape": "rows",
+ "statement": "MATCH (s:Name {name: \"Madura\"})\nOPTIONAL MATCH (g:Name)-[n1:GLOSS_OF|FOLDS_TO|VARIANT_OF]->(s)\nOPTIONAL MATCH (q:Name)-[:CALLED]->(s)\nOPTIONAL MATCH (m:Mention)-[:HAS_STRING]->(s)\nOPTIONAL MATCH (a:Record)-[:MENTIONS]->(m)\nWITH s, collect(DISTINCT g.name) AS near_spellings, collect(DISTINCT type(n1)) AS joined_by,\n     collect(DISTINCT q.name) AS identifiers, count(DISTINCT a) AS prose_records\nRETURN s.name AS asked, near_spellings, joined_by, identifiers, prose_records\nLIMIT 10",
  "status": "ok"
 }

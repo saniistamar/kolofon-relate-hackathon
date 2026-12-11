@@ -1,0 +1,31 @@
+{
+ "act": 3,
+ "columns": [
+  "hub",
+  "value",
+  "reason"
+ ],
+ "expectation": "the strict near name refused exactly one lead: Leiden against John Leyden",
+ "id": "N05",
+ "lint": {
+  "findings": [],
+  "note": "no statement: the rows come from data/resolution/report.json",
+  "ok": true
+ },
+ "params": {
+  "hub": "John Leyden"
+ },
+ "question": "Which near spellings did the graph refuse, and why?",
+ "rowCount": 1,
+ "rows": [
+  {
+   "hub": "John Leyden",
+   "reason": "1 leading word of the hub left out, one letter",
+   "value": "Leiden"
+  }
+ ],
+ "shape": "rows",
+ "source": "resolution-report",
+ "statement": "",
+ "status": "ok"
+}

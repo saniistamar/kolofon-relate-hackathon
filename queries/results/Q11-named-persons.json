@@ -1,321 +1,423 @@
 {
+ "act": 7,
  "columns": [
   "record",
-  "person",
   "field",
-  "sentence"
+  "person"
  ],
+ "expectation": "the persons readings of the 1842 purchase records, Crawfurd apart",
+ "id": "Q11",
  "lint": {
   "findings": [],
   "ok": true
  },
- "params": {
-  "limit": "50"
- },
- "query": "Q11-named-persons.cypher",
+ "params": {},
  "question": "Every person a record names, and in what role",
- "rowCount": 50,
+ "rowCount": 80,
  "rows": [
   {
-   "field": "persons",
-   "person": "A. Acri",
-   "record": "MSS Jav 105",
-   "sentence": "Identified by A."
+   "field": "scope_and_content",
+   "person": "J. Crawfurd",
+   "record": "british-library:Add MS 12277"
   },
   {
-   "field": "persons",
-   "person": "Abas bin Sayid Salih",
-   "record": "Or 16447",
-   "sentence": "In Malay in Jawi script.  Hikayat Puteri Bakawali , Hikayat Galila Damina and fragments of a  syair  mentioning Syahrum and of  Syair Ken Tabuhan  (or  Tambuhan ), copied by Abas bin Sayid Salih in Larut, Taiping, 1888.\nContents:\nf.2r: title page and reading instructions: Inilah suatu dalil menyatakan kias ini lātfa‘ al-khayr sarmaji, jangan lewat bagi jahat ta’ ratang[?]. Inilah Hikayat Puteri Bakawali dan Hikayat Galila Damina dua cetera ini dicampur jadikan satu di dalam buku ini. Asks listeners and readers to correct deficiencies in the text, and asks for special care in the selection of the reciter, and vents his anger on those who do not show appreciation of the work of the writer: adapun seperti orang yang membaca hikayat ini cahari daripada orang yang beriman dan kesempurnaan akal dan lapang hematannya janganlah dicahari syaitan iblis alaihi al-laknat Allah kebanyakkan kita meminjam surat orang belum belas terima kasih dinistakan dahulu kepada orang yang empunya surat ini tiadalah patut sekali2 yang demikian itu bukan daripada insan inilah hamba beri ingatku kepada sanak saudara anak cucu.\nff.2v-52v: Hikayat Puteri Bakawali. Copied by Abas bin Sayid Salih al-b.r.w.n [al-Berunai?] in Larut, Taiping, and dated 2 Zulhijah 1305 (Friday 10 August 1888), when he was 62 years old. Colophon on f.52v: Alhamdulillah telah sampailah hajat dan murad masing2 yang menengar dan mendapatkan kesukaan malam dan siang maka demikianlah juga pekerjaan fakir mengubahkan perkataan ini telah selesailah daripada cetera hikayat tinggal kenang2an sahaja kita yang menengar dan yang membaca dia akan yang empunya hikayat Puteri Bakawali ini ‘Abas bin Sayid Salih al-b.r.w.n duduk di dalam negeri Pulau Pinang daerah Kebun Limau terhenti hamba ini haraplah tuan2 janganlah dicercakan daripada huruf mana2 yang ada lebih pinta tuan kurangkan dan mana2 huruf yang kurang itu pinta’ tuan tambahkan karena hamba orang tua sudah nyanyuk hamba tinggalkan zaman karena umur hamba pun sudah enam puluh dua tahun   daripada hijrat al-nabuwiyyah sanat 1243 tahun sampai kepada hijrat sanat 1305 tahun tamat pada 2 Zulhijah hikayat ini di dalam Larut Taiping tamat; [signature in red ink] ‘Abas bin Sayid Salih tamat.\nf.12a is a detached fragment of paper, 8 x 21 cm, containing 6 lines of text, beginning Akan Puteri Ruh Apza itu pergilah duduk …\nff.53v-87v: Hikayat Galila Damina. Begins: Bahwa inilah Hikayat Panjatantera iaitu yang dinamai di dalam bahasa Melayu Hikayat Galila Damina adanya. Ends abruptly, with the story of the son who resolves to leave home to avoid his father’s constant anger: Hatta maka bapanya itupun pulanglah ke rumahnya lalu dipanggilnya …\nf.88v: fragment of a  syair , 20 lines, begins: demikian cetera karangan tentu / akan Syahrum putera ratu / kahar masyhur juga termutu / sukanya hati baginda dan ratu; ends: kepada hati tidaklah dua / Syahrum juga utama jiwa / terserahlah badan dan nyawa / akal dan pikir hilang semua.\nff.89v-91r: fragment of Syair Ken Tabuhan, the seduction scene. Begins: Ken Tabuhan terlalai dalam seketika / kainnya terlingsir lalu terbuka / pinggangnya bagai taruk angsuka / Inu mencium melakukan suka. Ends: siapa menawan ia ke mari / sahaja nasibnya membawa’ diri / janganlah banyak tutur dan peri / iapun patut menjadi suri."
+   "field": "scope_and_content",
+   "person": "Jonker",
+   "record": "british-library:Add MS 12277"
   },
   {
-   "field": "persons",
-   "person": "Abdoolrachman Shah",
-   "record": "Or 16214",
-   "sentence": "In Malay in Jawi script.  Sejarah Melayu  or  Sulālat al-salāṭin , also called here  Hikayat Melayu.  A copy of the ‘long’ version, ending with the defeat of Johor by Jambi.\nCopied in Singapore on 16 Rejab (no year given), by Husain bin Ismail of Tanah Merah from a MS owned by a person of Melaka. Annotated on f.1r: ‘Sa Jarha Malayu, or Code of Malay Law, copied from a Manuscript lent me by Count von Ranzow who had it from His Highness Abdoolrachman Shah, Sultan of Linga. F.J.D.’. Lodewijk Carel, Graaf von Ranzow, was Resident in Riouw 1822-1826; Sultan Abdul Rahman Syah reigned in Lingga from 1812-1832; Husain bin Ismail was one of the most prolific Malay scribes (cf. Tol 2000); the identity of F.J.D. is unknown.\nAt the end of the first quire, on f.10v, are stuck two printed paper labels: ‘Malay. Sa Jarha Malaya, copied from a MS. lent me by Count Von Ranzow, who had it from his Highness Abdoolrachman Shah, Sultan of Linga – F.J.D. – 27 fasciculj’, and a library label: ‘Collegio / Sancti Davidis, / apud llanbedr in comitatu ceretico, / d.d.d. / Thomas Phillips, / de Brunswick Square apud Londinenses, armiger. / 1842’, with ‘MS 33’ in pencil and ‘31092’ written in ballpoint pen. From the old staining, this page evidently functioned as the original cover of the MS at St. David’s.\nColophon: ‘Tamatlah kisah Hikayat Melayu ini kepada tujuh likur enam belas hari bulan Rejab dalam negeri Singapura yaum al-Sabtu jam pukul sebelas maka ada pun surat ini di salin daripada surat yang ada kepada orang Melaka yang menyuratnya Enci’ Husain bi[n] [I]smail yang ada terhenti di Tanah Merah itulah adanya.’"
+   "field": "scope_and_content",
+   "person": "J. Crawfurd",
+   "record": "british-library:Add MS 12278"
   },
   {
-   "field": "persons",
-   "person": "Abdoolrachman Shah",
-   "record": "Or 16214",
-   "sentence": "In Malay in Jawi script.  Sejarah Melayu  or  Sulālat al-salāṭin , also called here  Hikayat Melayu.  A copy of the ‘long’ version, ending with the defeat of Johor by Jambi.\nCopied in Singapore on 16 Rejab (no year given), by Husain bin Ismail of Tanah Merah from a MS owned by a person of Melaka. Annotated on f.1r: ‘Sa Jarha Malayu, or Code of Malay Law, copied from a Manuscript lent me by Count von Ranzow who had it from His Highness Abdoolrachman Shah, Sultan of Linga. F.J.D.’. Lodewijk Carel, Graaf von Ranzow, was Resident in Riouw 1822-1826; Sultan Abdul Rahman Syah reigned in Lingga from 1812-1832; Husain bin Ismail was one of the most prolific Malay scribes (cf. Tol 2000); the identity of F.J.D. is unknown.\nAt the end of the first quire, on f.10v, are stuck two printed paper labels: ‘Malay. Sa Jarha Malaya, copied from a MS. lent me by Count Von Ranzow, who had it from his Highness Abdoolrachman Shah, Sultan of Linga – F.J.D. – 27 fasciculj’, and a library label: ‘Collegio / Sancti Davidis, / apud llanbedr in comitatu ceretico, / d.d.d. / Thomas Phillips, / de Brunswick Square apud Londinenses, armiger. / 1842’, with ‘MS 33’ in pencil and ‘31092’ written in ballpoint pen. From the old staining, this page evidently functioned as the original cover of the MS at St. David’s.\nColophon: ‘Tamatlah kisah Hikayat Melayu ini kepada tujuh likur enam belas hari bulan Rejab dalam negeri Singapura yaum al-Sabtu jam pukul sebelas maka ada pun surat ini di salin daripada surat yang ada kepada orang Melaka yang menyuratnya Enci’ Husain bi[n] [I]smail yang ada terhenti di Tanah Merah itulah adanya.’"
+   "field": "scope_and_content",
+   "person": "Crawfurd",
+   "record": "british-library:Add MS 12279"
   },
   {
-   "field": "persons",
-   "person": "Abdul Djamil",
-   "record": "Or 13523",
-   "sentence": "A work on ushul, fiqh and tasawwuf, according to Abdul Djamil 2001, p. 32, originally written in AH 1260 (CE 1844)."
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12280"
   },
   {
-   "field": "persons",
-   "person": "Abdul Ghani",
-   "record": "Or 16769",
-   "sentence": "Kitab maulud,  devotional work on the life of the Prophet Muhammad, a MS from Aceh.\nf.2r: note: Hadha al-kitab waqf Haji Abdul Ghani\nff.2v-5v: Blessings and al-Fatihah upon the Prophet, the four rightly-guided caliphs, Syaikh Abdul Hadi al-Sudi, Syaikh Muhyiuddin Abdul Qadir Jailani, Syaikh Muhyiuddin ibn ‘Izani[?], Raja Iskandar Muda, Sultan Ahmad Syah, Sultan Iskandar Thani, and Syaikh Abdul Qadim.\nff.6v-52r: Kitab maulud, praises and blessings on the Prophet, in Arabic with interlinear translation into Malay (f.52r: tammat al-maulud al-‘azim).\nff.52v-56r: Prayers, citing again Syaikh Abdul Hadi al-Sudi, Syaikh Muhyiuddin Abdul Qadir Jailani, Syaikh Abdullah al-Qadim, Abdullah al-‘Aidrus, and the four rightly-guided caliphs.\nff.56v-71v: Verses (incomplete)."
+   "field": "scope_and_content",
+   "person": "Pakubuwana II",
+   "record": "british-library:Add MS 12282"
   },
   {
-   "field": "persons",
-   "person": "Abdul Rauf of Singkel",
-   "record": "Or 16035",
-   "sentence": "Mira't al-ṭullāb , by Abdul Rauf of Singkel, this MS dated 14 Muharam 1178 (14 July 1764) in the reign of Sultan Kamaluddin Jauhar al-‘Alam Syah; a copy from Aceh."
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12282"
   },
   {
-   "field": "persons",
-   "person": "Abdul Samad of Palembang",
-   "record": "Or 16604",
-   "sentence": "Hidāyat al-sālikīn fī sulūk maslak al-muttaqīn , ‘A guide for travellers on the path of those who fear God’, by Abdul Samad of Palembang (‘Abd al-Ṣamad al-Falimbānī, ca. 1704-1789), is a Malay adaptation of  Bidāyat al-hidāya , ‘Beginning of guidance’, by Abū Ḥāmid Muḥammad al-Ghazālī  (ca.  1058-1111)."
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12282"
   },
   {
-   "field": "persons",
-   "person": "Abdul Samad of Palembang",
-   "record": "Or 15646",
-   "sentence": "Sayr al-sālikīn ilā ‘ibādat rabb al-‘ālamīn , by Abdul Samad of Palembang (‘Abd al-Ṣamad al-Falimbānī, ca. 1704-1789) is an abridged Malay translation of the Arabic work Iḥyāʾ ʿulūm al-dīn, ‘The Revival of Religious Sciences’, by Abū Ḥāmid Muḥammad al-Ghazālī  (ca.  1058-1111)."
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12283"
   },
   {
-   "field": "persons",
-   "person": "Abiyasa",
-   "record": "Add MS 12328",
-   "sentence": "Ends abruptly in the midstof a battle involving Abiyasa and Dewahrata."
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12283"
   },
   {
-   "field": "persons",
-   "person": "Abu al-Layth Muhammad ibn Abī Naṣr ibn Ibrahim as-Samarkandī",
-   "record": "Add MS 19413",
-   "sentence": "They are Islamic religious works and commentaries, some anonymous, others by ‘Abd al-Karĩm ibn Ibrāhīm, Abu al-Layth Muhammad ibn Abī Naṣr ibn Ibrahim as-Samarkandī, Aḥrnad ibn al-‘Abbās al-Zāhid, Muḥarnrnad ibn Yūsuf al-Sanusī, and Muhammad ibn 'Umar ibn Ibrāhīm al-Tilimsānī."
+   "field": "scope_and_content",
+   "person": "Sĕtrawijaya",
+   "record": "british-library:Add MS 12283"
   },
   {
-   "field": "persons",
-   "person": "Abu'l-Laith as-Samarkandī",
-   "record": "Add MS 12370",
-   "sentence": "Buginese translation of a part of the Arabic work  Tanbīh al-Ghāfilīn  by Abu'l-Laith as-Samarkandī."
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12284"
   },
   {
-   "field": "persons",
-   "person": "Abú Zakariya Yahya an-Nawawi",
-   "record": "Add MS 12375",
-   "sentence": "Minhāj at-Tālibīn  by Abú Zakariya Yahya an-Nawawi in Arabic; a treatise on Islamic law."
+   "field": "scope_and_content",
+   "person": "Wongsayuda",
+   "record": "british-library:Add MS 12286"
   },
   {
-   "field": "persons",
-   "person": "Abū Laith al-Samarqandī",
-   "record": "Or 16678",
-   "sentence": "Islamic religious texts in Arabic with interlinear Javanese translations and marginal notations.\nA: f. 1r. incomplete verses of  Sūrat al-Baqarah : 163 and 255 ( ayat Kursi ), commonly read during  dhikr  and for other purposes, including  tahlil .\nB and C:  ff. 1v.-17r.  Umm al-barāhin  by Abū ‘Abd Allāh Muḥammad b. al-Walī al-Ṣāliḥ Yūsuf al-Sanūsī al-Mālikī al-Maghribī al-Tilimsānī (1437- 90) and Abū Laith al-Samarqandī’s  Masā’il  on theology of  ahl al-sunnah wa-al-jamā‘ah . These two works seem to be misbound together.\nOn ff. 1v. et seqq. we find  Umm al-barāhin , also called  al-‘Aqīdah al-sanūsīyah , one of the principal works of Islamic theology by Abū ‘Abd Allāh Muḥammad b. al-Walī al-Ṣāliḥ Yūsuf al-Sanūsī al-Mālikī al-Maghribī al-Tilimsānī.\nOn  ff. 16v.-17r. we find  the end of Abū Laith al-Samarqandī’s  Masā’il  on theology of  ahl al-sunnah wa-al-jamā‘ah,  which is written in the form of questions and answers. This work is well known as  Kitāb Samarqandī  as mentioned in the colophon  tammat hādhā al-kitāb Samarqandī  (f.17r), or called Asmarakandhi. The author is Naṣr ibn Muḥammad ibn Aḥmad ibn Ibrāhīm al-Samarqandī (d. 375 AH/985 CE), well known as Imām al-Hudā, who wrote his monumental  tafsīr  entitled  Baḥr al-‘ulūm .\nFf. 4v.-5r. and  ff. 7v.-8r. are part of  Umm al-barāhin ; on ff.10v.-11r.  is found part of Samarqandī; ff.11v.-12r. are again part of  Umm al-barāhin .\nD: ff. 17v-28r:  Kitāb al-sittīn mas’alah , a  fiqh  treatise written by Abū al-‘Abbās Aḥmad al-Zāhid (d. 819 AH/1416 CE), which deals with the basic Islamic teachings according to the Shāfi‘ī  madhhab . The colophon on f.28r says:  tammat hādhā al-kitāb al-Sittīn, wallāhu a‘lam .\nMarginal notes in Javanese mostly give a more detail explanation of the subject discussed in the main text. The note on the top of f. 17v contains an explanation of the significance of reciting  basmalah  before doing anything. It quotes a  hadith  which is frequently cited by kyais in pĕsantrens, which says,  kullu amrin dhī bālin lā yubtada’u fīhi bismillāh al-raḥmān al-raḥīm fa-huwa aqta‘  (all good things, if started without reciting  bismillāh al-raḥmān al-raḥīm , will have their blessings broken [Javanese  pĕgat bĕrkate ]).\nE: ff. 28v.-30r. An Arabic treatise with extensive explanation of the significance and meanings of the two sentences of  shahādah . The colophon says (f.30r),  tammat hādhā al-kitāb bi-al-kalimāt .\nF:  f. 30v. The text says:  qāla al-nabī ṣ m, ingandika Nabi, bismillāh al-raḥmān al-raḥīm, bismillāh al-raḥmān al-raḥīm .\n[Contents identified by Oman Fathurahman.] In Javanese and Arabic language, in Arabic (pegon) script."
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12287"
   },
   {
-   "field": "persons",
-   "person": "Abū Laith al-Samarqandī",
-   "record": "Or 16678",
-   "sentence": "Islamic religious texts in Arabic with interlinear Javanese translations and marginal notations.\nA: f. 1r. incomplete verses of  Sūrat al-Baqarah : 163 and 255 ( ayat Kursi ), commonly read during  dhikr  and for other purposes, including  tahlil .\nB and C:  ff. 1v.-17r.  Umm al-barāhin  by Abū ‘Abd Allāh Muḥammad b. al-Walī al-Ṣāliḥ Yūsuf al-Sanūsī al-Mālikī al-Maghribī al-Tilimsānī (1437- 90) and Abū Laith al-Samarqandī’s  Masā’il  on theology of  ahl al-sunnah wa-al-jamā‘ah . These two works seem to be misbound together.\nOn ff. 1v. et seqq. we find  Umm al-barāhin , also called  al-‘Aqīdah al-sanūsīyah , one of the principal works of Islamic theology by Abū ‘Abd Allāh Muḥammad b. al-Walī al-Ṣāliḥ Yūsuf al-Sanūsī al-Mālikī al-Maghribī al-Tilimsānī.\nOn  ff. 16v.-17r. we find  the end of Abū Laith al-Samarqandī’s  Masā’il  on theology of  ahl al-sunnah wa-al-jamā‘ah,  which is written in the form of questions and answers. This work is well known as  Kitāb Samarqandī  as mentioned in the colophon  tammat hādhā al-kitāb Samarqandī  (f.17r), or called Asmarakandhi. The author is Naṣr ibn Muḥammad ibn Aḥmad ibn Ibrāhīm al-Samarqandī (d. 375 AH/985 CE), well known as Imām al-Hudā, who wrote his monumental  tafsīr  entitled  Baḥr al-‘ulūm .\nFf. 4v.-5r. and  ff. 7v.-8r. are part of  Umm al-barāhin ; on ff.10v.-11r.  is found part of Samarqandī; ff.11v.-12r. are again part of  Umm al-barāhin .\nD: ff. 17v-28r:  Kitāb al-sittīn mas’alah , a  fiqh  treatise written by Abū al-‘Abbās Aḥmad al-Zāhid (d. 819 AH/1416 CE), which deals with the basic Islamic teachings according to the Shāfi‘ī  madhhab . The colophon on f.28r says:  tammat hādhā al-kitāb al-Sittīn, wallāhu a‘lam .\nMarginal notes in Javanese mostly give a more detail explanation of the subject discussed in the main text. The note on the top of f. 17v contains an explanation of the significance of reciting  basmalah  before doing anything. It quotes a  hadith  which is frequently cited by kyais in pĕsantrens, which says,  kullu amrin dhī bālin lā yubtada’u fīhi bismillāh al-raḥmān al-raḥīm fa-huwa aqta‘  (all good things, if started without reciting  bismillāh al-raḥmān al-raḥīm , will have their blessings broken [Javanese  pĕgat bĕrkate ]).\nE: ff. 28v.-30r. An Arabic treatise with extensive explanation of the significance and meanings of the two sentences of  shahādah . The colophon says (f.30r),  tammat hādhā al-kitāb bi-al-kalimāt .\nF:  f. 30v. The text says:  qāla al-nabī ṣ m, ingandika Nabi, bismillāh al-raḥmān al-raḥīm, bismillāh al-raḥmān al-raḥīm .\n[Contents identified by Oman Fathurahman.] In Javanese and Arabic language, in Arabic (pegon) script."
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12287"
   },
   {
-   "field": "persons",
-   "person": "Abū Ḥāmid Muḥammad al-Ghazālī",
-   "record": "Or 16604",
-   "sentence": "Hidāyat al-sālikīn fī sulūk maslak al-muttaqīn , ‘A guide for travellers on the path of those who fear God’, by Abdul Samad of Palembang (‘Abd al-Ṣamad al-Falimbānī, ca. 1704-1789), is a Malay adaptation of  Bidāyat al-hidāya , ‘Beginning of guidance’, by Abū Ḥāmid Muḥammad al-Ghazālī  (ca.  1058-1111)."
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12287"
   },
   {
-   "field": "persons",
-   "person": "Abū Ḥāmid Muḥammad al-Ghazālī",
-   "record": "Or 15646",
-   "sentence": "Sayr al-sālikīn ilā ‘ibādat rabb al-‘ālamīn , by Abdul Samad of Palembang (‘Abd al-Ṣamad al-Falimbānī, ca. 1704-1789) is an abridged Malay translation of the Arabic work Iḥyāʾ ʿulūm al-dīn, ‘The Revival of Religious Sciences’, by Abū Ḥāmid Muḥammad al-Ghazālī  (ca.  1058-1111)."
+   "field": "scope_and_content",
+   "person": "Hamĕngkubuwana II",
+   "record": "british-library:Add MS 12288"
   },
   {
-   "field": "persons",
-   "person": "Adam",
-   "record": "MSS Jav 75",
-   "sentence": "Begins in vol. 1 with Adam."
+   "field": "scope_and_content",
+   "person": "Hamĕngkubuwana II",
+   "record": "british-library:Add MS 12288"
   },
   {
-   "field": "persons",
-   "person": "Adam",
-   "record": "MSS Jav 33",
-   "sentence": "It begins with Adam and ends with Senapati's suppression of the Pati revolt."
+   "field": "scope_and_content",
+   "person": "Ibn Hajar al-Haytami",
+   "record": "british-library:Add MS 12290"
   },
   {
-   "field": "persons",
-   "person": "Adam",
-   "record": "MSS Jav 10",
-   "sentence": "Sĕjarah sagung ing para Ratu\nff. 2v-273v. A romanized Malay note at the top of the first page describes this as ‘Cherita tana Jawa dari Adam sampe Mataram’. The text is identical to MSS Jav. 33, ending at exactly the same point in Senapati's career. Either MSS Jav. 10 was copied from MSS Jav. 33, which is thirty years older, or both were copied from the same original. This text is dated 7 Ramĕlan  nir panĕmbah ing pandita aji  [A.J. 1720/8 April A.D. 1794]. An English translation of this MS is in Mackenzie 1822 collection 20 (Blagden, 1916, p. 14).\nThree loose folios at the end of the volume:\nf. 274: Document in Javanese, ending in roman script:  atau tulis ... Mr Colonel Mackenzie jikaloo ada suka pada saya .\nf. 275: Small fragment in Malay in vocalised Jawi script:  Al-salam 'alaykum wa-rahmat Allah wa-barakatahu. Wa-ba'adahu. Sahaya bermaklumkan kiranya abang Abdul Kadir jikalau ada suka hari Ahad pagi abang boleh dating ke rumah juru tulis karena apa Abdul Karim hendak dating ke sana begitu kalau suka ...\nf. 276: Note in English:  My adorations & respects to the Panumbahi or Holy Men, on Monday (soma) the 7th of the month Ramalan the year Nubbeh - the season of himang sa casuma. Containing Particulars of the different Governments & Dynasties that existed in the Island of Java ... from the creation of Adam & going on until King Sallah Challah.\nIn Javanese language and script. In verse; 42 cantos."
+   "field": "scope_and_content",
+   "person": "John Crawfurd",
+   "record": "british-library:Add MS 12290"
   },
   {
-   "field": "persons",
-   "person": "Adam",
-   "record": "Add MS 12333",
-   "sentence": "Sĕrat Sĕjarah Dĕmak , beginning with Adam andending with Sultan Pajang's visit to Ratu Kalinyamat."
+   "field": "scope_and_content",
+   "person": "Subali",
+   "record": "british-library:Add MS 12291"
   },
   {
-   "field": "persons",
-   "person": "Adam",
-   "record": "Add MS 12328",
-   "sentence": "Begins with Adam ruling inMĕkah, with his wife Babu Awa and his four children."
+   "field": "scope_and_content",
+   "person": "Raden Prawiratruna",
+   "record": "british-library:Add MS 12292"
   },
   {
-   "field": "persons",
-   "person": "Adam",
-   "record": "Add MS 12320",
-   "sentence": "A note in Crawfurd's hand says, 'History of Java found in the Kraton [at the deposition of Hamengkubuwana II in 1812] containing the real and fabulous history of the present dynasty.' It begins with Adam and ends with the fall of Kartasura."
+   "field": "scope_and_content",
+   "person": "Raden Prawiratruna",
+   "record": "british-library:Add MS 12292"
   },
   {
-   "field": "persons",
-   "person": "Adam",
-   "record": "Add MS 12320",
-   "sentence": "A note in Crawfurd's hand says, 'History of Java found in the Kraton [at the deposition of Hamengkubuwana II in 1812] containing the real and fabulous history of the present dynasty.' It begins with Adam and ends with the fall of Kartasura."
-  },
-  {
-   "field": "persons",
-   "person": "Adipati Sura Adinagara",
-   "record": "MSS Jav 100",
-   "sentence": "Punika atur pratela kawula Adipati Sura Adinagara Bupati ing Lasĕm.\n‘Account of the family of the late regent of Tuban'."
-  },
-  {
-   "field": "persons",
-   "person": "Agung Kriswanto",
-   "record": "MSS Jav 53 t",
-   "sentence": "This manuscript identified by Agung Kriswanto, Aug. 2023.  43 ff.; 4 lines per page."
-  },
-  {
-   "field": "persons",
-   "person": "Agung Kriswanto",
-   "record": "MSS Jav 53 o",
-   "sentence": "Darma Kamulaning Dadi\nColophon:\nIti ḍaṙmma kamulaniṅ dadi magĕḥhanī tumuwuḥ yen aṛm• wruḥha hayo wera tmĕn•//o//\n'Thus Darma Kamulaning Dadi provides instruction to living creatures, who in silence will understand, and never let (the secrets) leak out'.\n[Readings by Agung Kriswanto, 15.8.2023]"
-  },
-  {
-   "field": "persons",
-   "person": "Agung Kriswanto",
-   "record": "MSS Jav 53 k",
-   "sentence": "This manuscript described with the assistance of Agung Kriswanto, Aug. 2023."
-  },
-  {
-   "field": "persons",
-   "person": "Ahmad Keling",
-   "record": "MSS Malay B 10",
-   "sentence": "Dated at end 22 Rejab 1220 AH (16 October 1805),on Wednesday, in the year  wau , copied by Ahmad Keling."
-  },
-  {
-   "field": "persons",
-   "person": "Ahmad La Tenritappa To Appaliwang",
-   "record": "Add MS 12354",
-   "sentence": "AH 1170 (30 May AD 1757) and his name as Ahmad La Tenritappa To Appaliwang."
-  },
-  {
-   "field": "persons",
-   "person": "Ahmad Rijaluddin",
-   "record": "MSS Malay B 10",
-   "sentence": "This scribe can be identified as Ahmad Rijaluddin, author and scribe of Add.12386,  Hikayat Perintah Negeri Benggala ."
-  },
-  {
-   "field": "persons",
-   "person": "Ahmad Rijaluddin",
-   "record": "MSS Malay B 10",
-   "sentence": "This scribe can be identified as Ahmad Rijaluddin, author and scribe of Add.12386,  Hikayat Perintah Negeri Benggala ."
-  },
-  {
-   "field": "persons",
-   "person": "Ahmad Rijaluddin ibn Hakim Long Fakir Kandu",
-   "record": "Add MS 12386",
-   "sentence": "Composed by Ahmad Rijaluddin ibn Hakim Long Fakir Kandu about his journey from Penang to Bengal in the company of Robert Scott, the account dated Ramadan 1226 (September 1811)."
-  },
-  {
-   "field": "persons",
-   "person": "Ahmad aṣ-Ṣāliḥ Shams ad-Dīn fī mulkihi wa-sulṭānihi Bone",
-   "record": "Add MS 12357",
-   "sentence": "On f. 6v. the full name of the king, Ahmad aṣ-Ṣāliḥ Shams ad-Dīn fī mulkihi wa-sulṭānihi Bone."
-  },
-  {
-   "field": "persons",
-   "person": "Ahmad ibn 'Abd al-Rahman al-Boni al-Malari",
-   "record": "Add MS 12375",
-   "sentence": "The colophon on f. 196r is dated Jumadilawal 1161 (April 1748), and the scribe named as Ahmad ibn 'Abd al-Rahman al-Boni al-Malari (of Bone and Malari)."
-  },
-  {
-   "field": "persons",
-   "person": "Ahmad ibn Aḥmad as-Samṭarānī",
-   "record": "IO Islamic 2446",
-   "sentence": "Baḥr al-mushāhada by Ahmad ibn Aḥmad as-Samṭarānī."
-  },
-  {
-   "field": "persons",
-   "person": "Ahmad ibn Muhammad al-Madani al-Ansari",
-   "record": "Or 16773",
-   "sentence": "Miscellany ( majmu’ ) on religious matters, in Arabic and Malay in Jawi script, from Aceh\nContents:\nf.1r: Note: Bermula teunebus gala Leubee Muhammad Lam Cot yang telah thabit pada tangan hamba itu dua puluh enam mas.\nff.1v-28v: work by Syaikh Abdul Rauf ibn Ali, on wahdat al-wujud, mentioning Ahmad ibn Muhammad al-Madani al-Ansari and Ibrahim bin Hasan al-Kurani; on final page mentions: intaha nuqlat min Ihya’ ‘ulum al-din al-imam al-Ghazali.\nff.29r-30r:  unidentified text.\nff.30v-33r: Fa’idah …\nff.34v-35r: notes\nff.35v-90r: Text on  bani Adam,  with f.89a: enclosure, note on blue paper.\nff.90v-93v: unidentified text (incomplete)\nff.94v-129r: unidentified text\nf.129v: prayers?\nf.130r: notes\nf.130v: Fasal fi …\nff.132v-143v: al-Shajarat al-Sharifah, genealogy of the Prophet, in black and red ink.\nf.144v: notes (page torn)\nf.145r-147r: various notes and fragments\nff.147v-157v: text, with colophon on f.157v, copying completed on Saturday at the time of the doha prayer."
-  },
-  {
-   "field": "persons",
-   "person": "Ahmad ibn Muhammad al-Madani al-Ansari",
-   "record": "Or 16773",
-   "sentence": "Miscellany ( majmu’ ) on religious matters, in Arabic and Malay in Jawi script, from Aceh\nContents:\nf.1r: Note: Bermula teunebus gala Leubee Muhammad Lam Cot yang telah thabit pada tangan hamba itu dua puluh enam mas.\nff.1v-28v: work by Syaikh Abdul Rauf ibn Ali, on wahdat al-wujud, mentioning Ahmad ibn Muhammad al-Madani al-Ansari and Ibrahim bin Hasan al-Kurani; on final page mentions: intaha nuqlat min Ihya’ ‘ulum al-din al-imam al-Ghazali.\nff.29r-30r:  unidentified text.\nff.30v-33r: Fa’idah …\nff.34v-35r: notes\nff.35v-90r: Text on  bani Adam,  with f.89a: enclosure, note on blue paper.\nff.90v-93v: unidentified text (incomplete)\nff.94v-129r: unidentified text\nf.129v: prayers?\nf.130r: notes\nf.130v: Fasal fi …\nff.132v-143v: al-Shajarat al-Sharifah, genealogy of the Prophet, in black and red ink.\nf.144v: notes (page torn)\nf.145r-147r: various notes and fragments\nff.147v-157v: text, with colophon on f.157v, copying completed on Saturday at the time of the doha prayer."
-  },
-  {
-   "field": "persons",
-   "person": "Ali",
-   "record": "MSS Jav 83",
-   "sentence": "A Javanese translation in verse of the Arabic  Fath ar-Rahmán , containing the sayings of Muhammad, Ali, Seh Juned, etc."
-  },
-  {
-   "field": "persons",
-   "person": "Ali",
-   "record": "Add MS 12364",
-   "sentence": "Fragment of a Buginese translation or version of the Malay  Hikayat Muhammad Hanafiah .\nThe story (ff. 1r.-45r.) begins with Ali's expedition against the infidels, the conquest of the country of Parĕsi, the death of the Prophet, and Husain's war against Yazïd (f. 13r.). On f. 24r. is mentioned Muhammad Hanafiah, son of Sahĕmarĕdang Ali Morĕtala (Shāhi Mardān 'Alī al-Murtaḍā). At the end Muhammad Hanafiah assembles his relatives and announces his intention to attack Damĕse' (Damascus) after having visited the tomb of the Prophet in Madinah.\nOn ff. 45r-47r., teachings given by the Prophet to Ali (cf. Add. 12367, ff. 122v.-126r.); in this section all the proper names are given in Arabic script. On f. 47v., a short love-poem in Arabic with interlinear Buginese translation. (Upside down).On ff. 48r-49v., numerous examples of calligraphic letter headings, some in black and red ink, mostly variations on the formula  Qawluhu al-haqq . On f. 49v there are also sketches of coiled snakes and some foliate motifs.\nIn Bugis language and script.\n(This description from Dr. A. A. Cense)"
-  },
-  {
-   "field": "persons",
-   "person": "Amangkurat I",
-   "record": "MSS Jav 47",
-   "sentence": "Begins with the mythical ancestors of the Mataram dynasty, Jaka Tarub and Nawang Wulan, Ends in the reign of Amangkurat I (A.D. 1666)."
-  },
-  {
-   "field": "persons",
+   "field": "scope_and_content",
    "person": "Amangkurat II",
-   "record": "Add MS 12293",
-   "sentence": "Apparently concerning Amangkurat II (1677-1703)."
+   "record": "british-library:Add MS 12293"
   },
   {
-   "field": "persons",
-   "person": "Amir Hamza",
-   "record": "Add MS 12347",
-   "sentence": "Fragment of a Makasar version of the Malay  Hikayat Amir Hamzah .\nWritten in Makasar script (read from left to right), with insertions in Malay in Jawi script (read from right to left) marking the start of new chapters and sections in the text. The text should be read starting from f. 37r and ending at f. 1r.\nThe fragment begins on f. 37r with the 59th chapter (with a heading in Malay in Jawi script:  ceritera  [written c.r.t.r.y]  yang keanam puluh sembilan ), dealing with Amir Hamza's fight against Sudad and his grief at the death of his wife Mihrananigara. The fragment ends abruptly in the 68th chapter ( ceritera  [c.r.t.r.y]  yang keanam puluh dualapan ), in which Hamza's voyage to the country of Ḥuṭānah is described, where he finds Raja Nasarwan (Nasruwan). On their way to Nasarwan's country they encounter a group of fire-worshippers. The last words (f. 1r) are,  mannya'lakkitommi kale-kalenna ammempo nanisuro-kio'mo riHamza  (he, i.e. Nasarwan, sat down at a certain distance, then Hamza ordered that he be called).\nOn f. 39v is a few lines in Makasar with Arabic characters (nearly effaced), and a few lines in Buginese:  ianae paunna Amir Hamza  (this is the story of Amir Hamza; the proper name being written in Arabic characters).\nOn f. 39r there is a sketch of floral motifs.\nOn f. 38v there is a sketch of floral motifs, and a calligraphic rendering of the letter heading:  Qawluhu al-  Ḥaqq  (His Word is the Truth)."
+   "field": "scope_and_content",
+   "person": "Sĕtrajaya",
+   "record": "british-library:Add MS 12293"
   },
   {
-   "field": "persons",
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12295"
+  },
+  {
+   "field": "scope_and_content",
    "person": "Amir Hamzah",
-   "record": "Add MS 12299",
-   "sentence": "Menak  story, about Amir Hamzah, uncle of the Prophet Muhammad."
+   "record": "british-library:Add MS 12296"
   },
   {
-   "field": "persons",
+   "field": "scope_and_content",
    "person": "Amir Hamzah",
-   "record": "Add MS 12299",
-   "sentence": "Menak  story, about Amir Hamzah, uncle of the Prophet Muhammad."
+   "record": "british-library:Add MS 12296"
   },
   {
-   "field": "persons",
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12297"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12298"
+  },
+  {
+   "field": "scope_and_content",
    "person": "Amir Hamzah",
-   "record": "Add MS 12296",
-   "sentence": "Menak  story, about Amir Hamzah, the uncle of the Prophet Muhammad."
+   "record": "british-library:Add MS 12299"
   },
   {
-   "field": "persons",
+   "field": "scope_and_content",
    "person": "Amir Hamzah",
-   "record": "Add MS 12296",
-   "sentence": "Menak  story, about Amir Hamzah, the uncle of the Prophet Muhammad."
+   "record": "british-library:Add MS 12299"
   },
   {
-   "field": "persons",
-   "person": "Anbiya",
-   "record": "Add MS 14851",
-   "sentence": "Anbiya."
+   "field": "scope_and_content",
+   "person": "Panji",
+   "record": "british-library:Add MS 12300"
   },
   {
-   "field": "persons",
-   "person": "Andarae Ri Monyona",
-   "record": "Add MS 12358",
-   "sentence": "A treatise on gunnery by the chief artillerist of the king of Kasatela (Spain), Andarae Ri Monyona."
+   "field": "scope_and_content",
+   "person": "Ranawijaya",
+   "record": "british-library:Add MS 12300"
   },
   {
-   "field": "persons",
-   "person": "Andarae Ri Monyona",
-   "record": "Add MS 12358",
-   "sentence": "A treatise on gunnery by the chief artillerist of the king of Kasatela (Spain), Andarae Ri Monyona."
+   "field": "scope_and_content",
+   "person": "Ranawijaya",
+   "record": "british-library:Add MS 12300"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12301"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Raden Wirakusuma",
+   "record": "british-library:Add MS 12304"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Sultan Agung",
+   "record": "british-library:Add MS 12304"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Voorhoeve",
+   "record": "british-library:Add MS 12305"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Raffles",
+   "record": "british-library:Add MS 12306"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Keyzer",
+   "record": "british-library:Add MS 12307"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12308"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Senapati",
+   "record": "british-library:Add MS 12308"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Muhammad",
+   "record": "british-library:Add MS 12309"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Ratu Ageng",
+   "record": "british-library:Add MS 12309"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Ratu Ageng",
+   "record": "british-library:Add MS 12309"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Ricklefs & Voorhoeve",
+   "record": "british-library:Add MS 12310"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Voorhoeve",
+   "record": "british-library:Add MS 12310"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Niemann",
+   "record": "british-library:Add MS 12311"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "British Library",
+   "record": "british-library:Add MS 12313"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "British Library",
+   "record": "british-library:Add MS 12313"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Niemann",
+   "record": "british-library:Add MS 12314"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Gusti Allah",
+   "record": "british-library:Add MS 12316"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Jabrail",
+   "record": "british-library:Add MS 12316"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Jabrail",
+   "record": "british-library:Add MS 12316"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Sultan Agung",
+   "record": "british-library:Add MS 12317"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12318"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Panji Kuda Waneng Pati",
+   "record": "british-library:Add MS 12319"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Adam",
+   "record": "british-library:Add MS 12320"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Adam",
+   "record": "british-library:Add MS 12320"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Raden Tumenggung Jayengrat",
+   "record": "british-library:Add MS 12320"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Raden Tumenggung Jayengrat",
+   "record": "british-library:Add MS 12320"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Crawford",
+   "record": "british-library:Add MS 12321"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Jonker",
+   "record": "british-library:Add MS 12321"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Wong¬sayuda",
+   "record": "british-library:Add MS 12322"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "J Honig & Zoonen",
+   "record": "british-library:Add MS 12323"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Wongsayuda",
+   "record": "british-library:Add MS 12323"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Crawfurd",
+   "record": "british-library:Add MS 12324"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12325"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12325"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12325"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Ricklefs",
+   "record": "british-library:Add MS 12325"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Crawfurd",
+   "record": "british-library:Add MS 12326"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Abiyasa",
+   "record": "british-library:Add MS 12328"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Adam",
+   "record": "british-library:Add MS 12328"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Babu Awa",
+   "record": "british-library:Add MS 12328"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Sonya Wibawa",
+   "record": "british-library:Add MS 12332"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Adam",
+   "record": "british-library:Add MS 12333"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Niemann",
+   "record": "british-library:Add MS 12334"
+  },
+  {
+   "field": "scope_and_content",
+   "person": "Jonker",
+   "record": "british-library:Add MS 12336"
   }
  ],
+ "rule": "the purchase records are those whose prose names the verb Purchased and the year 1842",
+ "shape": "rows",
+ "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:INTERPRETED_AS]->(:Term {name: \"persons\"})\nMATCH (m)-[:HAS_STRING]->(s:Name)\nWHERE (r)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(:Name {name: \"Purchased\"})\n  AND (r)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(:Name {name: \"1842\"})\nRETURN r.name AS record, m.field AS field, s.name AS person\nORDER BY record, person\nLIMIT 80",
  "status": "ok"
 }

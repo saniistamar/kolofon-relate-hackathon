@@ -1,0 +1,292 @@
+{
+ "act": 9,
+ "columns": [
+  "used_as",
+  "names",
+  "examples"
+ ],
+ "expectation": "the title use leads over twenty thousand names; the party and verb uses follow",
+ "id": "N12",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {},
+ "question": "What does the store use each string as?",
+ "rowCount": 30,
+ "rows": [
+  {
+   "examples": [
+    "꧋ꦱꦼꦱꦼꦫꦠꦤ꧀ꦲꦩꦭꦤ꧀ꦝꦺꦴꦔ",
+    "꧋ꦱꦼꦫꦠ꧀ꦏꦤ꧀ꦝꦠꦻꦴꦲꦶꦣ꧀",
+    "꧋ꦱꦼꦠꦠ꧀ꦠꦸꦫꦸꦤꦤ꧀ꦱꦸꦭ꧀ꦠꦤ꧀ꦄꦧꦸꦱꦭꦺꦏ꧀"
+   ],
+   "names": 20117,
+   "used_as": "title"
+  },
+  {
+   "examples": [
+    "‘Abdurraḥmān ibn ‘Idrūs ibn Shihāb",
+    "Ī Duangta (Ms Duangta)",
+    "Ī (Ms.) Yaeng"
+   ],
+   "names": 1829,
+   "used_as": "sponsor"
+  },
+  {
+   "examples": [
+    "‘Abdullāh ibn Haji ‘Abdullah",
+    "‘Abd al-Raḥmān ‘Abd al-Salām Sampurnanī",
+    "‘Abd al-Raḥmān ibn ‘Abd al-Salām"
+   ],
+   "names": 1208,
+   "used_as": "copyist"
+  },
+  {
+   "examples": [
+    "Western Manuscripts",
+    "Sloane MS 3480  :  Fragment of Arjunavijaya",
+    "Sloane MS 2645  :  Mukhtasar Ba Fadl or Muqaddimat al-Hadrami, here going under the title Masa'il al-ta'lim"
+   ],
+   "names": 1104,
+   "used_as": "collection"
+  },
+  {
+   "examples": [
+    "‘Umar ibn Saqāf ibn Muḥammad al-Ṣāfī",
+    "‘Umar ibn Qāsim ibn Muḥammad ibn ‘Alī al-Qārī",
+    "‘Izz al-Dīn ‘Abd al-Wahhāb ibn Ibrahīm al-Zanjānī (d. 665 H/1267 AD)"
+   ],
+   "names": 703,
+   "used_as": "author"
+  },
+  {
+   "examples": [
+    "Ānisaṃsa (merit)",
+    "Ānisaṃsa (maerit)",
+    "Ānisaṃsa (Merit)"
+   ],
+   "names": 544,
+   "used_as": "subject"
+  },
+  {
+   "examples": [
+    "the department",
+    "Zawiyah Panglima Dua Puluh Dua",
+    "Yogyakarta"
+   ],
+   "names": 486,
+   "used_as": "place"
+  },
+  {
+   "examples": [
+    "‘The Javanese alphabet used at Cheribon [Cirĕbon] by Ravidjah [Rawijah, Mackenzie’s translator]’",
+    "‘Charita dadine Bumi Salangit' [Carita dadine Bumi Salangit]",
+    "‘A letter in Malay giving an account of a conversion to Christianity’"
+   ],
+   "names": 393,
+   "used_as": "works"
+  },
+  {
+   "examples": [
+    "‘Abd al-Samad ibn Faqih Hasan ibn Faqih Muhammad",
+    "‘Abd al-Karĩm ibn Ibrāhīm",
+    "von Humboldt"
+   ],
+   "names": 376,
+   "used_as": "persons"
+  },
+  {
+   "examples": [
+    "mid-20th century?",
+    "October 1970",
+    "November 2013"
+   ],
+   "names": 330,
+   "used_as": "date_as_written"
+  },
+  {
+   "examples": [
+    "Ḥuṭānah",
+    "heaven",
+    "gunung"
+   ],
+   "names": 230,
+   "used_as": "places"
+  },
+  {
+   "examples": [
+    "Śaka year 1415",
+    "rĕtu nawa kawayang jalma  [A.J. 1696/A.D. 1770]",
+    "panca warna mangesti Sri Narapati  [A.J. 1845/A.D. 1941]"
+   ],
+   "names": 136,
+   "used_as": "copied_date_as_written"
+  },
+  {
+   "examples": [
+    "SOAS Malay MS 175094",
+    "SOAS MS 41394",
+    "SOAS MS 12300"
+   ],
+   "names": 123,
+   "used_as": "cited_shelfmarks"
+  },
+  {
+   "examples": [
+    "the author",
+    "the artist",
+    "sons of W. George"
+   ],
+   "names": 102,
+   "used_as": "from_party"
+  },
+  {
+   "examples": [
+    "Wolio",
+    "Turkish",
+    "Thai"
+   ],
+   "names": 80,
+   "used_as": "language"
+  },
+  {
+   "examples": [
+    "arabic",
+    "Undetermined",
+    "Tham Lü"
+   ],
+   "names": 76,
+   "used_as": "script"
+  },
+  {
+   "examples": [
+    "‘Tiyangsĕpoh'",
+    "van der Tuuk",
+    "rarecilik"
+   ],
+   "names": 68,
+   "used_as": "copied_by"
+  },
+  {
+   "examples": [
+    "‘from a copy on palm leaves given to me [Crawford] in 1814 by the Raja of Blilling [Boleleng]’",
+    "‘Transcript of an ancient Manuscript found in Cheribon [Cirĕbon]—and three [sic] others, whence & subject unknown.’",
+    "‘Supposed to be a Javan Cherita or story from Solo [Surakarta].'"
+   ],
+   "names": 64,
+   "used_as": "versions"
+  },
+  {
+   "examples": [
+    "‘Bagor’ (Bogor)",
+    "port of Kedah",
+    "negeri l.m.s.y.n"
+   ],
+   "names": 54,
+   "used_as": "copied_place"
+  },
+  {
+   "examples": [
+    "commissioners of the London Missionary Society",
+    "St",
+    "Sotheby’s"
+   ],
+   "names": 54,
+   "used_as": "to_party"
+  },
+  {
+   "examples": [
+    "École française d'Extrême-Orient. Centre de Jakarta",
+    "Yayasan Surya Pringga Dermayu",
+    "YAPENA"
+   ],
+   "names": 52,
+   "used_as": "holder"
+  },
+  {
+   "examples": [
+    "ḍana",
+    "wetah",
+    "three"
+   ],
+   "names": 30,
+   "used_as": "glossed"
+  },
+  {
+   "examples": [
+    "tiga",
+    "sic",
+    "metashihkan"
+   ],
+   "names": 21,
+   "used_as": "gloss"
+  },
+  {
+   "examples": [
+    "unknown",
+    "uncertain",
+    "received"
+   ],
+   "names": 21,
+   "used_as": "verb"
+  },
+  {
+   "examples": [
+    "Sultan of the",
+    "Sultan of Yogyakarta",
+    "Sultan of Pontianak"
+   ],
+   "names": 18,
+   "used_as": "ruler_title"
+  },
+  {
+   "examples": [
+    "same hand as A and C",
+    "SOAS MS 12260",
+    "MSS Malay D.12"
+   ],
+   "names": 17,
+   "used_as": "same_scribe_with"
+  },
+  {
+   "examples": [
+    "wrongly described",
+    "upside down",
+    "perhaps from an unrelated MS"
+   ],
+   "names": 15,
+   "used_as": "defect_note"
+  },
+  {
+   "examples": [
+    "novice",
+    "Sāmaṇera",
+    "Sāmanera"
+   ],
+   "names": 14,
+   "used_as": "monk"
+  },
+  {
+   "examples": [
+    "The collection",
+    "Raffles collection",
+    "Mackenzie collection"
+   ],
+   "names": 11,
+   "used_as": "collection_of"
+  },
+  {
+   "examples": [
+    "Yogyakarta, Java",
+    "Sumatra",
+    "Semarang, Java"
+   ],
+   "names": 8,
+   "used_as": "origin"
+  }
+ ],
+ "shape": "rows",
+ "statement": "MATCH (n:Name)-[:USED_AS]->(t:Term)\nWITH t.name AS used_as, count(n) AS names, collect(n.name)[..3] AS examples\nRETURN used_as, names, examples\nORDER BY names DESC\nLIMIT 30",
+ "status": "ok"
+}

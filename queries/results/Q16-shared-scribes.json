@@ -1,0 +1,272 @@
+{
+ "act": 8,
+ "columns": [
+  "copyist",
+  "record_one",
+  "record_two"
+ ],
+ "expectation": "thousands of pairs over a few hundred copyists; the first fifty stand for the field",
+ "id": "Q16",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {},
+ "question": "Which manuscripts share a scribe?",
+ "rowCount": 50,
+ "rows": [
+  {
+   "copyist": "Achan (ex-monk) Phan Phonphibun Theppha-akson",
+   "record_one": "dreamsea:165",
+   "record_two": "dreamsea:166"
+  },
+  {
+   "copyist": "Achan Chanpheng from Ban Nadaet village",
+   "record_one": "dreamsea:3386",
+   "record_two": "dreamsea:3387"
+  },
+  {
+   "copyist": "Achan Khamthun",
+   "record_one": "dreamsea:3438",
+   "record_two": "dreamsea:3439"
+  },
+  {
+   "copyist": "Achan Khanan Kamphian",
+   "record_one": "dreamsea:2197",
+   "record_two": "dreamsea:2200"
+  },
+  {
+   "copyist": "Achan Khanan Nantha",
+   "record_one": "dreamsea:2426",
+   "record_two": "dreamsea:2427"
+  },
+  {
+   "copyist": "Achan Khanan Nantha",
+   "record_one": "dreamsea:2426",
+   "record_two": "dreamsea:2429"
+  },
+  {
+   "copyist": "Achan Khanan Nantha",
+   "record_one": "dreamsea:2426",
+   "record_two": "dreamsea:2519"
+  },
+  {
+   "copyist": "Achan Khanan Nantha",
+   "record_one": "dreamsea:2426",
+   "record_two": "dreamsea:2520"
+  },
+  {
+   "copyist": "Achan Khanan Nantha",
+   "record_one": "dreamsea:2427",
+   "record_two": "dreamsea:2429"
+  },
+  {
+   "copyist": "Achan Khanan Nantha",
+   "record_one": "dreamsea:2427",
+   "record_two": "dreamsea:2519"
+  },
+  {
+   "copyist": "Achan Khanan Nantha",
+   "record_one": "dreamsea:2427",
+   "record_two": "dreamsea:2520"
+  },
+  {
+   "copyist": "Achan Khanan Nantha",
+   "record_one": "dreamsea:2429",
+   "record_two": "dreamsea:2519"
+  },
+  {
+   "copyist": "Achan Khanan Nantha",
+   "record_one": "dreamsea:2429",
+   "record_two": "dreamsea:2520"
+  },
+  {
+   "copyist": "Achan Khanan Nantha",
+   "record_one": "dreamsea:2519",
+   "record_two": "dreamsea:2520"
+  },
+  {
+   "copyist": "Achan Kongkaeo Yotpanya",
+   "record_one": "dreamsea:3438",
+   "record_two": "dreamsea:3439"
+  },
+  {
+   "copyist": "Achan Nakamkiang",
+   "record_one": "dreamsea:2261",
+   "record_two": "dreamsea:2280"
+  },
+  {
+   "copyist": "Achan Sanoe Yotpanya",
+   "record_one": "dreamsea:3438",
+   "record_two": "dreamsea:3439"
+  },
+  {
+   "copyist": "Ai (Mr.) Khanan Tham",
+   "record_one": "dreamsea:2233",
+   "record_two": "dreamsea:2234"
+  },
+  {
+   "copyist": "Ai (Mr.) Khanan Tham",
+   "record_one": "dreamsea:2233",
+   "record_two": "dreamsea:2235"
+  },
+  {
+   "copyist": "Ai (Mr.) Khanan Tham",
+   "record_one": "dreamsea:2234",
+   "record_two": "dreamsea:2235"
+  },
+  {
+   "copyist": "Ai Chua (novice) Phao",
+   "record_one": "dreamsea:1185",
+   "record_two": "dreamsea:1186"
+  },
+  {
+   "copyist": "Ai Chua (novice) Phao",
+   "record_one": "dreamsea:1185",
+   "record_two": "dreamsea:1187"
+  },
+  {
+   "copyist": "Ai Chua (novice) Phao",
+   "record_one": "dreamsea:1185",
+   "record_two": "dreamsea:1188"
+  },
+  {
+   "copyist": "Ai Chua (novice) Phao",
+   "record_one": "dreamsea:1186",
+   "record_two": "dreamsea:1187"
+  },
+  {
+   "copyist": "Ai Chua (novice) Phao",
+   "record_one": "dreamsea:1186",
+   "record_two": "dreamsea:1188"
+  },
+  {
+   "copyist": "Ai Chua (novice) Phao",
+   "record_one": "dreamsea:1187",
+   "record_two": "dreamsea:1188"
+  },
+  {
+   "copyist": "Ai Khanan Khoeng, Ban Pak Chaek village",
+   "record_one": "dreamsea:3767",
+   "record_two": "dreamsea:3768"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2221"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2222"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2223"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2224"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2225"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2251"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2343"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2449"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2453"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2474"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2475"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2476"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2477"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2478"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2479"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2541"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2220",
+   "record_two": "dreamsea:2542"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2221",
+   "record_two": "dreamsea:2222"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2221",
+   "record_two": "dreamsea:2223"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2221",
+   "record_two": "dreamsea:2224"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2221",
+   "record_two": "dreamsea:2225"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2221",
+   "record_two": "dreamsea:2251"
+  },
+  {
+   "copyist": "Bhikkhu Chansili",
+   "record_one": "dreamsea:2221",
+   "record_two": "dreamsea:2343"
+  }
+ ],
+ "shape": "rows",
+ "statement": "MATCH (r1:Record)-[:COPIED_BY]->(n:Name)<-[:COPIED_BY]-(r2:Record)\nWHERE r1.name < r2.name\nRETURN n.name AS copyist, r1.name AS record_one, r2.name AS record_two\nORDER BY copyist, record_one, record_two\nLIMIT 50",
+ "status": "ok"
+}

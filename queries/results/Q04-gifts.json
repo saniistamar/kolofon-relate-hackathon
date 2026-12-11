@@ -1,0 +1,604 @@
+{
+ "act": 2,
+ "columns": [
+  "record",
+  "giver",
+  "receiver",
+  "year"
+ ],
+ "expectation": "Add MS 12277 and Add MS 12278 hold the 1814 gift from the Raja of Buleleng to John Crawfurd",
+ "id": "Q04",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {},
+ "question": "Who gave, who received, and in what year?",
+ "rowCount": 60,
+ "rows": [
+  {
+   "giver": "John Crawfurd",
+   "receiver": "John Crawfurd",
+   "record": "british-library:Add MS 12277",
+   "year": [
+    "1814",
+    "1885",
+    "1842"
+   ]
+  },
+  {
+   "giver": "Raja of Buleleng",
+   "receiver": "John Crawfurd",
+   "record": "british-library:Add MS 12277",
+   "year": [
+    "1814",
+    "1885",
+    "1842"
+   ]
+  },
+  {
+   "giver": "John Crawfurd",
+   "receiver": "John Crawfurd",
+   "record": "british-library:Add MS 12278",
+   "year": [
+    "1814",
+    "2023",
+    "1842"
+   ]
+  },
+  {
+   "giver": "Raja of Buleleng",
+   "receiver": "John Crawfurd",
+   "record": "british-library:Add MS 12278",
+   "year": [
+    "1814",
+    "2023",
+    "1842"
+   ]
+  },
+  {
+   "giver": "Crawfurd collection",
+   "receiver": "Crawfurd collection",
+   "record": "british-library:Add MS 12354",
+   "year": [
+    "1783",
+    "1775",
+    "1774"
+   ]
+  },
+  {
+   "giver": "John Crawfurd",
+   "receiver": "John Crawfurd",
+   "record": "british-library:Add MS 12394",
+   "year": [
+    "1812",
+    "1825",
+    "20 March 1812"
+   ]
+  },
+  {
+   "giver": "John Crawfurd",
+   "receiver": "MacInnes",
+   "record": "british-library:Add MS 12394",
+   "year": [
+    "1812",
+    "1825",
+    "20 March 1812"
+   ]
+  },
+  {
+   "giver": "the author",
+   "receiver": "John Crawfurd",
+   "record": "british-library:Add MS 12394",
+   "year": [
+    "1812",
+    "1825",
+    "20 March 1812"
+   ]
+  },
+  {
+   "giver": "the author",
+   "receiver": "MacInnes",
+   "record": "british-library:Add MS 12394",
+   "year": [
+    "1812",
+    "1825",
+    "20 March 1812"
+   ]
+  },
+  {
+   "giver": "Edw. Lumley",
+   "receiver": "commissioners of the London Missionary Society",
+   "record": "british-library:Add MS 14851",
+   "year": [
+    "1825",
+    "4 August 1825",
+    "1746"
+   ]
+  },
+  {
+   "giver": "John Crawfurd",
+   "receiver": "British Museum",
+   "record": "british-library:Add MS 18578",
+   "year": [
+    "1836",
+    "1842",
+    "25 March 1851"
+   ]
+  },
+  {
+   "giver": "Dr. E. G. Latham",
+   "receiver": "Baron Oscar von Kessel",
+   "record": "british-library:Add MS 19382",
+   "year": [
+    "1844",
+    "1856",
+    "1853"
+   ]
+  },
+  {
+   "giver": "Baron Oscar von Kessel",
+   "receiver": "Baron Oscar von Kessel",
+   "record": "british-library:Add MS 19382",
+   "year": [
+    "1844",
+    "1856",
+    "1853"
+   ]
+  },
+  {
+   "giver": "Dr.",
+   "receiver": "Baron Oscar von Kessel",
+   "record": "british-library:Add MS 19382",
+   "year": [
+    "1844",
+    "1856",
+    "1853"
+   ]
+  },
+  {
+   "giver": "Dr. E. G. Latham",
+   "receiver": "Baron Oscar von Kessel",
+   "record": "british-library:Add MS 19383",
+   "year": [
+    "1844",
+    "1856",
+    "1853"
+   ]
+  },
+  {
+   "giver": "Baron Oscar von Kessel",
+   "receiver": "Baron Oscar von Kessel",
+   "record": "british-library:Add MS 19383",
+   "year": [
+    "1844",
+    "1856",
+    "1853"
+   ]
+  },
+  {
+   "giver": "Dr.",
+   "receiver": "Baron Oscar von Kessel",
+   "record": "british-library:Add MS 19383",
+   "year": [
+    "1844",
+    "1856",
+    "1853"
+   ]
+  },
+  {
+   "giver": "Dr. E. G. Latham",
+   "receiver": "Baron Oscar von Kessel",
+   "record": "british-library:Add MS 19385",
+   "year": [
+    "1844",
+    "1856",
+    "1853"
+   ]
+  },
+  {
+   "giver": "Baron Oscar von Kessel",
+   "receiver": "Baron Oscar von Kessel",
+   "record": "british-library:Add MS 19385",
+   "year": [
+    "1844",
+    "1856",
+    "1853"
+   ]
+  },
+  {
+   "giver": "Dr.",
+   "receiver": "Baron Oscar von Kessel",
+   "record": "british-library:Add MS 19385",
+   "year": [
+    "1844",
+    "1856",
+    "1853"
+   ]
+  },
+  {
+   "giver": "Alexander Hall",
+   "receiver": "Alexander Hall",
+   "record": "british-library:Add MS 4726",
+   "year": [
+    "1764"
+   ]
+  },
+  {
+   "giver": "Mrs. Rust",
+   "receiver": "Governor Farmer of Bencoolen",
+   "record": "british-library:Add MS 4828*",
+   "year": [
+    "6 Nov. 1767",
+    "1767",
+    "1717"
+   ]
+  },
+  {
+   "giver": "Mrs. Rust",
+   "receiver": "British Museum",
+   "record": "british-library:Add MS 4828*",
+   "year": [
+    "6 Nov. 1767",
+    "1767",
+    "1717"
+   ]
+  },
+  {
+   "giver": "Sultan Cutchell",
+   "receiver": "Governor Farmer of Bencoolen",
+   "record": "british-library:Add MS 4828*",
+   "year": [
+    "6 Nov. 1767",
+    "1767",
+    "1717"
+   ]
+  },
+  {
+   "giver": "Sultan Cutchell",
+   "receiver": "British Museum",
+   "record": "british-library:Add MS 4828*",
+   "year": [
+    "6 Nov. 1767",
+    "1767",
+    "1717"
+   ]
+  },
+  {
+   "giver": "Mrs.",
+   "receiver": "Governor Farmer of Bencoolen",
+   "record": "british-library:Add MS 4828*",
+   "year": [
+    "6 Nov. 1767",
+    "1767",
+    "1717"
+   ]
+  },
+  {
+   "giver": "Mrs.",
+   "receiver": "British Museum",
+   "record": "british-library:Add MS 4828*",
+   "year": [
+    "6 Nov. 1767",
+    "1767",
+    "1717"
+   ]
+  },
+  {
+   "giver": "John Leyden collection",
+   "receiver": "John Leyden collection",
+   "record": "british-library:IO Islamic 2446",
+   "year": [
+    "1877",
+    "1957",
+    "1956"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:IO Islamic 2448",
+   "year": [
+    "1977",
+    "1877"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "John Leyden collection",
+   "record": "british-library:IO Islamic 2448",
+   "year": [
+    "1977",
+    "1877"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "Calcutta",
+   "record": "british-library:IO Islamic 2448",
+   "year": [
+    "1977",
+    "1877"
+   ]
+  },
+  {
+   "giver": "John Leyden collection",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:IO Islamic 2448",
+   "year": [
+    "1977",
+    "1877"
+   ]
+  },
+  {
+   "giver": "John Leyden collection",
+   "receiver": "John Leyden collection",
+   "record": "british-library:IO Islamic 2448",
+   "year": [
+    "1977",
+    "1877"
+   ]
+  },
+  {
+   "giver": "John Leyden collection",
+   "receiver": "Calcutta",
+   "record": "british-library:IO Islamic 2448",
+   "year": [
+    "1977",
+    "1877"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:IO Islamic 2617",
+   "year": [
+    "1788",
+    "1823"
+   ]
+  },
+  {
+   "giver": "John Leyden collection",
+   "receiver": "John Leyden",
+   "record": "british-library:IO Islamic 2906",
+   "year": [
+    "1977"
+   ]
+  },
+  {
+   "giver": "R. Parry Esqr",
+   "receiver": "Leiden University",
+   "record": "british-library:MSS Batak 5",
+   "year": [
+    "1819",
+    "1848",
+    "3d Jan. 1817"
+   ]
+  },
+  {
+   "giver": "Mackenzie collection",
+   "receiver": "Mackenzie",
+   "record": "british-library:MSS Jav 1",
+   "year": [
+    "1812",
+    "1739",
+    "1823"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 10",
+   "year": [
+    "1720",
+    "1794",
+    "1822"
+   ]
+  },
+  {
+   "giver": "Raffles collection",
+   "receiver": "Raffles collection",
+   "record": "british-library:MSS Jav 103",
+   "year": [
+    "1742",
+    "1816",
+    "1973"
+   ]
+  },
+  {
+   "giver": "Raffles",
+   "receiver": "Raffles",
+   "record": "british-library:MSS Jav 104",
+   "year": [
+    "1823"
+   ]
+  },
+  {
+   "giver": "India Office Library",
+   "receiver": "India Office Library",
+   "record": "british-library:MSS Jav 105",
+   "year": [
+    "1993"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 13",
+   "year": [
+    "1822",
+    "1916",
+    "1823"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 15",
+   "year": [
+    "1977",
+    "1729",
+    "1803"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 17",
+   "year": [
+    "1724",
+    "1731",
+    "1804"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 18",
+   "year": [
+    "1739",
+    "1812",
+    "1820"
+   ]
+  },
+  {
+   "giver": "Sura Adimanggala of Semarang",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 18",
+   "year": [
+    "1739",
+    "1812",
+    "1820"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 19",
+   "year": [
+    "1709",
+    "1782",
+    "2018"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 21",
+   "year": [
+    "1713",
+    "1787",
+    "1717"
+   ]
+  },
+  {
+   "giver": "son of the Panembahan of Sumenep",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 25",
+   "year": [
+    "1739",
+    "1812",
+    "1823"
+   ]
+  },
+  {
+   "giver": "Rothenbühler",
+   "receiver": "Colin Mackenzie",
+   "record": "british-library:MSS Jav 28",
+   "year": [
+    "Feb. 1812",
+    "1812",
+    "1731"
+   ]
+  },
+  {
+   "giver": "Madame Schaber of Surabaya",
+   "receiver": "Colin Mackenzie",
+   "record": "british-library:MSS Jav 28",
+   "year": [
+    "Feb. 1812",
+    "1812",
+    "1731"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 29",
+   "year": [
+    "1734",
+    "1807",
+    "1739"
+   ]
+  },
+  {
+   "giver": "Kyahi Dipati Yudanagara of Lasem",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 29",
+   "year": [
+    "1734",
+    "1807",
+    "1739"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 30",
+   "year": [
+    "1665",
+    "1740",
+    "1977"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 31",
+   "year": [
+    "1812",
+    "1823"
+   ]
+  },
+  {
+   "giver": "son of the Panembahan of Sumenep",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 31",
+   "year": [
+    "1812",
+    "1823"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 32",
+   "year": [
+    "1823"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 33",
+   "year": [
+    "1689",
+    "1764",
+    "1823"
+   ]
+  },
+  {
+   "giver": "Mackenzie Collection",
+   "receiver": "Mackenzie Collection",
+   "record": "british-library:MSS Jav 36",
+   "year": [
+    "1645",
+    "1720",
+    "1663"
+   ]
+  }
+ ],
+ "shape": "rows",
+ "statement": "MATCH (r:Record)-[:MENTIONS]->(mf:Mention)-[:INTERPRETED_AS]->(:Term {name: \"from_party\"})\nMATCH (mf)-[:HAS_STRING]->(f:Name)\nMATCH (r)-[:MENTIONS]->(mt:Mention)-[:INTERPRETED_AS]->(:Term {name: \"to_party\"})\nMATCH (mt)-[:HAS_STRING]->(t:Name)\nOPTIONAL MATCH (r)-[:MENTIONS]->(my:Mention)-[:INTERPRETED_AS]->(:Term {name: \"date_as_written\"})\nOPTIONAL MATCH (my)-[:HAS_STRING]->(y:Name)\nWITH r, f, t, collect(DISTINCT y.name)[..3] AS year\nRETURN r.name AS record, f.name AS giver, t.name AS receiver, year\nORDER BY record\nLIMIT 60",
+ "status": "ok"
+}

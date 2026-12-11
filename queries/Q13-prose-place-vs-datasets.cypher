@@ -1,21 +1,17 @@
-// Q13 - records naming a place where another dataset holds manuscripts
-// question: Which records name a place that another dataset holds manuscripts from?
-// the mentions aggregate first, so the LOCATED_AT join runs once per
-// place, not once per mention row
-MATCH (m:Manuscript)-[r:MENTIONS]->(n:Name)
-WHERE r.kind = 'place'
-WITH n.name AS place,
-     count(DISTINCT m) AS records_naming_it,
-     collect(DISTINCT m.dataset) AS namingDatasets
-MATCH (p:Place {name: place})<-[:LOCATED_AT]-(other:Manuscript)
-WITH place, records_naming_it, namingDatasets,
-     count(DISTINCT other) AS allThere,
-     count(DISTINCT CASE WHEN namingDatasets[0] = other.dataset THEN other.name END) AS sameDatasetThere
-RETURN place,
-       records_naming_it,
-       CASE WHEN size(namingDatasets) = 1
-            THEN allThere - sameDatasetThere
-            ELSE allThere
-       END AS manuscripts_there
-ORDER BY manuscripts_there DESC
-LIMIT 25
+// Q13 - records that name a place where another dataset holds manuscripts
+// id: Q13
+// act: 5
+// shape: rows
+// question: Which records name a place where another dataset holds manuscripts?
+// expectation: the prose places of the Library that reach a DREAMSEA or Wikidata location
+// reason: no prose place reaches a location another dataset holds
+MATCH (a:Record)-[:MENTIONS]->(m:Mention)-[:INTERPRETED_AS]->(:Term {name: "places"})
+MATCH (m)-[:HAS_STRING]->(s:Name)
+MATCH (s)-[:FOLDS_TO*0..1]->(x:Name)
+MATCH (b:Record)-[:LOCATED_IN]->(x)
+WHERE b <> a
+MATCH (b)-[:READ_FROM]->(:Table)-[:TABLE_OF]->(d:Dataset)
+WITH x.name AS place, a.name AS record_in_prose, d.name AS dataset_there, count(DISTINCT b) AS records_there
+RETURN place, record_in_prose, dataset_there, records_there
+ORDER BY records_there DESC, place
+LIMIT 30

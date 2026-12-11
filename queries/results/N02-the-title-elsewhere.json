@@ -1,0 +1,37 @@
+{
+ "act": 1,
+ "columns": [
+  "record",
+  "dataset",
+  "matched_as",
+  "how"
+ ],
+ "expectation": "the wikidata record for the law book answers; the fold joins the de-macroned spellings",
+ "id": "N02",
+ "lint": {
+  "findings": [],
+  "ok": true
+ },
+ "params": {
+  "record": "british-library:Add MS 12277"
+ },
+ "question": "Where else does the title of a record appear?",
+ "rowCount": 2,
+ "rows": [
+  {
+   "dataset": "british-library",
+   "how": "TITLED",
+   "matched_as": "Kutāra Mānawa",
+   "record": "british-library:Add MS 12277"
+  },
+  {
+   "dataset": "wikidata",
+   "how": "TITLED",
+   "matched_as": "Kutāra Mānawa",
+   "record": "wikidata:Q136592285"
+  }
+ ],
+ "shape": "rows",
+ "statement": "MATCH (:Record {name: \"british-library:Add MS 12277\"})-[:TITLED]->(t:Name)\nOPTIONAL MATCH (t)-[:FOLDS_TO]->(u:Name)\nWITH collect(DISTINCT t) + collect(DISTINCT u) AS titles\nUNWIND titles AS groups\nUNWIND groups AS n\nMATCH (other:Record)-[rel:TITLED|CONTAINS]->(n)\nMATCH (other)-[:READ_FROM]->(:Table)-[:TABLE_OF]->(d:Dataset)\nRETURN DISTINCT other.name AS record, d.name AS dataset, n.name AS matched_as, type(rel) AS how\nORDER BY dataset, record\nLIMIT 40",
+ "status": "ok"
+}
