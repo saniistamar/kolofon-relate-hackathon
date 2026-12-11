@@ -51,7 +51,7 @@ export interface NearNameResult {
   readonly parameters: { readonly [k: string]: PropValue }
 }
 
-const HEURISTIC = "near_name"
+export const HEURISTIC = "near_name"
 
 /** the declared parameters (checkpoint 04, 7.2) */
 const HUB_RECORDS = 5

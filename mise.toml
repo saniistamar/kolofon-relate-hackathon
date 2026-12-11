@@ -61,10 +61,6 @@ run = "node dist/cli/main.js outline"
 description = "Model reads of the prose; needs OPENROUTER_API_KEY"
 run = "node dist/cli/main.js read"
 
-[tasks.diorama]
-description = "Write diorama.html: one file, the engine, the whole vault"
-run = "node dist/cli/main.js diorama"
-
 [tasks.serve]
 description = "Serve the store read-only over HTTP and MCP"
 run = "relate serve --read-only --database kolofon.rl --http 7474 --mcp stdio"

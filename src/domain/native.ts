@@ -384,10 +384,13 @@ const wikisource = (index: Table, leaves: Table, out: Array<Row>): void => {
       pageProps["text_bytes"] = bytes
     }
     // a scan with pages and no index row is a Record, traced by its
-    // pages (item 8)
+    // pages (item 8). Law 1 counts it too: the trace points at the
+    // table the leaf rows came from.
     if (!indexed.has(scan)) {
       indexed.add(scan)
       out.push(node("Record", key, {}, "wikisource"))
+      out.push(rawRow("native", "wikisource", "Record", key, "READ_FROM",
+        "Table", "wikisource:wikisource_leaf", { row: title }))
     }
     out.push(node("Page", title, pageProps, "wikisource"))
     out.push(rel("wikisource", "Record", key, "HAS_PAGE", "Page", title, "title"))

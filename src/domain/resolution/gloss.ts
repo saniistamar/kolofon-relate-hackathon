@@ -39,7 +39,7 @@ export interface GlossResult {
   readonly parameters: { readonly [k: string]: string | number | ReadonlyArray<string> }
 }
 
-const HEURISTIC = "gloss"
+export const HEURISTIC = "gloss"
 
 /** The field text behind a mention: the gap between a glossed word
  *  and its bracket is read, so that the pair is the bracket's own. */

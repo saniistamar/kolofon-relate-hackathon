@@ -45,7 +45,7 @@ export interface FormResult {
   readonly parameters: { readonly [k: string]: string | number | ReadonlyArray<string> }
 }
 
-const HEURISTIC = "identifier_form"
+export const HEURISTIC = "identifier_form"
 
 export const identifierForm = (graph: GraphView, dataset: string): FormResult => {
   const rows: Array<Row> = []

@@ -32,7 +32,7 @@ export interface KbLabelResult {
   readonly parameters: { readonly [k: string]: string | number | ReadonlyArray<string> }
 }
 
-const HEURISTIC = "kb_label"
+export const HEURISTIC = "kb_label"
 
 /** the terms a reading gives a place (5.2) */
 const PLACE_TERMS: ReadonlySet<string> = new Set(["place", "places", "copied_place"])

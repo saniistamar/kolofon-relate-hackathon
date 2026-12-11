@@ -13,7 +13,11 @@
  * and the declared model refuses a label, a relation type, a property
  * key or a param the record did not declare. The build reads the
  * ledger of verdicts: a reject suppresses a lead, an accept marks it
- * decided. The build's ontology step is the one writable path.
+ * decided. The build's ontology step is the one writable path, and it
+ * records the store's digest in the manifest for law 9. The check
+ * prints one line per law — the twelve laws of kolofon/004 D9, as the
+ * pure functions of src/domain/laws.ts decide them — and exits 0 when
+ * they hold.
  */
 
 import { NodeRuntime, NodeServices } from "@effect/platform-node"
@@ -31,9 +35,6 @@ import { canonicalJson, cmpStr, parseJson, type Json } from "../domain/json.ts"
 import {
   parseOntology,
   ontologyFromJson,
-  ontologyDiffs,
-  nodeRowProblems,
-  relRowProblems,
   cypherStringLiteral,
   type OntologyDoc,
   type ParsedOntology
@@ -41,9 +42,33 @@ import {
 import { modelPage } from "../domain/model-page.ts"
 import { readings, type CacheLine } from "../domain/readings.ts"
 import { parseManifest, type Manifest } from "../domain/manifest.ts"
-import { interpretationRows } from "../domain/interpretation.ts"
+import { interpretationRows, PATTERN_INPUTS } from "../domain/interpretation.ts"
 import { nativeRows, type Tables } from "../domain/native.ts"
-import { runResolution } from "../domain/resolution/run.ts"
+import { runResolution, DECLARED_HEURISTICS } from "../domain/resolution/run.ts"
+import { DECLARED as DECLARED_ABBREVIATIONS, declareNotation } from "../domain/resolution/notation.ts"
+import {
+  claimsFindings,
+  countsAgree,
+  digestFindings,
+  duplicateNameFindings,
+  heuristicLintFindings,
+  interpretationInputFindings,
+  labelCountsStable,
+  leadFindings,
+  manifestAgreementFindings,
+  mentionPlaceFindings,
+  modelPageFindings,
+  ontologyAgreementFindings,
+  rowModelFindings,
+  secretFindings,
+  silentShortfallFindings,
+  traceFindings,
+  type Claim,
+  type PlaceMention,
+  type QueryResult,
+  type StoreNode,
+  type StoreRel
+} from "../domain/laws.ts"
 import { Vault, project } from "../domain/vault.ts"
 import {
   parseQuestionFile,
@@ -57,7 +82,6 @@ import { parse as parseYaml } from "yaml"
 import { KolofonPaths, type KolofonPathsShape } from "../platform/paths.ts"
 import { Relate, type RelateShape, RelateError } from "../platform/relate.ts"
 import { Reader } from "../platform/read-run.ts"
-import { buildDiorama } from "../diorama/build.ts"
 
 const VERSION = "0.2.0"
 
@@ -303,6 +327,22 @@ const storeCount = (
   Effect.map(relate.queryEnvelope(store, statement), (env) =>
     countFromEnvelope(env.rows))
 
+/** Counts grouped by one key: label, type, heuristic. */
+const storeGroupCounts = (
+  relate: RelateShape,
+  store: string,
+  statement: string
+): Effect.Effect<Record<string, number>, RelateError> =>
+  Effect.map(relate.queryEnvelope(store, statement), (env) => {
+    const out: Record<string, number> = {}
+    for (const row of env.rows) {
+      const k = row["k"]
+      const c = row["c"]
+      if (typeof k === "string" && typeof c === "number") out[k] = c
+    }
+    return out
+  })
+
 // --- commands ---------------------------------------------------------------
 
 const version = Command.make(
@@ -430,6 +470,17 @@ const build = Command.make("build", {}, () =>
           suppressed.push(`${r.src_name} -> ${r.tgt_name} (${heuristic})`)
           const c = resolution.report.heuristics[heuristic]
           if (typeof c === "number") resolution.report.heuristics[heuristic] = c - 1
+          // the report's own lead count follows, so the store's counts
+          // per heuristic keep equalling the report (law 8)
+          const jh = (resolution.report.json as { heuristics?: Record<string, Json> })["heuristics"]
+          const entry = jh?.[heuristic]
+          if (
+            entry !== null && typeof entry === "object" && !Array.isArray(entry) &&
+            typeof (entry as Record<string, Json>)["leads"] === "number"
+          ) {
+            const e = entry as Record<string, Json>
+            e["leads"] = (e["leads"] as number) - 1
+          }
           continue
         }
         if (v === "accept") accepted.push(`${r.src_name} -> ${r.tgt_name} (${heuristic})`)
@@ -504,11 +555,24 @@ const build = Command.make("build", {}, () =>
       `project: import agrees with the rows: ${ok}, rejected rows: ${report.rejected_total}`
     )
 
+    if (!ok) {
+      return yield* new RelateError({
+        message: "project: the store's counts disagree with the rows"
+      })
+    }
+
+    // the digest the build wrote, recorded for law 9: the check
+    // recomputes the store's digest and compares. The ontology step
+    // below touches no node or relation, so the digest holds.
+    const written = yield* digestOf(relate, paths.store)
+
     // the manifest records what the store must hold; check makes it prove it
     const manifest: Json = {
       nodes: projection.nodeCounts,
       edges: projection.edgeCounts,
       heuristics: resolution.report.heuristics,
+      digest: written.hash,
+      rows: written.count,
       store: "kolofon.rl"
     }
     yield* fs.writeFileString(
@@ -522,11 +586,6 @@ const build = Command.make("build", {}, () =>
       `${paths.data}/resolution/report.json`,
       sortedJson(resolution.report.json) + "\n"
     )
-    if (!ok) {
-      return yield* new RelateError({
-        message: "project: the store's counts disagree with the rows"
-      })
-    }
 
     // the store carries the model: set the document, apply it as the
     // graph type; the writable runs checkpoint on exit, so the bundle
@@ -639,138 +698,260 @@ const check = Command.make("check", {}, () =>
     yield* relate.assertVersion
     const fs = yield* FileSystem.FileSystem
     const paths = yield* KolofonPaths
-    const digestSvc = yield* Digest.Digest
+    const path = yield* Path.Path
 
-    const failures: Array<string> = []
-    const need = (cond: boolean, what: string): Effect.Effect<void> =>
-      cond ? Effect.void : Effect.sync(() => {
-        failures.push(what)
+    let failed = 0
+    const law = (
+      name: string,
+      findings: ReadonlyArray<string>
+    ): Effect.Effect<void> =>
+      Effect.gen(function*() {
+        yield* Console.log(name)
+        for (const f of findings.slice(0, 40)) yield* Console.log(`  - ${f}`)
+        if (findings.length > 40) yield* Console.log(`  ...and ${findings.length - 40} more`)
+        failed += findings.length
       })
 
-    // L1 — a read is a span, or it is nothing
-    yield* Console.log("law 1: a read is a span, or it is nothing")
-    const loaded = yield* loadCacheLines
-    const tables = yield* loadTables
-    const shelfmarks = new Set<string>(
-      tables.bl_record
-        .map((r) => r["shelfmark"] ?? "")
-        .filter((s) => s.length > 0)
+    // --- the store, read once: the digest's own rows, parsed
+    const d = yield* digestOf(relate, paths.store)
+    const nodes: Array<StoreNode> = []
+    for (const line of d.nodeLines) {
+      const row = parseJson(line)
+      if (row === null || typeof row !== "object" || Array.isArray(row)) continue
+      const o = row as Record<string, Json>
+      nodes.push({
+        label: typeof o["l"] === "string" ? o["l"] : "",
+        name: typeof o["name"] === "string" ? o["name"] : "",
+        props: (typeof o["p"] === "object" && o["p"] !== null && !Array.isArray(o["p"])
+          ? o["p"]
+          : {}) as Record<string, Json>
+      })
+    }
+    const rels: Array<StoreRel> = []
+    for (const line of d.relLines) {
+      const row = parseJson(line)
+      if (row === null || typeof row !== "object" || Array.isArray(row)) continue
+      const o = row as Record<string, Json>
+      rels.push({
+        fromLabel: typeof o["al"] === "string" ? o["al"] : "",
+        from: typeof o["an"] === "string" ? o["an"] : "",
+        type: typeof o["t"] === "string" ? o["t"] : "",
+        toLabel: typeof o["bl"] === "string" ? o["bl"] : "",
+        to: typeof o["bn"] === "string" ? o["bn"] : "",
+        props: (typeof o["p"] === "object" && o["p"] !== null && !Array.isArray(o["p"])
+          ? o["p"]
+          : {}) as Record<string, Json>
+      })
+    }
+
+    // --- the counts the store answers for itself (laws 8 and 11)
+    const nodeCount = yield* storeCount(relate, paths.store, "MATCH (n) RETURN count(n) AS c")
+    const relCount = yield* storeCount(relate, paths.store, "MATCH ()-[r]->() RETURN count(r) AS c")
+    const labelCounts = yield* storeGroupCounts(
+      relate, paths.store, "MATCH (n) RETURN labels(n)[0] AS k, count(n) AS c"
     )
-    const { rows: lawRows, failures: lawFailures } = readings(
-      loaded.lines, loaded.schema, shelfmarks
+    const typeCounts = yield* storeGroupCounts(
+      relate, paths.store, "MATCH ()-[r]->() RETURN type(r) AS k, count(r) AS c"
     )
-    const bad = lawFailures.filter((f) => f.kind === "value_not_in_text")
-    yield* need(bad.length === 0, `${bad.length} inferred values not in their state`)
+    const heuristicCounts = yield* storeGroupCounts(
+      relate, paths.store,
+      "MATCH ()-[r]->() WHERE r.heuristic IS NOT NULL RETURN r.heuristic AS k, count(r) AS c"
+    )
 
-    // L2 — evidence rides the edge
-    yield* Console.log("law 2: evidence rides the edge")
-    for (const r of lawRows) {
-      const p = r.props
-      const src = r.src_name
-      const field = String(p["field"] ?? "")
-      yield* need(field.length > 0, `${src}: no field on an inferred row`)
-      const sentence = p["sentence"]
-      yield* need(
-        typeof sentence === "string" && sentence.length > 0,
-        `${src}/${field}: no sentence`
-      )
-      yield* need(p["origin"] === "inferred", "origin missing")
-      yield* need(
-        typeof p["spanStart"] === "number" && typeof p["spanEnd"] === "number",
-        `${src}/${field}: no span`
-      )
-      yield* need(
-        p["confidence"] !== undefined && p["confidence"] !== null,
-        `${src}: no confidence`
-      )
-    }
-
-    // L3 — a shared relation is earned
-    yield* Console.log("law 3: a shared relation is earned")
-    const notes = yield* fs.readFileString(paths.fieldsDoc)
-    const mappingBytes = yield* fs.readFile(`${paths.decisions}/mapping.csv`)
-    const mapping = parseCsvRows(new TextDecoder().decode(mappingBytes))
-    const mapped = new Set<string>()
-    for (const m of mapping) {
-      const nid = (m["note_id"] ?? "").trim()
-      yield* need(
-        nid.length > 0 && notes.includes(`### ${nid} `),
-        `${m["table"]}.${m["column"]}: note ${nid} missing from fields.md`
-      )
-      const relation = m["relation"] ?? ""
-      if (relation.startsWith("(")) continue
-      const dataset = m["dataset"] ?? ""
-      const table = m["table"] ?? ""
-      const column = m["column"] ?? ""
-      mapped.add(`${dataset}\u0000${table}\u0000${normItem(column)}\u0000${relation}`)
-    }
-    const natRows = yield* nativeRowsOf
-    for (const r of natRows) {
-      if (r.relation === null) continue
-      const key =
-        `${r.dataset}\u0000${String(r.props["table"] ?? "")}\u0000${normItem(String(r.props["field"] ?? ""))}\u0000${r.relation}`
-      yield* need(mapped.has(key), `unmapped native row: ${key} -> ${r.tgt_label}`)
-    }
-
-    // L4 — every relation target is a named node
-    yield* Console.log("law 4: every relation target is a named node")
-    const unnamed = yield* storeCount(
-      relate,
+    // --- the declared model, and the document the store holds
+    const parsed = yield* loadOntology
+    const doc = parsed.doc
+    const heldRaw = yield* relate.ontologyEnvelope(
       paths.store,
-      "MATCH (n) WHERE n.name IS NULL RETURN count(n) AS c"
+      "CALL db.ontology.get('json') YIELD ontology RETURN ontology"
     )
-    if (unnamed !== undefined) {
-      yield* need(unnamed === 0, `${unnamed} nodes without a name`)
+    const heldText = heldRaw.rows[0]?.["ontology"]
+    const held = typeof heldText === "string"
+      ? ontologyFromJson(parseJson(heldText) ?? null).doc
+      : undefined
+
+    // the relations each law reads, from the model's own declarations:
+    // layer 1 is what declares origin and field; a lead is what
+    // declares heuristic
+    const layer1Types = new Set(
+      Object.values(doc.relationships)
+        .filter((r) => r.properties["origin"] !== undefined && r.properties["field"] !== undefined)
+        .map((r) => r.type)
+    )
+    const leadTypes = new Set(
+      Object.values(doc.relationships)
+        .filter((r) => r.properties["heuristic"] !== undefined)
+        .map((r) => r.type)
+    )
+
+    // --- the joins laws 1 to 3 read, out of the store's rows
+    const mentionString = new Map<string, string>()
+    const mentionRecord = new Map<string, string>()
+    for (const r of rels) {
+      if (r.type === "HAS_STRING" && r.fromLabel === "Mention") mentionString.set(r.from, r.to)
+      else if (r.type === "MENTIONS" && r.fromLabel === "Record" && r.toLabel === "Mention") {
+        mentionRecord.set(r.to, r.from)
+      }
+    }
+    const mentionField = new Map<string, string>()
+    for (const n of nodes) {
+      if (n.label !== "Mention") continue
+      mentionField.set(n.name, typeof n.props["field"] === "string" ? n.props["field"] : "")
     }
 
-    // L5 — the store gives back what the projection wrote
-    yield* Console.log("law 5: the store gives back what the projection wrote")
+    // --- the field text behind the records (laws 2 and 5)
+    const tables = yield* loadTables
+    const normManifest = yield* loadManifest
+    const blByRef = new Map(tables.bl_record.map((r) => [(r["reference"] ?? "").trim(), r]))
+    const dsByMsid = new Map(tables.dreamsea_detail.map((r) => [(r["msid"] ?? "").trim(), r]))
+    const fieldTextOf = (record: string, field: string): string | undefined => {
+      const sep = record.indexOf(":")
+      if (sep < 0) return undefined
+      const dataset = record.slice(0, sep)
+      const key = record.slice(sep + 1)
+      const row = dataset === "british-library"
+        ? blByRef.get(key)
+        : dataset === "dreamsea" ? dsByMsid.get(key) : undefined
+      return row === undefined ? undefined : (row[field] ?? "")
+    }
+    // the gloss reads the Library fields only, as the build does; the
+    // check's resolution run must match the build's row for row
+    const blTextOf = (record: string, field: string): string | undefined => {
+      if (!record.startsWith("british-library:")) return undefined
+      const r = blByRef.get(record.slice("british-library:".length))
+      return r === undefined ? undefined : (r[field] ?? "")
+    }
+
+    // --- the mentions law 2 reads, joined out of the store's rows
+    const placeMentions: Array<PlaceMention> = []
+    for (const n of nodes) {
+      if (n.label !== "Mention") continue
+      const s = mentionString.get(n.name)
+      const rec = mentionRecord.get(n.name)
+      if (s === undefined || rec === undefined) continue // law 1 catches the missing join
+      const start = n.props["start"]
+      const end = n.props["end"]
+      placeMentions.push({
+        record: rec,
+        field: mentionField.get(n.name) ?? "",
+        start: typeof start === "number" ? start : -1,
+        end: typeof end === "number" ? end : -1,
+        string: s
+      })
+    }
+
+    // --- the interpretations law 3 reads
+    const loaded = yield* loadCacheLines
+    const recordFieldOf = (cls: string): string | undefined =>
+      loaded.schema.classes.find((c) => c.name === cls)?.recordField
+    const interps = rels
+      .filter((r) => r.type === "INTERPRETED_AS")
+      .map((r) => ({
+        record: mentionRecord.get(r.from) ?? "",
+        field: mentionField.get(r.from) ?? "",
+        source: typeof r.props["source"] === "string" ? r.props["source"] : ""
+      }))
+
+    // --- the projection, before and after the resolution layer (law 5)
+    const nat = nativeRows(tables, normManifest)
+    const inter = interpretationRows(
+      loaded.lines, loaded.schema, tables.bl_record, tables.dreamsea_detail
+    )
+    const vaultBefore = new Vault()
+    for (const r of nat) vaultBefore.add(r)
+    for (const r of inter.rows) vaultBefore.add(r)
+    const countsBefore: Record<string, number> = {}
+    for (const [label, names] of vaultBefore.nodes) countsBefore[label] = names.size
+    const resolution = runResolution(vaultBefore, inter.stats, blTextOf)
+    const vaultAfter = new Vault()
+    for (const r of nat) vaultAfter.add(r)
+    for (const r of inter.rows) vaultAfter.add(r)
+    for (const r of resolution.rows) vaultAfter.add(r)
+    const countsAfter: Record<string, number> = {}
+    for (const [label, names] of vaultAfter.nodes) countsAfter[label] = names.size
+
+    // --- what the build recorded (laws 8 and 9)
     const manifestBytes = yield* fs.readFile(`${paths.data}/store-manifest.json`)
-    const manifest = parseJson(new TextDecoder().decode(manifestBytes))
-    const nodes = objectAt(manifest, "nodes")
-    const edges = objectAt(manifest, "edges")
-    if (nodes === undefined || edges === undefined) {
-      yield* need(false, "store-manifest.json holds no counts")
-    } else {
-      for (const label of Object.keys(nodes).sort(cmpStr)) {
-        const expected: number | undefined = nodes[label]
-        const c = yield* storeCount(
-          relate, paths.store, `MATCH (n:${label}) RETURN count(n) AS c`
-        )
-        if (c !== undefined && expected !== undefined) {
-          yield* need(
-            c === expected,
-            `${label}: store holds ${c}, the projection wrote ${expected}`
-          )
+    const storeManifest = parseJson(new TextDecoder().decode(manifestBytes))
+    const manifestObj =
+      storeManifest !== null && typeof storeManifest === "object" && !Array.isArray(storeManifest)
+        ? (storeManifest as Record<string, Json>)
+        : undefined
+    const recordedDigest = typeof manifestObj?.["digest"] === "string"
+      ? manifestObj?.["digest"] as string | undefined
+      : undefined
+    const reportParsed = parseJson(
+      yield* fs.readFileString(`${paths.data}/resolution/report.json`)
+    )
+    const reportHeuristics: Record<string, number> | undefined = (() => {
+      if (reportParsed === null || typeof reportParsed !== "object" || Array.isArray(reportParsed)) {
+        return undefined
+      }
+      const hs = (reportParsed as Record<string, Json>)["heuristics"]
+      if (hs === null || typeof hs !== "object" || Array.isArray(hs)) return undefined
+      const out: Record<string, number> = {}
+      for (const [k, v] of Object.entries(hs as Record<string, Json>)) {
+        if (
+          v !== null && typeof v === "object" && !Array.isArray(v) &&
+          typeof (v as Record<string, Json>)["leads"] === "number"
+        ) {
+          out[k] = (v as Record<string, Json>)["leads"] as number
         }
       }
-      for (const rel of Object.keys(edges).sort(cmpStr)) {
-        const expected: number | undefined = edges[rel]
-        const c = yield* storeCount(
-          relate, paths.store, `MATCH ()-[r:${rel}]->() RETURN count(r) AS c`
-        )
-        if (c !== undefined && expected !== undefined) {
-          yield* need(
-            c === expected,
-            `${rel}: store holds ${c}, the projection wrote ${expected}`
-          )
+      return out
+    })()
+
+    // --- the model page (law 7)
+    const page = yield* fs.readFileString(paths.modelDoc).pipe(Effect.option)
+
+    // --- the acts and the book (law 10)
+    const actsText = yield* fs.readFileString(`${paths.analysis}/acts.yaml`)
+    const parsedActs = parseActsDoc(actsText)
+    const book = new Set<string>()
+    const queryNames = (yield* fs.readDirectory(paths.queries))
+      .filter((n) => /^[QN]\d{2}-[a-z0-9-]+\.cypher$/.test(n))
+      .sort(cmpStr)
+    for (const n of queryNames) {
+      const text = yield* fs.readFileString(path.join(paths.queries, n))
+      const { record } = parseQueryRecord(n, text)
+      if (record !== undefined) book.add(record.id)
+    }
+    const claims: Array<Claim> = []
+    if (parsedActs.doc !== undefined) {
+      for (const mv of parsedActs.doc.movements) {
+        for (const a of mv.acts) {
+          for (const q of a.queries) claims.push({ where: `act ${a.act}`, query: q })
         }
+      }
+      for (const q of parsedActs.doc.afterword?.queries ?? []) {
+        claims.push({ where: "the afterword", query: q })
       }
     }
 
-    // L6 — nothing secret
-    yield* Console.log("law 6: nothing secret")
-    // The pattern is built from parts so this file does not match
-    // itself: it looks for a key's VALUE, not for the shape of the
-    // pattern that hunts for it. The first build's law matched its own
-    // source, and passed only because the checker was not yet tracked
-    // when the gate ran.
-    const keyish = new RegExp(["sk-or-", "v1-", "[A-Za-z0-9]{20,}"].join(""))
-    const assigned = new RegExp(
-      ["OPENROUTER_API_KEY", "\\s*=\\s*['\"]", "[^'\"]{16,}"].join("")
-    )
+    // --- the answers on file (law 11)
+    const results: Array<QueryResult> = []
+    if (yield* fs.exists(paths.results)) {
+      const resultNames = (yield* fs.readDirectory(paths.results))
+        .filter((n) => n.endsWith(".json"))
+        .sort(cmpStr)
+      for (const n of resultNames) {
+        const j = parseJson(yield* fs.readFileString(path.join(paths.results, n)))
+        if (j === null || typeof j !== "object" || Array.isArray(j)) continue
+        const o = j as Record<string, Json>
+        const reason = o["reason"]
+        results.push({
+          query: n,
+          status: typeof o["status"] === "string" ? o["status"] : "",
+          rowCount: typeof o["rowCount"] === "number" ? o["rowCount"] : -1,
+          ...(typeof reason === "string" && reason.length > 0 ? { reason } : {})
+        })
+      }
+    }
+
+    // --- the tracked files (law 12)
     const git = yield* relate.runCaptured("git", ["-C", paths.root, "ls-files"])
       .pipe(Effect.catch(() => Effect.succeed({ code: -1, stdout: "", stderr: "" })))
+    const tracked: Array<{ name: string; text: string }> = []
     for (const name of git.stdout.split("\n")) {
       const file = name.trim()
       if (file.length === 0) continue
@@ -779,179 +960,147 @@ const check = Command.make("check", {}, () =>
       if (Option.isNone(stat) || stat.value.size >= 4_000_000) continue
       const bytes = yield* fs.readFile(full).pipe(Effect.option)
       if (Option.isNone(bytes)) continue
-      if (keyish.test(new TextDecoder().decode(bytes.value)) ||
-        assigned.test(new TextDecoder().decode(bytes.value))) {
-        yield* need(false, `${file}: key-shaped string`)
-      }
+      tracked.push({ name: file, text: new TextDecoder().decode(bytes.value) })
     }
 
-    // L7 — the manifest agrees
-    yield* Console.log("law 7: the manifest agrees")
-    const normBytes = yield* fs.readFile(`${paths.normalized}/MANIFEST.json`)
-    const normParsed = parseJson(new TextDecoder().decode(normBytes))
-    const tablesList = arrayAt(normParsed, "tables")
-    if (tablesList === undefined || !Array.isArray(tablesList)) {
-      yield* need(false, "MANIFEST.json holds no tables")
-    } else {
-      yield* need(tablesList.length === 10, `${tablesList.length} tables`)
-      for (const t of tablesList) {
-        const table = t as Record<string, Json>
-        const file = table["file"]
-        if (typeof file !== "string") {
-          yield* need(false, "a table without a file name")
-          continue
-        }
-        const p = `${paths.normalized}/${file}`
-        if (!(yield* fs.exists(p))) {
-          yield* need(false, `${file} missing`)
-          continue
-        }
-        const bytes = yield* fs.readFile(p)
-        const full = yield* digestSvc.digestHex(Digest.sha256, bytes)
-        const expected = typeof table["sha256"] === "string" ? table["sha256"] : ""
-        yield* need(full === expected, `${file}: sha256 differs`)
-      }
-    }
-
-    // L8 — evidence on every relation
-    yield* Console.log("law 8: evidence on every relation")
-    const noOrigin = yield* storeCount(
-      relate, paths.store,
-      "MATCH ()-[r]->() WHERE r.origin IS NULL RETURN count(r) AS c"
-    )
-    if (noOrigin !== undefined) {
-      yield* need(noOrigin === 0, `${noOrigin} relations without an origin`)
-    }
-    const inferredMissing = yield* storeCount(
-      relate, paths.store,
-      "MATCH ()-[r]->() WHERE r.origin = 'inferred' AND (r.sentence IS NULL " +
-        "OR r.spanStart IS NULL OR r.spanEnd IS NULL OR r.spanSource IS NULL " +
-        "OR r.confidence IS NULL) RETURN count(r) AS c"
-    )
-    if (inferredMissing !== undefined) {
-      yield* need(
-        inferredMissing === 0,
-        `${inferredMissing} inferred relations without sentence, span or confidence`
-      )
-    }
-    const nativeMissing = yield* storeCount(
-      relate, paths.store,
-      "MATCH ()-[r]->() WHERE r.origin = 'native' AND (r.field IS NULL " +
-        "OR r.table IS NULL) RETURN count(r) AS c"
-    )
-    if (nativeMissing !== undefined) {
-      yield* need(
-        nativeMissing === 0,
-        `${nativeMissing} native relations without field or table`
-      )
-    }
-
-    // L9 — the store agrees with the declared model
-    yield* Console.log("law 9: the store agrees with the declared model")
-    const parsed = yield* loadOntology
-    const doc: OntologyDoc = parsed.doc
-    const heldRaw = yield* relate.ontologyEnvelope(
-      paths.store,
-      "CALL db.ontology.get('json') YIELD ontology RETURN ontology"
-    )
-    const heldText = heldRaw.rows[0]?.["ontology"]
-    if (typeof heldText !== "string") {
-      yield* need(false, "the store holds no ontology document")
-    } else {
-      const held = ontologyFromJson(parseJson(heldText) ?? null)
-      if (held.doc === undefined) {
-        for (const f of held.failures.slice(0, 5)) yield* need(false, `stored ontology: ${f}`)
-      } else {
-        const diffs = ontologyDiffs(doc, held.doc)
-        for (const d of diffs.slice(0, 10)) yield* need(false, d)
-        if (diffs.length > 10) yield* need(false, `...and ${diffs.length - 10} more ontology diffs`)
-        if (diffs.length === 0) yield* Console.log("  the store's ontology is the declared one")
-      }
-    }
-    // every node and relation in the store uses a declared label, type
-    // and property key with the declared type: the digest's own rows
-    const d = yield* digestOf(relate, paths.store)
-    const rowProblems = new Map<string, number>()
-    const note = (what: string): void => {
-      rowProblems.set(what, (rowProblems.get(what) ?? 0) + 1)
-    }
-    for (const line of d.nodeLines) {
-      const row = parseJson(line)
-      if (row === null || typeof row !== "object" || Array.isArray(row)) {
-        note("a node row that does not parse")
+    // --- the manifest of the tables (law 12)
+    const actualTables: Array<{ file: string; sha256: string; rows: number }> = []
+    for (const t of normManifest.tables) {
+      const p = `${paths.normalized}/${t.file}`
+      if (!(yield* fs.exists(p))) {
+        actualTables.push({ file: t.file, sha256: "", rows: -1 })
         continue
       }
-      const o = row as Record<string, Json>
-      const label = typeof o["l"] === "string" ? o["l"] : ""
-      const props = (typeof o["p"] === "object" && o["p"] !== null && !Array.isArray(o["p"])
-        ? o["p"]
-        : {}) as Record<string, Json>
-      for (const p of nodeRowProblems(doc, label, props).slice(0, 3)) note(p)
+      const bytes = yield* fs.readFile(p)
+      actualTables.push({
+        file: t.file,
+        sha256: createHash("sha256").update(bytes).digest("hex"),
+        rows: parseCsvRows(new TextDecoder().decode(bytes)).length
+      })
     }
-    for (const line of d.relLines) {
-      const row = parseJson(line)
-      if (row === null || typeof row !== "object" || Array.isArray(row)) {
-        note("a relation row that does not parse")
-        continue
+    const listedTables = (yield* fs.readDirectory(paths.normalized))
+      .filter((f) => f.endsWith(".csv"))
+      .sort(cmpStr)
+
+    // --- the declarations the lint honours: the Terms (the vocabulary
+    // of the readings), the notation the datasets declare, the declared
+    // heuristic names, and the model's own vocabulary
+    const declared = new Set<string>()
+    for (const n of nodes) if (n.label === "Term") declared.add(n.name)
+    for (const [ds, ids] of resolution.graph.identifiers) {
+      const notation = declareNotation(ds, Array.from(ids).sort(cmpStr)).notation
+      for (const s of [...notation.collectionWords, ...notation.abbreviations]) declared.add(s)
+    }
+    for (const list of Object.values(DECLARED_ABBREVIATIONS)) {
+      for (const a of list) declared.add(a)
+    }
+    for (const h of DECLARED_HEURISTICS) declared.add(h)
+    for (const n of Object.values(doc.nodes)) {
+      declared.add(n.label)
+      for (const k of Object.keys(n.properties)) declared.add(k)
+    }
+    for (const r of Object.values(doc.relationships)) {
+      declared.add(r.type)
+      for (const k of Object.keys(r.properties)) declared.add(k)
+    }
+    const storeNames = new Set(nodes.filter((n) => n.label === "Name").map((n) => n.name))
+    const lintSources: Array<{ file: string; text: string }> = []
+    const resolutionDir = `${paths.root}/src/domain/resolution`
+    if (yield* fs.exists(resolutionDir)) {
+      const sourceNames = (yield* fs.readDirectory(resolutionDir))
+        .filter((n) => n.endsWith(".ts") && !n.endsWith(".test.ts"))
+        .sort(cmpStr)
+      for (const n of sourceNames) {
+        lintSources.push({
+          file: `src/domain/resolution/${n}`,
+          text: yield* fs.readFileString(path.join(resolutionDir, n))
+        })
       }
-      const o = row as Record<string, Json>
-      const al = typeof o["al"] === "string" ? o["al"] : ""
-      const t = typeof o["t"] === "string" ? o["t"] : ""
-      const bl = typeof o["bl"] === "string" ? o["bl"] : ""
-      const props = (typeof o["p"] === "object" && o["p"] !== null && !Array.isArray(o["p"])
-        ? o["p"]
-        : {}) as Record<string, Json>
-      for (const p of relRowProblems(doc, t, al, bl, props).slice(0, 3)) note(p)
-    }
-    const distinct = Array.from(rowProblems.keys()).sort(cmpStr)
-    if (distinct.length === 0) {
-      yield* Console.log("  every row uses a declared label, type, key and type")
-    } else {
-      let rowsOff = 0
-      for (const n of rowProblems.values()) rowsOff += n
-      yield* need(false, `${rowsOff} row problems across ${distinct.length} kinds`)
-      for (const what of distinct.slice(0, 10)) {
-        yield* Console.log(`  - ${what}: ${rowProblems.get(what)}`)
-      }
-    }
-    // the generated page agrees with the model too
-    const counts = yield* storeNodeCounts(relate, paths.store)
-    const page = yield* fs.readFileString(paths.modelDoc).pipe(Effect.option)
-    if (Option.isNone(page)) {
-      yield* need(false, "docs/model.md missing; run build or kolofon model")
-    } else if (page.value !== modelPage(doc, counts)) {
-      yield* need(false, "docs/model.md differs from the model; rerun build")
     }
 
-    // L10 — no truncated result
-    yield* Console.log("law 10: no truncated result")
-    const nodeCount = yield* storeCount(
-      relate, paths.store, "MATCH (n) RETURN count(n) AS c"
+    // --- the twelve laws, one line each
+    yield* Console.log(
+      "two sit above the laws, and no program checks them: identity is the " +
+        "literal, and a read adds no fact the record does not carry"
     )
-    const relCount = yield* storeCount(
-      relate, paths.store, "MATCH ()-[r]->() RETURN count(r) AS c"
+    yield* law(
+      "lint: the heuristics name no string of the store outside the declarations",
+      heuristicLintFindings(lintSources, storeNames, declared)
     )
-    if (nodeCount === undefined || relCount === undefined) {
-      yield* need(false, "the store's counts did not come back")
-    } else {
-      yield* need(
-        d.count === nodeCount + relCount,
-        `the digest hashed ${d.count} rows; the store holds ${nodeCount} nodes + ${relCount} relations`
+    yield* law(
+      "law 1: every statement traces to the dataset",
+      traceFindings(nodes, rels, layer1Types, leadTypes)
+    )
+    yield* law(
+      "law 2: a mention's place holds its string",
+      mentionPlaceFindings(placeMentions, fieldTextOf)
+    )
+    yield* law(
+      "law 3: an interpretation never leaves its input",
+      interpretationInputFindings(interps, recordFieldOf, PATTERN_INPUTS)
+    )
+    yield* law(
+      "law 4: identity is the literal",
+      duplicateNameFindings(nodes.filter((n) => n.label === "Name").map((n) => n.name))
+    )
+    yield* law("law 5: nothing merges", labelCountsStable(countsBefore, countsAfter))
+    yield* law(
+      "law 6: every lead is declared and grounded",
+      leadFindings(
+        rels
+          .filter((r) => leadTypes.has(r.type))
+          .map((r) => ({
+            type: r.type,
+            heuristic: typeof r.props["heuristic"] === "string" ? r.props["heuristic"] : "",
+            basis: typeof r.props["basis"] === "string" ? r.props["basis"] : ""
+          })),
+        leadTypes,
+        new Set(DECLARED_HEURISTICS)
       )
-      yield* Console.log(
-        `  digest hashed ${d.count} rows; the store holds ${nodeCount} nodes + ${relCount} relations`
+    )
+    yield* law("law 7: the store agrees with the declared model", [
+      ...ontologyAgreementFindings(doc, held),
+      ...rowModelFindings(doc, nodes, rels),
+      ...modelPageFindings(doc, labelCounts, Option.isSome(page) ? page.value : undefined)
+    ])
+    yield* law("law 8: the store gives back what the projection wrote", [
+      ...countsAgree("label", labelCounts, objectAt(storeManifest, "nodes")),
+      ...countsAgree("type", typeCounts, objectAt(storeManifest, "edges")),
+      ...countsAgree("heuristic", heuristicCounts, reportHeuristics)
+    ])
+    yield* law("law 9: two builds, one digest", digestFindings(recordedDigest, d.hash))
+    yield* law("law 10: every claim of the article is a named query", [
+      ...parsedActs.failures,
+      ...claimsFindings(claims, book)
+    ])
+    yield* law(
+      "law 11: no result is silently short",
+      silentShortfallFindings(d.count, nodeCount, relCount, results)
+    )
+    yield* law("law 12: nothing secret, and the manifest agrees", [
+      ...secretFindings(tracked),
+      ...manifestAgreementFindings(
+        normManifest.tables.map((t) => ({
+          dataset: t.dataset,
+          table: t.table,
+          file: t.file,
+          sha256: t.sha256,
+          rows: t.rows
+        })),
+        actualTables,
+        listedTables
       )
-    }
+    ])
 
     yield* Console.log("")
-    if (failures.length > 0) {
-      yield* Console.log(`CHECK FAILED: ${failures.length}`)
-      for (const f of failures.slice(0, 40)) yield* Console.log(` - ${f.slice(0, 240)}`)
+    if (failed > 0) {
+      yield* Console.log(`CHECK FAILED: ${failed}`)
       return yield* new RelateError({ message: "check: the laws do not hold" })
     }
     yield* Console.log("CHECK PASSED: every law holds")
   })
-).pipe(Command.withDescription("The laws; exit 0 when they hold"))
+).pipe(Command.withDescription("The twelve laws; exit 0 when they hold"))
+
 
 const objectAt = (
   v: Json | undefined,
@@ -968,14 +1117,6 @@ const objectAt = (
   }
   return out
 }
-
-const arrayAt = (v: Json | undefined, key: string): Array<Json> | undefined => {
-  if (v === undefined || typeof v !== "object" || Array.isArray(v)) return undefined
-  const child = (v as Record<string, Json>)[key]
-  return Array.isArray(child) ? child : undefined
-}
-
-const normItem = (column: string): string => column.replace(/item_\d+_/g, "item_N_")
 
 // --- the ledger of verdicts ---------------------------------------------------
 
@@ -1825,16 +1966,12 @@ const outline = Command.make("outline", {}, () =>
 
 // --- the tree ---------------------------------------------------------------
 
-const diorama = Command.make("diorama", {}, () =>
-  Effect.asVoid(buildDiorama())
-).pipe(Command.withDescription("Write diorama.html: one file, the engine, the whole vault"))
-
 const kolofon = Command.make("kolofon").pipe(
   Command.withDescription(
     "Kolofon: five open manuscript datasets in one Relate store, with the evidence on every relation."
   ),
   Command.withSubcommands([
-    version, schema, rows, read, build, model, check, digest, query, outline, diorama
+    version, schema, rows, read, build, model, check, digest, query, outline
   ])
 )
 

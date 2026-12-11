@@ -22,11 +22,17 @@ import type { Row } from "../rows.ts"
 import type { Vault } from "../vault.ts"
 import { buildGraph, type GraphView } from "./graph.ts"
 import { foldLeads, type FoldResult } from "./fold.ts"
+import { HEURISTIC as FOLD_HEURISTIC } from "./fold.ts"
 import { identifierForm, type FormResult } from "./identifier-form.ts"
+import { HEURISTIC as FORM_HEURISTIC } from "./identifier-form.ts"
 import { glossLeads, type GlossResult } from "./gloss.ts"
+import { HEURISTIC as GLOSS_HEURISTIC } from "./gloss.ts"
 import { kbLabel, type KbLabelResult } from "./kb-label.ts"
+import { HEURISTIC as KB_HEURISTIC } from "./kb-label.ts"
 import { kindByStructure, type KindResult } from "./kind-by-structure.ts"
+import { HEURISTIC as KIND_HEURISTIC } from "./kind-by-structure.ts"
 import { nearName, type NearNameResult } from "./near-name.ts"
+import { HEURISTIC as NEAR_HEURISTIC } from "./near-name.ts"
 import type { InterpretationStats } from "../interpretation.ts"
 
 export interface ResolutionReport {
@@ -40,6 +46,17 @@ export interface ResolutionRun {
   readonly graph: GraphView
   readonly report: ResolutionReport
 }
+
+/** The register of the heuristics: the declared names a lead's
+ *  `heuristic` may carry (law 6). */
+export const DECLARED_HEURISTICS: ReadonlyArray<string> = [
+  FOLD_HEURISTIC,
+  FORM_HEURISTIC,
+  NEAR_HEURISTIC,
+  GLOSS_HEURISTIC,
+  KIND_HEURISTIC,
+  KB_HEURISTIC
+].sort(cmpStr)
 
 export const LIBRARY = "british-library"
 

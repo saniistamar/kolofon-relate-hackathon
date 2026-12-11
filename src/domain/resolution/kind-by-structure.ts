@@ -32,7 +32,7 @@ export interface KindResult {
   readonly parameters: { readonly [k: string]: string | number | ReadonlyArray<string> }
 }
 
-const HEURISTIC = "kind_by_structure"
+export const HEURISTIC = "kind_by_structure"
 
 /** The register: the nouns of the layer-1 relations, as checkpoint 01
  *  4.7 and checkpoint 03, 3.2 mean them. */

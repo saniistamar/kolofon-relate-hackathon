@@ -5,8 +5,8 @@ things. A relation is shared only when the meanings agree. This file
 is the agreement: every column of every dataset, the relation it
 earns, and the note that earns it. The emitters of layer 1
 (`src/domain/native.ts`) declare the same register in code; a column
-that earns no note earns no relation. `data/decisions/mapping.csv` is
-the first build's column table and waits to be retired.
+that earns no note earns no relation. The first build's column table,
+`data/decisions/mapping.csv`, named the relations of v0 and is retired.
 
 ## The rules of the build
 

@@ -32,6 +32,7 @@ import type { Table } from "./native.ts"
 import { asProp, failure, type Failure, type PropValue, type Row } from "./rows.ts"
 import { sentencesWithSpans, type CacheLine } from "./readings.ts"
 import { stated, type SchemaDef } from "./schema.ts"
+import { NOUN_OF } from "./resolution/kind-by-structure.ts"
 import type { Json } from "./json.ts"
 
 export const PATTERN_VERSION = 1
@@ -43,6 +44,28 @@ export const readSource = (l: CacheLine): string =>
 
 export const patternSource = (pattern: string): string =>
   `pattern:${pattern}@${PATTERN_VERSION}`
+
+/** The Library prose fields: the three the reads and the patterns cover. */
+const LIBRARY_FIELDS = [
+  "custodial_history",
+  "source_of_acquisition",
+  "scope_and_content"
+] as const
+
+/** The input each pattern reads (checkpoint 03, 6.4): the dataset and
+ *  the fields the pattern was made from. Law 3 reads this declaration:
+ *  an interpretation of a pattern lies in its pattern's input. */
+export const PATTERN_INPUTS: Readonly<Record<string, {
+  readonly dataset: string
+  readonly fields: ReadonlyArray<string>
+}>> = {
+  ruler_title: { dataset: "british-library", fields: LIBRARY_FIELDS },
+  gloss: { dataset: "british-library", fields: LIBRARY_FIELDS },
+  cf_shelfmark: { dataset: "british-library", fields: LIBRARY_FIELDS },
+  year: { dataset: "british-library", fields: LIBRARY_FIELDS },
+  collection_of: { dataset: "british-library", fields: LIBRARY_FIELDS },
+  monk: { dataset: "dreamsea", fields: ["copyist", "colophon"] }
+}
 
 /** The terms whose source gives a value of its own: a date or a
  *  shelfmark in the form the source printed (checkpoint 03, 6.3). */
@@ -274,8 +297,7 @@ export const interpretationRows = (
   }
 
   // --- the patterns ------------------------------------------------------------
-  // The Library prose fields: the three the reads cover.
-  const LIBRARY_FIELDS = ["custodial_history", "source_of_acquisition", "scope_and_content"]
+  // The Library prose fields are LIBRARY_FIELDS, above.
   const collectionWords = collectionWordsOf(bl)
 
   for (const r of bl) {
@@ -357,6 +379,13 @@ export const interpretationRows = (
         ...(interp.value !== undefined ? { value: interp.value } : {})
       }))
     }
+  }
+  // the register's nouns are the store's declared Terms (checkpoint 04,
+  // 6.5): layer 2 writes the vocabulary, so the resolution layer adds
+  // relations only and the count of every label is the same before and
+  // after it runs (law 5).
+  for (const noun of Array.from(new Set(Object.values(NOUN_OF))).sort()) {
+    rows.push(nodeRow("Term", noun, "register", {}))
   }
 
   const failuresByKind: Record<string, number> = {}

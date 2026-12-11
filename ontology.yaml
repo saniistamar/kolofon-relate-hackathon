@@ -912,8 +912,8 @@ relationships:
     from: { node: Name }
     to: { node: Term }
     description: >-
-      A relation or a reading takes the string as this term. Declared
-      Written by the resolution layer.
+      A relation or a reading takes the string as this term. Written by
+      the resolution layer.
     properties:
       heuristic:
         type: STRING

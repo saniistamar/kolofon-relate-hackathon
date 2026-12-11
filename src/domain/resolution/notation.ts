@@ -34,8 +34,10 @@ export interface NotationCheck {
 }
 
 /** The declared abbreviations, per dataset: what the register says
- *  the prose may leave out of an identifier. */
-const DECLARED: Readonly<Record<string, ReadonlyArray<string>>> = {
+ *  the prose may leave out of an identifier. The heuristic lint reads
+ *  this declaration: a literal the register declares is the
+ *  notation's, not a value the heuristic happens to know. */
+export const DECLARED: Readonly<Record<string, ReadonlyArray<string>>> = {
   "british-library": ["MS"]
 }
 

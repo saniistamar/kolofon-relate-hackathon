@@ -57,8 +57,8 @@ Counts are of the current store; `mise run build` refreshes them.
 | `SPONSORED_BY` | A column names the sponsor. Fed by DREAMSEA sponsor. "Anonymous" makes no relation. Layer 1. | `field`, `origin` |
 | `TABLE_OF` | This table belongs to this dataset. Layer 0. |  |
 | `TITLED` | A title field gives this title. A title is a Name, like every other string (item 55). Fed by the Library title, the Wikisource param_title on a trusted page only (item 33), and the Wikidata label_en, wd_P1476 and aliases_en. Layer 1. | `field`, `origin` |
-| `USED_AS` | A relation or a reading takes the string as this term. Declared here; no code writes it yet. Resolution. | `basis`, `heuristic` |
-| `VARIANT_OF` | The first string is the hub under another spelling. Declared here; no code writes it yet. Resolution. | `basis`, `heuristic` |
+| `USED_AS` | A relation or a reading takes the string as this term. Declared Written by the resolution layer. | `basis`, `heuristic` |
+| `VARIANT_OF` | The first string is the hub under another spelling. Written by the resolution layer. | `basis`, `heuristic` |
 | `WRITTEN_IN` | A column names the language. `slot` rides the relation when the column is per item. Fed by the Library language and languages, DREAMSEA item_N_language, and the Wikidata wd_P407, as qids. Layer 1. | `field`, `origin`, `slot` |
 
 ## Properties

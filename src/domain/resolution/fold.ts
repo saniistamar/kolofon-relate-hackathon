@@ -33,7 +33,7 @@ export interface FoldResult {
   readonly parameters: { readonly [k: string]: string | number | ReadonlyArray<string> }
 }
 
-const HEURISTIC = "fold"
+export const HEURISTIC = "fold"
 
 export const foldLeads = (graph: GraphView): FoldResult => {
   const rows: Array<Row> = []

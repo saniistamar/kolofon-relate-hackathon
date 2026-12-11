@@ -1,4 +1,5 @@
 {
+ "digest": "a564218a69e2f1303ea7cafa8356a567c551638c23a60f012cb6d694e2f8dd1a",
  "edges": {
   "AUTHORED_BY": 2181,
   "CALLED": 92053,
@@ -22,7 +23,7 @@
   "LOCATED_IN": 19349,
   "MENTIONS": 7966,
   "ORIGINATED_IN": 157,
-  "READ_FROM": 53105,
+  "READ_FROM": 53106,
   "RELATED_TO": 83,
   "SPONSORED_BY": 3000,
   "TABLE_OF": 10,
@@ -50,5 +51,6 @@
   "Table": 10,
   "Term": 30
  },
+ "rows": 595918,
  "store": "kolofon.rl"
 }
