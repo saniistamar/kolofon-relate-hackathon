@@ -1,19 +1,23 @@
 /**
- * The explorer's runtime. It opens the Relate engine inside this file,
- * loads the store's rows into it, and lets a person walk the vault:
- * search any node, grow a node's neighbourhood, filter what the desk
- * draws, read the evidence on every relation, and find the path
- * between two nodes.
+ * The explorer's runtime: the team's instrument on the store (kolofon/004
+ * D5, D8). It opens the Relate engine in the page, loads the store's
+ * rows into it — the rows ride beside the page as a compressed asset,
+ * not inline — and lets a person walk the vault: search any node,
+ * grow one hop from a selection, read the evidence on every relation,
+ * filter what the desk draws with the lens by label, and find the
+ * path between two nodes.
  *
- * Everything the page shows is an answer the engine gave. The graph is
- * a live query per gesture; the counts are the engine's; the evidence
- * on a relation is the sentence and the span the relation carries.
- * The labels and the relation types in the lens come from the declared
- * model, and a name the model does not declare is refused before it
- * reaches a statement.
+ * Moved from src/diorama/page/main.ts (kolofon/003), which the one-file
+ * diorama carried. The engine answers the search, the counts and the
+ * path; the desk draws from the pool — the same rows the payload hands
+ * the engine (kolofon/003 D2). The labels and the relation types in
+ * the lens come from the declared model, and a name the model does not
+ * declare is refused before it reaches a statement.
  */
 import init, { RelateDb } from "@relate/relate-wasm"
 import { parseEnvelope } from "@relate/relate-wasm/envelope.js"
+import relateWasmUrl from "@relate/relate-wasm/relate_bg.wasm?url"
+import "./style.css"
 
 interface Props {
   readonly [key: string]: string | number | boolean | null
@@ -69,22 +73,30 @@ const SIM_CAP = 400
 const EDGE_DRAW_CAP = 3000
 /** Above this many drawn nodes the desk skips canvas labels. */
 const LABEL_CAP = 2000
-/** The longest chain the path finder asks for. */
+/** The longest chain the path finder asks for; the panel names it. */
 const PATH_BOUND = 6
 const SEARCH_LIMIT = 25
 const SEARCH_DEBOUNCE = 220
-const ORIGINS = ["native", "inferred", "decided"] as const
-type Origin = (typeof ORIGINS)[number]
 
-/** One stamp colour per label; the chips carry the same ink. */
+/**
+ * Provenance, in five classes the lens can hold. Four ride `origin`;
+ * the resolution leads carry `heuristic` instead; layer 0's rows and
+ * the interpretations carry neither.
+ */
+const PROVENANCE = ["native", "inferred", "decided", "resolved", "structural"] as const
+type Provenance = (typeof PROVENANCE)[number]
+
+/** One stamp colour per declared label; the chips carry the same ink. */
 const LABEL_COLOURS: Readonly<Record<string, string>> = {
-  Manuscript: "#1b1c1e",
-  Text: "#3b5f92",
-  Place: "#4a7a5e",
+  Record: "#1b1c1e",
   Name: "#8a6d3b",
-  Collection: "#7a4a5e",
-  Language: "#35707e",
-  Script: "#5d5470"
+  Page: "#35707e",
+  Colophon: "#7a4a5e",
+  Publication: "#3b5f92",
+  Mention: "#94572b",
+  Term: "#5d5470",
+  Dataset: "#4a7a5e",
+  Table: "#56636a"
 }
 const FALLBACK_COLOUR = "#5b6066"
 const labelColour = (label: string): string => LABEL_COLOURS[label] ?? FALLBACK_COLOUR
@@ -97,19 +109,6 @@ const fmt = (n: number): string => n.toLocaleString("en-GB")
 
 const truncated = (text: string, len: number): string =>
   text.length > len ? text.slice(0, len - 1) + "…" : text
-
-/** One inline block: base64, gzip when the bytes say so. */
-async function decodeBlock(id: string): Promise<Uint8Array> {
-  const text = $(id).textContent ?? ""
-  const binary = atob(text.trim())
-  const bytes = new Uint8Array(binary.length)
-  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
-  if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
-    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))
-    return new Uint8Array(await new Response(stream).arrayBuffer())
-  }
-  return bytes
-}
 
 /* --- the engine --------------------------------------------------------- */
 
@@ -133,7 +132,9 @@ function ask(statement: string, params?: Record<string, unknown>): Answer {
   return { columns: envelope.columns, rows: envelope.rows as ReadonlyArray<Record<string, unknown>>, error: null }
 }
 
-/** The rows into the engine: nodes by label, then relations by shape. */
+/** The rows into the engine: nodes by label, then relations by shape.
+ *  One declared type may carry two endpoint shapes (READ_FROM: Record
+ *  to Table, Page to Table), so the shapes group on the whole triple. */
 async function loadRows(payload: Payload): Promise<void> {
   if (engine === undefined) throw new Error("the engine is not open")
   const nodesByLabel = new Map<string, Array<Payload["nodes"][number]>>()
@@ -161,14 +162,15 @@ async function loadRows(payload: Payload): Promise<void> {
     rows: Array<Payload["relations"][number]>
   }>()
   for (const relation of payload.relations) {
-    const shape = shapes.get(relation.type) ?? {
+    const shapeKey = `${relation.type}\u0000${relation.fromLabel}\u0000${relation.toLabel}`
+    const shape = shapes.get(shapeKey) ?? {
       type: relation.type,
       from: relation.fromLabel,
       to: relation.toLabel,
       rows: []
     }
     shape.rows.push(relation)
-    shapes.set(relation.type, shape)
+    shapes.set(shapeKey, shape)
   }
   for (const shape of shapes.values()) {
     const keys = new Set<string>()
@@ -205,10 +207,9 @@ const SEARCH_STATEMENT =
 
 const LABEL_COUNTS_STATEMENT = "MATCH (n) RETURN labels(n)[0] AS l, count(*) AS c ORDER BY l"
 const TYPE_COUNTS_STATEMENT = "MATCH ()-[r]->() RETURN type(r) AS t, count(*) AS c ORDER BY t"
-const DATASET_COUNTS_STATEMENT =
-  "MATCH (n:Manuscript) RETURN coalesce(n.dataset, '—') AS d, count(*) AS c ORDER BY d"
-const ORIGIN_COUNTS_STATEMENT =
-  "MATCH ()-[r]->() RETURN coalesce(r.origin, 'native') AS o, count(*) AS c ORDER BY o"
+const PROVENANCE_COUNTS_STATEMENT =
+  "MATCH ()-[r]->() RETURN coalesce(r.origin, CASE WHEN r.heuristic IS NULL THEN 'structural' " +
+  "ELSE 'resolved' END) AS o, count(*) AS c ORDER BY o"
 
 const pathStatement = (aLabel: string, bLabel: string): string =>
   `MATCH p = shortestPath((a:${aLabel} {name: $a})-[*..${PATH_BOUND}]-(b:${bLabel} {name: $b})) ` +
@@ -256,10 +257,21 @@ const incident = new Map<string, Array<GEdge>>() // node key → the relations t
  */
 
 /**
+ * The evidence's read chain: which Record a Mention sits in, which
+ * string a Mention holds, and the colophon text behind a Record's
+ * colophon field — the one field whose text the store carries, so the
+ * one place the page can draw a mark. The other fields' text stays in
+ * the datasets; the panel says so in words.
+ */
+const mentionRecord = new Map<string, string>() // Mention key → Record key
+const mentionString = new Map<string, string>() // Mention key → the string it holds
+const recordColophon = new Map<string, string>() // Record key → text_as_written
+
+/**
  * The selected nodes. The desk holds exactly their one hop: each
  * selected node, plus the far end of every visible relation that
- * touches it. With nothing selected, the desk holds everything the
- * lens allows. The rail lists them; clicking one there takes it off.
+ * touches it. With nothing selected, the desk holds nothing. The rail
+ * lists them; clicking one there takes it off.
  */
 const selection = new Set<string>()
 /** Nodes the force layout has moved; they go home when the selection empties. */
@@ -348,16 +360,45 @@ function buildPool(payload: Payload): void {
       ilist.push(edge)
       incident.set(end, ilist)
     }
+    // The read chain's indexes, one pass while the relations come in.
+    if (edge.type === "MENTIONS") {
+      mentionRecord.set(keyOf(edge.toLabel, edge.to), keyOf(edge.fromLabel, edge.from))
+    } else if (edge.type === "HAS_STRING") {
+      mentionString.set(keyOf(edge.fromLabel, edge.from), edge.to)
+    } else if (edge.type === "HAS_COLOPHON") {
+      const text = nodes.get(keyOf(edge.toLabel, edge.to))?.props["text_as_written"]
+      if (typeof text === "string") recordColophon.set(keyOf(edge.fromLabel, edge.from), text)
+    }
   }
 }
 
-const originOf = (e: GEdge): Origin => {
-  const v = e.props["origin"]
-  return typeof v === "string" && (ORIGINS as ReadonlyArray<string>).includes(v) ? (v as Origin) : "native"
+const originOf = (props: Props): Provenance => {
+  const v = props["origin"]
+  if (typeof v === "string" && (PROVENANCE as ReadonlyArray<string>).includes(v)) {
+    return v as Provenance
+  }
+  return typeof props["heuristic"] === "string" ? "resolved" : "structural"
 }
 
-const datasetOf = (n: GNode): string =>
-  n.label === "Manuscript" ? String(n.props["dataset"] ?? "—") : ""
+/** The provenance in words, per class: what the page claims, no more. */
+const provenanceWords = (edge: GEdge): string => {
+  const field = String(edge.props["field"] ?? "")
+  const withField = field !== "" ? ` — ${field}` : ""
+  switch (originOf(edge.props)) {
+    case "native":
+      return `stated by a column${withField}`
+    case "decided":
+      return `stated by a decision${withField}`
+    case "inferred":
+      return `read from the prose${withField}`
+    case "resolved":
+      return `a resolution lead — heuristic ${String(edge.props["heuristic"] ?? "")}`
+    case "structural":
+      return edge.type === "INTERPRETED_AS"
+        ? "an interpretation at a mention"
+        : "the store's own rows — no column states this relation"
+  }
+}
 
 /* --- the lens: filters ----------------------------------------------------- */
 
@@ -365,32 +406,26 @@ const filterState: {
   labels: Set<string>
   types: Set<string>
   origins: Set<string>
-  datasets: Set<string>
 } = {
   labels: new Set(),
   types: new Set(),
-  origins: new Set(),
-  datasets: new Set()
+  origins: new Set()
 }
 
 const storeCounts: {
   labels: Map<string, number>
   types: Map<string, number>
-  datasets: Map<string, number>
   origins: Map<string, number>
 } = {
   labels: new Map(),
   types: new Map(),
-  datasets: new Map(),
   origins: new Map()
 }
 
-const passesLabel = (n: GNode): boolean =>
-  filterState.labels.has(n.label) &&
-  (n.label !== "Manuscript" || filterState.datasets.has(datasetOf(n)))
+const passesLabel = (n: GNode): boolean => filterState.labels.has(n.label)
 
 const passesEdge = (e: GEdge): boolean =>
-  filterState.types.has(e.type) && filterState.origins.has(originOf(e))
+  filterState.types.has(e.type) && filterState.origins.has(originOf(e.props))
 
 /** The drawn set: exactly one hop from the selection — each selected
  * node, plus the far end of every visible relation that touches it,
@@ -678,10 +713,12 @@ function frame(): void {
 
 /* --- the drawing --------------------------------------------------------- */
 
-const EDGE_STYLES: Readonly<Record<Origin, { colour: string; dash: Array<number> | null }>> = {
+const EDGE_STYLES: Readonly<Record<Provenance, { colour: string; dash: Array<number> | null }>> = {
   native: { colour: "#b9bcbb", dash: null },
   inferred: { colour: "#3b5f92", dash: [5, 4] },
-  decided: { colour: "#6a6255", dash: null }
+  decided: { colour: "#6a6255", dash: null },
+  resolved: { colour: "#8a8273", dash: [2, 3] },
+  structural: { colour: "#c8cac9", dash: null }
 }
 
 let pathState: { nodeKeys: Set<string>; pairTypes: Set<string> } | null = null
@@ -710,7 +747,7 @@ function draw(): void {
       if (a === undefined || b === undefined) continue
       if (!drawnKeys.has(keyOf(a.label, a.name)) || !drawnKeys.has(keyOf(b.label, b.name))) continue
       const onPath = pathState !== null && pathState.pairTypes.has(pk)
-      const style = EDGE_STYLES[originOf(e)]
+      const style = EDGE_STYLES[originOf(e.props)]
       ctx.beginPath()
       ctx.setLineDash(onPath ? [] : style.dash ?? [])
       ctx.strokeStyle = onPath ? "#b3402a" : style.colour
@@ -726,7 +763,7 @@ function draw(): void {
 
   // Nodes, biggest last so the hubs read over their neighbours. Above
   // the flat threshold every unselected node is a 3px square of its
-  // stamp — 122,487 arcs do not fit a frame.
+  // stamp — 239,162 arcs do not fit a frame.
   const flat = state.nodes.length > 5000
   const ordered = [...state.nodes].sort((a, b) => a.degree - b.degree)
   for (const n of ordered) {
@@ -764,7 +801,7 @@ function draw(): void {
   // node's label rather than overprint it. Above the label budget the
   // disc reads as dots and labels nothing.
   if (state.nodes.length <= LABEL_CAP) {
-    ctx.font = '11px "Courier Prime", monospace'
+    ctx.font = '11px "Cascadia Mono", Consolas, monospace'
     ctx.textAlign = "center"
     const placed: Array<[number, number, number, number]> = []
     const labelled = [...state.nodes].sort((a, b) => b.degree - a.degree)
@@ -811,7 +848,7 @@ function rebuildNodeButtons(): void {
   host.innerHTML = ""
   nodeButtons.clear()
   // A keyboard control per drawn node, up to a budget: the highest
-  // degree first, the selection always. 122,000 transparent buttons
+  // degree first, the selection always. 239,000 transparent buttons
   // would be neither keyboard help nor DOM.
   const state = drawnState().nodes
   const capped = state.length > 400
@@ -922,33 +959,44 @@ function deselect(k: string): void {
 /* --- the card ---------------------------------------------------------------- */
 
 /**
- * The sentence and its span. The span's offsets index the catalogue
- * state the read saw, not the sentence; the span's text is the read's
- * value, and the sentence is the sentence of the state around it — so
- * the mark goes on the value inside the sentence. When the read
- * located no span (`spanSource: "none"`), the sentence is the whole
- * state and the origin line says no span was located. The page never
- * claims a mark it did not draw.
+ * The read behind a relation, spelled out. The mention chain —
+ * MENTIONS, HAS_STRING, INTERPRETED_AS — carries the place: the
+ * Mention's field, its start and its end. The store carries the
+ * field's text only for the colophon (`text_as_written` on the
+ * Colophon node), so only there can the page draw the mark: the
+ * mention's string, marked inside the sentence. Every other field's
+ * text stays in the datasets, and the panel says plainly that the
+ * read located no span. The page never claims a mark it did not draw.
  */
-function sentenceWithSpan(props: Props, valueText: string | undefined, host: HTMLElement): void {
-  const sentence = props["sentence"]
-  if (typeof sentence !== "string" || sentence.length === 0) {
-    const p = document.createElement("p")
-    p.className = "note"
-    p.textContent = props["origin"] === "decided"
-      ? "A relation the project decided; the catalogue states it by a column."
-      : "A relation the catalogue states by a column; there is no sentence behind it."
-    host.append(p)
-    return
+function readSection(edge: GEdge, host: HTMLElement): void {
+  let mentionKey: string | undefined
+  if (edge.type === "MENTIONS") mentionKey = keyOf(edge.toLabel, edge.to)
+  else if (edge.type === "HAS_STRING" || edge.type === "INTERPRETED_AS") {
+    mentionKey = keyOf(edge.fromLabel, edge.from)
   }
-  const isRead = props["origin"] === "inferred"
-  const start = Number(props["spanStart"] ?? -1)
-  const value = isRead && start >= 0 && typeof valueText === "string" && valueText.length > 0
-    ? valueText!
-    : undefined
+  if (mentionKey === undefined) return
+  const recordKey = mentionRecord.get(mentionKey)
+  const mention = nodes.get(mentionKey)
+  const field = String(mention?.props["field"] ?? edge.props["field"] ?? "")
+  const start = mention?.props["start"]
+  const end = mention?.props["end"]
+  const value =
+    edge.type === "HAS_STRING" ? edge.to : mentionString.get(mentionKey)
+  const line = document.createElement("p")
+  line.className = "read-line"
+  const where: Array<string> = []
+  if (recordKey !== undefined) where.push(truncated(recordKey.split("\u0000")[1] ?? "", 60))
+  if (field !== "") where.push(`field ${field}`)
+  if (typeof start === "number" && typeof end === "number") where.push(`place ${start}–${end}`)
+  line.textContent = `the read: ${where.join(" · ")}`
+  host.append(line)
+  // The sentence: the store carries the field's text for the colophon
+  // and for no other field.
+  const sentence =
+    field === "colophon" && recordKey !== undefined ? recordColophon.get(recordKey) : undefined
   const p = document.createElement("p")
   let marked = false
-  if (value !== undefined) {
+  if (sentence !== undefined && sentence.length > 0 && value !== undefined && value.length > 0) {
     const at = sentence.indexOf(value)
     if (at >= 0) {
       p.append(document.createTextNode(sentence.slice(0, at)))
@@ -957,18 +1005,17 @@ function sentenceWithSpan(props: Props, valueText: string | undefined, host: HTM
       span.textContent = value
       p.append(span, document.createTextNode(sentence.slice(at + value.length)))
       marked = true
+    } else {
+      p.textContent = sentence
     }
+    host.append(p)
   }
-  if (!marked) p.textContent = sentence
-  host.append(p)
-  const where = document.createElement("p")
-  where.className = isRead ? "origin-read" : "origin-decided"
-  where.textContent = !isRead
-    ? `stated by a column — ${String(props["field"] ?? "")} in ${String(props["table"] ?? "")}`
-    : marked
-      ? `read from the prose — the span is marked; confidence ${String(props["confidence"] ?? "")}`
-      : `read from the prose — the read located no span; confidence ${String(props["confidence"] ?? "")}`
-  host.append(where)
+  const whereLine = document.createElement("p")
+  whereLine.className = originOf(edge.props) === "inferred" ? "origin-read" : "origin-decided"
+  whereLine.textContent = marked
+    ? "read from the prose — the span is marked"
+    : "the read located no span"
+  host.append(whereLine)
 }
 
 function fieldsList(props: Props, skip: ReadonlyArray<string>): HTMLDListElement {
@@ -987,7 +1034,7 @@ function fieldsList(props: Props, skip: ReadonlyArray<string>): HTMLDListElement
   return dl
 }
 
-const RELATION_SKIP = ["sentence", "spanStart", "spanEnd", "spanSource", "origin"] as const
+const RELATION_SKIP = ["origin"] as const
 
 function relationRow(edge: GEdge, side: GNode | undefined): HTMLDetailsElement {
   const details = document.createElement("details")
@@ -1002,8 +1049,8 @@ function relationRow(edge: GEdge, side: GNode | undefined): HTMLDetailsElement {
   }
   const origin = document.createElement("span")
   origin.className = "rel-origin"
-  origin.dataset["origin"] = originOf(edge)
-  origin.textContent = originOf(edge)
+  origin.dataset["origin"] = originOf(edge.props)
+  origin.textContent = originOf(edge.props)
   const other =
     side !== undefined &&
       keyOf(edge.fromLabel, edge.from) === keyOf(side.label, side.name)
@@ -1017,9 +1064,11 @@ function relationRow(edge: GEdge, side: GNode | undefined): HTMLDetailsElement {
   const body = document.createElement("div")
   body.className = "rel-body"
   body.append(fieldsList(edge.props, RELATION_SKIP))
-  // The read's value is the relation's target: every relation runs
-  // from a manuscript to the node the read produced.
-  sentenceWithSpan(edge.props, edge.to, body)
+  const words = document.createElement("p")
+  words.className = "q-body"
+  words.textContent = provenanceWords(edge)
+  body.append(words)
+  readSection(edge, body)
   if (side !== undefined) {
     const walkTo =
       keyOf(edge.fromLabel, edge.from) === keyOf(side.label, side.name)
@@ -1284,41 +1333,28 @@ function clearPath(): void {
   startLoop()
 }
 
-function evidenceBlock(props: Props, valueText: string): HTMLElement {
+function evidenceBlock(props: Props): HTMLElement {
   const wrap = document.createElement("div")
-  const sentence = props["sentence"]
-  if (typeof sentence === "string" && sentence.length > 0) {
-    const p = document.createElement("p")
-    p.className = "q-body"
-    const start = Number(props["spanStart"] ?? -1)
-    if (props["origin"] === "inferred" && start >= 0 && valueText.length > 0) {
-      const at = sentence.indexOf(valueText)
-      if (at >= 0) {
-        p.append(document.createTextNode(sentence.slice(0, at)))
-        const span = document.createElement("span")
-        span.className = "span"
-        span.textContent = valueText
-        p.append(span, document.createTextNode(sentence.slice(at + valueText.length)))
-      } else {
-        p.textContent = sentence
-      }
-    } else {
-      p.textContent = sentence
-    }
-    wrap.append(p)
-  } else {
-    const p = document.createElement("p")
-    p.className = "q-body"
-    p.textContent = `${String(props["field"] ?? "—")} in ${String(props["table"] ?? "—")} · ${originOf({
-      type: "",
-      fromLabel: "",
-      from: "",
-      toLabel: "",
-      to: "",
-      props
-    })}`
-    wrap.append(p)
+  const p = document.createElement("p")
+  p.className = "q-body"
+  // The hop's trace: what the relation carries, in its own words.
+  const bits: Array<string> = []
+  const field = props["field"]
+  if (typeof field === "string" && field.length > 0) bits.push(`field ${field}`)
+  if (props["slot"] !== null && props["slot"] !== undefined) bits.push(`slot ${String(props["slot"])}`)
+  const row = props["row"]
+  if (typeof row === "string" && row.length > 0) bits.push(`row ${truncated(row, 46)}`)
+  const heuristic = props["heuristic"]
+  if (typeof heuristic === "string" && heuristic.length > 0) bits.push(`heuristic ${heuristic}`)
+  const source = props["source"]
+  if (typeof source === "string" && source.length > 0) bits.push(`source ${truncated(source, 60)}`)
+  if (props["confidence"] !== null && props["confidence"] !== undefined) {
+    bits.push(`confidence ${String(props["confidence"])}`)
   }
+  const level = props["level"]
+  if (typeof level === "string" && level.length > 0) bits.push(`level ${level}`)
+  p.textContent = bits.length > 0 ? bits.join(" · ") : "no properties on this hop"
+  wrap.append(p)
   return wrap
 }
 
@@ -1403,7 +1439,8 @@ async function runPath(): Promise<void> {
   pathState = { nodeKeys, pairTypes }
   invalidateDrawn()
 
-  // The answer, spelled out: the chain, then each hop with its evidence.
+  // The answer, spelled out: the chain, the bound it used, then each
+  // hop with its evidence.
   const chain = document.createElement("p")
   chain.className = "path-chain"
   names.forEach((name, i) => {
@@ -1415,7 +1452,7 @@ async function runPath(): Promise<void> {
     chain.append(document.createTextNode(truncated(name, 46)))
   })
   const count = document.createElement("b")
-  count.textContent = `  (${hops} ${hops === 1 ? "hop" : "hops"})`
+  count.textContent = `  (${hops} ${hops === 1 ? "hop" : "hops"}, bound ${PATH_BOUND})`
   chain.append(count)
   box.append(chain)
   const list = document.createElement("ul")
@@ -1426,7 +1463,7 @@ async function runPath(): Promise<void> {
     head.className = "q-body"
     head.textContent = `${types[i] ?? ""} · ${snames[i] ?? ""} → ${enames[i] ?? ""}`
     li.append(head)
-    li.append(evidenceBlock(evidence[i] ?? {}, enames[i] ?? ""))
+    li.append(evidenceBlock(evidence[i] ?? {}))
     list.append(li)
   }
   box.append(list)
@@ -1520,19 +1557,12 @@ function buildChips(payload: Payload): void {
   filterState.types.clear()
   for (const r of payload.meta.model.relations) filterState.types.add(r.type)
 
-  const originsGroup = group("Origins")
-  for (const o of ORIGINS) {
+  const originsGroup = group("Provenance")
+  for (const o of PROVENANCE) {
     originsGroup.host.append(chipButton("origins", o, o, undefined, o))
   }
   filterState.origins.clear()
-  for (const o of ORIGINS) filterState.origins.add(o)
-
-  const datasetsGroup = group("Datasets")
-  for (const [d] of [...storeCounts.datasets].sort((a, b) => a[0].localeCompare(b[0]))) {
-    datasetsGroup.host.append(chipButton("datasets", d, d))
-  }
-  filterState.datasets.clear()
-  for (const d of storeCounts.datasets.keys()) filterState.datasets.add(d)
+  for (const o of PROVENANCE) filterState.origins.add(o)
 
   updateChipCounts()
 }
@@ -1540,20 +1570,15 @@ function buildChips(payload: Payload): void {
 function updateChipCounts(): void {
   const state = drawnState()
   const labelCounts = new Map<string, number>()
-  const datasetCounts = new Map<string, number>()
   for (const n of state.nodes) {
     labelCounts.set(n.label, (labelCounts.get(n.label) ?? 0) + 1)
-    if (n.label === "Manuscript") {
-      const d = datasetOf(n)
-      datasetCounts.set(d, (datasetCounts.get(d) ?? 0) + 1)
-    }
   }
   const typeCounts = new Map<string, number>()
   const originCounts = new Map<string, number>()
   const seen = new Set<string>()
   for (const e of state.edges) {
     typeCounts.set(e.type, (typeCounts.get(e.type) ?? 0) + 1)
-    const o = originOf(e)
+    const o = originOf(e.props)
     originCounts.set(o, (originCounts.get(o) ?? 0) + 1)
     seen.add(dirKey(e))
   }
@@ -1571,12 +1596,9 @@ function updateChipCounts(): void {
     } else if (kind === "types") {
       drawn = typeCounts.get(value) ?? 0
       total = storeCounts.types.get(value) ?? 0
-    } else if (kind === "origins") {
+    } else {
       drawn = originCounts.get(value) ?? 0
       total = storeCounts.origins.get(value) ?? 0
-    } else {
-      drawn = datasetCounts.get(value) ?? 0
-      total = storeCounts.datasets.get(value) ?? 0
     }
     countEl.textContent = ` ${fmt(drawn)}`
     chip.title = `${fmt(drawn)} on the desk of ${fmt(total)} in the store`
@@ -1726,17 +1748,31 @@ function wireCanvas(): void {
 
 /* --- the boot ---------------------------------------------------------------- */
 
+/** The store's rows, from the compressed asset beside the page. */
+async function fetchPayload(): Promise<Payload> {
+  const response = await fetch("./kolofon-store.json.gz")
+  if (!response.ok) {
+    throw new Error(
+      `the store's asset is missing (HTTP ${response.status}) — ` +
+        "bake it from the built store: pnpm --filter explorer bake"
+    )
+  }
+  const gz = new Uint8Array(await response.arrayBuffer())
+  const stream = new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"))
+  const text = new TextDecoder().decode(await new Response(stream).arrayBuffer())
+  return JSON.parse(text) as Payload
+}
+
 async function boot(): Promise<void> {
   const line = $("boot-line")
   try {
-    line.textContent = "Reading the engine…"
-    const wasmBytes = await decodeBlock("kolofon-wasm")
-    const payloadBytes = await decodeBlock("kolofon-payload")
-    const payload = JSON.parse(new TextDecoder().decode(payloadBytes)) as Payload
+    line.textContent = "Reading the store…"
+    const payload = await fetchPayload()
 
     declaredLabels = new Set(payload.meta.model.labels.map((l) => l.label))
 
     line.textContent = "Starting the engine…"
+    const wasmBytes = new Uint8Array(await (await fetch(relateWasmUrl)).arrayBuffer())
     await init(wasmBytes)
 
     line.textContent = "Loading the store…"
@@ -1754,11 +1790,8 @@ async function boot(): Promise<void> {
     for (const row of ask(TYPE_COUNTS_STATEMENT).rows) {
       storeCounts.types.set(String(row["t"] ?? ""), Number(row["c"] ?? 0))
     }
-    for (const row of ask(DATASET_COUNTS_STATEMENT).rows) {
-      storeCounts.datasets.set(String(row["d"] ?? "—"), Number(row["c"] ?? 0))
-    }
-    for (const row of ask(ORIGIN_COUNTS_STATEMENT).rows) {
-      storeCounts.origins.set(String(row["o"] ?? "native"), Number(row["c"] ?? 0))
+    for (const row of ask(PROVENANCE_COUNTS_STATEMENT).rows) {
+      storeCounts.origins.set(String(row["o"] ?? "structural"), Number(row["c"] ?? 0))
     }
 
     line.textContent = "Laying out the desk…"

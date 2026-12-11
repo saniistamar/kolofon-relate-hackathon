@@ -4,21 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Kolofon — the explorer</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta
       name="description"
-      content="Five open manuscript datasets in one graph, with the evidence on every relation. Search it, walk it, and find the path between two nodes — in one file." />
-    <style>
-      /*FONTS*/
-      /*STYLE*/
-    </style>
+      content="Five open manuscript datasets in one graph, with the evidence on every relation. Search it, walk it, and find the path between two nodes. The team's instrument, not a public page." />
   </head>
   <body>
     <div class="boot" id="boot">
       <div class="boot-spinner" aria-hidden="true"></div>
       <p class="boot-line" id="boot-line">Opening the vault…</p>
       <p class="boot-note">
-        The engine starts here, in this file. Nothing is fetched; the store's
-        rows and the engine itself travel inside this page.
+        The engine starts here, in the page. The store's rows ride beside
+        the page as a compressed asset; nothing else is fetched.
       </p>
     </div>
 
@@ -37,7 +34,7 @@
               type="text"
               spellcheck="false"
               autocomplete="off"
-              placeholder="Search the vault — a manuscript, a name, a place…"
+              placeholder="Search the vault — a record, a name, a place…"
               aria-label="Search the vault"
               aria-controls="search-results"
               aria-expanded="false" />
@@ -109,10 +106,6 @@
       </aside>
     </main>
 
-    <script type="application/octet-stream" id="kolofon-wasm">/*WASM*/</script>
-    <script type="application/json" id="kolofon-payload">/*PAYLOAD*/</script>
-    <script type="module">
-      /*SCRIPT*/
-    </script>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

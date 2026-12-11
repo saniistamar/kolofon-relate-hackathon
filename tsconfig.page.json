@@ -15,8 +15,8 @@
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
     "types": []
   },
-  "include": ["src/diorama/page/**/*.ts"]
+  "include": ["explorer/src/**/*.ts"]
 }

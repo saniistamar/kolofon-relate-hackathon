@@ -248,6 +248,21 @@ importers:
         specifier: 8.4.2
         version: 8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1)
 
+  explorer:
+    devDependencies:
+      '@relate/relate-wasm':
+        specifier: 1.6.0
+        version: 1.6.0
+      playwright-core:
+        specifier: 1.66.0
+        version: 1.66.0
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+      vite:
+        specifier: 8.4.2
+        version: 8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1)
+
 packages:
 
   '@effect/platform-node-shared@4.2.1':

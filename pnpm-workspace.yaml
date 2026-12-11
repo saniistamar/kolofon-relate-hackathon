@@ -1,6 +1,7 @@
 packages:
   - "."
   - "article"
+  - "explorer"
 allowBuilds:
   esbuild: true
 minimumReleaseAgeExclude:

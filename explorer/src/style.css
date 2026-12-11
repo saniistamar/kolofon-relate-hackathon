@@ -1,6 +1,7 @@
 /* The explorer: card stock on a cool desk, typed fields, one pencil-blue
    mark for everything a model read. The desk is the catalogue's; the
-   instruments are an explorer's — a search, a lens of chips, a path. */
+   instruments are an explorer's — a search, a lens of chips, a path.
+   The instrument runs on the machine's own faces: no font packages. */
 
 :root {
   --ground: #e7e8e7;
@@ -12,18 +13,20 @@
   --pencil: #3b5f92;
   --vermilion: #b3402a;
   --decided: #6a6255;
-  --field: "Courier Prime", "Courier New", monospace;
-  --hand: "Barlow", "Helvetica Neue", sans-serif;
-  --sign: "Barlow Condensed", "Barlow", sans-serif;
+  --field: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --hand: "Segoe UI", system-ui, sans-serif;
+  --sign: "Segoe UI", system-ui, sans-serif;
   --measure: 68ch;
   /* One stamp colour per declared label; the chips carry the same ink. */
-  --lab-manuscript: #1b1c1e;
-  --lab-text: #3b5f92;
-  --lab-place: #4a7a5e;
+  --lab-record: #1b1c1e;
   --lab-name: #8a6d3b;
-  --lab-collection: #7a4a5e;
-  --lab-language: #35707e;
-  --lab-script: #5d5470;
+  --lab-page: #35707e;
+  --lab-colophon: #7a4a5e;
+  --lab-publication: #3b5f92;
+  --lab-mention: #94572b;
+  --lab-term: #5d5470;
+  --lab-dataset: #4a7a5e;
+  --lab-table: #56636a;
 }
 
 * {
@@ -381,9 +384,10 @@ body::before {
   flex: 0 0 auto;
 }
 
-/* Origin chips carry a line sample instead of a dot: solid grey for a
-   column's word, dashed pencil-blue for a read, solid brown for a
-   decision. The card spells the origin in words besides. */
+/* Provenance chips carry a line sample instead of a dot: solid grey
+   for a column's word, dashed pencil-blue for a read, solid brown for
+   a decision, dotted graphite for a resolution lead, pale solid for
+   the store's own rows. The card spells the provenance in words. */
 .chip-line {
   width: 16px;
   height: 0;
@@ -401,6 +405,14 @@ body::before {
 
 .chip-line[data-line="decided"] {
   border-top-color: var(--decided);
+}
+
+.chip-line[data-line="resolved"] {
+  border-top: 2px dotted #8a8273;
+}
+
+.chip-line[data-line="structural"] {
+  border-top-color: #c8cac9;
 }
 
 .chip-count {
@@ -664,7 +676,7 @@ body::before {
   border-color: var(--ink);
 }
 
-/* The evidence of a path hop: typed, graphite, the span marked. */
+/* The evidence of a path hop: typed, graphite, the trace in words. */
 .q-body {
   font-family: var(--field);
   font-size: 0.76rem;
@@ -774,7 +786,7 @@ body::before {
 }
 
 /* One relation: a folded card. The summary is the other end and the
-   origin; the body is the fields and the sentence with its span. */
+   provenance; the body is the fields, the words, and the read. */
 .rel {
   border-bottom: 1px solid var(--rule-soft);
 }
@@ -837,6 +849,10 @@ body::before {
   color: var(--decided);
 }
 
+.rel-origin[data-origin="resolved"] {
+  color: #8a8273;
+}
+
 .rel-body {
   padding: 2px 0 10px;
 }
@@ -884,17 +900,30 @@ body::before {
   margin: 0 0 6px;
 }
 
+/* The read behind a relation: the place, then the sentence the store
+   carries, with the mention's string marked in pencil-blue. */
+.read-line {
+  font-family: var(--field);
+  font-size: 0.72rem;
+  color: var(--graphite);
+  margin: 8px 0 0 0;
+}
+
 .span {
   background: #dbe4f2;
   border-bottom: 1px solid var(--pencil);
 }
 
 .origin-read {
+  font-size: 0.76rem;
   color: var(--pencil);
+  margin: 4px 0 0 0;
 }
 
 .origin-decided {
+  font-size: 0.76rem;
   color: var(--decided);
+  margin: 4px 0 0 0;
 }
 
 /* --- the browser's own surfaces take the desk's colours -------------- */
