@@ -843,7 +843,7 @@ relationships:
     description: >-
       The first string folds to the second: equal under the fold of
       case, the diacritics of Latin letters, the ASCII full stop and
-      runs of whitespace. Declared here; no code writes it yet.
+      runs of whitespace. Written by the resolution layer.
       Resolution.
     properties:
       heuristic:
@@ -861,7 +861,7 @@ relationships:
     to: { node: Name }
     description: >-
       The first string has the form of the second under the notation
-      of its dataset. Declared here; no code writes it yet.
+      of its dataset. Written by the resolution layer.
       Resolution.
     properties:
       heuristic:
@@ -896,7 +896,7 @@ relationships:
     to: { node: Name }
     description: >-
       The first string is the gloss of the second in one value.
-      Declared here; no code writes it yet. Resolution.
+      Written by the resolution layer. Resolution.
     properties:
       heuristic:
         type: STRING
