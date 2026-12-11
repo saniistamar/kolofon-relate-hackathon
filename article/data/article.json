@@ -1,0 +1,3743 @@
+{
+ "attribution": [
+  {
+   "dataset": "British Library",
+   "licence": "CC0 1.0"
+  },
+  {
+   "dataset": "DREAMSEA",
+   "licence": "CC BY-NC 4.0"
+  },
+  {
+   "dataset": "Balinese Wikisource",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "dataset": "Wikidata",
+   "licence": "CC0"
+  },
+  {
+   "dataset": "KB gazetteer",
+   "licence": "CC BY 4.0"
+  }
+ ],
+ "counts": {
+  "records": 482
+ },
+ "digest": "7bf1c131e14aba78b53ab9c585df62582c5525dde969f1f595a8a3fb419b5718",
+ "plate": {
+  "holes": 3,
+  "leafMm": [
+   35,
+   280
+  ],
+  "leaves": 63,
+  "linesPerLeaf": 4,
+  "record": "Add MS 12277",
+  "source": "physical_characteristics"
+ },
+ "queries": {
+  "both": {
+   "columns": [
+    "record"
+   ],
+   "empty": "no record names the two collectors together",
+   "question": "Does one record name Crawfurd and Mackenzie together?",
+   "rows": [],
+   "statement": "MATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(c:Name),\n      (r)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(k:Name)\nWHERE c.name CONTAINS \"Crawfurd\" AND k.name CONTAINS \"Mackenzie\"\nRETURN r.name AS record"
+  },
+  "collectors": {
+   "columns": [
+    "record",
+    "name"
+   ],
+   "question": "Who else reached that court?",
+   "rows": [
+    {
+     "name": "John Crawfurd",
+     "record": "british-library:Add MS 12321"
+    },
+    {
+     "name": "Sumanap",
+     "record": "british-library:Add MS 12321"
+    },
+    {
+     "name": "Sumĕnĕp",
+     "record": "british-library:Add MS 12321"
+    },
+    {
+     "name": "John Crawfurd",
+     "record": "british-library:Add MS 12336"
+    },
+    {
+     "name": "Sumenep",
+     "record": "british-library:Add MS 12336"
+    },
+    {
+     "name": "Mackenzie Collection",
+     "record": "british-library:MSS Jav 25"
+    },
+    {
+     "name": "Samanap",
+     "record": "british-library:MSS Jav 25"
+    },
+    {
+     "name": "Sumĕnĕp",
+     "record": "british-library:MSS Jav 25"
+    },
+    {
+     "name": "Sumĕnĕp",
+     "record": "british-library:MSS Jav 25"
+    },
+    {
+     "name": "Mackenzie Collection",
+     "record": "british-library:MSS Jav 31"
+    },
+    {
+     "name": "Madura",
+     "record": "british-library:MSS Jav 31"
+    },
+    {
+     "name": "Sumanap",
+     "record": "british-library:MSS Jav 31"
+    },
+    {
+     "name": "Sumĕnĕp",
+     "record": "british-library:MSS Jav 31"
+    },
+    {
+     "name": "Mackenzie collection",
+     "record": "british-library:MSS Jav 61"
+    },
+    {
+     "name": "Samanap",
+     "record": "british-library:MSS Jav 61"
+    },
+    {
+     "name": "Sumĕnĕp",
+     "record": "british-library:MSS Jav 61"
+    },
+    {
+     "name": "‘The Javanese alphabet used at Cheribon [Cirĕbon] by Ravidjah [Rawijah, Mackenzie’s translator]’",
+     "record": "british-library:MSS Jav 61"
+    },
+    {
+     "name": "Madura",
+     "record": "british-library:MSS Malay A 3"
+    },
+    {
+     "name": "T.S. Raffles",
+     "record": "british-library:MSS Malay A 3"
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(n:Name)\nWHERE r.name IN [\"british-library:Add MS 12321\", \"british-library:Add MS 12336\", \"british-library:MSS Jav 25\", \"british-library:MSS Jav 31\", \"british-library:MSS Jav 61\", \"british-library:MSS Malay A 3\"]\n  AND (n.name CONTAINS \"Crawfurd\" OR n.name CONTAINS \"Mackenzie\" OR n.name CONTAINS \"Raffles\"\n       OR n.name IN [\"Sumanap\", \"Samanap\", \"Sumĕnĕp\", \"Sumenep\", \"Madura\"])\nRETURN r.name AS record, n.name AS name\nORDER BY record, name"
+  },
+  "confessions": {
+   "columns": [
+    "record",
+    "as_written"
+   ],
+   "question": "What does the catalogue admit it does not know?",
+   "rows": [
+    {
+     "as_written": "Wrongly identified",
+     "record": "british-library:Add MS 12310"
+    },
+    {
+     "as_written": "actually belongs on Add. 12336",
+     "record": "british-library:Add MS 12321"
+    },
+    {
+     "as_written": "actually belongs on Add MS 12321",
+     "record": "british-library:Add MS 12336"
+    },
+    {
+     "as_written": "not belonging",
+     "record": "british-library:Add MS 12348"
+    },
+    {
+     "as_written": "not belonging to the diary",
+     "record": "british-library:Add MS 12350"
+    },
+    {
+     "as_written": "Supposed to be a Javan Cherita or story from Solo",
+     "record": "british-library:MSS Jav 101"
+    },
+    {
+     "as_written": "Upside down",
+     "record": "british-library:MSS Jav 21"
+    },
+    {
+     "as_written": "Upside down",
+     "record": "british-library:MSS Jav 21"
+    },
+    {
+     "as_written": "misbound",
+     "record": "british-library:MSS Jav 36"
+    },
+    {
+     "as_written": "Leaves out of order",
+     "record": "british-library:MSS Jav 53 cc"
+    },
+    {
+     "as_written": "perhaps from an unrelated MS",
+     "record": "british-library:MSS Jav 79"
+    },
+    {
+     "as_written": "misbound",
+     "record": "british-library:MSS Malay B 10"
+    },
+    {
+     "as_written": "wrongly described",
+     "record": "british-library:Mss Eur Mack Private 42"
+    },
+    {
+     "as_written": "Part of a larger work",
+     "record": "british-library:Or 13828"
+    },
+    {
+     "as_written": "inscribed erroneously",
+     "record": "british-library:Or 15510 A"
+    },
+    {
+     "as_written": "inscribed erroneously",
+     "record": "british-library:Or 15510 B"
+    },
+    {
+     "as_written": "misbound",
+     "record": "british-library:Or 16678"
+    },
+    {
+     "as_written": "upside down",
+     "record": "british-library:Or 16767"
+    },
+    {
+     "as_written": "upside down",
+     "record": "british-library:Or 16767"
+    },
+    {
+     "as_written": "originally assumed to be part of Or 16997",
+     "record": "british-library:Or 16999"
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:INTERPRETED_AS]->(:Term {name: \"defect_note\"})\nMATCH (m)-[:HAS_STRING]->(s:Name)\nRETURN r.name AS record, s.name AS as_written\nORDER BY record, as_written"
+  },
+  "cycles": {
+   "columns": [
+    "one",
+    "two",
+    "three"
+   ],
+   "question": "Which records cite one another, round?",
+   "rows": [
+    {
+     "one": "british-library:Add MS 12277",
+     "three": "british-library:Add MS 12336",
+     "two": "british-library:Add MS 12321"
+    }
+   ],
+   "statement": "MATCH (a:Record)-[:MENTIONS]->(m1:Mention)-[:INTERPRETED_AS]->(:Term {name: \"cited_shelfmarks\"})\nMATCH (m1)-[:HAS_STRING]->(:Name)-[:FORMS_TO*0..1]->(:Name)<-[:IDENTIFIED_BY]-(b:Record)\nWHERE b <> a\nMATCH (b)-[:MENTIONS]->(m2:Mention)-[:INTERPRETED_AS]->(:Term {name: \"cited_shelfmarks\"})\nMATCH (m2)-[:HAS_STRING]->(:Name)-[:FORMS_TO*0..1]->(:Name)<-[:IDENTIFIED_BY]-(c:Record)\nWHERE c <> a AND c <> b\nMATCH (c)-[:MENTIONS]->(m3:Mention)-[:INTERPRETED_AS]->(:Term {name: \"cited_shelfmarks\"})\nMATCH (m3)-[:HAS_STRING]->(:Name)-[:FORMS_TO*0..1]->(:Name)<-[:IDENTIFIED_BY]-(a)\nWHERE a.name < b.name AND b.name < c.name\nRETURN DISTINCT a.name AS one, b.name AS two, c.name AS three\nLIMIT 10"
+  },
+  "family": {
+   "columns": [
+    "hub",
+    "spelling",
+    "records"
+   ],
+   "question": "Which spellings are held to one man?",
+   "rows": [
+    {
+     "hub": "John Crawfurd",
+     "records": 5,
+     "spelling": "Crawfurd"
+    },
+    {
+     "hub": "John Crawfurd",
+     "records": 3,
+     "spelling": "J. Crawfurd"
+    },
+    {
+     "hub": "John Crawfurd",
+     "records": 1,
+     "spelling": "John Crawdurd"
+    },
+    {
+     "hub": "John Crawfurd",
+     "records": 1,
+     "spelling": "Crawford"
+    }
+   ],
+   "statement": "MATCH (hub:Name {name: \"John Crawfurd\"})\nOPTIONAL MATCH (v:Name)-[:VARIANT_OF]->(hub)\nOPTIONAL MATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(v)\nRETURN hub.name AS hub, v.name AS spelling, count(DISTINCT r) AS records\nORDER BY records DESC"
+  },
+  "gift": {
+   "columns": [
+    "record",
+    "at",
+    "name"
+   ],
+   "question": "What does the record say, name by name?",
+   "rows": [
+    {
+     "at": 0,
+     "name": "Presented",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "at": 13,
+     "name": "John Crawfurd",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "at": 34,
+     "name": "Raja of Buleleng",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "at": 52,
+     "name": "1814",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "at": 0,
+     "name": "Given",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "at": 9,
+     "name": "John Crawfurd",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "at": 30,
+     "name": "Raja of Buleleng",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "at": 48,
+     "name": "1814",
+     "record": "british-library:Add MS 12278"
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(n:Name)\nWHERE r.name IN [\"british-library:Add MS 12277\", \"british-library:Add MS 12278\"]\n  AND m.field = \"custodial_history\"\nRETURN r.name AS record, m.start AS at, n.name AS name\nORDER BY record, at"
+  },
+  "grounds": {
+   "columns": [
+    "spelling",
+    "record"
+   ],
+   "question": "What vouches for a spelling?",
+   "rows": [
+    {
+     "record": "british-library:Add MS 12321",
+     "spelling": "Crawford"
+    },
+    {
+     "record": "british-library:Add MS 12279",
+     "spelling": "Crawfurd"
+    },
+    {
+     "record": "british-library:Add MS 12324",
+     "spelling": "Crawfurd"
+    },
+    {
+     "record": "british-library:Add MS 12326",
+     "spelling": "Crawfurd"
+    },
+    {
+     "record": "british-library:Add MS 12356",
+     "spelling": "Crawfurd"
+    },
+    {
+     "record": "british-library:Add MS 12389",
+     "spelling": "Crawfurd"
+    },
+    {
+     "record": "british-library:Add MS 12277",
+     "spelling": "J. Crawfurd"
+    },
+    {
+     "record": "british-library:Add MS 12277",
+     "spelling": "J. Crawfurd"
+    },
+    {
+     "record": "british-library:Add MS 12278",
+     "spelling": "J. Crawfurd"
+    },
+    {
+     "record": "british-library:Add MS 12278",
+     "spelling": "J. Crawfurd"
+    }
+   ],
+   "statement": "MATCH (v:Name)-[:VARIANT_OF]->(hub:Name {name: \"John Crawfurd\"})\nMATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(v)\nMATCH (r)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(hub)\nRETURN v.name AS spelling, r.name AS record\nORDER BY spelling, record"
+  },
+  "hooks": {
+   "columns": [
+    "name",
+    "records"
+   ],
+   "question": "How many records hang from each name?",
+   "rows": [
+    {
+     "name": "John Crawfurd",
+     "records": 127
+    },
+    {
+     "name": "1814",
+     "records": 16
+    },
+    {
+     "name": "Raja of Buleleng",
+     "records": 2
+    }
+   ],
+   "statement": "MATCH (n:Name) WHERE n.name IN [\"John Crawfurd\", \"Raja of Buleleng\", \"1814\"]\nOPTIONAL MATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(n)\nRETURN n.name AS name, count(DISTINCT r) AS records\nORDER BY records DESC"
+  },
+  "kingdom": {
+   "columns": [
+    "spelling",
+    "records",
+    "n"
+   ],
+   "question": "How is the king's realm spelled?",
+   "rows": [
+    {
+     "n": 3,
+     "records": [
+      "british-library:Add MS 12277",
+      "british-library:Add MS 12278",
+      "british-library:Add MS 12334"
+     ],
+     "spelling": "Buleleng"
+    },
+    {
+     "n": 3,
+     "records": [
+      "british-library:Add MS 12278",
+      "british-library:Add MS 12321",
+      "british-library:Add MS 12334"
+     ],
+     "spelling": "Blilling"
+    },
+    {
+     "n": 2,
+     "records": [
+      "british-library:Add MS 12277",
+      "british-library:Add MS 12278"
+     ],
+     "spelling": "Raja of Buleleng"
+    },
+    {
+     "n": 1,
+     "records": [
+      "british-library:Add MS 12321"
+     ],
+     "spelling": "Boleleng"
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(n:Name)\nWHERE n.name IN [\"Blilling\", \"Boleleng\", \"Buleleng\", \"Raja of Buleleng\"]\nRETURN n.name AS spelling, collect(DISTINCT r.name) AS records, count(DISTINCT r) AS n\nORDER BY n DESC"
+  },
+  "leiden": {
+   "columns": [
+    "string",
+    "field",
+    "lead",
+    "reaches"
+   ],
+   "question": "What does the Leiden shelfmark reach?",
+   "rows": [
+    {
+     "field": "scope_and_content",
+     "lead": null,
+     "reaches": null,
+     "string": "Leiden Or 2215"
+    }
+   ],
+   "statement": "MATCH (r:Record {name: \"british-library:Add MS 12277\"})-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(s:Name)\nWHERE s.name CONTAINS \"Leiden\"\nOPTIONAL MATCH (s)-[l]->(n:Name)\nRETURN s.name AS string, m.field AS field, type(l) AS lead, n.name AS reaches"
+  },
+  "notes": {
+   "columns": [
+    "from_record",
+    "cited_as",
+    "to_record"
+   ],
+   "question": "Which note is on which book?",
+   "rows": [
+    {
+     "cited_as": "Add. MS 12321",
+     "from_record": "british-library:Add MS 12277",
+     "to_record": "british-library:Add MS 12321"
+    },
+    {
+     "cited_as": "Add. 12336",
+     "from_record": "british-library:Add MS 12321",
+     "to_record": "british-library:Add MS 12336"
+    },
+    {
+     "cited_as": "Add MS 12277",
+     "from_record": "british-library:Add MS 12336",
+     "to_record": "british-library:Add MS 12277"
+    },
+    {
+     "cited_as": "Add MS 12321",
+     "from_record": "british-library:Add MS 12336",
+     "to_record": "british-library:Add MS 12321"
+    }
+   ],
+   "statement": "MATCH (a:Record)-[:MENTIONS]->(m:Mention)-[:INTERPRETED_AS]->(:Term {name: \"cited_shelfmarks\"})\nMATCH (m)-[:HAS_STRING]->(s:Name)-[:FORMS_TO*0..1]->(i:Name)<-[:IDENTIFIED_BY]-(b:Record)\nWHERE a.name IN [\"british-library:Add MS 12277\", \"british-library:Add MS 12321\", \"british-library:Add MS 12336\"]\n  AND b <> a\nRETURN a.name AS from_record, s.name AS cited_as, b.name AS to_record\nORDER BY from_record, to_record"
+  },
+  "open": {
+   "columns": [
+    "record",
+    "field",
+    "name"
+   ],
+   "question": "What do the king's two records name, in all?",
+   "rows": [
+    {
+     "field": "custodial_history",
+     "name": "1814",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "field": "custodial_history",
+     "name": "John Crawfurd",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "field": "custodial_history",
+     "name": "Presented",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "field": "custodial_history",
+     "name": "Raja of Buleleng",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "field": "scope_and_content",
+     "name": "1814",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "field": "scope_and_content",
+     "name": "1885",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "field": "scope_and_content",
+     "name": "Add. MS 12321",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "field": "scope_and_content",
+     "name": "Buleleng",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "field": "scope_and_content",
+     "name": "J. Crawfurd",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "field": "scope_and_content",
+     "name": "Jonker",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "field": "scope_and_content",
+     "name": "Kutāra Mānawa , law book",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "field": "scope_and_content",
+     "name": "Leiden Or 2215",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "field": "scope_and_content",
+     "name": "Raja",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "field": "source_of_acquisition",
+     "name": "1842",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "field": "source_of_acquisition",
+     "name": "John Crawfurd",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "field": "source_of_acquisition",
+     "name": "Purchased",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "field": "custodial_history",
+     "name": "1814",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "field": "custodial_history",
+     "name": "Given",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "field": "custodial_history",
+     "name": "John Crawfurd",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "field": "custodial_history",
+     "name": "Raja of Buleleng",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "field": "scope_and_content",
+     "name": "2023",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "field": "scope_and_content",
+     "name": "Bali",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "field": "scope_and_content",
+     "name": "Blilling",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "field": "scope_and_content",
+     "name": "Buleleng",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "field": "scope_and_content",
+     "name": "J. Crawfurd",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "field": "scope_and_content",
+     "name": "Raja",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "field": "scope_and_content",
+     "name": "Rāmāyana",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "field": "source_of_acquisition",
+     "name": "1842",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "field": "source_of_acquisition",
+     "name": "John Crawfurd",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "field": "source_of_acquisition",
+     "name": "Purchased",
+     "record": "british-library:Add MS 12278"
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(s:Name {name: \"Raja of Buleleng\"})\nMATCH (r)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(n:Name)\nRETURN r.name AS record, m.field AS field, n.name AS name\nORDER BY record, field, name"
+  },
+  "place": {
+   "columns": [
+    "spelling",
+    "lead",
+    "leads_to",
+    "records"
+   ],
+   "question": "How does a spelling become a place?",
+   "rows": [
+    {
+     "lead": null,
+     "leads_to": null,
+     "records": 2,
+     "spelling": "Samanap"
+    },
+    {
+     "lead": null,
+     "leads_to": null,
+     "records": 2,
+     "spelling": "Sumanap"
+    },
+    {
+     "lead": "FOLDS_TO",
+     "leads_to": "Sumĕnĕp",
+     "records": 2,
+     "spelling": "Sumenep"
+    },
+    {
+     "lead": "GLOSS_OF",
+     "leads_to": "Samanap",
+     "records": 4,
+     "spelling": "Sumĕnĕp"
+    },
+    {
+     "lead": "GLOSS_OF",
+     "leads_to": "Sumanap",
+     "records": 4,
+     "spelling": "Sumĕnĕp"
+    }
+   ],
+   "statement": "MATCH (n:Name) WHERE n.name IN [\"Sumanap\", \"Samanap\", \"Sumĕnĕp\", \"Sumenep\"]\nOPTIONAL MATCH (n)-[l:GLOSS_OF|FOLDS_TO]->(m:Name)\nOPTIONAL MATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(n)\nRETURN n.name AS spelling, type(l) AS lead, m.name AS leads_to, count(DISTINCT r) AS records\nORDER BY spelling, leads_to"
+  },
+  "placeAll": {
+   "columns": [
+    "records"
+   ],
+   "question": "How many records reach the place, by any spelling?",
+   "rows": [
+    {
+     "records": 6
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(n:Name)\nWHERE n.name IN [\"Sumanap\", \"Samanap\", \"Sumĕnĕp\", \"Sumenep\"]\nRETURN count(DISTINCT r) AS records"
+  },
+  "placeId": {
+   "columns": [
+    "identifier",
+    "label"
+   ],
+   "question": "Which identifier does the gazetteer give the place?",
+   "rows": [
+    {
+     "identifier": "Q11773508",
+     "label": "Sumenep"
+    }
+   ],
+   "statement": "MATCH (q:Name)-[:CALLED]->(n:Name {name: \"Sumenep\"})\nRETURN q.name AS identifier, n.name AS label"
+  },
+  "purchase": {
+   "columns": [
+    "record",
+    "at",
+    "name"
+   ],
+   "question": "What happened to the books next?",
+   "rows": [
+    {
+     "at": 0,
+     "name": "Purchased",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "at": 15,
+     "name": "John Crawfurd",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "at": 30,
+     "name": "1842",
+     "record": "british-library:Add MS 12277"
+    },
+    {
+     "at": 0,
+     "name": "Purchased",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "at": 15,
+     "name": "John Crawfurd",
+     "record": "british-library:Add MS 12278"
+    },
+    {
+     "at": 30,
+     "name": "1842",
+     "record": "british-library:Add MS 12278"
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention {field: \"source_of_acquisition\"})-[:HAS_STRING]->(n:Name)\nWHERE r.name IN [\"british-library:Add MS 12277\", \"british-library:Add MS 12278\"]\nRETURN r.name AS record, m.start AS at, n.name AS name\nORDER BY record, at"
+  },
+  "rulers": {
+   "columns": [
+    "title",
+    "record",
+    "read_as"
+   ],
+   "question": "Who are the rulers, as the catalogue writes them?",
+   "rows": [
+    {
+     "read_as": [
+      "ruler_title"
+     ],
+     "record": "british-library:Add MS 45273",
+     "title": "Panembahan of Sumenep"
+    },
+    {
+     "read_as": [
+      "ruler_title"
+     ],
+     "record": "british-library:MSS Jav 25",
+     "title": "Panembahan of Sumenep"
+    },
+    {
+     "read_as": [
+      "ruler_title"
+     ],
+     "record": "british-library:MSS Jav 31",
+     "title": "Panembahan of Sumenep"
+    },
+    {
+     "read_as": [
+      "persons"
+     ],
+     "record": "british-library:Add MS 12336",
+     "title": "Prince of Sumanap"
+    },
+    {
+     "read_as": [
+      "ruler_title",
+      "from_party"
+     ],
+     "record": "british-library:Add MS 12277",
+     "title": "Raja of Buleleng"
+    },
+    {
+     "read_as": [
+      "ruler_title",
+      "from_party"
+     ],
+     "record": "british-library:Add MS 12278",
+     "title": "Raja of Buleleng"
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(t:Name)\nWHERE t.name IN [\"Raja of Buleleng\", \"Prince of Sumanap\", \"Panembahan of Sumenep\"]\nOPTIONAL MATCH (m)-[:INTERPRETED_AS]->(x:Term)\nRETURN t.name AS title, r.name AS record, collect(DISTINCT x.name) AS read_as\nORDER BY title, record"
+  },
+  "script": {
+   "columns": [
+    "record",
+    "relation",
+    "name"
+   ],
+   "question": "What does the catalogue file about the two books?",
+   "rows": [
+    {
+     "name": "Balinese",
+     "record": "british-library:Add MS 12277",
+     "relation": "IN_SCRIPT"
+    },
+    {
+     "name": "Kutāra Mānawa",
+     "record": "british-library:Add MS 12277",
+     "relation": "TITLED"
+    },
+    {
+     "name": "Old Javanese",
+     "record": "british-library:Add MS 12277",
+     "relation": "WRITTEN_IN"
+    },
+    {
+     "name": "Javanese",
+     "record": "british-library:Add MS 12277",
+     "relation": "WRITTEN_IN"
+    },
+    {
+     "name": "Balinese",
+     "record": "british-library:Add MS 12278",
+     "relation": "IN_SCRIPT"
+    },
+    {
+     "name": "Rāmāyana",
+     "record": "british-library:Add MS 12278",
+     "relation": "TITLED"
+    },
+    {
+     "name": "Old Javanese",
+     "record": "british-library:Add MS 12278",
+     "relation": "WRITTEN_IN"
+    }
+   ],
+   "statement": "MATCH (r:Record)-[e:WRITTEN_IN|IN_SCRIPT|TITLED]->(n:Name)\nWHERE r.name IN [\"british-library:Add MS 12277\", \"british-library:Add MS 12278\"]\nRETURN r.name AS record, type(e) AS relation, n.name AS name\nORDER BY record, relation"
+  },
+  "scripts": {
+   "columns": [
+    "script",
+    "records"
+   ],
+   "question": "What is written on the shelf?",
+   "rows": [
+    {
+     "records": 66,
+     "script": "Javanese"
+    },
+    {
+     "records": 33,
+     "script": "Arabic"
+    },
+    {
+     "records": 25,
+     "script": "Buginese"
+    },
+    {
+     "records": 4,
+     "script": "Balinese"
+    },
+    {
+     "records": 2,
+     "script": "Latin"
+    },
+    {
+     "records": 1,
+     "script": "Burmese"
+    },
+    {
+     "records": 1,
+     "script": "Makasar"
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:MENTIONS]->(:Mention {field: \"source_of_acquisition\"})-[:HAS_STRING]->(:Name {name: \"Purchased\"}),\n      (r)-[:MENTIONS]->(:Mention {field: \"source_of_acquisition\"})-[:HAS_STRING]->(:Name {name: \"John Crawfurd\"}),\n      (r)-[:MENTIONS]->(:Mention {field: \"source_of_acquisition\"})-[:HAS_STRING]->(:Name {name: \"1842\"})\nMATCH (r)-[:IN_SCRIPT]->(s:Name)\nRETURN s.name AS script, count(DISTINCT r) AS records\nORDER BY records DESC, script"
+  },
+  "shelf": {
+   "columns": [
+    "records"
+   ],
+   "question": "How many records carry the purchase?",
+   "rows": [
+    {
+     "records": 121
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:MENTIONS]->(:Mention {field: \"source_of_acquisition\"})-[:HAS_STRING]->(:Name {name: \"Purchased\"}),\n      (r)-[:MENTIONS]->(:Mention {field: \"source_of_acquisition\"})-[:HAS_STRING]->(:Name {name: \"John Crawfurd\"}),\n      (r)-[:MENTIONS]->(:Mention {field: \"source_of_acquisition\"})-[:HAS_STRING]->(:Name {name: \"1842\"})\nRETURN count(DISTINCT r) AS records"
+  },
+  "shelfAll": {
+   "columns": [
+    "records"
+   ],
+   "question": "How many records of the catalogue are there?",
+   "rows": [
+    {
+     "records": 482
+    }
+   ],
+   "statement": "MATCH (r:Record)\nWHERE r.name STARTS WITH \"british-library:\"\nRETURN count(DISTINCT r) AS records"
+  },
+  "silence": {
+   "columns": [
+    "as_written",
+    "read_as",
+    "mentions"
+   ],
+   "question": "How is the king read, when he is read at all?",
+   "rows": [
+    {
+     "as_written": "Raja of Buleleng",
+     "mentions": 2,
+     "read_as": "from_party"
+    },
+    {
+     "as_written": "Raja of Buleleng",
+     "mentions": 2,
+     "read_as": "ruler_title"
+    }
+   ],
+   "statement": "MATCH (m:Mention)-[:HAS_STRING]->(s:Name {name: \"Raja of Buleleng\"})\nMATCH (m)-[:INTERPRETED_AS]->(t:Term)\nRETURN s.name AS as_written, t.name AS read_as, count(DISTINCT m) AS mentions\nORDER BY read_as"
+  },
+  "silencePerson": {
+   "columns": [
+    "as_written",
+    "read_as"
+   ],
+   "empty": "no record reads the king's title as a person",
+   "question": "Is the king read as a person?",
+   "rows": [],
+   "statement": "MATCH (m:Mention)-[:HAS_STRING]->(s:Name {name: \"Raja of Buleleng\"}),\n      (m)-[:INTERPRETED_AS]->(t:Term {name: \"persons\"})\nRETURN s.name AS as_written, t.name AS read_as"
+  },
+  "stranger": {
+   "columns": [
+    "string",
+    "record",
+    "field"
+   ],
+   "question": "Who is the other Crawford, to the catalogue?",
+   "rows": [
+    {
+     "field": "source_of_acquisition",
+     "record": "british-library:Or 5309",
+     "string": "Lord Crawford"
+    }
+   ],
+   "statement": "MATCH (s:Name {name: \"Lord Crawford\"})\nOPTIONAL MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(s)\nRETURN s.name AS string, r.name AS record, m.field AS field\nORDER BY record"
+  },
+  "strangerJoin": {
+   "columns": [
+    "record"
+   ],
+   "empty": "no record writes Lord Crawford beside the collector",
+   "question": "Does any record write the two Crawfords together?",
+   "rows": [],
+   "statement": "MATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(a:Name),\n      (r)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(b:Name)\nWHERE a.name = \"Lord Crawford\" AND b.name CONTAINS \"Crawfurd\"\nRETURN r.name AS record"
+  },
+  "three": {
+   "columns": [
+    "collector",
+    "records"
+   ],
+   "question": "How many records name each collector?",
+   "rows": [
+    {
+     "collector": "Crawfurd",
+     "records": 131
+    },
+    {
+     "collector": "Mackenzie",
+     "records": 123
+    },
+    {
+     "collector": "Raffles",
+     "records": 24
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(n:Name)\nWHERE n.name CONTAINS \"Crawfurd\"\nRETURN \"Crawfurd\" AS collector, count(DISTINCT r) AS records\nUNION\nMATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(n:Name)\nWHERE n.name CONTAINS \"Mackenzie\"\nRETURN \"Mackenzie\" AS collector, count(DISTINCT r) AS records\nUNION\nMATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(n:Name)\nWHERE n.name CONTAINS \"Raffles\"\nRETURN \"Raffles\" AS collector, count(DISTINCT r) AS records"
+  },
+  "world": {
+   "columns": [
+    "dataset",
+    "records"
+   ],
+   "question": "What was this page asked of?",
+   "rows": [
+    {
+     "dataset": "dreamsea",
+     "records": 8791
+    },
+    {
+     "dataset": "wikisource",
+     "records": 3885
+    },
+    {
+     "dataset": "wikidata",
+     "records": 1212
+    },
+    {
+     "dataset": "british-library",
+     "records": 482
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:READ_FROM]->(:Table)-[:TABLE_OF]->(d:Dataset)\nRETURN d.name AS dataset, count(DISTINCT r) AS records\nORDER BY records DESC"
+  },
+  "year": {
+   "columns": [
+    "record",
+    "field",
+    "title"
+   ],
+   "question": "What else was written down in 1814?",
+   "rows": [
+    {
+     "field": "scope_and_content",
+     "record": "british-library:Add MS 12277",
+     "title": [
+      "Kutāra Mānawa"
+     ]
+    },
+    {
+     "field": "custodial_history",
+     "record": "british-library:Add MS 12277",
+     "title": [
+      "Kutāra Mānawa"
+     ]
+    },
+    {
+     "field": "custodial_history",
+     "record": "british-library:Add MS 12278",
+     "title": [
+      "Rāmāyana"
+     ]
+    },
+    {
+     "field": "scope_and_content",
+     "record": "british-library:Add MS 12279",
+     "title": [
+      "Bhāratayuddha"
+     ]
+    },
+    {
+     "field": "scope_and_content",
+     "record": "british-library:Add MS 12284",
+     "title": [
+      "Sĕrat Rama Kĕling"
+     ]
+    },
+    {
+     "field": "scope_and_content",
+     "record": "british-library:Add MS 12321",
+     "title": [
+      "Undang Wangsul Kutara Manawa Sastra,  extracts from the Ramayana in Old Javanese and Javanese, and and eye-copy of the Old Javanese Cane charter"
+     ]
+    },
+    {
+     "field": "scope_and_content",
+     "record": "british-library:Add MS 12325",
+     "title": [
+      "Bĕksa jĕmparing  text"
+     ]
+    },
+    {
+     "field": "scope_and_content",
+     "record": "british-library:Add MS 12334",
+     "title": [
+      "Various texts in Javanese"
+     ]
+    },
+    {
+     "field": "scope_and_content",
+     "record": "british-library:Add MS 12336",
+     "title": [
+      "Kuṭāra Mānawa"
+     ]
+    },
+    {
+     "field": "scope_and_content",
+     "record": "british-library:Add MS 12354",
+     "title": [
+      "Diary of Sultan Ahmad al-Salih of Bone, 1775 to 1795"
+     ]
+    },
+    {
+     "field": "scope_and_content",
+     "record": "british-library:Add MS 12389",
+     "title": [
+      "Translations from Makassar and Bugis texts, into locally-tinged Malay, continued from Add. MS 12396."
+     ]
+    },
+    {
+     "field": "scope_and_content",
+     "record": "british-library:Add MS 12399",
+     "title": [
+      "Letters and fragments of hikayats, mostly religious stories on 'Ali, Fatima and the mi'raj of the Prophet."
+     ]
+    },
+    {
+     "field": "scope_and_content",
+     "record": "british-library:MSS Jav 98",
+     "title": [
+      "Fragments in Javanese, Malay and Arabic"
+     ]
+    },
+    {
+     "field": "scope_and_content",
+     "record": "british-library:Mss Eur Mack Private 43",
+     "title": [
+      "Babat Sekander"
+     ]
+    },
+    {
+     "field": "scope_and_content",
+     "record": "british-library:Or 13576",
+     "title": [
+      "Sĕrat Anbiya."
+     ]
+    },
+    {
+     "field": "scope_and_content",
+     "record": "british-library:Or 13826",
+     "title": [
+      "M  ĕ  kuta Raja"
+     ]
+    },
+    {
+     "field": "scope_and_content",
+     "record": "british-library:Or 15932",
+     "title": [
+      "Papakĕm Pawukon"
+     ]
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(n:Name {name: \"1814\"})\nOPTIONAL MATCH (r)-[:TITLED]->(t:Name)\nRETURN r.name AS record, m.field AS field, collect(DISTINCT t.name) AS title\nORDER BY record"
+  }
+ },
+ "records": {
+  "Add MS 12274": {
+   "custodial_history": "",
+   "date_range": "Early 19th century",
+   "extent": "1 item; 59 folios",
+   "language": "Old Javanese",
+   "physical_characteristics": "Dimensions: 35 x 335 mm.59 ff. (including 11 blank folios); palm leaves; 4 lines of text per page, some pages unblackened.Some leaves (ff. 30, 42) have original threads tied (as bookmarks?) through one of the end holes.The MS is current strung through the centre hole; some leaves may currently be out of order.  Covers: two plain brown wooden covers, rounded and varnished on the outer side. 3 holes.",
+   "place_of_origin": "",
+   "scope_and_content": "Arjunawiwāha Kakawin\nIn Old Javanese language and Balinese script.",
+   "script": "Balinese\nJavanese",
+   "source_of_acquisition": "Purchased from John Crawfurd, 1842.",
+   "title": "Arjunawiwāha Kakawin",
+   "url": "http://access.bl.uk/item/viewer/ark:/81055/vdc_100181063710.0x000001  (digital images currently unavailable)"
+  },
+  "Add MS 12276": {
+   "custodial_history": "",
+   "date_range": "Early 19th century",
+   "extent": "1 item; 24 folios",
+   "language": "Old Javanese",
+   "physical_characteristics": "Dimensions: 35 x 230 mm.24 ff.; palm leaves, folded with ridged tops; 4 lines of text per page; three holes (two holes at each end, and another hole in the top left corner).This manuscript is currently unstrung.Two wooden covers, with finely carved outer sides, and floral ornaments around the three holes placed at each end and in the centre (i.e. which do not match the pattern of holes on the leaves).",
+   "place_of_origin": "",
+   "scope_and_content": "Rāmāyana Kakawin , sarga 24.\nIn Old Javanese language and Balinese script.",
+   "script": "Balinese",
+   "source_of_acquisition": "Purchased from John Crawfurd, 1842",
+   "title": "Rāmāyana Kakawin",
+   "url": "http://access.bl.uk/item/viewer/ark:/81055/vdc_100181063809.0x000001  (digital images currently unavailable)"
+  },
+  "Add MS 12277": {
+   "custodial_history": "Presented to John Crawfurd by the Raja of Buleleng, 1814",
+   "date_range": "1814",
+   "extent": "1 item; 63 folios",
+   "language": "Javanese\nOld Javanese",
+   "physical_characteristics": "Dimensions: 35 x 280 mm.   63 ff.; palm leaves, folded along the spine ( embat-embatan ); 4 lines of text per page; three holes (two at each end and and one at the top left corner).\nCurrently strung through the top left hole.\nCovers: two wooden covers, finely carved with floral decorations, two of these around the holes at each end.",
+   "place_of_origin": "Bali",
+   "scope_and_content": "Kutāra Mānawa , law book.\nInscribed on the inside cover: 'Cuntara Manawa Sastra, a paraphrase of the Institutes of Menu, in the Kawi or ancient Javanese language. Presented to J. Crawfurd, Esq., by the Rajah of Blilling [Buleleng,  in Bali], 1814.'\nAccording to Jonker, 1885, pp. 32 et seqq., the text is almost the same as that in Leiden Or 2215. Cf. Add. MS 12336, and Add. MS 12321.\nIn Old (or Middle) Javanese language and Balinese script.",
+   "script": "Balinese",
+   "source_of_acquisition": "Purchased from John Crawfurd, 1842",
+   "title": "Kutāra Mānawa",
+   "url": "http://access.bl.uk/item/viewer/ark:/81055/vdc_100181063838.0x000001  (digital images currently unavailable)"
+  },
+  "Add MS 12278": {
+   "custodial_history": "Given to John Crawfurd by the Raja of Buleleng, 1814",
+   "date_range": "Early 19th century",
+   "extent": "1 item; 27 folios",
+   "language": "Old Javanese",
+   "physical_characteristics": "Dimensions: 35 x 275 mm.   27 ff.; palm leaves, folded along the spine (of the type called  embat-embatan ); 4 lines of text per page; three holes (two and each end and one in the corner by the fold).\nThis MS is currently unstrung.\nCovers: two finely carved wooden covers, with floral decorations around three holes (which do not correspond with the holes on the leaves).",
+   "place_of_origin": "",
+   "scope_and_content": "Rāmāyana.\nAnnotated: 'Ramayana, according to the Javanese paraphrase, in the Kawi or ancient character.  This MS was given to J. Crawfurd by the Rajah of Blilling [Buleleng], in the island of Bali'.\nThe text starts with canto 19:\nTatkālanyān inājñan sahana-hana nika ng rākṣasomətva ri ng prang,\ntinyup ta ng sangka śangkyānya inatusātus koṭi lakṣa parārdhya,\nśabdanyātyughra mapyak prakaṭa kadi gəlap sapta pātāla molah,\nlyab ta ng rāt bhūr-bhuvah-svah kadi ta yá sivakāng aṇḍa koṇḍākya kāṇḍək.\n(Identification and reading by Arlo Giffiths, 2023.)\nIn Old (or Middle) Javanese language and Balinese script.",
+   "script": "Balinese",
+   "source_of_acquisition": "Purchased from John Crawfurd, 1842",
+   "title": "Rāmāyana",
+   "url": "http://access.bl.uk/item/viewer/ark:/81055/vdc_100181063874.0x000001  (digital images currently unavailable)"
+  },
+  "Add MS 12279": {
+   "custodial_history": "",
+   "date_range": "1814",
+   "extent": "1 volume; 178 folios",
+   "language": "Javanese\nOld Javanese",
+   "physical_characteristics": "Dimensions: 220 x 175 mm.\n178 folios; English paper, watermarked '1808' (cf. f. 9).\n15 lines per page, brown ink.\nBinding: original black full leather binding with stamped frame bands and small palmette motifs, with ruled central vertical and horizonal lines, and dluwang endpapers.  Red leather addition on spine with British Museum shelfmark and title.",
+   "place_of_origin": "",
+   "scope_and_content": "Bhāratayuddha .\nThe beginning of the volume is Old Javanese text, each line followed by a word-for-word explanation in Modern Javanese.\nOn f. 146r, a second section begins,  ing andap punika pratelanipun ing lapal kimawon tanpa makna , and is Old Javanese only.\nA romanised Malay note inside the cover says the MS was owned by Crawfurd.  Copyist ( ingkang s  ĕrat ) is given as pun Sastrwijaya, and the MS is dated (A.J.) 1741, (A.D.) 1814.\nIn Old Javanese and Javanese language, and Javanese script. In verse; 27 cantos.",
+   "script": "Javanese",
+   "source_of_acquisition": "Purchased from John Crawfurd, 1842.",
+   "title": "Bhāratayuddha",
+   "url": "http://www.bl.uk/manuscripts/Viewer.aspx?ref=add_ms_12279  (digital images currently unavailable)"
+  },
+  "Add MS 12284": {
+   "custodial_history": "",
+   "date_range": "1814",
+   "extent": "1 item",
+   "language": "Javanese",
+   "physical_characteristics": "Dimensions: 235 x 175 mm.Decorated initial p. and canto headings, in colours and gilt. 256 ff. English paper: ‘S & C Wise 1815’.",
+   "place_of_origin": "Yogyakarta, Java",
+   "scope_and_content": "Sĕrat Rama Kĕling , the Javanese version of the Ramayana.\nF.ir.:  konda Mĕlayu kikayat // pinindah ing basa Jawi / sinung gĕnding sandi warna /  . . . . Said to be written at the royal wish ( ing karsa Jĕng Nata ) but neither the king nor the author are named. Dated  duwi catur syara ratu  [A.J. 1742/A.D. 1814]. On ff. 141v, 142v. are found numerical tables.\nIn Javanese language and script.  In verse; 94 cantos. See Ricklefs, 1969, pp. 246.",
+   "script": "Javanese",
+   "source_of_acquisition": "Purchased from John Crawfurd, 1842.",
+   "title": "Sĕrat Rama Kĕling",
+   "url": "http://www.bl.uk/manuscripts/Viewer.aspx?ref=add_ms_12284  (digital images currently unavailable)"
+  },
+  "Add MS 12321": {
+   "custodial_history": "",
+   "date_range": "1814",
+   "extent": "1 item",
+   "language": "Javanese\nOld Javanese",
+   "physical_characteristics": "Dimensions: 235 x 180 mm.\n94 ff. European paper.",
+   "place_of_origin": "Java",
+   "scope_and_content": "A: ff. 1r.-36r.  Undang Wangsul KutaraManazva Sastra . The note on the MS saying this is ‘from a copy on palm leaves given to me [Crawford] in 1814 by the Raja of Blilling [Boleleng]’ actually belongs on Add. 12336 and the note on that MS belongs here. According to Jonker, 1885, p. 33, this is a sort of elucidation or paraphrase of Add. 12277 in ‘MadureseJavanese', but it is of little value. Dated at the end in Sumĕnĕp, A.J. 1742 [A.D. 1814].\nB: ff. 37r.-47r.  Cariosi Sri Rama . ‘Extracts from the Ramayana . . ' In Old Javanese.\nC: ff. 48r.-62v.  Jarwanipun Rama saking Bali . ‘Translation of the Ramayana from Bali furnished by the Prince of Sumanap [Sumĕnĕp] on Madura.' Dated A.J. 1742 [A.D. 1814].\nD: ff. 63r.-70r.  Jarwanipunpapĕtikan Ramayana . Dated A.J. 1742 [A.D. 1814].\nE: ff. 70v.-83v.  Punika artosipun kang sampun depunjawiakĕn cariosi Sri Rama Sayun Mantun Jaya Aprang lan Dasa Muka.  ‘Extracts from the Cawi Ramayana rendered into Modern Javanese.' Dated at the end in Sumĕnĕp, A.J. 1742 [A.D. 1814].\nF: ff. 85r.-94r. ‘Copy of an inscription on stone.’ This is an eye-copy of the Cane charter (Brandes 1913: 120-125 = OJO LVIII); cf. also Bodleian MS Jav. c. 2. Old Javanese. Engl. paper: ‘Budgen & Wilmott 1812’\nSee Ricklefs, 1969, p. 251.",
+   "script": "Javanese",
+   "source_of_acquisition": "Purchased from John Crawfurd, 1842.",
+   "title": "Undang Wangsul Kutara Manawa Sastra,  extracts from the Ramayana in Old Javanese and Javanese, and and eye-copy of the Old Javanese Cane charter",
+   "url": "http://www.bl.uk/manuscripts/Viewer.aspx?ref=add_ms_12321  (digital images currently unavailable)"
+  },
+  "Add MS 12334": {
+   "custodial_history": "",
+   "date_range": "1814",
+   "extent": "1 item; 87 folios",
+   "language": "Javanese\nOld Javanese",
+   "physical_characteristics": "Dimensions: 225 x 185 mm.85 ff.; various European papers, including English paper watermarked, 'B & W 1809'. Brown and black ink.Binding: Full brown leather binding with stamped frame bands and ornaments, in emulation of the Javanese style.",
+   "place_of_origin": "Java",
+   "scope_and_content": "A: ff. 1r.-15r. ‘Javanese Airs' on Western musical staff. Old number: Javanese 67.\nB: ff. 16r.-34v.  Sĕrat Pawukon . Beginning missing. In verse; 13 cantos. Old number: Javanese 70.\nThereafter a series of didactic texts in the same hand as B, containing:\nC: ff. 34v.-36r.  Punika pakĕkĕdutan saking Sek Adam ngalei salam . See Niemann, 1870, p. 136.\nD: ff. 36r.-38v.  Punika awisandalĕm ing Surakarta Adiningrat .\nE: ff. 38v.-39r.  Punika awisandalĕm ing Ngayogyakarta Adiningrat .\nF: ff. 39r.-v. Listing of various synonyms.\nG: ff. 39v.-40r. Text beginning  lur ing dewek kakang tunggal.\nH: ff. 40r.-43r.  Punika masalah pangipenipen saking Nabi Yusup .\nI: ff. 43r.-44v.  Punika masalah ing lindu .\nJ: ff. 44v.-45r.  Punika masalah itungan lare lair .\nK: ff. 45r.-48v.  Punika angawikani ing tanggal 30 .\nL: ff. 48v.-50r.  Punika patamban tiyang sakit.\nM: ff. 50r.-51r.  Punika esmu lamun ayun kinasiyan ing wong agung.\nN: ff. 51r.-53r. Begins,  padedewan ingkang wuku tigang dasa .\nO: ff. 53r.-54v.  Katuranggan ing pĕksi prakutut.\nP: ff. 54v.-56v.  Katuranggan ing kucing sangking Nabi Suleman .\nQ: ff. 56v.-58v. Punika katuranggan ing wong.\nR: ff. 58v.-59v.  Punika ngelmu pirasat.\nS: ff. 59v.-60r.  Punika katuranggan ing wanita.\nT: ff. 60r.-63r.  Pratikĕle jalma nitih kuda.\nU: ff. 63r.-64r. Begins,  Asmaragapa tĕmbangan mijil, ingkang winiraos, malah mandar wontĕn nata bĕte.\nV: ff. 64r.-v.  Katuranggan ing wanita .\nW: ff. 64v.-66v.  Esmu wirasat.\nX: ff. 66v.-69v.  Sewaka . Begins,  layang Sewaka manira angawi / jalma sasra kang winayang jagat / carita kala ginawe . [Unclear date. Perhaps  jalma swara  . . .‚ i.e. A.J. 1671/A.D. 1746.]\nY: ff. 69v.-71r. Sang Ratu Taju Sulatin.\nIn Javanese language and script.\nZ: ff. 72r.-87r. Separate from texts B to Y.  Rama Kawi, saking Bali . Also called  Rama Wangsul Kawi . In Old Javanese. ‘From a copy on Palm leaves given to J. C. [Crawfurd] by tbe Rajah of Blilling [Buleleng] on Bali.’ Dated A.J. 1742 [A.D. 1814]. Cf. Add. 12278. Old number: Javanese 71.",
+   "script": "Javanese",
+   "source_of_acquisition": "Purchased from John Crawfurd, 1842.",
+   "title": "Various texts in Javanese",
+   "url": "https://www.bl.uk/manuscripts/Viewer.aspx?ref=add_ms_12334  (digital images currently unavailable)"
+  },
+  "Add MS 12336": {
+   "custodial_history": "",
+   "date_range": "1814",
+   "extent": "1 item; 46 folios",
+   "language": "Old Javanese",
+   "physical_characteristics": "Dimensions: 235 x 180 mm.46 ff.; European paper. Black ink; 13 lines per page.Binding: full brown leather binding with stamped frame bands and ornaments in emulation of the Javanese style (front cover loose).Housed in a maroon buckram box.",
+   "place_of_origin": "Java",
+   "scope_and_content": "Kuṭāra Mānawa , law book.\nAccording to Jonker (1885: 33), this manuscript is a paper copy of Add MS 12277, which is on palm leaf.\nThe note on f.1r describing this as Undang Wangsul 'Cuntara Manawa Sastra, rendered into modern  Javanese  by the Prince of Sumanap' actually belongs on Add MS 12321 (A) (Ricklefs & Voorhoeve 1977: 178).\nDated in Sumenep, A.J. 1742 [A.D. 1814].\nIn Old Javanese language and script.",
+   "script": "Javanese",
+   "source_of_acquisition": "Purchased from John Crawfurd, 1842.",
+   "title": "Kuṭāra Mānawa",
+   "url": "https://www.bl.uk/manuscripts/FullDisplay.aspx?index=0&ref=Add_MS_12336  (digital images currently unavailable)"
+  },
+  "MSS Jav 25": {
+   "custodial_history": "From the son of the Panembahan of Sumenep.",
+   "date_range": "1812",
+   "extent": "122 folios; 1 volume",
+   "language": "Javanese\nOld Javanese",
+   "physical_characteristics": "Dimensions: 315 x 190 mm.\n122 folios; English paper, watermarked 'T Edmonds 1809'. 9 lines in black ink and 9 lines in red ink per page.\nStamped foliation.\nBinding: new half brown leather with old marbled paper boards, rebound in the BL in  ca . 2000; probably a refurbished Mackenzie Ferris 1815 binding from Calcutta, with the original marbled paper boards.",
+   "place_of_origin": "",
+   "scope_and_content": "Bhāratayuddha , in Old Javanese in Balinese script written in black ink, with an interlinear Modern Javanese version written in red ink. Text on ff. 6v-110v.\nDated at the beginning 8  Rabingulakir muka tri mahapandita buwana, sir ah  9,  tĕnggĕk  3 [A.J. 1739/21 April A.D. 1812], and at the end 19 Saban A.J. 1739 [28 Aug. A.D. 1812].\nSent to Mackenzie ‘by the son of the Panamhehan [Panĕmbahan] of Samanap [Sumĕnĕp], vide letter from [Robert C.] Garnham [Resident of Sumĕnĕp], Sept. 1812’.",
+   "script": "Balinese\nJavanese",
+   "source_of_acquisition": "Mackenzie Collection (B-23), 1823",
+   "title": "Bhāratayuddha",
+   "url": "https://www.bl.uk/manuscripts/Viewer.aspx?ref=mss_jav_25  (digital images currently unavailable)"
+  },
+  "MSS Jav 31": {
+   "custodial_history": "From the son of the Panembahan of Sumenep.",
+   "date_range": "1812",
+   "extent": "147 folios; 1 volume",
+   "language": "Javanese",
+   "physical_characteristics": "Dimensions: 240 x 165 mm.\n147 folios; Javanese paper (dluwang).  Black ink, 13 lines per page, set within text frames of three ruled black lines.\nSome doodles on first and last folios.\nBinding: refurbished Mackenzie 1815 Ferris binding from Calcutta, with new half brown leather with original marbled paper boards.",
+   "place_of_origin": "",
+   "scope_and_content": "Sajarah Sumĕnĕp.\nBegins,  punika sajaranira wong agung Sumĕnĕp . Said to be ‘from the Panambahan's[Panĕmbahan's] son at Sumanap [Sumĕnĕp] in Madura March 1812'.\nF. 2 is a fold-out genealogical chart descending from  Brawijaya Majapahit , in Arabic (pegon) script.\nIn Javanese language and script. In verse.",
+   "script": "Arabic\nJavanese",
+   "source_of_acquisition": "Mackenzie Collection (B-1), 1823",
+   "title": "Sajarah Sumĕnĕp",
+   "url": ""
+  },
+  "MSS Jav 61": {
+   "custodial_history": "",
+   "date_range": "1812",
+   "extent": "1 volume; 52 folios",
+   "language": "English\nJavanese",
+   "physical_characteristics": "Dimensions: 330 x 220 mm. 52 ff. according to original foliation; various European papers and watermarks, eg. 'A Gleerup' (f. 28a); flyleaves watermarked ‘Hall 1812’.\nBinding: half leather binding with marbled paper boards; both covers now loose.",
+   "place_of_origin": "",
+   "scope_and_content": "‘Collection of Alphabets and MSS in the Javanese and other languages and characters of Java 1811 and 1812’:\nA: ff. 2r-20r. ‘The Javanese alphabet used at Cheribon [Cirĕbon] by Ravidjah [Rawijah, Mackenzie’s translator]’\nB: ff. 23r-26r. ‘The Javanese alphabet and numerical characters by Rothenbuhler of Sourabaya [Surabaya], April 29 1812’\nC: ff. 27r-28v. ‘Capala Hooroof [kĕpala huruf]: the Javanese alphabet ancient and modern from the Pangeran of Samanap [Sumĕnĕp], April 1812’\nD: f. 29r. ‘Ancient Javanese alphabet received from the 2nd son of the Panumbahan at Sarnanap [Panĕmbahan of Sumĕnĕp], April 1812.'\nE: ff. 30r-30ar. ‘Pali alphabet from Mr. Couperus, copied November 1812.’\nF: ff. 31r-31ar. 'Aanthoning ...' note in Dutch with chart of Javanese letters. (Not listed in RV 1977).\nG: ff. 32r-52r. ‘The Javanese alphabet by Johannes Gabriel Vincent (February 1812).’\nIn Javanese language and script, with notes in English and Dutch.",
+   "script": "Javanese\nLatin",
+   "source_of_acquisition": "Mackenzie collection (B-57A), 1823.",
+   "title": "Collection of Alphabets and MSS in the Javanese and other languages and characters of Java 1811 and 1812",
+   "url": ""
+  },
+  "MSS Malay A 3": {
+   "custodial_history": "From Pangeran Suta Adiningrat of Madura.",
+   "date_range": "Early 19th century",
+   "extent": "1 volume, 114 folios",
+   "language": "Javanese\nMadurese\nMalay",
+   "physical_characteristics": "Dimensions: 180 x 105 mm. 114 ff.; Dutch paper, watermarked 'J Honig & Zoonen'. 15 lines per page, in three columns. A (discarded) copy of the first page has been used as the front end-paper, with paste-downs of Javanese  dluwang  paper. Brown full leather binding with stamped medallions and frames. Back end-paper bears the bookplate of Sir T. Stamford Raffles.",
+   "place_of_origin": "",
+   "scope_and_content": "A vocabulary in three columns of Malay in Jawi script, and Javanese and Madurese in Javanese script. Approximately 3,200 (sporadically numbered) entries, ordered broadly thematically rather than alphabetically. Entries on the first page (f.1v):  tuhan / ketuhanan / kejadian / memelihara / menguasa / mengetahui / kekalan / untung / malaikat / jiwa nyawa / idupan / dewa / hantu / gergasai / raksasa .\nAccording to a note in Javanese on f.114r, this MS is from Pangeran Suta Adiningrat of Madura.",
+   "script": "Arabic\nJavanese",
+   "source_of_acquisition": "From T.S. Raffles.",
+   "title": "Malay-Javanese-Madurese vocabulary",
+   "url": "http://www.bl.uk/manuscripts/FullDisplay.aspx?ref=MSS_Malay_A_3  (digital images currently unavailable)"
+  }
+ },
+ "shelf": [
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 4726"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 4924"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 7043"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 11546"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12273"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12274"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12275"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12276"
+  },
+  {
+   "c": 1,
+   "m": "g",
+   "r": "Add MS 12277"
+  },
+  {
+   "c": 1,
+   "m": "g",
+   "r": "Add MS 12278"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12279"
+  },
+  {
+   "c": 4,
+   "m": "",
+   "r": "Add MS 12280"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12281"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12282"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12283"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12284"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12285"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12286"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12287"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12288"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12289"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12290"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12291"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12292"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12293"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12294"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12295"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12296"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12297"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12298"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12299"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12300"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12301"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12302"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12303"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12304"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12305"
+  },
+  {
+   "c": 4,
+   "m": "",
+   "r": "Add MS 12306"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12307"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12308"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12309"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12310"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12311"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12312"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12313"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12314"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12315"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12316"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12317"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12318"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12319"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12320"
+  },
+  {
+   "c": 1,
+   "m": "p",
+   "r": "Add MS 12321"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12322"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12323"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12324"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12325"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12326"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12327"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12328"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12329"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12330"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12331"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12332"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12333"
+  },
+  {
+   "c": 1,
+   "m": "p",
+   "r": "Add MS 12334"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12335"
+  },
+  {
+   "c": 1,
+   "m": "p",
+   "r": "Add MS 12336"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12337"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12338"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12339"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12340"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12341"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12342"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12343"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12344"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12345"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12346"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12347"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12348"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12349"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12350"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12351"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12352"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12353"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12354"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12355"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12356"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12357"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12358"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12359"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12360"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12361"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12362"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12363"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12364"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12365"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12366"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12367"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12368"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 12369"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12370"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12371"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12372"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12373"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12374"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12375"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12376"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12377"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12378"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12379"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12380"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12381"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12382"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12383"
+  },
+  {
+   "c": 4,
+   "m": "",
+   "r": "Add MS 12384"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12385"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12386"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12387"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12388"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12389"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12390"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12391"
+  },
+  {
+   "c": 4,
+   "m": "",
+   "r": "Add MS 12392"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12393"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12394"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12395"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12396"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12397"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12398"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12399"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 14397"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 14851"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 15678"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 18141"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 18397"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 18398"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 18577"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 18578"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 19378"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 19379"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 19380"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 19381"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 19382"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 19383"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 19384"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 19385"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 19413"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "Add MS 45271"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "Add MS 45273"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Add MS 12385*"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Add MS 4828*"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Egerton MS 765"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Egerton MS 933"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Harley Ch 43 A 6"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "IO Islamic 2446"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "IO Islamic 2448"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "IO Islamic 2617"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "IO Islamic 2906"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "IO Islamic 3048"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "Ind Ch 57"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Batak 1"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Batak 2"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Batak 3"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Batak 4"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Batak 5"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Batak 6"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Batak 7"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Batak 8"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Batak 9"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Batak 10"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Bugis 1"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Bugis 2"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 1"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 2"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 3"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 4"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 5"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 6"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 7"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 8"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 9"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 10"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 11"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 12"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 13"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 14"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 15"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 16"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 17"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 18"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 19"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 20"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 21"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 22"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 23"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 24"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 25"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 26"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 27"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 28"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 29"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 30"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 31"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 32"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 33"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 34"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 35"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 36"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 37"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 38"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 39"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 40"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 41"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 42"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 43"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 44"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 45"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 46"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 47"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 48"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 49"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 50"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 51"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 52"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 a"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 aa"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 b"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 bb"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 c"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 cc"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 d"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 dd"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 e"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 ee"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 f"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 ff"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 g"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 gg"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 h"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 hh"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 i"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 ii"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 j"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 k"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 l"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 n"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 o"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 p"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 q"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 r"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 s"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 t"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 u"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 v"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 w"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 x"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 y"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 53 z"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 54"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 56"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 57"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 58"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 59"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 60"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 61"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 63"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 64"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 65"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 66"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 67"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 68"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 69"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 70"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 71"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 72"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 73"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 74"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 75"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 76"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 77"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 78"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 79"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 80"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 81"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 82"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 83"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 84"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 85"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 86"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Jav 87"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Jav 88"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Jav 89"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Jav 90"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Jav 91"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Jav 92"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Jav 93"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Jav 94"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Jav 95"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Jav 96"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Jav 97"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Jav 98"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Jav 99"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Jav 100"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Jav 101"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Jav 102"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Jav 103"
+  },
+  {
+   "c": 4,
+   "m": "",
+   "r": "MSS Jav 104"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Jav 105"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Jav 106"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Lampung 1"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay A 1"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay A 2"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Malay A 3"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay A 4"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Malay B 1"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay B 2"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay B 3"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay B 4"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay B 5"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay B 6"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay B 7"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay B 8"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay B 9"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay B 10"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay B 11"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay B 12"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay B 13"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay B 14"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay B 15"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay C 1"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay C 2"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Malay C 3"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay C 4"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Malay C 5"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay C 6"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay C 7"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay C 8"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay D 1"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay D 2"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Malay D 3"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay D 4"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay D 5"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Malay D 6"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "MSS Malay D 7"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Malay D 8"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Malay D 9"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "MSS Malay D 10"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay D 11"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay D 12"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay D 13"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay F 1"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "MSS Malay F 2"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Mss Eur A33"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Mss Eur B37"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "Mss Eur D742/1"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "Mss Eur E110"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "Mss Eur E378"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "Mss Eur Mack Private 42"
+  },
+  {
+   "c": 1,
+   "m": "",
+   "r": "Mss Eur Mack Private 43"
+  },
+  {
+   "c": 2,
+   "m": "",
+   "r": "Mss Eur Mack Private 86.II"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 2445"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 3583"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 4575"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 5306"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 5309"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 6622"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 6898"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 6899"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 8154"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 8196"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 9333"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "Or 9484"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 9809"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 11365"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 11761"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 11762"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 12579"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 12587"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 12971"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 12986"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13095"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13277"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13295"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13326"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13329"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13330"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13379"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13380"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13490"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13518"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13523"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13572"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13576"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13716"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13826"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13827"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13828"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13841"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13842"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13843"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 13957"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 14022"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 14023"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 14024"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 14194"
+  },
+  {
+   "c": 3,
+   "m": "",
+   "r": "Or 14350"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 14537"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 14549"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 14606"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 14607"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 14608"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 14609"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 14610"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 14734"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 14808"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 14858"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 15026"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 15227"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 15406"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 15510 A"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 15510 B"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 15646"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 15877"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 15924"
+  },
+  {
+   "c": 4,
+   "m": "",
+   "r": "Or 15932"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 15933"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 15936"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 15979"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16034"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16035"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16126"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16128"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16129"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16214"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16215"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16446"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16447"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16588"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16604"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16665"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16666"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16678"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16679"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16736"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16762"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16763"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16764"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16765"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16766"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16767"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16768"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16769"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16773"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16801"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16802"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16803"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16873"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16875"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16877"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16878"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16911"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16912"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16913"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16914"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16915"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16936"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16995"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16996"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16997"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16998"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 16999"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 4942, f. 214"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 4942, ff. 228-229"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Or 8154*"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Sloane MS 1035"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Sloane MS 2393"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Sloane MS 2645"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Sloane MS 3115"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Sloane MS 3480"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Sloane MS 1403A"
+  },
+  {
+   "c": 0,
+   "m": "",
+   "r": "Sloane MS 1403E"
+  }
+ ],
+ "silent": {
+  "total": 120,
+  "withHistory": 25
+ }
+}

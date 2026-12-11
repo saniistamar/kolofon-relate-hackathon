@@ -161,7 +161,7 @@ relation, and prints how many rows it hashed. The bytes of
 `kolofon.rl` change at every build; the digest is the gate, and the
 build's recorded digest is what the check compares.
 
-## The queries and the outline
+## The queries
 
 `mise run query -- <name>` runs one named query of the book; `mise
 run questions` runs all forty with the lint and writes
@@ -170,20 +170,17 @@ declared model does not hold is refused in the engine's own words, so
 a question cannot answer nothing silently. A query that returns no
 rows carries its reason, on file and in the results.
 
-`mise run outline` checks the acts of `analysis/acts.yaml` against
-the book and the store, and writes `docs/outline-check.md`: per act,
-its queries in order, what the store answered, and the zero-row
-answers with their reasons.
-
 ## The two bakes
 
-No engine runs in the article. The bake has run from the store:
-`article/data/acts.json` carries the store's digest — per act, its
-named queries with the statement, the question in plain words, the
-result in its shape, the numbers by rule, and the confidence when the
-reading has one — and the page and the text edition read it at build
-time. The prose is not in the file; the contract and the publication
-rules are `docs/article.md`.
+No engine runs in the article. The article carries its own questions,
+one file each in `article/queries/`, and `mise run article` bakes them:
+`article/data/article.json` carries the store's digest — per question,
+the statement as it ran, the question in plain words, the columns and
+the rows, and the reason when the answer is empty — with the catalogue's
+own words on the records the page quotes, the shelf, the custody count,
+the licences and the plate's row. The page and the text edition read it
+at build time. The prose is not in the file; the contract and the
+publication rules are `docs/article.md`.
 
 The explorer's bake (`pnpm --filter explorer bake`, after the root
 package is compiled) reads the built store with the pinned binary and

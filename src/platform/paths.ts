@@ -19,9 +19,6 @@ export interface KolofonPathsShape {
   readonly fieldsDoc: string
   readonly ontology: string
   readonly modelDoc: string
-  readonly analysis: string
-  readonly blocksYaml: string
-  readonly outlineDoc: string
 }
 
 export const makePaths = (root: string): KolofonPathsShape => ({
@@ -38,10 +35,7 @@ export const makePaths = (root: string): KolofonPathsShape => ({
   schemaColophonToml: `${root}/schema-colophon.toml`,
   fieldsDoc: `${root}/docs/fields.md`,
   ontology: `${root}/ontology.yaml`,
-  modelDoc: `${root}/docs/model.md`,
-  analysis: `${root}/analysis`,
-  blocksYaml: `${root}/analysis/blocks.yaml`,
-  outlineDoc: `${root}/docs/outline-check.md`
+  modelDoc: `${root}/docs/model.md`
 })
 
 const defaultRoot = (): string => {

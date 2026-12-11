@@ -155,7 +155,7 @@ or naming asks what The Pudding would publish.
 ## Where things stand
 
 The page is built and green, and the bake has landed:
-`article/data/acts.json` carries the store's own digest, and the
-statements on the page are the query files' statements (R18). The
+`article/data/article.json` carries the store's own digest, and the
+statements on the page are the question files' statements. The
 contract is `docs/article.md`. The store behind it holds 241,104
 nodes and 362,061 relations over 9 labels and 30 relation types.

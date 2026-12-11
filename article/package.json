@@ -3,20 +3,24 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "The Kolofon article: ten acts in five movements, every scene fed by a named query baked from the store.",
+  "description": "The Kolofon article: one chapter a screen, its words on the left and its evidence on the right, every count baked from the store.",
   "license": "MIT",
   "scripts": {
-    "build": "node scripts/lint-article.mjs && vite build",
+    "build": "node scripts/lint-article.mjs && vite build && node scripts/render-text.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "shots": "node scripts/shots.mjs"
+    "gate": "node scripts/gate.mjs"
   },
   "dependencies": {
     "@fontsource/geist-sans": "5.3.1",
     "@fontsource/instrument-serif": "5.3.1",
     "@fontsource/newsreader": "5.3.1",
-    "gsap": "3.15.1"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
     "playwright-core": "1.66.0",
     "typescript": "7.0.2",
     "vite": "8.4.2"

@@ -1,160 +1,148 @@
 # The article: the contract
 
-The article is `article/`: ten acts in five movements and a coda, then
-the reveal as an afterword. Every scene is fed by named queries baked
-from the store; the graph does not tell the story (kolofon/004 D3).
-This page is the contract: what an act may claim, where its numbers
-come from, and what the build refuses. The implementation is the
-page's own; when this page and the code disagree, the entry wins.
+The article is `article/`: one list of chapters, one screen a chapter,
+the words on the left and the evidence on the right. A chapter stands on
+its own: there is no act and no group above it. Every number, row and
+quotation on the page is read from `article/data/article.json`, which the
+bake writes from the store and the article's own questions. The graph does
+not tell the story (kolofon/004 D3); this page is the contract, and when
+this page and the code disagree, the entry wins.
 
 ## The spine
 
-Five movements, ten acts, a coda, an afterword (R1, R12):
+`article/content/index.ts` holds the chapters in order. Insertion is by
+place in that list alone: the numbers follow, and nothing is typed.
 
-| Movement | Acts |
+A chapter is one file in `article/content/chapter/`. Its shape is
+`Chapter` in `article/src/types.ts`:
+
+| Field | Holds |
 | --- | --- |
-| I. One book | 1 — The book |
-| II. The gift | 2 — The gift |
-| III. One man, one court | 3 — The same man under other names; 4 — The two notes; 5 — The court at Sumenep |
-| IV. One shelf | 6 — The second book travels; 7 — One shelf in London |
-| V. The wide world | 8 — The hands keep writing; 9 — The world in one graph |
-| Coda. What the graph cannot say | 10 — The name we do not know |
-| Afterword | The reveal |
+| `title` | The chapter's name, as the index and the masthead print it. |
+| `kicker` | Where and when, printed under the number. |
+| `prose` | One paragraph, as JSX. A `<Ref to="…">` opens that evidence. |
+| `evidence` | `<Evidence>` elements, in tab order. The first is open. |
 
-The wiring is `analysis/acts.yaml`: per act, the named queries it
-owns, in order. `mise run outline` checks the acts against the book
-and the store and writes `docs/outline-check.md`.
+A chapter is one screen: the words and their widget fit the viewport.
+A chapter that cannot fit is a drafting defect, and the gate fails it.
 
-## The named queries
+## Evidence
 
-The book holds forty named queries (`queries/Q01-*.cypher` to `Q23-*`
-and `N01-*` to `N17-*`). Each is a typed record: the id, the question
-in plain words, the statement, the params, the shape, and a `reason`
-when zero rows come back. A story anchor may name a record; a story
-finder may not — Q02, the finder, names nothing.
+An evidence is a tab and nothing more:
 
-A shape is what a panel draws: `rows` a table, `quote` a text with its
-record, field and place, `list` a set of records, `pair` two things
-and what joins them, `tree` one thing and what hangs from it, `chain`
-a line of resolutions, `bars` counts side by side, `dots` k of n,
-`value` a number with its rule, `path` a walk through the graph,
-`empty` no rows, with the reason shown.
+- `id`, optional: what a `<Ref>` names, and what the address carries.
+- `label`, required: the tab's caption, printed after its number.
+- its children: any components, in any order.
 
-The lint refuses a statement the declared model does not hold: every
-statement is planned against the store's own ontology first, so a
-question cannot answer nothing silently again. A query that returns
-no rows carries its reason, on file in `queries/results/` and in the
-bake.
+There is no slot list and no kind. A shared part is written once in
+`article/src/parts/` and used by name — `Graph`, `Cypher`, `Quote`,
+`Note`, `Source`, `Links`, `Rows`, `Metric`, `Bars`, `Pair`, `Card`,
+`Figure`, `Timeline`, `Field`, `YearsBetween`. A part that only one
+chapter needs is a component in that chapter's own file.
 
-## The numbers, and their rules
+Every part that reads baked data names what it reads: a `query` prop
+names a question, a `record` prop a shelfmark, a `name` prop a field.
+The lint holds each name to the bake.
 
-The reader meets the number and its rule (R2). A number prints with
-the rule it was counted under, in words; where two sources give two
-numbers, the siege settles them with a query and the page prints one
-with its rule. Act 7 prints three counts of one man under three
-rules — 121 records whose sentence carries the purchase, 127 that
-name him by any mention, and 9 that reach him or any spelling that
-resolves to him — and never one bare figure. A reading whose
-confidence is under 0.50 is named weak in the note (K06).
+## The numbers
+
+Numbers are never typed. A chapter is numbered by its place in the list;
+an evidence by its place in document order across the whole article, so
+the first chapter's tabs are E1, E2, … and the next chapter continues.
+A `<Ref>` prints its evidence's number, read from the store.
+
+A count in a `Note` comes from the bake, as an expression. A digit the
+records themselves carry — a shelfmark, a year a record holds — is a
+name, and the lint lets it pass.
+
+## The references
+
+A `<Ref to="…">` inside the words opens the evidence it names, in this
+chapter or in another one; a crossing reference is listed by the lint,
+not refused. An evidence nobody refers to is still reached by its tab and
+by its address. The address of a chapter is its number and its title as a
+slug; an evidence's is `#e=<id>`.
+
+## The questions
+
+The article carries its own questions: one file a question in
+`article/queries/`, with a header of `id`, `question`, and `empty` when
+the answer can be empty.
+
+    // id: shelf
+    // question: How many records carry the purchase?
+    MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(n:Name)
+    …
+
+The bake (`kolofon article build`) plans each statement against the
+declared model, runs it read-only through the one service, and refuses a
+question the model or the engine does not recognise, a duplicate id, and
+an empty answer with no reason.
 
 ## The bake
 
-No engine runs in the page. The bake writes
-`article/data/acts.json` from the store (kolofon/004 D6): per act,
-its named queries with the statement, the question in plain words, a
-short label for the tab, the result in its shape, the numbers by
-rule, and the confidence of the reading when it has one; beside the
-acts, the attribution of the five datasets and their licences, the
-plate's catalogue row, and the reveal — the questions of the acts in
-order, and the paths of five of them.
+`article/data/article.json` is the page's only source of numbers. It
+carries, per question: the question in plain words, the statement as it
+ran, the columns and the rows, and the reason when the answer is empty;
+beside them, the catalogue's own words on the records the article
+quotes, the shelf, the custody count, the five datasets' licences, the
+plate's catalogue row, and the store's digest.
 
-The prose of each act is not in that file. It lives in
-`article/content/prose/`, one file per act, marked provisional, and
-both editions read it there: the interactive page and the text
-edition (`read.html`, the page a reader without JavaScript gets)
-parse the same files (R19). The morning's refinement of a file
-reaches both editions.
+The bake reads a snapshot of the store it copied for itself, and refuses
+a digest that is not the one `data/store-manifest.json` records (D3).
 
-The plate is drawn from the catalogue row the bake carries — the
-record's leaves, its writing lines and its holes — with the
-designer's proportions as the fallback for a row that does not carry
-them, and the page says which it used (R17).
+## The text edition
 
-## Where the article stands today
-
-The bake has run from the store. `article/data/acts.json` carries the
-store's own digest, every act carries its queries — 46 asks over the
-book's 40 distinct queries — and the statements are the query files'
-statements, copied, with the fixture marks gone (R18). The page's
-masthead prints the store's digest, and the statement sheet names
-each statement's source. What remains provisional is the editorial
-voice, and it is marked so in the files:
-
-- The prose of every act, and of the cover, the object note, the
-  about note, the footer and the afterword
-  (`article/content/prose/`).
-- The general knowledge, one marked draft per slot in
-  `article/content/general-knowledge.md` (R4). Nothing of it enters
-  the graph.
-
-Not provisional: the structure of the acts, the book of queries, the
-shapes, the rules of publication, and the store's own numbers, which
-the bake now carries.
-
-## The rules of publication
-
-1. **The page builds only from the public tables and the store,
-   never from a withheld list** (kolofon/001 D6). The hand-off gate
-   emptied the columns the project does not publish, and the page
-   never reaches past them.
-2. **The records of Cigugur are listed for the review that
-   publication needs** (kolofon/000 D12). They are a living
-   religious community's law and history; the page prints counts
-   where a name would be.
-3. **DREAMSEA is non-commercial, with credit, and its images are
-   never shown.** The footer names the five datasets and their
-   licences, as the bake's attribution carries them.
-4. **A string the page prints that comes from the store is compared
-   with the store by code points.** The bake fails when a printed
-   string is not among the store's names; the prose is exempt,
-   because it is marked provisional (R21).
-5. **Nothing secret.** No key, no token, no closed-source material;
-   the page is built offline and opens without a network.
+`read.html` is built from the same chapter files, by the same bundle, at
+build time: the prose with its references as links, and one line an
+evidence with the questions that fed it. It is the page a reader without
+JavaScript gets.
 
 ## The lints of the build
 
-`article/scripts/lint-article.mjs` runs before the vite build, and
-the build fails on any of these:
+`article/scripts/lint-article.mjs` runs before the vite build, and the
+build fails on any of these:
 
-- a number typed into the page's source where text renders — the
-  page's numbers, rows and quotations come from the baked data;
-- a thread that names a query which returned no rows, or a thread
-  whose pin sits on no sentence of its act's prose;
-- a zero-row answer that carries no reason;
-- the prose living twice — if the bake carries prose, it must equal
-  the file's text, and the acts of the bake and the act files must
-  cover one another;
-- an act with no movement or no title, or a movement or title that
-  differs from the prose file's front matter;
-- a source line that states a record count other than the query's
-  row count, and a quoted field name that is no field of that record
-  in the dataset's table;
-- a row or a quotation that prints a name the store does not hold,
-  byte for byte (R21's stopgap; the bake carries the authoritative
-  check);
-- once the fixture marks are off, a statement that differs from its
-  query file's statement;
-- a plate claim about a record or a field the store does not hold,
-  and a reveal walk that steps through a node, a label or a relation
-  type the store does not hold.
+- a `<Ref>` naming no evidence; one id on two tabs; an `<Evidence>` in
+  the words;
+- a part naming a question the bake did not run, a record the bake does
+  not hold, or a field that record does not carry;
+- a quotation the record does not carry, code point for code point — a
+  quotation may stop where a clause stops, it may not carry a word the
+  record does not;
+- a count typed into a `Note`;
+- an empty answer that carries no reason;
+- a question file and the bake disagreeing, a baked question with no
+  file, or a file with no answer;
+- no digest in the baked data.
 
-## The page, in one paragraph
+The rules are pure functions in `article/src/rules.ts`, and each has a
+test that proves it fails on a defect.
 
-The plate floats behind the words. The prose scrolls in movements;
-each act's thread runs from a sentence of the prose to its evidence
-panel, where the named query's result sits in its shape with the
-statement one click away. The chapters index opens the acts as a
-sheet. Sound is an option, off unless the reader asks for it (K22),
-and it follows what actually plays. A reduced-motion preference
-stills the page, and the text edition carries the same article as
-plain text with one line per piece of evidence.
+`article/scripts/gate.mjs` runs after the build, on the installed Edge,
+headless: every chapter one screen at two widths, no panel overflow, a
+reference that opens its tab, the chapter index, and `read.html` holding
+every chapter and every evidence line.
+
+## The rules of publication
+
+1. **The page builds only from the public tables and the store, never
+   from a withheld list** (kolofon/001 D6).
+2. **The records of Cigugur are listed for the review that publication
+   needs** (kolofon/000 D12). The page prints counts where a name would
+   be.
+3. **DREAMSEA is non-commercial, with credit, and its images are never
+   shown.** The footer names the five datasets and their licences, as the
+   bake's attribution carries them.
+4. **A string the page prints that comes from the store is compared with
+   the store by code points.** The quotations are held by the lint; the
+   baked rows are the store's own.
+5. **Nothing secret.** No key, no token, no closed-source material; the
+   page is built offline and opens without a network.
+
+## What the page is not
+
+The plate and the sound are the designer's. The staged scroll motion of
+the design sheet is not built: the page moves as the reader scrolls, and
+a reduced-motion preference stills the plate. Mobile is untested, and the
+text edition is the reader's fallback there.

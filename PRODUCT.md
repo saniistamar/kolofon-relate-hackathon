@@ -17,11 +17,11 @@ explorer is the instrument the team works the store with.
 ## Who it is for
 
 **The reader who knows nothing of graphs** gets the article. It reads
-as an article: ten acts in five movements and a coda, then the
-reveal. Every scene is fed by named queries baked from the store, and
-every number carries the rule it was counted under, so the reader
-never has to trust a figure they cannot check. The reveal shows them,
-once, what was walking underneath.
+as a list of chapters, one screen each, the words on the left and one
+piece of evidence on the right. Every count is fed by the article's own
+questions, baked from the store, so the reader never has to trust a
+figure they cannot check. The reveal shows them, once, what was walking
+underneath.
 
 **The team that works on the graph** gets the explorer: the Relate
 engine running in the page over the store's own rows, read-only.
@@ -35,12 +35,12 @@ own; the article is the public door.
 ## The two surfaces
 
 - **The article** (`article/`) runs no engine. The bake writes
-  `article/data/acts.json` from the store — per act, its queries with
-  the statement, the question in plain words, the result in its
-  shape, the numbers by rule, the confidence when the reading has
-  one — and the page and the text edition read it at build time. The
-  prose lives in `article/content/prose/`, marked provisional, and
-  both editions read it there.
+  `article/data/article.json` from the store — per question, the
+  statement as it ran, the question in plain words, the columns and the
+  rows, and the reason when the answer is empty — with the catalogue's
+  own words on the records the page quotes. The page and the text
+  edition read it at build time. A chapter is one file in
+  `article/content/chapter/`, and both editions read it there.
 - **The explorer** (`explorer/`) boots `@relate/relate-wasm` 1.6.0 and
   fetches the store as a compressed asset of 5.54 MB, baked and
   committed beside the page. Five powers carried from the diorama:
@@ -114,8 +114,7 @@ can be read, not just trusted.
 
 ## Where it stands
 
-The store is green: the twelve laws pass, the book's forty queries
-answer, and the acts check against the book. The bake has landed: the
-article's data carries the store's digest, every act carries its
-queries, and the statements on the page are the query files' own
-(R18). The contract is `docs/article.md`.
+The store is green: the twelve laws pass, and the book's forty queries
+answer. The bake has landed: the article's data carries the store's
+digest, every question has its answer, and the statements on the page
+are the question files' own. The contract is `docs/article.md`.

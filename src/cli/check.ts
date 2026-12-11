@@ -19,7 +19,7 @@ import { PATTERN_INPUTS } from "../domain/interpretation.ts"
 import { DECLARED_HEURISTICS } from "../domain/resolution/run.ts"
 import { DECLARED as DECLARED_ABBREVIATIONS, declareNotation } from "../domain/resolution/notation.ts"
 import {
-  claimsFindings,
+  articleFindings,
   countsAgree,
   digestFindings,
   duplicateNameFindings,
@@ -37,7 +37,7 @@ import {
   secretFindings,
   silentShortfallFindings,
   traceFindings,
-  type Claim,
+  type ArticleAnswer,
   type PlaceMention,
   type QueryResult,
   type StoreNode,
@@ -49,7 +49,6 @@ import { parseCsvRows } from "../platform/csv.ts"
 import { parseSchema } from "../domain/schema.ts"
 import { loadManifest, loadSchema, loadTables } from "./loaders.ts"
 import { digestOf, storeCount, storeGroupCounts } from "./store-queries.ts"
-import { parseActsDoc, parseQueryRecord } from "./query-book.ts"
 
 const objectAt = (
   v: Json | undefined,
@@ -277,37 +276,34 @@ export const checkCommand = Command.make("check", {}, () =>
     // --- the model page (law 7)
     const page = yield* fs.readFileString(paths.modelDoc).pipe(Effect.option)
 
-    // --- the acts and the book (law 10); a missing input is a finding
-    const claimFindings: Array<string> = []
-    const claims: Array<Claim> = []
-    const actsFile = `${paths.analysis}/acts.yaml`
-    if (!(yield* fs.exists(actsFile))) {
-      claimFindings.push("analysis/acts.yaml is missing; the acts cannot be read")
+    // --- the article's questions and its bake (law 10); a missing input is a finding
+    const articleNotes: Array<string> = []
+    const onFile: Array<string> = []
+    const questionsDir = `${paths.root}/article/queries`
+    if (!(yield* fs.exists(questionsDir))) {
+      articleNotes.push("article/queries is missing; the article's questions cannot be read")
     } else {
-      const parsedActs = parseActsDoc(yield* fs.readFileString(actsFile))
-      claimFindings.push(...parsedActs.failures)
-      if (parsedActs.doc !== undefined) {
-        for (const mv of parsedActs.doc.movements) {
-          for (const a of mv.acts) {
-            for (const q of a.queries) claims.push({ where: `act ${a.act}`, query: q })
-          }
-        }
-        for (const q of parsedActs.doc.afterword?.queries ?? []) {
-          claims.push({ where: "the afterword", query: q })
-        }
+      const questionNames = (yield* fs.readDirectory(questionsDir))
+        .filter((name) => name.endsWith(".cypher"))
+        .sort(cmpStr)
+      for (const name of questionNames) {
+        const text = yield* fs.readFileString(path.join(questionsDir, name))
+        const id = /^\/\/\s*id:\s*(.+)$/m.exec(text)?.[1]?.trim()
+        if (id === undefined || id === "") articleNotes.push(`article/queries/${name} carries no id`)
+        else onFile.push(id)
       }
     }
-    const book = new Set<string>()
-    if (!(yield* fs.exists(paths.queries))) {
-      claimFindings.push("queries/ is missing; the book cannot be read")
+    const answers: Array<ArticleAnswer> = []
+    const articleData = `${paths.root}/article/data/article.json`
+    if (!(yield* fs.exists(articleData))) {
+      articleNotes.push("article/data/article.json is missing; bake the article")
     } else {
-      const queryNames = (yield* fs.readDirectory(paths.queries))
-        .filter((n) => /^[QN]\d{2}-[a-z0-9-]+\.cypher$/.test(n))
-        .sort(cmpStr)
-      for (const n of queryNames) {
-        const text = yield* fs.readFileString(path.join(paths.queries, n))
-        const { record } = parseQueryRecord(n, text)
-        if (record !== undefined) book.add(record.id)
+      const parsed = JSON.parse(yield* fs.readFileString(articleData)) as {
+        queries?: Record<string, { rows?: unknown; empty?: unknown }>
+      }
+      for (const [id, answer] of Object.entries(parsed.queries ?? {})) {
+        const rows = Array.isArray(answer.rows) ? answer.rows.length : 0
+        answers.push({ id, rows, ...(typeof answer.empty === "string" ? { reason: answer.empty } : {}) })
       }
     }
 
@@ -475,9 +471,9 @@ export const checkCommand = Command.make("check", {}, () =>
       "law 9: the store equals its recorded digest; two builds, one digest is the gate's to prove",
       digestFindings(recordedDigest, d.hash)
     )
-    yield* law("law 10: every claim of the article is a named query", [
-      ...claimFindings,
-      ...claimsFindings(claims, book)
+    yield* law("law 10: every question of the article is a question its bake ran", [
+      ...articleNotes,
+      ...articleFindings(onFile, answers)
     ])
     yield* law("law 11: no result is silently short", [
       ...shortfall,

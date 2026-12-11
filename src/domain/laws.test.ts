@@ -15,7 +15,7 @@ import type { Row } from "./rows.ts"
 import {
   afterLedgerCounts,
   applyVerdictLedger,
-  claimsFindings,
+  articleFindings,
   countsAgree,
   digestFindings,
   duplicateNameFindings,
@@ -464,14 +464,22 @@ describe("law 9: the store equals its recorded digest", () => {
 
 // --- law 10 ------------------------------------------------------------------
 
-describe("law 10: every claim of the article is a named query", () => {
-  it("holds when the acts ask what the book holds", () => {
-    expect(claimsFindings([{ where: "act 1", query: "Q01" }], new Set(["Q01"]))).toEqual([])
+describe("law 10: every question of the article is a question its bake ran", () => {
+  it("holds when the files and the bake cover one another", () => {
+    expect(articleFindings(["gift", "shelf"], [
+      { id: "gift", rows: 8 },
+      { id: "shelf", rows: 0, reason: "the store holds none" }
+    ])).toEqual([])
   })
 
-  it("fails on a claim the book does not hold", () => {
-    const found = claimsFindings([{ where: "act 7", query: "Q99" }], new Set(["Q01"]))
-    expect(found.join("\n")).toContain("act 7 claims Q99")
+  it("fails on a question with no answer, an answer with no file, and an empty answer with no reason", () => {
+    const found = articleFindings(["gift", "shelf"], [
+      { id: "shelf", rows: 0 },
+      { id: "year", rows: 17 }
+    ]).join("\n")
+    expect(found).toContain("gift.cypher asks gift, and the bake holds no answer")
+    expect(found).toContain("the bake answers year, and no question file asks it")
+    expect(found).toContain("shelf: 0 rows and no reason")
   })
 })
 

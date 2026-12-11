@@ -53,16 +53,12 @@ run = "node dist/cli/main.js query"
 description = "Run every named question with the lint; writes queries/results/"
 run = "node dist/cli/main.js query --all"
 
-[tasks.outline]
-description = "Check the acts' named queries against the book and the store; writes docs/outline-check.md"
-run = "node dist/cli/main.js outline"
-
 [tasks.read]
 description = "Model reads of the prose; needs OPENROUTER_API_KEY"
 run = "node dist/cli/main.js read"
 
 [tasks.article]
-description = "Bake article/data/acts.json from the store, the acts and the query book"
+description = "Bake article/data/article.json from the store and the article's own questions"
 run = "pnpm run build && node dist/cli/main.js article build"
 
 [tasks.serve]

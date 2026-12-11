@@ -5,6 +5,7 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "moduleDetection": "force",
+    "jsx": "react-jsx",
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
     "strict": true,
@@ -19,5 +20,5 @@
     "resolveJsonModule": true,
     "types": ["vite/client"]
   },
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "content/**/*.ts", "content/**/*.tsx", "scripts/*.ts"]
 }

@@ -463,22 +463,30 @@ export const digestFindings = (recorded: string | undefined, actual: string): Ar
     : [`the store's digest is ${actual}, the build recorded ${recorded}`]
 }
 
-// --- law 10: every claim of the article is a named query -----------------------------
+// --- law 10: every question of the article is a question its bake ran ----------------
 
-export interface Claim {
-  readonly where: string
-  readonly query: string
+export interface ArticleAnswer {
+  readonly id: string
+  readonly rows: number
+  readonly reason?: string | undefined
 }
 
-/** Every query the acts and the afterword ask is one the book holds. */
-export const claimsFindings = (
-  claims: ReadonlyArray<Claim>,
-  book: ReadonlySet<string>
+/** Every question file has an answer, every answer has a file, and an
+ *  empty answer carries its reason. */
+export const articleFindings = (
+  onFile: ReadonlyArray<string>,
+  answers: ReadonlyArray<ArticleAnswer>
 ): Array<string> => {
+  const asked = new Set(onFile)
+  const answered = new Set(answers.map((answer) => answer.id))
   const found: Array<string> = []
-  for (const c of claims) {
-    if (!book.has(c.query)) {
-      found.push(`${c.where} claims ${c.query}, and the book holds no such query`)
+  for (const id of asked) {
+    if (!answered.has(id)) found.push(`article/queries/${id}.cypher asks ${id}, and the bake holds no answer`)
+  }
+  for (const answer of answers) {
+    if (!asked.has(answer.id)) found.push(`the bake answers ${answer.id}, and no question file asks it`)
+    if (answer.rows === 0 && (answer.reason === undefined || answer.reason.trim() === "")) {
+      found.push(`${answer.id}: 0 rows and no reason`)
     }
   }
   return cap(found)

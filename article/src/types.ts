@@ -1,145 +1,111 @@
-/* The contract of the baked data, kolofon/004 D6.
-   The bake (kolofon article build) writes article/data/acts.json in this
-   shape; the page reads every number, row and quotation from it. */
+/* The contract of a chapter file.
+
+   A chapter is one screen: its words on the left, its evidence on the
+   right. The words and the bodies of the evidence are free JSX; the
+   fields here are data. Numbers are never data: a chapter is numbered by
+   its place in the list, an evidence by its place after the evidence
+   before it, in document order. */
+
+import type { ReactNode } from "react"
+
+export interface Chapter {
+  /** The chapter's name, as the index and the masthead print it. */
+  readonly title: string
+  /** Where and when, printed under the number: "Buleleng · 1814". */
+  readonly kicker: string
+  /** One paragraph. A <Ref to="…"> inside it opens that evidence. */
+  readonly prose: ReactNode
+  /** <Evidence> elements, in tab order. The first one is open. */
+  readonly evidence: ReactNode
+}
+
+export interface EvidenceProps {
+  /** What a <Ref> names, and what the address carries. Optional: a tab
+      nobody refers to is still reached by its tab and its number. */
+  readonly id?: string
+  /** The tab's caption, printed after its number. */
+  readonly label: string
+  readonly children?: ReactNode
+}
+
+export interface RefProps {
+  /** The id of an <Evidence> in this chapter, or in another one. */
+  readonly to: string
+  readonly children?: ReactNode
+}
+
+/* The parts of an evidence body. Each is a component, not a slot: a body
+   is whatever components a chapter's author puts in it, in any order. */
+
+export interface NoteProps {
+  readonly children?: ReactNode
+}
+
+export interface QuoteProps {
+  /** The record whose field the quotation must appear in, byte for byte.
+      The lint refuses a quotation the record does not hold. */
+  readonly record: string
+  readonly children?: ReactNode
+}
+
+export interface SourceProps {
+  readonly children?: ReactNode
+}
+
+export interface LinksProps {
+  readonly children?: ReactNode
+}
+
+/* The baked data, written by `kolofon article build` into
+   article/data/article.json. See docs/article.md. */
+
+export interface Row {
+  readonly [column: string]: string | number | null | readonly (string | number | null)[]
+}
+
+export interface Question {
+  /** The question in plain words, as the panel's head prints it. */
+  readonly question: string
+  /** The statement exactly as the store ran it. */
+  readonly statement: string
+  readonly columns: readonly string[]
+  readonly rows: readonly Row[]
+  /** Why the answer is empty. Required when the answer is empty. */
+  readonly empty?: string
+}
+
+export interface PlateRow {
+  readonly record: string
+  readonly source: string
+  readonly leaves: number
+  readonly leafMm: readonly [number, number]
+  readonly linesPerLeaf: number
+  readonly holes: number
+}
 
 export interface Attribution {
-  dataset: string
-  licence: string
+  readonly dataset: string
+  readonly licence: string
 }
 
-export interface Quote {
-  text: string
-  record: string
-  field: string
-  place: string
+export interface ShelfSquare {
+  /** The shelfmark, short: "Add MS 12277". */
+  readonly r: string
+  /** 0 none of the collectors, 1 Crawfurd, 2 Mackenzie, 3 Raffles, 4 two. */
+  readonly c: number
+  /** "g" a gift record, "p" a paper descendant, "" neither. */
+  readonly m: string
 }
 
-export interface QueryNumber {
-  value: number
-  rule: string
-}
-
-export type Shape =
-  | "bars"
-  | "dots"
-  | "pair"
-  | "tree"
-  | "chain"
-  | "rows"
-  | "quote"
-  | "metric"
-
-export interface Query {
-  id: string
-  /** The short label a panel's tab carries. */
-  label?: string
-  question: string
-  statement: string
-  /** The query's own params, shown beside the statement. */
-  params?: Record<string, string>
-  rows: number
-  shape: Shape
-  result: Result
-  numbers?: QueryNumber[]
-  quote?: Quote
-  note?: string
-  source?: string
-  empty?: string
-  /** The confidence of a resolution lead, when the query reads one.
-      A reading under 0.50 is named weak in the panel's note (K06). */
-  confidence?: number
-  /** Marks a statement as a placeholder until the bake copies the
-      query file's statement in (F1a). */
-  provisional?: true
-}
-
-export interface Result {
-  /* rows */
-  head?: string[]
-  rows?: string[][]
-  /* bars */
-  bars?: { label: string; value: number }[]
-  /* dots: k of n */
-  hit?: number
-  of?: number
-  label?: string
-  /* pair: two things and what joins them, drawn once or twice */
-  pairs?: {
-    left: string
-    leftSmall?: string
-    join: string
-    right: string
-    rightSmall?: string
-    dashed?: boolean
-  }[]
-  /* tree: one thing and what hangs from it */
-  root?: string
-  rootSmall?: string
-  caption?: string
-  children?: { name: string; small?: string }[]
-  /* chain: a line of resolutions */
-  steps?: { name: string; small?: string; kind?: string }[]
-  /* quote */
-  records?: number
-}
-
-export interface Act {
-  id: string
-  movement: string
-  title: string
-  /* The prose lives once, in article/content/prose/act-*.md (F2).
-      The page reads the files at build time. A bake may still carry
-      prose for an act, but it must equal the file's text, and the
-      article's lint says so. */
-  prose?: string[]
-  queries: Query[]
-  thread: { pin: string; target: string }
-}
-
-export interface RevealQuestion {
-  act?: string
-  id?: string
-  question: string
-  answer?: string
-}
-
-export interface RevealPath {
-  id?: string
-  note?: string
-  path: string[]
-}
-
-/* The plate's dimensions, read from the catalogue row (F4). The
-   designer's constants are the fallback for a bake that does not
-   carry them, and the page says which it used. */
-export interface PlateSpec {
-  record: string
-  source: string
-  leaves: number
-  leafMm: [number, number]
-  linesPerLeaf: number
-  holes: number
-}
-
-export interface ActsData {
-  digest: string
-  attribution: Attribution[]
-  acts: Act[]
-  reveal: { questions: RevealQuestion[]; paths: RevealPath[] }
-  fixture?: boolean
-  plate?: PlateSpec | null
-  /** The cover, about, object, footer and afterword prose, baked from
-      article/content/prose/. */
-  prose?: {
-    cover: { title: string; deck: string }
-    about: string[]
-    object: string[]
-    footer: { data: string; scholarship: string; draft: string }
-    afterword: { movement: string; title: string; paragraphs: string[] }
-  }
-}
-
-export interface Doc {
-  fields: Map<string, string>
-  paragraphs: string[]
+export interface ArticleData {
+  /** The store's digest: the page prints it, and the bake refuses a mismatch. */
+  readonly digest: string
+  readonly attribution: readonly Attribution[]
+  readonly plate: PlateRow | null
+  readonly queries: Readonly<Record<string, Question>>
+  /** The catalogue's own words, by shelfmark, field for field. */
+  readonly records: Readonly<Record<string, Readonly<Record<string, string>>>>
+  readonly shelf: readonly ShelfSquare[]
+  readonly silent: { readonly total: number; readonly withHistory: number }
+  readonly counts: { readonly records: number }
 }

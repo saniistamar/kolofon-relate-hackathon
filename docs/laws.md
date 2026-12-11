@@ -105,13 +105,14 @@ expects the finding.
    *Negative test:* a fixture records a different digest and expects
    the finding; a missing record is a finding too.
 
-10. **Every claim of the article is a named query.** Every query the
-    acts and the afterword ask, in `analysis/acts.yaml` and in the
-    baked `article/data/acts.json`, is one the book of forty holds.
-    *Check:* `claimsFindings` over the acts' query ids against the
-    book, with the acts file parsed strictly.
-    *Negative test:* a fixture names a query the book does not hold
-    and a malformed acts file.
+10. **Every question of the article is a question its bake ran.** Each
+    question file in `article/queries/` has an answer in
+    `article/data/article.json`, each answer belongs to a file, and an
+    empty answer carries its reason.
+    *Check:* `articleFindings` over the question ids on file and the
+    bake's answers.
+    *Negative test:* a fixture with a question and no answer, an answer
+    and no file, and an empty answer with no reason.
 
 11. **No result is silently short.** The digest hashed every node and
     every relation — its row count equals the store's own counts — and

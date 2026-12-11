@@ -38,8 +38,9 @@ check gathers the rows, counts and texts and asks each function.
    label, per type and per heuristic equal the build's records.
 9. **Two builds, one digest.** The check recomputes the store's digest
    and compares it with the digest the build recorded.
-10. **Every claim of the article is a named query.** Every query the
-    acts and the afterword ask is one the book holds.
+10. **Every question of the article is a question its bake ran.** Each
+    question file in `article/queries/` has an answer in the baked data,
+    and an empty answer carries its reason.
 11. **No result is silently short.** The digest hashed every node and
     relation, and a zero-row answer carries its reason.
 12. **Nothing secret, and the manifest agrees.** A tracked file
@@ -76,7 +77,7 @@ guesses. The check prints it as `lint:`.
     mise run typecheck   # type-check without emitting
     mise run query -- <name>   # one named query, by the book's id
     mise run questions   # every named query with the lint; writes queries/results/
-    mise run outline     # the acts against the book; writes docs/outline-check.md
+    mise run article     # bake article/data/article.json from the store
     mise run serve       # the store read-only over HTTP and MCP
 
 `mise run read` posts the model reads and needs `OPENROUTER_API_KEY`;
@@ -120,11 +121,10 @@ The two pages build inside the pnpm workspace:
 - `src/platform/relate.ts` — the one service that talks to the engine.
 - `queries/` — the forty named queries of the book, their results, and
   the lint that refuses a statement the declared model does not hold.
-- `analysis/acts.yaml` — the acts' named queries, in order. The story
-  itself lives in the article.
-- `article/` — the article: the Vite page, the bake that writes
-  `article/data/acts.json`, and the prose in `article/content/prose/`,
-  marked provisional. The contract is `docs/article.md`.
+- `article/` — the article: the Vite page, its own questions in
+  `article/queries/`, the bake that writes `article/data/article.json`,
+  and one file a chapter in `article/content/chapter/`. The contract is
+  `docs/article.md`.
 - `explorer/` — the explorer: the engine in the page, the store as a
   compressed asset, the five powers, the query book, the statement box.
 - `kolofon.rl` — the store: 241,104 nodes, 362,061 relations.

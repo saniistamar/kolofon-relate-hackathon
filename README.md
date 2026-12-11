@@ -51,20 +51,14 @@ per law, and each law has a negative test. `docs/laws.md` is the list.
 
 ## The article
 
-`article/` is the public page: ten acts in five movements and a coda,
-then the reveal. Every scene is fed by named queries from the book of
-forty (`queries/`, the wiring in `analysis/acts.yaml`). No engine runs
-in the page: the bake writes `article/data/acts.json` from the store,
-and every number, row and quotation on the page comes from that file.
-The prose lives in `article/content/prose/`, marked provisional, and
-both the interactive page and the text edition read it there.
-
-The bake has run from the store. `article/data/acts.json` carries the
-store's own digest, every act carries its queries, and the statements
-on the page are the query files' statements, copied. The prose lives
-in `article/content/prose/`, marked provisional, and both the
-interactive page and the text edition read it there. The contract is
-`docs/article.md`.
+`article/` is the public page: one list of chapters, one screen a
+chapter, the words on the left and the evidence on the right. Every
+count is fed by the article's own questions (`article/queries/`). No
+engine runs in the page: the bake writes `article/data/article.json`
+from the store, and every number, row and quotation on the page comes
+from that file. A chapter is one file in `article/content/chapter/`, and
+both the interactive page and the text edition read it there. The
+contract is `docs/article.md`.
 
 ## The explorer
 
@@ -90,11 +84,12 @@ Run them from the repository root:
     mise run test        # the test suite
     mise run query -- Q01-citations   # one named query
     mise run query -- --all           # the book, with the lint
-    mise run outline     # the acts against the book; writes docs/outline-check.md
+    mise run article     # bake article/data/article.json
 
 The two pages build inside the workspace:
 
-    pnpm --filter article build     # lint, then vite build
+    pnpm --filter article build     # lint, text edition, vite build
+    pnpm --filter article gate      # the gate, on the built page
     pnpm --filter explorer build    # vite build
 
 A clean clone rebuilds everything with no network and no key. The
@@ -112,8 +107,7 @@ inputs are committed: the normalized tables and the two read caches.
 | `ontology.yaml` | the declared model: 9 labels, 30 relation types |
 | `kolofon.rl` | the store |
 | `queries/` | the forty named queries, their results, and the lint |
-| `analysis/acts.yaml` | the acts' named queries, in order |
-| `article/` | the article: the page, the bake, the prose |
+| `article/` | the article: the page, its own questions, the bake, one file a chapter |
 | `explorer/` | the explorer: the engine in the page, the store beside it |
 | `src/` | the pipeline, in TypeScript on Effect |
 | `docs/` | the laws, the pipeline, the register, the layers, the article contract |
