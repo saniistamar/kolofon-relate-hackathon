@@ -1,4 +1,5 @@
 import { graph, shortName, type GraphEdge, type GraphNode } from "../graph"
+import { archiveOf } from "../display"
 import { useQuestion } from "../data"
 import type { Row } from "../types"
 
@@ -66,6 +67,7 @@ export function Graph({
   const starts: Array<string> = []
   const ends: Array<string> = []
   const captions = new Map<string, string>()
+  const origins = new Map<string, string>()
   const edges: Array<GraphEdge> = []
 
   for (const row of rows) {
@@ -91,6 +93,10 @@ export function Graph({
         ...(typeof label === "string" && label.length > 0 ? { kind: label } : {}),
         ...(lead === true ? { lead: true } : {}),
       })
+      /* A record is named by the archive it came from, so that the reader
+         never meets a shelfmark alone. */
+      const origin = archiveOf(one)
+      if (origin.length > 0 && !origins.has(shortName(one))) origins.set(shortName(one), origin)
     }
   }
 
@@ -99,6 +105,7 @@ export function Graph({
       id: shortName(record),
       layer: 0,
       ...(records === undefined ? {} : { mark: records }),
+      ...(origins.has(shortName(record)) ? { origin: origins.get(shortName(record)) ?? "" } : {}),
     })),
     ...ends.map((name) => ({
       id: name,

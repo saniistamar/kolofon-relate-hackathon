@@ -19,9 +19,6 @@ a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:5px}
 q{quotes:"“" "”"}
-svg.thread{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:4}
-.thread path{stroke:var(--red);stroke-width:1.55px;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.thread .head{fill:var(--red);stroke:none}
 
 /* header */
 header.top{position:fixed;inset:0 0 auto 0;height:var(--head);display:flex;align-items:center;justify-content:space-between;padding:0 var(--space);font:500 .935rem/1.1 var(--sans);z-index:6;transition:background .4s}
@@ -60,7 +57,8 @@ header.top.reading{background:var(--paper);border-bottom:1px solid #211e1826}
 .prose .words p:last-child{margin-bottom:0}
 .prose i,.prose em{font-style:italic}
 .prose a{color:var(--red);text-decoration:none;border-bottom:1px solid var(--rule)}
-.prose a.ref{color:inherit;border-bottom:1px solid var(--red);border-bottom-color:var(--red);padding-bottom:1px;cursor:pointer}
+.prose a.ref{color:inherit;border-bottom:1px solid transparent;padding-bottom:1px;cursor:pointer}
+.prose a.ref.on{border-bottom-color:var(--red)}
 sup.ps{font:550 .8rem/0 var(--sans);margin-left:3px;white-space:nowrap}
 .ref{display:inline;color:inherit;border-bottom:1px solid var(--red);padding-bottom:1px}
 .ref sup{font:550 .62em/0 var(--sans);color:var(--red);margin-left:3px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
@@ -125,7 +123,17 @@ details.more[open] summary{margin-bottom:6px}
 .bars span:last-child{text-align:right;white-space:nowrap}
 .bars.wide>div{grid-template-columns:minmax(150px,52%) 1fr auto}
 
-/* the catalogue's own line needs the room, the label less */
+/* a pie, and its slices named beside it */
+.pieRow{display:flex;gap:16px;align-items:center;margin:2px 0 10px}
+.pie{width:110px;height:110px;flex:none}
+.pie path,.pie circle{stroke:var(--paper);stroke-width:1}
+.pieLegend{list-style:none;margin:0;padding:0;flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));column-gap:16px;font-size:.82rem;line-height:1.5;font-variant-numeric:tabular-nums}
+.pieLegend li{display:flex;align-items:baseline;gap:7px;min-width:0;border-bottom:1px solid #201d172d}
+.pieLegend li i{width:8px;height:8px;flex:none}
+.pieLegend li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pieLegend li b{font-weight:450;color:#534e44}
+
+/* the archive's own line needs the room, the label less */
 .roomy dt{flex-basis:26%}
 
 /* copies by place: a bar, a count, and the years and support in words */
@@ -149,18 +157,6 @@ details.more[open] summary{margin-bottom:6px}
 .dots{display:grid;grid-template-columns:repeat(22,1fr);gap:5px;margin:18px 0}
 .dots b{display:block;aspect-ratio:1;border-radius:50%;background:#cfc6b4}
 .dots .hit{background:var(--red)}
-.cantos{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:14px 0}
-.cantos b{border:1px dashed #958775;font:400 .82rem/2.6 var(--sans);text-align:center;color:#958775}
-.cantos .hit{border:1px solid var(--red);background:var(--red);color:white}
-.card{display:block;border-left:2px solid var(--ink);padding:8px 0 8px 14px;margin:10px 0}
-.card.red{border-left-color:var(--red)}
-.card .ref{display:block;font:550 .82rem/1.3 var(--sans);letter-spacing:.02em}
-.card .ttl{display:block;font:italic 1.2rem/1.3 var(--serif)}
-.card .sub{display:block;font:400 .82rem/1.4 var(--sans);color:#534e44;margin-top:3px}
-figure.portrait{margin:12px 0 0;display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:start}
-figure.portrait img{width:100%;height:auto;mix-blend-mode:multiply;border:1px solid var(--rule)}
-figure.portrait figcaption{font:400 .8rem/1.45 var(--sans);color:#534e44}
-figure.portrait figcaption b{font-weight:550;color:var(--ink)}
 .leafsvg{width:100%;height:auto;margin:10px 0 6px}
 .leafsvg text{font:400 11px var(--sans);fill:#534e44}
 .timeline{list-style:none;padding:0;margin:2px 0 4px}
@@ -192,19 +188,6 @@ figure.portrait figcaption b{font-weight:550;color:var(--ink)}
 .pair .rule span{font:500 .72rem/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--red);padding-bottom:6px}
 .pair .rule span:last-child{text-align:right}
 .pair .why{font:italic .95rem/1.35 var(--serif);color:#564b3e;margin:10px 0 0}
-
-/* the two notes */
-.switch{display:flex;gap:18px;border-bottom:1px solid var(--rule);margin:4px 0 16px}
-.switch button{font-size:.9rem;padding:8px 0;border-bottom:2px solid transparent;color:#534d43}
-.switch button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--red)}
-.board{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0 84px;margin:8px 0 4px}
-.board .side{display:grid;gap:26px;align-content:start}
-.board .sidehead{font:550 .75rem/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#534d43}
-.ncard{border:1px solid var(--rule);padding:9px 12px;font:italic 1rem/1.35 var(--serif);min-height:64px;background:var(--paper)}
-.ncard b{display:block;font:550 .78rem/1.3 var(--sans);font-style:normal;color:#534d43;margin-bottom:4px}
-.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.wires path{stroke:var(--red);stroke-width:1.55px;fill:none;stroke-linecap:round;transition:d .4s}
-.notes[data-mode="crossed"] .wires path{stroke-dasharray:5 4}
 
 /* the walk */
 .walk{list-style:none;padding:0;columns:2;column-gap:22px}
@@ -251,7 +234,6 @@ main,footer{background:var(--paper)}
 
 @media (max-width:900px){
   html{scroll-behavior:auto}
-  svg.thread{display:none}
   .current{display:none}
   .chapter{grid-template-columns:1fr;gap:28px;min-height:0;width:88%;padding:8svh 0 9svh}
   .panel{max-height:none;overflow:visible}
@@ -262,12 +244,10 @@ main,footer{background:var(--paper)}
   .deck{font-size:clamp(1.19rem,4.8vw,1.5rem);line-height:1.32}
   .foot{flex-direction:column;align-items:center;text-align:center}
   .shelf{grid-template-columns:repeat(24,1fr)}
-  .board{grid-template-columns:1fr;gap:22px}
-  .wires{display:none}
   .metric{font-size:3.6rem}
   footer .end{gap:12px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .begin svg,.wires path{transition:none}
+  .begin svg{transition:none}
 }

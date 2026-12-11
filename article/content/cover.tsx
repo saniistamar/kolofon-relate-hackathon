@@ -23,7 +23,7 @@ export const cover: CoverWords = {
   info: (
     <>
       The words only set the scene. The evidence sits beside them,<br />
-      a tab apiece, and a red thread joins the words to the tab they mean.
+      a tab apiece, and a number in the words points to the tab it means.
     </>
   ),
 }

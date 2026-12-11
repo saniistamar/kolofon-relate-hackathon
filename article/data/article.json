@@ -411,52 +411,61 @@
    "columns": [
     "record",
     "at",
-    "name"
+    "name",
+    "title"
    ],
-   "question": "What does the record say, name by name?",
+   "question": "What does the record say, name by name, and what book does it carry?",
    "rows": [
     {
      "at": 0,
      "name": "Presented",
-     "record": "british-library:Add MS 12277"
+     "record": "british-library:Add MS 12277",
+     "title": "Kutāra Mānawa"
     },
     {
      "at": 13,
      "name": "John Crawfurd",
-     "record": "british-library:Add MS 12277"
+     "record": "british-library:Add MS 12277",
+     "title": "Kutāra Mānawa"
     },
     {
      "at": 34,
      "name": "Raja of Buleleng",
-     "record": "british-library:Add MS 12277"
+     "record": "british-library:Add MS 12277",
+     "title": "Kutāra Mānawa"
     },
     {
      "at": 52,
      "name": "1814",
-     "record": "british-library:Add MS 12277"
+     "record": "british-library:Add MS 12277",
+     "title": "Kutāra Mānawa"
     },
     {
      "at": 0,
      "name": "Given",
-     "record": "british-library:Add MS 12278"
+     "record": "british-library:Add MS 12278",
+     "title": "Rāmāyana"
     },
     {
      "at": 9,
      "name": "John Crawfurd",
-     "record": "british-library:Add MS 12278"
+     "record": "british-library:Add MS 12278",
+     "title": "Rāmāyana"
     },
     {
      "at": 30,
      "name": "Raja of Buleleng",
-     "record": "british-library:Add MS 12278"
+     "record": "british-library:Add MS 12278",
+     "title": "Rāmāyana"
     },
     {
      "at": 48,
      "name": "1814",
-     "record": "british-library:Add MS 12278"
+     "record": "british-library:Add MS 12278",
+     "title": "Rāmāyana"
     }
    ],
-   "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(n:Name)\nWHERE r.name IN [\"british-library:Add MS 12277\", \"british-library:Add MS 12278\"]\n  AND m.field = \"custodial_history\"\nRETURN r.name AS record, m.start AS at, n.name AS name\nORDER BY record, at"
+   "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(n:Name)\nWHERE r.name IN [\"british-library:Add MS 12277\", \"british-library:Add MS 12278\"]\n  AND m.field = \"custodial_history\"\nOPTIONAL MATCH (r)-[:TITLED]->(t:Name)\nRETURN r.name AS record, m.start AS at, n.name AS name, t.name AS title\nORDER BY record, at"
   },
   "holders": {
    "columns": [
@@ -1050,7 +1059,7 @@
     "relation",
     "name"
    ],
-   "question": "What does the catalogue file about the two books?",
+   "question": "What does the archive file about the two books?",
    "rows": [
     {
      "name": "Balinese",
@@ -1144,7 +1153,7 @@
    "columns": [
     "records"
    ],
-   "question": "How many records of the catalogue are there?",
+   "question": "How many records of the archive are there?",
    "rows": [
     {
      "records": 482
@@ -1189,7 +1198,7 @@
     "record",
     "field"
    ],
-   "question": "Who is the other Crawford, to the catalogue?",
+   "question": "Who is the other Crawford, to the archive?",
    "rows": [
     {
      "field": "source_of_acquisition",

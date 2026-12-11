@@ -7,7 +7,7 @@ import { Note } from "../../src/parts/Note"
 import { Ref } from "../../src/parts/Ref"
 import { Rows } from "../../src/parts/Rows"
 import { Source } from "../../src/parts/Source"
-import { graph, shortName, type GraphEdge, type GraphNode } from "../../src/graph"
+import { graph, recordOf, shortName, type GraphEdge, type GraphNode } from "../../src/graph"
 import type { Chapter } from "../../src/types"
 
 /* Graph of names: the method, in five moves. A name is a hook; a year is
@@ -30,14 +30,19 @@ function Hooks() {
     (row) => !["Presented", "Given"].includes(String(row["name"] ?? "")),
   )
 
-  const records: Array<string> = []
+  const records = new Map<string, string>()
   for (const row of gift) {
-    const record = shortName(String(row["record"] ?? ""))
-    if (record.length > 0 && !records.includes(record)) records.push(record)
+    const raw = String(row["record"] ?? "")
+    const record = shortName(raw)
+    if (record.length > 0 && !records.has(record)) records.set(record, raw)
   }
 
   const nodes: Array<GraphNode> = [
-    ...records.map((record) => ({ id: record, layer: 0, mark: "gift" as const })),
+    ...[...records].map(([, raw]) => ({
+      ...recordOf(raw),
+      layer: 0,
+      mark: "gift" as const,
+    })),
     ...hooks.map((row) => ({
       id: String(row["name"] ?? ""),
       layer: 1,
@@ -115,48 +120,6 @@ function Year() {
   )
 }
 
-/* The spellings, each joined by a dotted line to the name John Crawfurd. */
-function Family() {
-  const family = useQuestion("family").rows
-  const hub = String(family[0]?.["hub"] ?? "John Crawfurd")
-  const own = useQuestion("hooks").rows.find((row) => row["name"] === hub)?.["records"]
-  const spellings = family.filter((row) => {
-    const spelling = row["spelling"]
-    return typeof spelling === "string" && spelling.length > 0 && spelling !== hub
-  })
-  const nodes = [
-    ...spellings.map((row) => {
-      const name = String(row["spelling"])
-      return { id: name, layer: 0, note: `${Number(row["records"])} record${Number(row["records"]) === 1 ? "" : "s"}` }
-    }),
-    { id: hub, layer: 1, mark: "red" as const, note: `${Number(own ?? 0)} records · as printed` },
-  ]
-  const edges = spellings.map((row) => ({ from: String(row["spelling"]), to: hub, lead: true }))
-  return graph({
-    nodes,
-    edges,
-    legend: true,
-    aria: "The spellings, each joined by a dotted line to the name John Crawfurd",
-  })
-}
-
-/* The other Crawford, and the line nobody draws. */
-function Stranger() {
-  const row = useQuestion("stranger").rows[0]
-  const record = shortName(String(row?.["record"] ?? "Or 5309"))
-  const stranger = String(row?.["string"] ?? "Lord Crawford")
-  return graph({
-    nodes: [
-      { id: record, layer: 0 },
-      { id: stranger, layer: 1, note: "one record · 1897" },
-      { id: "John Crawfurd", layer: 2, mark: "red", note: "many records" },
-    ],
-    edges: [{ from: record, to: stranger }],
-    gap: { from: stranger, to: "John Crawfurd", text: "no record writes both" },
-    aria: "One record joined to Lord Crawford; a broken line, and no line, to John Crawfurd",
-  })
-}
-
 /* Four spellings, one identifier, and the leads between them. Nothing
    merges; each spelling stays its own node. */
 function Place() {
@@ -214,21 +177,18 @@ export const graphOfNames: Chapter = {
   prose: (
     <>
       <p>
-        How was this story found? Not by reading a hundred records. A catalogue is a room of islands: each
-        record knows nothing of the next. But its sentences name things, and every name is a hook.{" "}
-        <Ref to="hooks">Any record that writes the same name hangs from it</Ref>.
+        Records in an archive alone do not tell a story, because an archive is much like a room of islands.
+        They do not connect but share clues: a date, a place, a certain Raja.
+        So we use these clues to <Ref to="hooks">build bridges</Ref>.
       </p>
       <p>
-        So the graph holds names, never things, and the mention is the backbone: a sentence names something,
-        and the store keeps the name and the place it stands. Nothing is joined by hand. A connection is only
-        ever a path through a name somebody wrote down. A year will do as well as a man:{" "}
-        <Ref to="year">follow 1814</Ref>, and the gift, the copies at Sumenep and a shelf of other books come
-        back together.
+        These bridges are made of <strong>names</strong>: a record contains a sentence that names something,
+        these names are projected onto the graph, forming a network of connections through names of places, people, and {" "}
+        <Ref to="year">dates</Ref>. We don't need to assert connections; just need to make them discoverable.
       </p>
       <p>
-        The method knows its limits. A wavering spelling is joined by a dotted line that carries its reason
-        <Ref to="spellings" />; a stranger with a similar name stays a stranger<Ref to="stranger" />; and{" "}
-        <Ref to="place">a place spelled four ways</Ref> is found again through all of them.
+        We rely on pattern heuristics ("Sumĕnĕp" and "Sumanap" in the same archive might be related)
+        and a foundational knowledge base ("Sumenep" is a real place) to <Ref to="place">draw connections</Ref>.
       </p>
     </>
   ),
@@ -238,8 +198,7 @@ export const graphOfNames: Chapter = {
         <h3>Three hooks, and the records on them</h3>
         <Hooks />
         <Note>
-          Each dot is a record that writes the name. The two gift records are in all three clouds, and in
-          nothing else together.
+          Each dot is a record where the name appears.
         </Note>
         <Cypher query="hooks" caption="Asked how many records write each name" />
         <Source>Kolofon · the records of the British Library</Source>
@@ -260,42 +219,11 @@ export const graphOfNames: Chapter = {
           </a>
         </Links>
       </Evidence>
-      <Evidence id="spellings" label="the Crawfurds">
-        <h3>Four spellings, held to one name</h3>
-        <Family />
-        <Note>
-          The dotted lines are leads, not fields: the catalogue never says the spellings are one man. A near
-          spelling is held to the name only where a single record writes both forms. <i>John Crawdurd</i>,
-          which no record writes beside the full name, stands on the other ground: a sale of manuscripts
-          in 1842.
-        </Note>
-        <Cypher query="family" />
-        <Source>Kolofon · the records of the British Library</Source>
-        <Links>
-          <a href="https://kolofon-explorer.pages.dev/#sel=Name%3AJohn%20Crawfurd" target="_blank" rel="noopener">
-            The family in the explorer
-          </a>
-        </Links>
-      </Evidence>
-      <Evidence id="stranger" label="the stranger">
-        <h3>A stranger with a similar name</h3>
-        <Stranger />
-        <Cypher query="strangerJoin" caption="Asked for a record that names both" />
-        <Cypher query="stranger" caption="Asked what the record says of the other Crawford" />
-        <Note>Nothing joins the two Crawfords but a resemblance. A resemblance is not a record.</Note>
-        <Source>Kolofon · the records of the British Library</Source>
-        <Links>
-          <a href="https://kolofon-explorer.pages.dev/#sel=Name%3ALord%20Crawford" target="_blank" rel="noopener">
-            The stranger in the explorer
-          </a>
-        </Links>
-      </Evidence>
       <Evidence id="place" label="the name of a place">
         <h3>Four spellings, one identifier</h3>
         <Place />
         <Note>
-          The dotted lines are leads: a gloss in the catalogue's own brackets, and a fold that drops the
-          accents. Nothing merges; each spelling stays its own node.
+          The graph allows us to make such patterns obvious.
         </Note>
         <Cypher query="place" caption="Asked for the spellings, their leads, and their records" />
         <Cypher query="placeId" caption="Asked which identifier the gazetteer gives the place" />

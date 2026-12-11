@@ -24,7 +24,7 @@ const HOME: Readonly<Record<string, string>> = {
 
 /* What each dataset is, in a line, for a reader who never opened it. */
 const WHAT: Readonly<Record<string, string>> = {
-  "British Library": "the catalogue of the collection that keeps the two lontars",
+  "British Library": "the archive that keeps the two lontars",
   DREAMSEA: "a digitisation programme for the manuscripts of Southeast Asia",
   "Balinese Wikisource": "a volunteer library of transcribed Balinese lontar",
   Wikidata: "the open knowledge base, read here for who keeps a manuscript",
@@ -44,24 +44,6 @@ function Gave() {
   )
 }
 
-/* The rows the hand-off emptied before the tables were published: the
-   manifest counts them, and the page prints the count where a name was. */
-function LeftOut() {
-  const { leftout } = useData()
-  const rows = (table: string, column: string): string => {
-    const hit = leftout.find((one) => one.table === table && one.column === column)
-    return hit === undefined ? "" : count(hit.rows)
-  }
-  return (
-    <Rows items={[
-      ["The names of private collectors", <>{rows("dreamsea_listing", "collection")} rows of DREAMSEA's collection columns</>],
-      ["The names of proofreaders", <>{rows("wikisource_leaf", "proofread_user")} Wikisource leaves</>],
-      ["Links to images", <>{rows("dreamsea_detail", "iiif_manifest")} DREAMSEA manuscripts, {rows("wikisource_index", "param_image")} Wikisource pages, {rows("wikidata_palmleaf", "wd_P18")} Wikidata items</>],
-      ["The gazetteer's persons", "not exported at all"],
-    ]} />
-  )
-}
-
 function Credit() {
   const { attribution } = useData()
   return (
@@ -78,19 +60,12 @@ export const theArchives: Chapter = {
   prose: (
     <>
       <p>
-        Everything on this page was read from five open datasets, brought into one store. The British
-        Library's catalogue, whose sentences the story begins in. DREAMSEA, thousands of manuscripts from
-        Southeast Asia with their endings. The Balinese Wikisource, scans and the people transcribing them.
-        Wikidata, which knows who keeps what. And a gazetteer of Indonesian place names, so that a spelling
-        can become a place. <Ref to="datasets">Five shelves, one store</Ref>.
+        Kolofon is built on <Ref to="datasets">open datasets</Ref>: Manuscript catalogues from the British
+        Library and DREAMSEA, scans and transcriptions from Balinese Wikisource, custody from Wikidata.
+        Plus a reference gazetteer of Indonesian place names for reference to resolve names of places.
       </p>
       <p>
-        Nothing was joined by hand, and every spelling stayed as it was printed.{" "}
-        <Ref to="leftout">Some things were left out on purpose</Ref>: the names of private collectors, the
-        names of proofreaders, every image.
-      </p>
-      <p>
-        <Ref to="credit">The work is theirs</Ref>, and each dataset keeps its own licence.
+        Each dataset carries its own <Ref to="credit">licence</Ref>.
       </p>
     </>
   ),
@@ -107,15 +82,6 @@ export const theArchives: Chapter = {
         <Cypher query="world" caption="Asked what the store holds, by dataset" />
         <Cypher query="archive" caption="Asked what each dataset gave beyond its records" />
         <Source>Kolofon · the store, by dataset</Source>
-      </Evidence>
-      <Evidence id="leftout" label="what was left out">
-        <h3>What the tables do not hold</h3>
-        <LeftOut />
-        <Note>
-          A living person who is not part of the manuscripts' story is not named here: the page counts
-          today's copyists and proofreaders, and does not list them. No DREAMSEA image is shown.
-        </Note>
-        <Source>data/normalized/MANIFEST.json · the gates the hand-off applied before publication</Source>
       </Evidence>
       <Evidence id="credit" label="credit and licences">
         <h3>Credit, where it is due</h3>

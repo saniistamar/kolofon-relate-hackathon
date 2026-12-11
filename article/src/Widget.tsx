@@ -34,7 +34,7 @@ export function Widget({ entry }: WidgetProps) {
             aria-selected={evidence.number === active.number}
             onClick={() => reader.open(evidence)}
           >
-            <b>E{evidence.number}</b> {evidence.label}
+            <b>[{evidence.number}]</b> {evidence.label}
           </button>
         ))}
       </div>

@@ -2,11 +2,13 @@
 
    A port of the prototype's renderer: nodes sit in layers left to right,
    each column ordered by the mean position of its neighbours, and the
-   edges are curves. A solid line is a catalogue field; a dotted red line
+   edges are curves. A solid line is an archive field; a dotted red line
    is an inference. The caller names the nodes and the edges; this file
    only decides where they go. */
 
 import type { ReactElement } from "react"
+
+import { archiveOf, datasetKey } from "./display"
 
 export interface GraphNode {
   readonly id: string
@@ -19,6 +21,8 @@ export interface GraphNode {
   readonly ghost?: boolean
   /** A caption under the node. */
   readonly note?: string
+  /** A second caption: the archive a record comes from. */
+  readonly origin?: string
   /** A cloud of dots: this many records. */
   readonly cloud?: number
   readonly fill?: string
@@ -102,13 +106,13 @@ export function graph(spec: GraphSpec): ReactElement {
     : 0
   const gapW = spec.gap === undefined ? 0 : [...spec.gap.text].length * 5.2 + 30
   const gapX = Math.max(50, (VW - 2 * padX - sumW) / Math.max(1, layers - 1), labelW, gapW)
-  const width = 2 * padX + sumW + gapX * (layers - 1)
   const skip = spec.edges.some((edge) => (by.get(edge.to)?.layer ?? 0) - (by.get(edge.from)?.layer ?? 0) > 1)
   const back = spec.edges.some((edge) => (by.get(edge.to)?.layer ?? 0) <= (by.get(edge.from)?.layer ?? 0))
   const top = skip ? 40 : 6
   const bottom = back ? 46 : 6
   const crowd = Math.max(...cols.map((col) => col.length))
-  const block = (node: Placed): number => node.h + (node.note === undefined ? 0 : 12) + (crowd > 7 ? 4 : 14)
+  const block = (node: Placed): number =>
+    node.h + (node.note === undefined ? 0 : 12) + (node.origin === undefined ? 0 : 12) + (crowd > 7 ? 4 : 14)
   const rowsH = Math.max(...cols.map((col) => col.reduce((a, node) => a + block(node), 0)), 40)
   const height = padY + top + rowsH + bottom + padY
 
@@ -127,6 +131,16 @@ export function graph(spec: GraphSpec): ReactElement {
       y += block(node)
     }
   }
+
+  /* A caption can be wider than the node it sits under. The outer columns
+     get the room their captions need, so none of them is cut off. */
+  const capW = (node: GraphNode): number =>
+    Math.max(node.note === undefined ? 0 : node.note.length, node.origin === undefined ? 0 : node.origin.length) * 5.2
+  const spill = (node: Placed): number => Math.max(0, capW(node) / 2 - node.w / 2)
+  const left = Math.max(0, ...(cols[0] ?? []).map(spill))
+  const right = Math.max(0, ...(cols[cols.length - 1] ?? []).map(spill))
+  for (const node of nodes) node.x += left
+  const width = 2 * padX + sumW + gapX * (layers - 1) + left + right
 
   const lines: Array<ReactElement> = []
   const heads: Array<ReactElement> = []
@@ -266,6 +280,16 @@ export function graph(spec: GraphSpec): ReactElement {
             {node.note}
           </text>
         )}
+        {node.origin === undefined ? null : (
+          <text
+            className="cap"
+            x={node.x.toFixed(1)}
+            y={(node.y + node.h / 2 + (node.note === undefined ? 11 : 23)).toFixed(1)}
+            textAnchor="middle"
+          >
+            {node.origin}
+          </text>
+        )}
       </g>,
     )
   }
@@ -273,7 +297,7 @@ export function graph(spec: GraphSpec): ReactElement {
   const legend = spec.legend === true
     ? (
       <div className="glegend">
-        <span><i />a catalogue field</span>
+        <span><i />an archive field</span>
         <span><i className="lead" />an inference, a lead</span>
       </div>
     )
@@ -299,5 +323,13 @@ export function graph(spec: GraphSpec): ReactElement {
 
 /** A record's short name: the shelfmark without its dataset prefix. */
 export function shortName(record: string): string {
-  return record.replace("british-library:", "")
+  const key = datasetKey(record)
+  return key === "" ? record : record.slice(key.length + 1)
+}
+
+/** A record's node: the name a reader knows, and the archive it came
+    from. A record with no archive of its own gets no caption. */
+export function recordOf(record: string): { readonly id: string; readonly origin?: string } {
+  const origin = archiveOf(record)
+  return { id: shortName(record), ...(origin.length > 0 ? { origin } : {}) }
 }

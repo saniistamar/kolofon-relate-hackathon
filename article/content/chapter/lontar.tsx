@@ -16,9 +16,10 @@ import type { Chapter } from "../../src/types"
 /* Lontar: the material, and the leaf at the end where the copyist speaks. */
 
 const MAKING = "https://id.wikipedia.org/wiki/Lontar"
+const LEAVES = "https://en.wikipedia.org/wiki/Palm-leaf_manuscript"
 const COLOPHON = "https://en.wikipedia.org/wiki/Colophon_(publishing)"
 
-/* One leaf of a lontar, at the proportions the catalogue gives: the
+/* One leaf of a lontar, at the proportions the archive gives: the
    length and the width in millimetres, the lines to a leaf, the holes. */
 function Leaf() {
   const { plate } = useData()
@@ -162,7 +163,7 @@ function ColophonLeaf() {
   )
 }
 
-/* Who copied, and who paid, across the whole of one catalogue. */
+/* Who copied, and who paid, across the whole of one archive. */
 function Copiers() {
   const row = useQuestion("copiers").rows[0]
   const n = (key: string): number => Number(row?.[key] ?? 0)
@@ -184,8 +185,7 @@ function ColophonNote() {
   const n = Number(useQuestion("copiers").rows[0]?.["colophons"] ?? 0)
   return (
     <Note>
-      DREAMSEA records {count(n)} colophons in all. A copyist writes; a sponsor pays for the leaves, or for
-      the writing. DREAMSEA keeps the two apart, even where one name fills both columns.
+      DREAMSEA archives record {count(n)} colophons in all.
     </Note>
   )
 }
@@ -196,37 +196,31 @@ export const lontar: Chapter = {
   prose: (
     <>
       <p>
-        Before the books, the material. A <i>lontar</i> is a palm-leaf book. Strips are cut from the leaf of
-        the palmyra palm, dried, boiled and pressed, and ruled with an inked string; the letters are not so
-        much written as cut, then blackened so they stand out.
+        A <i>lontar</i> is a <Ref to="leaf">book made of palm leaves</Ref>. Strips are cut from the palmyra palm, dried, boiled and
+        pressed, then ruled with an inked string. The letters are cut into the leaf and blackened so they stand
+        out.
         <Cite href={MAKING} mark="W" title="Wikipedia: Lontar" />{" "}
-        <Ref to="leaf">The king's law book is one</Ref>, and the Library has measured it to the millimetre.
+        What a leaf carries is whatever was worth keeping: poems, law and holy books, copied again and again as
+        the old leaves wore out.
+        <Cite href={LEAVES} mark="W" title="Wikipedia: Palm-leaf manuscript" />
       </p>
       <p>
-        A lontar often ends with a <i>colophon</i>: a short note at the last leaf about how the book came to
-        be made.<Cite href={COLOPHON} mark="W" title="Wikipedia: Colophon" /> Who copied it, where, and when.
-        Think of it as metadata, written by the hand that made the book.{" "}
-        <Ref to="last-leaf">This project takes its name from it</Ref>.
+        A lontar often ends with a <Ref to="last-leaf"><i>colophon</i></Ref>: a  <Ref to="colophon">short note</Ref> on the last leaf that says who copied the
+        book, where, and when.
+        <Cite href={COLOPHON} mark="W" title="Wikipedia: Colophon" />
       </p>
       <p>
-        <Ref to="colophon">Here is a real one</Ref>, from Bali. And copying was never a solitary affair:{" "}
-        <Ref to="copiers">in one catalogue alone, more than a thousand copyists sign their names</Ref>, and
-        the sponsors who paid for the leaves are named beside them.
+        A <Ref to="copiers">manuscript preservation archive</Ref> records more than a thousand copyists signing their names on the colophon.
       </p>
     </>
   ),
   evidence: (
     <>
       <Evidence id="leaf" label="one leaf, to measure">
-        <h3>One leaf, to the catalogue's measure</h3>
+        <h3>One leaf, to the archive's measure</h3>
         <Leaf />
         <Field record="Add MS 12277" name="physical_characteristics" block />
-        <p className="who">Add MS 12277 · physical characteristics, as the catalogue prints them</p>
-        <Note>
-          The drawing is an illustration, at the record's proportions. Nobody in this project has held the
-          object.
-        </Note>
-        <Source>British Library catalogue · Add MS 12277</Source>
+        <Source>British Library archive · Add MS 12277</Source>
         <Links>
           <a href="https://kolofon-explorer.pages.dev/#sel=Record%3Abritish-library%3AAdd%20MS%2012277" target="_blank" rel="noopener">
             The record in the explorer
@@ -237,17 +231,15 @@ export const lontar: Chapter = {
         <h3>The last leaf answers four questions</h3>
         <LastLeaf />
         <Note>
-          An illustration, not a transcription. Whether Add MS 12277 ends with a colophon, the catalogue
-          does not say; the record begins its account of the book with the note on the cover.
+          Unfortunately, colophon information on Add MS 12277 is unavailable.
         </Note>
         <Source>General knowledge: the colophon of a book</Source>
       </Evidence>
       <Evidence id="colophon" label="a real colophon">
-        <h3>The copyist, in his own words</h3>
+        <h3>A copyist's words</h3>
         <ColophonLeaf />
         <Note>
-          Untranslated, as DREAMSEA prints it. The dotted underline is what the catalogue's read took for the
-          act of copying; the red words, for the copyist's name.
+          Untranslated, shown as recorded.
         </Note>
         <Cypher query="colophon" caption="Asked what one Balinese colophon says" />
         <Source>DREAMSEA · the colophon of one Balinese manuscript, and the read that found the copyist in it</Source>
@@ -257,7 +249,7 @@ export const lontar: Chapter = {
         <Copiers />
         <ColophonNote />
         <Cypher query="copiers" caption="Asked how many copyists DREAMSEA names" />
-        <Source>DREAMSEA · the copyist, the sponsor and the colophon of each manuscript</Source>
+        <Source>DREAMSEA · colophons with named copyists and sponsors</Source>
       </Evidence>
     </>
   ),

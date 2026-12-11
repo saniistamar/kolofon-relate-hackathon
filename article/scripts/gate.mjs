@@ -135,9 +135,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1140, height: 850
           hash: window.location.hash,
         }))
         references += 1
-        const mark = new RegExp(`\\bE${String(wanted)}\\b`)
+        const mark = new RegExp(`\\[${String(wanted)}\\]`)
         if (wanted === null || !after.open.some((text) => mark.test(text))) {
-          failures.push(`${id}: a reference to E${String(wanted)} left ${after.open.join(" / ") || "nothing"} open`)
+          failures.push(`${id}: a reference to [${String(wanted)}] left ${after.open.join(" / ") || "nothing"} open`)
         }
         if (!after.hash.startsWith("#e=")) failures.push(`${id}: the address did not carry the evidence: ${after.hash}`)
       }

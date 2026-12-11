@@ -44,7 +44,7 @@ function proseOf(node: ReactNode, at: ReadonlyMap<string, number>): string {
   const inside = proseOf(props.children, at)
   if (node.type === Ref) {
     const number = at.get(String(props.to ?? ""))
-    return number === undefined ? inside : `<a href="#e${number}">${inside}</a><sup class="ev">E${number}</sup>`
+    return number === undefined ? inside : `<a href="#e${number}">${inside}</a><sup class="ev">[${number}]</sup>`
   }
   if (node.type === Quoted) return `<q>${inside}</q>`
   if (node.type === Cite) return `<a href="${esc(String(props.href ?? ""))}">${inside}</a>`
@@ -81,7 +81,7 @@ export function renderText(chapters: readonly Chapter[], data: ArticleData, titl
     const evidence = entry.evidence.map((tab) => {
       const asked: Array<string> = []
       questionsOf(tab.body, data, asked)
-      return `<div class="evidence" id="e${tab.number}"><span class="id">E${tab.number}</span><b>${esc(tab.label)}</b>${asked.length === 0 ? "" : ` ${asked.join(" ")}`}</div>`
+      return `<div class="evidence" id="e${tab.number}"><span class="id">[${tab.number}]</span><b>${esc(tab.label)}</b>${asked.length === 0 ? "" : ` ${asked.join(" ")}`}</div>`
     }).join("\n")
     return [
       `<section class="chapter" id="${esc(`ch-${entry.number}`)}">`,

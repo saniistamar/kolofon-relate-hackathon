@@ -1,5 +1,5 @@
 /* The plate: an orthographic projection of the palm-leaf block of
-   Add MS 12277, drawn on a canvas from the catalogue's own numbers —
+   Add MS 12277, drawn on a canvas from the archive's own numbers —
    63 leaves, each 35 by 280 millimetres, four lines to a leaf, two
    carved wooden covers, three holes, a binding cord. Centimetre
    proportions are normalised to a leaf width of one: a leaf spans
@@ -243,7 +243,7 @@ function coverTexture(seed: number, holeCount: number): HTMLCanvasElement {
   return g.canvas
 }
 
-/* The plate reads what the catalogue row carries (F4); the designer's
+/* The plate reads what the archive row carries (F4); the designer's
    constants — 63 leaves, 35 by 280 millimetres, 4 lines, 3 holes —
    are the fallback for a bake that does not carry the row. */
 export interface PlateOptions {

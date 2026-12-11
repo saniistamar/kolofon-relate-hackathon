@@ -114,7 +114,7 @@ export interface ArticleData {
   readonly attribution: readonly Attribution[]
   readonly plate: PlateRow | null
   readonly queries: Readonly<Record<string, Question>>
-  /** The catalogue's own words, by shelfmark, field for field. */
+  /** The archive's own words, by shelfmark, field for field. */
   readonly records: Readonly<Record<string, Readonly<Record<string, string>>>>
   readonly shelf: readonly ShelfSquare[]
   readonly silent: { readonly total: number; readonly withHistory: number }

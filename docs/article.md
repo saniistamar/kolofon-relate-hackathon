@@ -40,10 +40,10 @@ An evidence is a tab and nothing more:
 - its children: any components, in any order.
 
 There is no slot list and no kind. A shared part is written once in
-`article/src/parts/` and used by name — `Graph`, `Cypher`, `Quote`,
-`Note`, `Source`, `Links`, `Rows`, `Metric`, `Bars`, `Pair`, `Card`,
-`Figure`, `Timeline`, `Field`, `YearsBetween`. A part that only one
-chapter needs is a component in that chapter's own file.
+`article/src/parts/` and used by name — `Graph`, `Pie`, `Cypher`, `Quote`,
+`Quoted`, `Note`, `Source`, `Links`, `Rows`, `Metric`, `Bars`, `Pair`,
+`Timeline`, `Field`, `Cite`, `Ref`. A part that only one chapter needs is
+a component in that chapter's own file.
 
 Every part that reads baked data names what it reads: a `query` prop
 names a question, a `record` prop a shelfmark, a `name` prop a field.

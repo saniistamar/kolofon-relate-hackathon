@@ -2,11 +2,11 @@ import type { ReactNode } from "react"
 import { useQuestion, useRecord } from "../../src/data"
 import { count, datasetName } from "../../src/display"
 import { Evidence } from "../../src/Evidence"
+import { Cite } from "../../src/parts/Cite"
 import { Cypher } from "../../src/parts/Cypher"
 import { Graph } from "../../src/parts/Graph"
 import { Links } from "../../src/parts/Links"
 import { Note } from "../../src/parts/Note"
-import { Quoted } from "../../src/parts/Quoted"
 import { Quote } from "../../src/parts/Quote"
 import { Ref } from "../../src/parts/Ref"
 import { Rows } from "../../src/parts/Rows"
@@ -18,12 +18,17 @@ import type { Chapter } from "../../src/types"
 
 const AT = "https://kolofon-explorer.pages.dev/#sel=Record%3Abritish-library%3AAdd%20MS%2012277,Record%3Abritish-library%3AAdd%20MS%2012278"
 
-/* The inscription, cut from the record's content note where the catalogue
+/* What the two books are, said outside the archive. */
+const MANU = "https://en.wikipedia.org/wiki/Manusmriti"
+const RAMAYANA = "https://en.wikipedia.org/wiki/Ramayana"
+const KAKAWIN = "https://en.wikipedia.org/wiki/Kakawin_Ramayana"
+
+/* The inscription, cut from the record's content note where the archive
    quotes it. The quotation closes after the full stop: 1814.' */
 function Inscription() {
   const record = useRecord("Add MS 12277")
   const match = /Inscribed on the inside cover:\s*['‘’]([^'‘’]*?)\.['‘’]/.exec(record["scope_and_content"] ?? "")
-  if (match === null) return <em>the catalogue's note carries no inscription</em>
+  if (match === null) return <em>the archive's note carries no inscription</em>
   return (
     <>
       <blockquote>“{match[1]}”</blockquote>
@@ -43,25 +48,6 @@ function LawRows() {
       ["Date", record["date_range"]],
       ["Extent", record["extent"]],
     ]} />
-  )
-}
-
-/* The cantos, up to the one the text begins with: the record names it. */
-function Cantos() {
-  const record = useRecord("Add MS 12278")
-  const match = /starts with canto (\d+)/.exec(record["scope_and_content"] ?? "")
-  const begins = Number(match?.[1] ?? 0)
-  if (!Number.isFinite(begins) || begins < 1) return null
-  return (
-    <div
-      className="cantos"
-      role="img"
-      aria-label={`Cantos 1 to ${begins - 1} are missing. The text begins at canto ${begins}.`}
-    >
-      {Array.from({ length: begins }, (_, i) => (
-        <b key={i} className={i === begins - 1 ? "hit" : ""}>{i + 1}</b>
-      ))}
-    </div>
   )
 }
 
@@ -112,34 +98,33 @@ export const theCodeAndTheEpic: Chapter = {
   prose: (
     <>
       <p>
-        The gift was two books. The first holds the <i>Kutāra Mānawa</i>, a law book: a note on the inside
-        of its cover calls it{" "}
-        <Quoted record="Add MS 12277">a paraphrase of the Institutes of Menu, in the Kawi or ancient Javanese language</Quoted>.
-        {" "}<Ref to="law">The code of ancient India, come to rest in Bali</Ref>.
+        The first of the Raja's gifts is the <Ref to="law"><i>Kutārak Mānawa</i></Ref>, a law book: the Hindu
+        code of Manu, the <i>Manusmṛti</i>, recast in Javanese.
+        <Cite href={MANU} mark="W" title="Wikipedia: Manusmriti" />
       </p>
       <p>
-        The second is the <i>Rāmāyana</i>, the great Indian epic, or a piece of it.{" "}
-        <Ref to="epic">The text begins at canto nineteen</Ref>, and nobody says where the first eighteen
-        went.
+        The second: the <Ref to="epic"><i>Rāmāyana</i></Ref>, the great Indian epic, the story of Rama in nearly
+        twenty-four thousand verses.
+        <Cite href={RAMAYANA} mark="W" title="Wikipedia: Ramayana" />{" "}
+        The book in Bali is the Javanese retelling of it, written in Java in the ninth and tenth centuries.
+        <Cite href={KAKAWIN} mark="W" title="Wikipedia: Kakawin Ramayana" />
       </p>
       <p>
-        Both are in Old Javanese, the classical language of the day, and both are written in Balinese
-        script.<Ref to="filed"> Javanese learning, in a Balinese hand</Ref>. And neither text stayed in these
-        two books: <Ref to="elsewhere">every archive we read holds one of them</Ref>.
+        Both are in <Ref to="filed">Old Javanese</Ref>, the classical language of the day, and both are written in Balinese
+        script.
+      </p>
+      <p>
+        Classics like these are not uncommon to be recorded onto lontar. In fact, these two <Ref to="elsewhere">appear in every archive.</Ref>
       </p>
     </>
   ),
   evidence: (
     <>
       <Evidence id="law" label="the law book">
-        <h3>The law book, as the record holds it</h3>
+        <h3>Kutārak Mānawa</h3>
         <LawRows />
         <Inscription />
-        <Note>
-          The record also cites a near-twin in another library, Leiden Or 2215, which is not among our
-          records.
-        </Note>
-        <Source>British Library catalogue · Add MS 12277, inside front cover</Source>
+        <Source>British Library archive · Add MS 12277</Source>
         <Links>
           <a href="https://kolofon-explorer.pages.dev/#sel=Record%3Abritish-library%3AAdd%20MS%2012277" target="_blank" rel="noopener">
             The record in the explorer
@@ -147,16 +132,11 @@ export const theCodeAndTheEpic: Chapter = {
         </Links>
       </Evidence>
       <Evidence id="epic" label="the epic">
-        <h3>Where the epic begins</h3>
-        <Cantos />
+        <h3>Rāmāyana</h3>
         <EpicRows />
         <Quote record="Add MS 12278">This MS is currently unstrung.</Quote>
         <p className="who">Add MS 12278 · physical characteristics</p>
-        <Note>
-          The holes of its carved covers do not line up with the holes of its leaves. Nobody says what became
-          of the first eighteen cantos.
-        </Note>
-        <Source>British Library catalogue · Add MS 12278</Source>
+        <Source>British Library archive · Add MS 12278</Source>
         <Links>
           <a href="https://kolofon-explorer.pages.dev/#sel=Record%3Abritish-library%3AAdd%20MS%2012278" target="_blank" rel="noopener">
             The record in the explorer
@@ -166,12 +146,8 @@ export const theCodeAndTheEpic: Chapter = {
       <Evidence id="filed" label="language, script, title">
         <h3>Two records, filed under language, script and title</h3>
         <Graph query="script" from="record" to="name" kind="relation" records="gift" />
-        <Note>
-          Each line is a field of the catalogue. The records share three of the four names between them, and
-          no line says they are a pair.
-        </Note>
         <Cypher query="script" />
-        <Source>British Library catalogue · script, language and title, on two records</Source>
+        <Source>British Library archive · graph projection</Source>
         <Links>
           <a href={AT} target="_blank" rel="noopener">Open both in the explorer</a>
         </Links>
@@ -182,7 +158,7 @@ export const theCodeAndTheEpic: Chapter = {
         <Note>
           A record counts when a title of its own carries the name of the epic, in any spelling, or the
           code's name. The spellings are not folded: <i>Kakawin</i>, <i>Kekawin</i> and <i>Kutāra</i> sit as
-          their catalogues printed them.
+          their archives printed them.
         </Note>
         <Cypher query="titles" />
         <Source>Kolofon · the titles of four datasets</Source>

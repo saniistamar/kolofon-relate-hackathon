@@ -30,15 +30,16 @@ And it set the first viewport and the surface:
 
 The specimen is the book of the story — Add MS 12277, the law book on
 palm leaf — mounted like a plate in a natural-history folio: the
-object drawn, the references threaded, the evidence pinned beside the
+object drawn, the references marked, the evidence pinned beside the
 passage that cites it.
 
 ## What the rebuild absorbed, and what it refused
 
 Absorbed: the concept, the intent and the style (kolofon/004 D4).
-The plate, the thread, the evidence panel, the ink on ivory, the
-vermilion references, the three families, the still mode — all of it
-stands in the built page.
+The plate, the evidence panel, the ink on ivory, the vermilion
+references, the three families, the still mode — all of it
+stands in the built page. The red thread is gone: the page marks
+the citation whose evidence is open, and draws no line to the panel.
 
 Refused, on the user's ruling (R3): the designer's prose, which is
 provisional by definition, and the page code, which was React. React
@@ -56,17 +57,17 @@ the plate is drawn rather than the designer's carving.
 - **The page is vanilla TypeScript.** Vite builds it; GSAP runs the
   named entrances; nothing else frames it. No CDN, no network at
   runtime; the build runs offline.
-- **The thread and the panel and the plate.** The thread is an SVG
-  line in vermilion (1.55px, round caps, arrow marker) that runs
-  from the active passage to its evidence panel. The panel carries
-  the named query's result in its shape, with the statement one
-  click away. The plate is the canvas lontar behind the words,
-  opening as the reader scrolls.
+- **The panel and the plate.** The panel carries the named query's
+  result in its shape, with the statement one click away. The plate is
+  the canvas lontar behind the words, opening as the reader scrolls.
+  The red thread that once ran from the active passage to its panel is
+  gone; a citation is a number in the words, and the one whose evidence
+  is open is underlined.
 - **Ink on ivory, and the vermilion.** Four tokens carry the page:
   paper `#f5efe3`, ink `#211e18`, vermilion `#a6321e`, rule
   `#bfb6a5`. Vermilion is the reference and nothing else — the
-  thread, the metric, the marks that say look here. Separation is
-  space and a 1px rule; no shadow, no radius.
+  citation's number, the metric, the marks that say look here.
+  Separation is space and a 1px rule; no shadow, no radius.
 - **The fonts, and their licence.** Three families, self-hosted
   through @fontsource, pinned by the lockfile, each under the SIL
   licence with the licence file beside it (step 2.1): Instrument
@@ -141,7 +142,7 @@ every number on either page is the store's own.
 article shows it. One question a stranger can hold — where did the
 books go — answered by measuring something in front of the reader:
 the store's own counts, printed with their rules. The visual is the
-argument (the plate, the thread, the dots and bars of the panels) and
+argument (the plate, the dots and bars of the panels) and
 the scroll is the pacing. The method is shown, not hidden: the
 evidence panel pins every claim to its sentence, and the reveal drops
 the disguise once and shows the walk. A voice that is witty and sure,
