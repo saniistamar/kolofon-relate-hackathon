@@ -38,7 +38,9 @@ import {
 import { modelPage } from "../domain/model-page.ts"
 import { readings, type CacheLine } from "../domain/readings.ts"
 import { parseManifest, type Manifest } from "../domain/manifest.ts"
+import { interpretationRows } from "../domain/interpretation.ts"
 import { nativeRows, type Tables } from "../domain/native.ts"
+import { runResolution } from "../domain/resolution/run.ts"
 import { Vault, project } from "../domain/vault.ts"
 import {
   parseQuestionFile,
@@ -398,12 +400,24 @@ const build = Command.make("build", {}, () =>
     const fs = yield* FileSystem.FileSystem
     const paths = yield* KolofonPaths
 
-    // rows: layer 0 and layer 1. The interpretation layer (MENTIONS,
-    // HAS_STRING, INTERPRETED_AS) is declared in the model; its rows
-    // come with the interpretation step.
+    // rows: layer 0 and layer 1 from the tables; layer 2 from the
+    // read cache by rule B and the six patterns; the resolution
+    // layer reads the graph and writes leads beside the strings.
     const vault = new Vault()
     const nat = yield* nativeRowsOf
     for (const r of nat) vault.add(r)
+    const loaded = yield* loadCacheLines
+    const tables = yield* loadTables
+    const inter = interpretationRows(loaded.lines, loaded.schema, tables.bl_record, tables.dreamsea_detail)
+    for (const r of inter.rows) vault.add(r)
+    const blByRef = new Map(tables.bl_record.map((r) => [(r["reference"] ?? "").trim(), r]))
+    const textOf = (record: string, field: string): string | undefined => {
+      if (!record.startsWith("british-library:")) return undefined
+      const r = blByRef.get(record.slice("british-library:".length))
+      return r === undefined ? undefined : (r[field] ?? "")
+    }
+    const resolution = runResolution(vault, inter.stats, textOf)
+    for (const r of resolution.rows) vault.add(r)
     const projection = project(vault)
 
     // data/import/csv/ — the projection's CSVs, not committed
@@ -432,6 +446,10 @@ const build = Command.make("build", {}, () =>
     yield* Console.log(
       `project: ${edgesTotal} edges (${fmtCounts(projection.edgeCounts)})`
     )
+    yield* Console.log(
+      `layer 2: ${inter.stats.mentions} mentions, ${inter.stats.interpretations} interpretations ` +
+        `(${fmtCounts(inter.stats.bySource)}); resolution: ${fmtCounts(resolution.report.heuristics)}`
+    )
 
     // the import target must not exist
     if (yield* fs.exists(paths.store)) yield* fs.remove(paths.store)
@@ -447,11 +465,19 @@ const build = Command.make("build", {}, () =>
     const manifest: Json = {
       nodes: projection.nodeCounts,
       edges: projection.edgeCounts,
+      heuristics: resolution.report.heuristics,
       store: "kolofon.rl"
     }
     yield* fs.writeFileString(
       `${paths.data}/store-manifest.json`,
       sortedJson(manifest) + "\n"
+    )
+    // the resolution report: per heuristic what it resolved, what it
+    // refused and why, its parameters, and the ledger pairs (step 1.9)
+    yield* fs.makeDirectory(`${paths.data}/resolution`, { recursive: true })
+    yield* fs.writeFileString(
+      `${paths.data}/resolution/report.json`,
+      sortedJson(resolution.report.json) + "\n"
     )
     if (!ok) {
       return yield* new RelateError({
@@ -471,7 +497,7 @@ const build = Command.make("build", {}, () =>
     yield* Console.log(`model: wrote ${paths.modelDoc}`)
   })
 ).pipe(Command.withDescription(
-  "Rebuild kolofon.rl from data/ (readings + native + projection + the declared model)"
+  "Rebuild kolofon.rl from data/ (layers 0 to 2, the resolution layer, the declared model)"
 ))
 
 const model = Command.make("model", {}, () =>

@@ -1,0 +1,5737 @@
+{
+ "heuristics": {
+  "fold": {
+   "leads": 667,
+   "parameters": {
+    "marks": "case, the combining marks of Latin letters, the ASCII full stop, runs of whitespace",
+    "refused": "a mark is kept where its base letter is not Latin"
+   },
+   "reads": [
+    "the strings of the store (5.3 ranks them)"
+   ],
+   "refused": [],
+   "resolved": [
+    {
+     "basis": "8 mun (phuk 3)",
+     "from": "8 Mün (Phuk 3)",
+     "to": "8 mün (phuk 3)"
+    },
+    {
+     "basis": "8 mun (phuk ton)",
+     "from": "8 Mün (Phuk Ton)",
+     "to": "8 mün (phuk ton)"
+    },
+    {
+     "basis": "8 mun (phuk 2)",
+     "from": "8 mün (phuk 2)",
+     "to": "8 Mün (Phuk 2)"
+    },
+    {
+     "basis": "8 mun (phuk 4)",
+     "from": "8 mün (phuk 4)",
+     "to": "8 Mün (Phuk 4)"
+    },
+    {
+     "basis": "9 thousand ten millions",
+     "from": "9 thousand ten millions",
+     "to": "9 Thousand ten millions"
+    },
+    {
+     "basis": "abhidhamma kan kae",
+     "from": "Abhidhamma Kān Kae",
+     "to": "Abhidhamma Kan Kae"
+    },
+    {
+     "basis": "abhidhamma pitaka",
+     "from": "Abhidhamma Pitaka",
+     "to": "Abhidhamma Piṭaka"
+    },
+    {
+     "basis": "abhidhamma pitaka (the basket of higher teaching)",
+     "from": "Abhidhamma Piṭaka (The basket of higher teaching)",
+     "to": "Abhidhamma Pitaka (The basket of higher teaching)"
+    },
+    {
+     "basis": "abhidhamma doctrine",
+     "from": "Abhidhamma doctrine",
+     "to": "Abhidhamma Doctrine"
+    },
+    {
+     "basis": "abhidhamma – gathavatthu",
+     "from": "Abhidhamma – Gathavatthu",
+     "to": "Abhidhamma – Gathāvatthu"
+    },
+    {
+     "basis": "abhidhamma- vibhanga",
+     "from": "Abhidhamma- Vibhanga",
+     "to": "Abhidhamma- Vibhaṅga"
+    },
+    {
+     "basis": "abhidhamma",
+     "from": "Abhidhammā",
+     "to": "Abhidhamma"
+    },
+    {
+     "basis": "abhidhamma kathavatthu",
+     "from": "Abhidhammā Kathāvatthu",
+     "to": "Abhidhamma Kathāvatthu"
+    },
+    {
+     "basis": "abhidhamma mahapatthana",
+     "from": "Abhidhammā Mahāpatthāna",
+     "to": "Abhidhamma Mahāpaṭṭhāna"
+    },
+    {
+     "basis": "abhidhamma mahapatthana",
+     "from": "Abhidhammā Mahāpatṭhāna",
+     "to": "Abhidhamma Mahāpaṭṭhāna"
+    },
+    {
+     "basis": "abhidhamma pitaka",
+     "from": "Abhidhammā Pitaka",
+     "to": "Abhidhamma Piṭaka"
+    },
+    {
+     "basis": "abhidhamma vii kampi",
+     "from": "Abhidhammā VII kampī",
+     "to": "Abhidhamma VII Kampī"
+    },
+    {
+     "basis": "abhidhamma yamaka",
+     "from": "Abhidhammā Yamaka",
+     "to": "Abhidhamma Yamaka"
+    },
+    {
+     "basis": "abu bakr ‘abd al-qahar ibn ‘abd al-rahman al-jurjani",
+     "from": "Abū Bakr ‘Abd al-Qahār Ibn ‘Abd al-Raḥmān al-Jurjānī",
+     "to": "Abū Bakr ‘Abd al-Qahār Ibn ‘Abd al-Raḥman al-Jurjānī."
+    },
+    {
+     "basis": "abu laith al-samarqandi",
+     "from": "Abū Laith al-Samarqandī",
+     "to": "Abu Laith al-Samarqandī"
+    },
+    {
+     "basis": "abu hasan al-shadhili",
+     "from": "Abū Ḥasan al-Shādhilī",
+     "to": "Abū Ḥasan al-Shadhilī"
+    },
+    {
+     "basis": "abu ‘abdillah muhammad ibn yusuf al-sanusi",
+     "from": "Abū ‘Abdillāh Muḥammad ibn Yūsuf al-Sanūsī",
+     "to": "Abu ‘Abdillāh Muḥammad  ibn Yūsuf al-Sanūsī"
+    },
+    {
+     "basis": "abu ‘abdillah muhammad ibn yusuf al-sanusi al-tilimsani",
+     "from": "Abū ‘Abdillāh Muḥammad ibn Yūsuf al-Sanūsī al-Tilimsānī",
+     "to": "Abū ‘Abdillāh Muhammad ibn Yūsuf al-Sanūsī al-Tilimsānī"
+    },
+    {
+     "basis": "add ms 12373",
+     "from": "Add MS 12373",
+     "to": "Add. MS 12373"
+    },
+    {
+     "basis": "add ms 12321",
+     "from": "Add. MS 12321",
+     "to": "Add MS 12321"
+    },
+    {
+     "basis": "aji siwa murti",
+     "from": "Aji Siwa Murti",
+     "to": "Aji Śiwa Mūrti"
+    },
+    {
+     "basis": "akhbar al-akhira",
+     "from": "Akhbár al-ákhira",
+     "to": "Akhbar al-akhira"
+    },
+    {
+     "basis": "al-ajurumiyah",
+     "from": "Al-Ajurūmīyah",
+     "to": "Al-Ājurūmīyah"
+    },
+    {
+     "basis": "al-ajurumiyah",
+     "from": "Al-Ajūrūmīyah",
+     "to": "Al-Ājurūmīyah"
+    },
+    {
+     "basis": "al-jurumiyah",
+     "from": "Al-Jurūmīyah",
+     "to": "Al-Jurūmiyah"
+    },
+    {
+     "basis": "al-minhaj al-qawim",
+     "from": "Al-Minhāj al-qawīm",
+     "to": "Al-Minhaj al-qawīm"
+    },
+    {
+     "basis": "al-misbah",
+     "from": "Al-Miṣbaḥ",
+     "to": "Al-Miṣbāḥ"
+    },
+    {
+     "basis": "al-qur’an",
+     "from": "Al-Qur’ān",
+     "to": "Al-Qur’an"
+    },
+    {
+     "basis": "al-mufid",
+     "from": "Al-mufīd",
+     "to": "Al-Mufīd"
+    },
+    {
+     "basis": "al-ajurrumiyah",
+     "from": "Al-Ājurrūmīyah",
+     "to": "Al-Ājurrumīyah"
+    },
+    {
+     "basis": "al-‘awamil al-mi’ah",
+     "from": "Al-‘Awāmil al-Mi’āh",
+     "to": "Al-‘Awāmil al-mi’ah"
+    },
+    {
+     "basis": "alang-alang",
+     "from": "Alang-alang",
+     "to": "Alang-Alang"
+    },
+    {
+     "basis": "anggula prayasta",
+     "from": "Anggula Prayaṣṭa",
+     "to": "Anggula Prayasta"
+    },
+    {
+     "basis": "anisamsa (merit)",
+     "from": "Anisaṃsa (merit)",
+     "to": "Ānisaṃsa (merit)"
+    },
+    {
+     "basis": "anisamsa pitaka (rewards derived from copying the buddhist canon)",
+     "from": "Anisaṃsa Pitaka (Rewards derived from copying the Buddhist canon)",
+     "to": "Ānisaṃsa Piṭaka (Rewards derived from copying the Buddhist canon)"
+    },
+    {
+     "basis": "anadhara sasana",
+     "from": "Anādhara Sāsanā",
+     "to": "Anadhara Sasana"
+    },
+    {
+     "basis": "anis al-muttaqin",
+     "from": "Anīs al-muttaqīn",
+     "to": "Anīs al-Muttaqīn"
+    },
+    {
+     "basis": "aphiya bhikkhu and pho-ok (lay father) ko",
+     "from": "Aphiya Bhikkhu and Phò-òk (lay father) Kò",
+     "to": "Aphiya Bhikkhu and Phò-òk (lay father) Ko"
+    },
+    {
+     "basis": "api-api",
+     "from": "Api-api",
+     "to": "Api-Api"
+    },
+    {
+     "basis": "arabic morphology (sarf)",
+     "from": "Arabic Morphology (Ṣarf)",
+     "to": "Arabic Morphology (ṣarf)"
+    },
+    {
+     "basis": "arabic syntax (nahw)",
+     "from": "Arabic Syntax (Naḥw)",
+     "to": "Arabic Syntax (naḥw)"
+    },
+    {
+     "basis": "arabic syntax (nahw)",
+     "from": "Arabic Syntax (naḥw).",
+     "to": "Arabic Syntax (naḥw)"
+    },
+    {
+     "basis": "arabic grammar",
+     "from": "Arabic grammar",
+     "to": "Arabic Grammar"
+    },
+    {
+     "basis": "arabic morphology",
+     "from": "Arabic morphology",
+     "to": "Arabic Morphology"
+    },
+    {
+     "basis": "arabic stylistics",
+     "from": "Arabic stylistics",
+     "to": "Arabic Stylistics"
+    },
+    {
+     "basis": "arabic syntax (nahw)",
+     "from": "Arabic syntax (naḥw)",
+     "to": "Arabic Syntax (naḥw)"
+    },
+    {
+     "basis": "arghapatra",
+     "from": "Arghapātra",
+     "to": "Arghapatra"
+    },
+    {
+     "basis": "athir al-din al-abhari",
+     "from": "Athir al-Dīn al-Abhārī",
+     "to": "Athir al-Dīn al-Abharī"
+    },
+    {
+     "basis": "ahmad ibn ‘ali ibn mas‘ud",
+     "from": "Aḥmad Ibn ‘Alī Ibn Mas‘ūd",
+     "to": "Ahmad ibn ‘Alī ibn Mas‘ūd"
+    },
+    {
+     "basis": "ahmad as-salih",
+     "from": "Aḥmad aṣ-Ṣāliḥ",
+     "to": "Aḥmad aṣ-Ṣālih"
+    },
+    {
+     "basis": "ahmad ibn ibrahim",
+     "from": "Aḥmad ibn Ibrāhīm",
+     "to": "Ahmad ibn Ibrahim"
+    },
+    {
+     "basis": "asta kosala kosali",
+     "from": "Aṣṭa Kosalā Kosali",
+     "to": "Asta Kosala Kosali"
+    },
+    {
+     "basis": "asta kosala",
+     "from": "Aṣṭa Kośala",
+     "to": "Asta Kosala"
+    },
+    {
+     "basis": "bab tatanen jeung sapuratina",
+     "from": "Bab tatanen jeung sapuratina",
+     "to": "Bab Tatanen jeung Sapuratina"
+    },
+    {
+     "basis": "babad pasek gelgel",
+     "from": "Babad Pasek Gélgél",
+     "to": "Babad Pasek Gelgel"
+    },
+    {
+     "basis": "babad pasek kayu selem",
+     "from": "Babad Pasĕk Kayu Sĕlĕm",
+     "to": "Babad Pasek Kayu Selem"
+    },
+    {
+     "basis": "babad pasek gelgel",
+     "from": "Babad Pasěk Gelgel",
+     "to": "Babad Pasek Gelgel"
+    },
+    {
+     "basis": "bahjat al-‘ulum",
+     "from": "Bahjat al-‘ulūm",
+     "to": "Bahjat al-‘Ulūm"
+    },
+    {
+     "basis": "bahr al-lahut",
+     "from": "Bahr al-lahūt",
+     "to": "Baḥr al-lahūt"
+    },
+    {
+     "basis": "balinese calendar",
+     "from": "Balinese calendar",
+     "to": "Balinese Calendar"
+    },
+    {
+     "basis": "balinese text on magic or healing",
+     "from": "Balinese text on magic or healing",
+     "to": "Balinese Text On magic Or Healing"
+    },
+    {
+     "basis": "bandar jaya",
+     "from": "Bandar jaya",
+     "to": "Bandar Jaya"
+    },
+    {
+     "basis": "banten",
+     "from": "Bantĕn",
+     "to": "Banten"
+    },
+    {
+     "basis": "bayan ma la budda minu min al-furud al-wajibah",
+     "from": "Bayān Mā Lā Budda Minu min al-Furūḍ al-Wājibah",
+     "to": "Bayān Mā Lā Budda Minu Min al-Furūḍ al-Wājibah"
+    },
+    {
+     "basis": "bayan al-tasdiq",
+     "from": "Bayān al-taṣdīq",
+     "to": "Bayān al-Taṣdīq"
+    },
+    {
+     "basis": "bahr al-lahut",
+     "from": "Baḥr al-Lahut",
+     "to": "Baḥr al-lahūt"
+    },
+    {
+     "basis": "bahr al-lahut",
+     "from": "Baḥr al-Lāhūt",
+     "to": "Baḥr al-lahūt"
+    },
+    {
+     "basis": "bhagawan anggastya prana",
+     "from": "Bhagawān Anggastya Prāṇā",
+     "to": "Bhagawan Anggastya Prana"
+    },
+    {
+     "basis": "bharatayuddha",
+     "from": "Bharatayuddha",
+     "to": "Bhāratayuddha"
+    },
+    {
+     "basis": "bhuwana kosa",
+     "from": "Bhuwana kosa",
+     "to": "Bhuwana Kosa"
+    },
+    {
+     "basis": "buaravonsa hon ammacca, phuk xi",
+     "from": "Buaravoṅsa Hoṅ Ammācca, Phūk Xi",
+     "to": "Buaravoṅsa Hoṅ Ammācca, Phūk XI"
+    },
+    {
+     "basis": "buda kecapi",
+     "from": "Buda Kĕcapi",
+     "to": "Buda Kecapi"
+    },
+    {
+     "basis": "buddhist literature",
+     "from": "Buddhist Literature",
+     "to": "Buddhist literature"
+    },
+    {
+     "basis": "buddhist tale",
+     "from": "Buddhist Tale",
+     "to": "Buddhist tale"
+    },
+    {
+     "basis": "buddhist chronicle",
+     "from": "Buddhist chronicle",
+     "to": "Buddhist Chronicle"
+    },
+    {
+     "basis": "baba dawud al-rumi",
+     "from": "Bābā Dāwūd al-Rūmī",
+     "to": "Bābā Dāwūd Al-Rūmī"
+    },
+    {
+     "basis": "campa si ton (phuk 8, mat 2)",
+     "from": "Campā sī ton (Phuk 8, Mat 2)",
+     "to": "Campā Sī Ton (Phuk 8, Mat 2)"
+    },
+    {
+     "basis": "catatan kematian",
+     "from": "Catatan kematian",
+     "to": "Catatan Kematian"
+    },
+    {
+     "basis": "caturarakkha",
+     "from": "Caturārakkha",
+     "to": "Caturārakkhā"
+    },
+    {
+     "basis": "chanting text",
+     "from": "Chanting Text",
+     "to": "Chanting text"
+    },
+    {
+     "basis": "chapter on explanations of madrais's tasks",
+     "from": "Chapter on Explanations of Madrais's Tasks",
+     "to": "Chapter on explanations of Madrais's Tasks"
+    },
+    {
+     "basis": "chapter on javanese script",
+     "from": "Chapter on Javanese script",
+     "to": "Chapter on Javanese Script"
+    },
+    {
+     "basis": "chapter on jins and superjins",
+     "from": "Chapter on Jins and Superjins.",
+     "to": "Chapter on Jins and Superjins"
+    },
+    {
+     "basis": "cirebon",
+     "from": "Cirĕbon",
+     "to": "Cirebon"
+    },
+    {
+     "basis": "correspondence letter",
+     "from": "Correspondence letter",
+     "to": "Correspondence Letter"
+    },
+    {
+     "basis": "culavana (the small forest)",
+     "from": "Culavana  (The small forest)",
+     "to": "Culavana (The small forest)"
+    },
+    {
+     "basis": "culavana (the small forest)",
+     "from": "Culavana (The Small Forest)",
+     "to": "Culavana (The small forest)"
+    },
+    {
+     "basis": "curug bitung",
+     "from": "Curug bitung",
+     "to": "Curug Bitung"
+    },
+    {
+     "basis": "dasavara (ten blessings)",
+     "from": "Dasavara (Ten Blessings)",
+     "to": "Dasavara (Ten blessings)"
+    },
+    {
+     "basis": "dedication verses",
+     "from": "Dedication verses",
+     "to": "Dedication Verses"
+    },
+    {
+     "basis": "dedications to schools",
+     "from": "Dedications to schools",
+     "to": "Dedications to Schools"
+    },
+    {
+     "basis": "demak",
+     "from": "Demak",
+     "to": "Dĕmak"
+    },
+    {
+     "basis": "devaduta sutta (phuk 2)",
+     "from": "Devadūta Sutta (phuk 2)",
+     "to": "Devadūta Sutta (Phuk 2)"
+    },
+    {
+     "basis": "devaduta sutta (phuk 3)",
+     "from": "Devadūta Sutta (phuk 3)",
+     "to": "Devadūta Sutta (Phuk 3)"
+    },
+    {
+     "basis": "devaduta sutta (phuk 4)",
+     "from": "Devadūta Sutta (phuk 4)",
+     "to": "Devadūta Sutta (Phuk 4)"
+    },
+    {
+     "basis": "devaduta sutta (phuk 5)",
+     "from": "Devadūta Sutta (phuk 5)",
+     "to": "Devadūta Sutta (Phuk 5)"
+    },
+    {
+     "basis": "devaduta sutta (phuk 6)",
+     "from": "Devadūta Sutta (phuk 6)",
+     "to": "Devadūta Sutta (Phuk 6)"
+    },
+    {
+     "basis": "devaduta sutta (phuk 7)",
+     "from": "Devadūta Sutta (phuk 7)",
+     "to": "Devadūta Sutta (Phuk 7)"
+    },
+    {
+     "basis": "devaduta sutta (phuk ton)",
+     "from": "Devadūta Sutta (phuk ton)",
+     "to": "Devadūta Sutta (Phuk Ton)"
+    },
+    {
+     "basis": "devatasutta",
+     "from": "Devatasutta",
+     "to": "Devatāsutta"
+    },
+    {
+     "basis": "desawarnana",
+     "from": "Deśawarṇana",
+     "to": "Desawarnana"
+    },
+    {
+     "basis": "dhammapada, first fascicle",
+     "from": "Dhammapada, first fascicle",
+     "to": "Dhammapada, First fascicle"
+    },
+    {
+     "basis": "dhammapata, first fascicle",
+     "from": "Dhammapata, First fascicle",
+     "to": "Dhammapata, first fascicle"
+    },
+    {
+     "basis": "dhammapata, third fascicle",
+     "from": "Dhammapata, third fascicle",
+     "to": "Dhammapata, Third fascicle"
+    },
+    {
+     "basis": "dhammapada, phuk i",
+     "from": "Dhammapāda, Phūk I",
+     "to": "Dhammapada, Phūk I"
+    },
+    {
+     "basis": "dhammapada, phuk ii",
+     "from": "Dhammapāda, Phūk II",
+     "to": "Dhammapada, Phūk II"
+    },
+    {
+     "basis": "dhammapada, phuk iii",
+     "from": "Dhammapāda, Phūk III",
+     "to": "Dhammapada, Phūk III"
+    },
+    {
+     "basis": "dhammapada, phuk iv",
+     "from": "Dhammapāda, Phūk IV",
+     "to": "Dhammapada, Phūk IV"
+    },
+    {
+     "basis": "dhammapada, phuk vi",
+     "from": "Dhammapāda, Phūk VI",
+     "to": "Dhammapada, Phūk VI"
+    },
+    {
+     "basis": "dharma patanjala",
+     "from": "Dharma Pātañjala",
+     "to": "Dharma Patanjala"
+    },
+    {
+     "basis": "dharma usadha",
+     "from": "Dharma Usadha",
+     "to": "Dharma Uṣadha"
+    },
+    {
+     "basis": "dhutangavatta (phuk ton)",
+     "from": "Dhutaṅgavatta (Phuk Ton)",
+     "to": "Dhutangavatta (Phuk Ton)"
+    },
+    {
+     "basis": "dhutangavatta (phuk 2)",
+     "from": "Dhutaṅgavatta (phuk 2)",
+     "to": "Dhutaṅgavatta (Phuk 2)"
+    },
+    {
+     "basis": "discourse on blessings (fascicle 2)",
+     "from": "Discourse on Blessings (fascicle 2)",
+     "to": "Discourse on blessings (fascicle 2)"
+    },
+    {
+     "basis": "discourse on blessings (fascicle 3)",
+     "from": "Discourse on Blessings (fascicle 3)",
+     "to": "Discourse on blessings (fascicle 3)"
+    },
+    {
+     "basis": "discourse on blessings (fascicle 1)",
+     "from": "Discourse on blessings (fascicle 1)",
+     "to": "Discourse on Blessings (fascicle 1)"
+    },
+    {
+     "basis": "discourse on the deva messengers (fascicle 5)",
+     "from": "Discourse on the deva messengers (fascicle 5)",
+     "to": "Discourse on the deva messengers  (fascicle 5)"
+    },
+    {
+     "basis": "divine incantation",
+     "from": "Divine Incantation",
+     "to": "Divine incantation"
+    },
+    {
+     "basis": "doa dan mantra",
+     "from": "Doa dan Mantra",
+     "to": "Doa dan mantra"
+    },
+    {
+     "basis": "don kok village, nan",
+     "from": "Don Kok Village, Nan",
+     "to": "Dòn Kòk Village, Nan"
+    },
+    {
+     "basis": "dr a a cense",
+     "from": "Dr A. A. Cense",
+     "to": "Dr. A. A. Cense"
+    },
+    {
+     "basis": "dr e g latham",
+     "from": "Dr E. G. Latham",
+     "to": "Dr. E. G. Latham"
+    },
+    {
+     "basis": "fath al-qarib",
+     "from": "Fath al-Qarīb",
+     "to": "Fatḥ al-Qarīb"
+    },
+    {
+     "basis": "fath al-rahman",
+     "from": "Fath al-Rahmān",
+     "to": "Fatḥ al-Raḥmān"
+    },
+    {
+     "basis": "fath al-rahman",
+     "from": "Fath al-Raḥmān",
+     "to": "Fatḥ al-Raḥmān"
+    },
+    {
+     "basis": "fath al-qarib al-mujib fi sharh alfaz al-taqrib",
+     "from": "Fath al-qarib al-mujib fi sharh alfaz al-taqrib",
+     "to": "Fatḥ al-qarīb al-mujīb fī sharḥ alfāẓ al-taqrīb"
+    },
+    {
+     "basis": "fath al-qarib",
+     "from": "Fatḥ al-qarīb",
+     "to": "Fatḥ al-Qarīb"
+    },
+    {
+     "basis": "fath al-qarib al-mujib",
+     "from": "Fatḥ al-qarīb al-mujīb",
+     "to": "Fath al-Qarib al-Mujib"
+    },
+    {
+     "basis": "fath al-qarib al-mujib fi hill alfaz al-taqrib",
+     "from": "Fatḥ al-qarīb al-mujīb fī ḥill alfāz al-taqrīb",
+     "to": "Fatḥ al-qarīb al-mujīb fī ḥill alfāẓ al-taqrīb"
+    },
+    {
+     "basis": "fath al-rahman",
+     "from": "Fatḥ al-raḥmān",
+     "to": "Fatḥ al-Raḥmān"
+    },
+    {
+     "basis": "fawakih al-janiyah ‘ala mutammimah al-jurumiyah",
+     "from": "Fawākih al-Janīyah ‘alā Mutammimah al-Jurūmīyah",
+     "to": "Fawākih al-Janīyah ‘alā Mutammimah al-Jurūmiyah"
+    },
+    {
+     "basis": "foundations of mindfulness (fascicle 1)",
+     "from": "Foundations of mindfulness (fascicle 1)",
+     "to": "Foundations of Mindfulness (fascicle 1)"
+    },
+    {
+     "basis": "futuhat al-ilahiyah",
+     "from": "Futūḥāt al-Ilahīyah",
+     "to": "Futūḥat al-ilahīyah"
+    },
+    {
+     "basis": "gaguritan gusti made agung",
+     "from": "Gaguritan Gusti Madé Agung",
+     "to": "Gaguritan Gusti Made Agung"
+    },
+    {
+     "basis": "given",
+     "from": "Given",
+     "to": "given"
+    },
+    {
+     "basis": "great consequence",
+     "from": "Great Consequence",
+     "to": "Great consequence"
+    },
+    {
+     "basis": "great era",
+     "from": "Great era",
+     "to": "Great Era"
+    },
+    {
+     "basis": "gulukguluk",
+     "from": "Gulukguluk",
+     "to": "GulukGuluk"
+    },
+    {
+     "basis": "gunung",
+     "from": "Gunung",
+     "to": "gunung"
+    },
+    {
+     "basis": "gunung liwat",
+     "from": "Gunung liwat",
+     "to": "Gunung Liwat"
+    },
+    {
+     "basis": "geguritan cilinaya",
+     "from": "Gĕguritan Cilinaya",
+     "to": "Geguritan Cilinaya"
+    },
+    {
+     "basis": "geguritan cokoratu",
+     "from": "Gĕguritan Cokoratu",
+     "to": "Geguritan Cokoratu"
+    },
+    {
+     "basis": "geguritan dewasa",
+     "from": "Gĕguritan Dewasa",
+     "to": "Geguritan Dewasa"
+    },
+    {
+     "basis": "geguritan gelem",
+     "from": "Gĕguritan Gĕlem",
+     "to": "Geguritan Gelem"
+    },
+    {
+     "basis": "geguritan i siladri",
+     "from": "Gĕguritan I Siladri",
+     "to": "Geguritan I Siladri"
+    },
+    {
+     "basis": "geguritan liku",
+     "from": "Gĕguritan Liku",
+     "to": "Geguritan Liku"
+    },
+    {
+     "basis": "geguritan linjur",
+     "from": "Gĕguritan Liñjur",
+     "to": "Geguritan Linjur"
+    },
+    {
+     "basis": "geguritan ni sumala",
+     "from": "Gĕguritan Ni Sumala",
+     "to": "Geguritan Ni Sumala"
+    },
+    {
+     "basis": "geguritan padewasan",
+     "from": "Gĕguritan Padewasan",
+     "to": "Geguritan Padewasan"
+    },
+    {
+     "basis": "geguritan padem warak",
+     "from": "Gĕguritan Padĕm Warak",
+     "to": "Geguritan Padem Warak"
+    },
+    {
+     "basis": "geguritan putra sasana",
+     "from": "Gĕguritan Putra Śaśaṇa",
+     "to": "Geguritan Putra Sasana"
+    },
+    {
+     "basis": "geguritan rajapala",
+     "from": "Gĕguritan Rajapala",
+     "to": "Geguritan Rajapala"
+    },
+    {
+     "basis": "geguritan ratmaja",
+     "from": "Gĕguritan Ratmaja",
+     "to": "Geguritan ratmaja"
+    },
+    {
+     "basis": "geguritan rusak banjar",
+     "from": "Gĕguritan Rusak Bañjar",
+     "to": "Geguritan Rusak Banjar"
+    },
+    {
+     "basis": "geguritan enggung",
+     "from": "Gĕguritan Ĕnggung",
+     "to": "Geguritan Enggung"
+    },
+    {
+     "basis": "hamengkubuwana ii",
+     "from": "Hamĕngkubuwana II",
+     "to": "Hamengkubuwana II"
+    },
+    {
+     "basis": "hifz al-iman",
+     "from": "Hifẓ al-Īmān",
+     "to": "Hifẓ al-īmān"
+    },
+    {
+     "basis": "hikayat bayan budiman",
+     "from": "Hikayat bayan budiman",
+     "to": "Hikayat Bayan Budiman"
+    },
+    {
+     "basis": "his family members",
+     "from": "His family members",
+     "to": "his family members"
+    },
+    {
+     "basis": "history of the prophets",
+     "from": "History of the Prophets",
+     "to": "History of  The Prophets"
+    },
+    {
+     "basis": "history of the saints",
+     "from": "History of the Saints",
+     "to": "History of The Saints"
+    },
+    {
+     "basis": "horasat",
+     "from": "Horāsāt",
+     "to": "Horasat"
+    },
+    {
+     "basis": "hua pho phia pha and his wife from ban vat that village",
+     "from": "Hua Phò Phia Pha and his wife from Ban Vat That village.",
+     "to": "Hua Phò Phia Pha and his wife from Ban Vat That village"
+    },
+    {
+     "basis": "hua nai (aunt) khao",
+     "from": "Hua nai (Aunt) Khao",
+     "to": "Hua Nai (aunt) Khao"
+    },
+    {
+     "basis": "humanity teachings",
+     "from": "Humanity Teachings",
+     "to": "Humanity teachings"
+    },
+    {
+     "basis": "hadi al-muhtaj fi sharh al-minhaj",
+     "from": "Hādī al-muhtāj fī Sharḥ al-minhāj",
+     "to": "Hādī al-Muḥtāj fī Sharḥ al-Minhāj"
+    },
+    {
+     "basis": "hadi al-muhtaj fi sharh al-minhaj",
+     "from": "Hādī al-muḥtāj fī sharḥ al-minhāj",
+     "to": "Hādī al-Muḥtāj fī Sharḥ al-Minhāj"
+    },
+    {
+     "basis": "ibn hajar al-haytami",
+     "from": "Ibn Hajar al-Haytamī",
+     "to": "Ibn Hajar al-Haytami"
+    },
+    {
+     "basis": "ibn hajar al-haytami",
+     "from": "Ibn Ḥajar al-Haytamī",
+     "to": "Ibn Hajar al-Haytami"
+    },
+    {
+     "basis": "imam al-ghazali",
+     "from": "Imām al-Ghazālī",
+     "to": "Imam al-Ghazali"
+    },
+    {
+     "basis": "imam al-nawawi",
+     "from": "Imām al-Nawāwī",
+     "to": "Imam al-Nawawi"
+    },
+    {
+     "basis": "indeks:bali-lontar-kandha-empat02-250ppipdf",
+     "from": "Indéks:Bali-lontar-kandha-empat02-250ppi.pdf",
+     "to": "Indéks:Bali-lontar-Kandha-Empat02-250ppi.pdf"
+    },
+    {
+     "basis": "indeks:geguritan basurpdf",
+     "from": "Indéks:Geguritan Basur.pdf",
+     "to": "Indéks:GEGURITAN BASUR.pdf"
+    },
+    {
+     "basis": "indeks:geguritan megantakapdf",
+     "from": "Indéks:Geguritan Megantaka.pdf",
+     "to": "Indéks:GEGURITAN MEGANTAKA.pdf"
+    },
+    {
+     "basis": "islamic jurisprudence (fiqh)",
+     "from": "Islamic Jurisprudence (fiqh)",
+     "to": "Islamic Jurisprudence (Fiqh)"
+    },
+    {
+     "basis": "islamic jurisprudence (fiqh)",
+     "from": "Islamic Jurisprudence (fiqh).",
+     "to": "Islamic Jurisprudence (Fiqh)"
+    },
+    {
+     "basis": "islamic theology (tawhid)",
+     "from": "Islamic Theology (Tawḥīd)",
+     "to": "Islamic Theology (tawḥīd)"
+    },
+    {
+     "basis": "islamic theology (kalam)",
+     "from": "Islamic Theology (kalām)",
+     "to": "Islamic Theology (kalam)"
+    },
+    {
+     "basis": "islamic theology (tauhid)",
+     "from": "Islamic Theology (tauḥid)",
+     "to": "Islamic Theology (tauhid)"
+    },
+    {
+     "basis": "islamic theology (tawhid)",
+     "from": "Islamic Theology (tawhīd)",
+     "to": "Islamic Theology (tawḥīd)"
+    },
+    {
+     "basis": "islamic jurisprudence",
+     "from": "Islamic jurisprudence",
+     "to": "Islamic Jurisprudence"
+    },
+    {
+     "basis": "islamic jurisprudence (fiqh)",
+     "from": "Islamic jurisprudence (Fiqh)",
+     "to": "Islamic Jurisprudence (Fiqh)"
+    },
+    {
+     "basis": "islamic jurisprudence (fiqh)",
+     "from": "Islamic jurisprudence (fiqh)",
+     "to": "Islamic Jurisprudence (Fiqh)"
+    },
+    {
+     "basis": "islamic theology",
+     "from": "Islamic theology",
+     "to": "Islamic Theology"
+    },
+    {
+     "basis": "i‘rab ‘an qawa‘id al-i‘rab",
+     "from": "I‘rāb ‘an qawā‘id al-I‘rāb",
+     "to": "I‘rāb ‘an Qawā‘id al-I‘rāb"
+    },
+    {
+     "basis": "jalal al-din mahalli dan jalal al-din suyuti",
+     "from": "Jalāl al-Dīn Mahalli dan Jalāl al-Dīn Suyūṭi",
+     "to": "Jalāl al-Dīn Maḥallī dan Jalāl al-Dīn Suyūṭī"
+    },
+    {
+     "basis": "jalal al-din al-mahalli and jalal al-din al-suyuti",
+     "from": "Jalāl al-Dīn al-Mahalli and Jalāl al-Dīn al-Suyūṭi",
+     "to": "Jalāl al-Dīn al-Maḥallī and Jalāl al-Dīn al-Suyūṭī"
+    },
+    {
+     "basis": "jalal al-din al-mahalli",
+     "from": "Jalāl al-Dīn al-Mahallī",
+     "to": "Jalāl al-Dīn al-Maḥallī"
+    },
+    {
+     "basis": "jalal al-din al-mahalli and jalal al-din al-suyuti",
+     "from": "Jalāl al-Dīn al-Mahallī and Jalāl al-Dīn al-Suyūtī",
+     "to": "Jalāl al-Dīn al-Maḥallī and Jalāl al-Dīn al-Suyūṭī"
+    },
+    {
+     "basis": "jawharat al-tawhid",
+     "from": "Jawharat al-tawhīd",
+     "to": "Jawharat al-Tawḥīd"
+    },
+    {
+     "basis": "jaya lengkara",
+     "from": "Jaya Lengkara",
+     "to": "Jaya Lĕngkara"
+    },
+    {
+     "basis": "jaya sangaha",
+     "from": "Jaya Saṇgaha",
+     "to": "Jaya Sangaha"
+    },
+    {
+     "basis": "jujaka",
+     "from": "Jujaka",
+     "to": "Jūjaka"
+    },
+    {
+     "basis": "kakawin bhomantaka",
+     "from": "Kakawin Bhomântaka",
+     "to": "Kakawin Bhomantaka"
+    },
+    {
+     "basis": "kalimatay al-shahadah",
+     "from": "Kalimatay al-shahādah",
+     "to": "Kalimatay al-Shahādah"
+    },
+    {
+     "basis": "kammavaca",
+     "from": "Kammavaca",
+     "to": "Kammavācā"
+    },
+    {
+     "basis": "kanda pat rare",
+     "from": "Kanda Pat Raré",
+     "to": "Kanda Pat Rare"
+    },
+    {
+     "basis": "kaputusan bhatara surya",
+     "from": "Kaputusan Bhatara Śurya",
+     "to": "Kaputusan Bhatara Surya"
+    },
+    {
+     "basis": "kawisesan",
+     "from": "Kawiśeṣan",
+     "to": "Kawisesan"
+    },
+    {
+     "basis": "kathinakumara jataka",
+     "from": "Kaṭhinakumāra Jātaka",
+     "to": "Kathinakumara Jataka"
+    },
+    {
+     "basis": "khihicarita",
+     "from": "Khihicārīta",
+     "to": "Khihicārita"
+    },
+    {
+     "basis": "khrao poetry on the story of king suwat and buakham",
+     "from": "Khrao poetry on the story of King Suwat and Buakham",
+     "to": "Khrao Poetry on the Story of King Suwat and Buakham"
+    },
+    {
+     "basis": "khalid ibn ‘abd allah al-azhari",
+     "from": "Khālid ibn ‘Abd Allāh al-Azharī",
+     "to": "Khālid Ibn ‘Abd Allāh al-Azharī"
+    },
+    {
+     "basis": "kitab fiqih",
+     "from": "Kitāb Fiqih",
+     "to": "Kitab Fiqih"
+    },
+    {
+     "basis": "kitab al-nikah",
+     "from": "Kitāb al-Nikāḥ",
+     "to": "Kitab al-nikah"
+    },
+    {
+     "basis": "kitab al-fara’id",
+     "from": "Kitāb al-farā’id",
+     "to": "Kitab al-Farā’id"
+    },
+    {
+     "basis": "kitab al-idah fi al-fiqh al-shafi‘i",
+     "from": "Kitāb al-Īḍāḥ fī al-Fiqh al-Shāfi‘ī",
+     "to": "Kitāb al-Iḍāḥ fī al-Fiqh al-Shāfi‘ī"
+    },
+    {
+     "basis": "kumara (the children)",
+     "from": "Kumāra (The Children)",
+     "to": "Kumāra (The children)"
+    },
+    {
+     "basis": "kusala",
+     "from": "Kusalā",
+     "to": "Kusala"
+    },
+    {
+     "basis": "kutara manawa",
+     "from": "Kutara Manawa",
+     "to": "Kutāra Mānawa"
+    },
+    {
+     "basis": "kutara manawa",
+     "from": "Kuṭāra Mānawa",
+     "to": "Kutāra Mānawa"
+    },
+    {
+     "basis": "kalaket",
+     "from": "Kālaket",
+     "to": "Kalaket"
+    },
+    {
+     "basis": "karaka",
+     "from": "Kāraka",
+     "to": "Karaka"
+    },
+    {
+     "basis": "lao buhan (old lao)",
+     "from": "Lao buhan (Old Lao)",
+     "to": "Lao Buhan (Old Lao)"
+    },
+    {
+     "basis": "lasem",
+     "from": "Lasem",
+     "to": "Lasĕm"
+    },
+    {
+     "basis": "lem luang (big treasury)",
+     "from": "Lem Luang (Big treasury)",
+     "to": "Lem Luang (Big Treasury)"
+    },
+    {
+     "basis": "letter of attorney",
+     "from": "Letter of attorney",
+     "to": "Letter of Attorney"
+    },
+    {
+     "basis": "local custom",
+     "from": "Local custom",
+     "to": "Local Custom"
+    },
+    {
+     "basis": "logic (mantiq)",
+     "from": "Logic (mantiq)",
+     "to": "Logic (Mantiq)"
+    },
+    {
+     "basis": "logic (mantiq)",
+     "from": "Logic (manṭīq)",
+     "to": "Logic (Mantiq)"
+    },
+    {
+     "basis": "lokahani",
+     "from": "Lokahāṇī",
+     "to": "Lokahani"
+    },
+    {
+     "basis": "lokavuddhi samicitta sutta",
+     "from": "Lokavuḍḍhi Samicitta Sūtta",
+     "to": "Lokavuḍḍhi Samicitta Sutta"
+    },
+    {
+     "basis": "lokathana",
+     "from": "Lokaṭhāna",
+     "to": "Lokathana"
+    },
+    {
+     "basis": "mss jav 10",
+     "from": "MSS Jav 10",
+     "to": "MSS Jav. 10"
+    },
+    {
+     "basis": "mss jav 33",
+     "from": "MSS Jav 33",
+     "to": "MSS Jav. 33"
+    },
+    {
+     "basis": "mss jav 41",
+     "from": "MSS Jav 41",
+     "to": "MSS Jav. 41"
+    },
+    {
+     "basis": "mss jav 53 gg",
+     "from": "MSS Jav 53 gg",
+     "to": "MSS Jav. 53 gg"
+    },
+    {
+     "basis": "mss jav 58",
+     "from": "MSS Jav 58",
+     "to": "MSS Jav. 58"
+    },
+    {
+     "basis": "mss jav 60",
+     "from": "MSS Jav 60",
+     "to": "MSS Jav. 60"
+    },
+    {
+     "basis": "mss jav 77",
+     "from": "MSS Jav 77",
+     "to": "MSS Jav. 77"
+    },
+    {
+     "basis": "mss jav 96",
+     "from": "MSS Jav 96",
+     "to": "MSS Jav. 96"
+    },
+    {
+     "basis": "mss jav 55",
+     "from": "MSS Jav. 55",
+     "to": "MSS Jav 55"
+    },
+    {
+     "basis": "mackenzie private collection",
+     "from": "Mackenzie Private collection",
+     "to": "Mackenzie Private Collection"
+    },
+    {
+     "basis": "mackenzie collection",
+     "from": "Mackenzie collection",
+     "to": "Mackenzie Collection"
+    },
+    {
+     "basis": "maddi",
+     "from": "Maddi",
+     "to": "Maddī"
+    },
+    {
+     "basis": "maddu anuloma (phuk 2)",
+     "from": "Maddu Anuloma (phuk 2)",
+     "to": "Maddu Anuloma (Phuk 2)"
+    },
+    {
+     "basis": "maddu anuloma (phuk 3)",
+     "from": "Maddu Anuloma (phuk 3)",
+     "to": "Maddu Anuloma (Phuk 3)"
+    },
+    {
+     "basis": "maddu anuloma (phuk 5)",
+     "from": "Maddu Anuloma (phuk 5)",
+     "to": "Maddu Anuloma (Phuk 5)"
+    },
+    {
+     "basis": "maddu anuloma (phuk 6)",
+     "from": "Maddu Anuloma (phuk 6)",
+     "to": "Maddu Anuloma (Phuk 6)"
+    },
+    {
+     "basis": "maddu anuloma (phuk 7)",
+     "from": "Maddu Anuloma (phuk 7)",
+     "to": "Maddu Anuloma (Phuk 7)"
+    },
+    {
+     "basis": "maddu anuloma (phuk 8)",
+     "from": "Maddu Anuloma (phuk 8)",
+     "to": "Maddu Anuloma (Phuk 8)"
+    },
+    {
+     "basis": "maddu anuloma (phuk 9)",
+     "from": "Maddu Anuloma (phuk 9)",
+     "to": "Maddu Anuloma (Phuk 9)"
+    },
+    {
+     "basis": "mae thao (grandmother) khuen from ban paphai village",
+     "from": "Mae Thao (grandmother) Khuen from Ban Paphai village.",
+     "to": "Mae Thao (grandmother) Khuen from Ban Paphai village"
+    },
+    {
+     "basis": "mae thao i un (grandmother of ms un)",
+     "from": "Mae Thao I Un (grandmother of Ms. Un)",
+     "to": "Mae Thao Ī Un (grandmother of Ms. Un)"
+    },
+    {
+     "basis": "mahamulanibbanasutta",
+     "from": "Mahamulanibbanasutta",
+     "to": "Mahāmūlanibbānasutta"
+    },
+    {
+     "basis": "maha mulanibbana sutta",
+     "from": "Mahā Mulanibbāna Sutta",
+     "to": "Mahā Mūlanibbāna Sutta"
+    },
+    {
+     "basis": "maha vipaka",
+     "from": "Mahā vipāka",
+     "to": "Mahā Vipāka"
+    },
+    {
+     "basis": "mahamullanipana sutta",
+     "from": "Mahāmullanipana Sūtta",
+     "to": "Mahāmullanipana Sutta"
+    },
+    {
+     "basis": "mahamulanibbana sutta",
+     "from": "Mahāmūlanibbāna Sutta",
+     "to": "Mahāmūlanibbāna Sūtta"
+    },
+    {
+     "basis": "mangala",
+     "from": "Mangala",
+     "to": "Maṅgala"
+    },
+    {
+     "basis": "mangala sutta",
+     "from": "Mangāla Sutta",
+     "to": "Mangala Sutta"
+    },
+    {
+     "basis": "mantran pangambean",
+     "from": "Mantran Pangambéan",
+     "to": "Mantran Pangambean"
+    },
+    {
+     "basis": "marah al-arwah",
+     "from": "Marāḥ al-arwāḥ",
+     "to": "Marāḥ al-Arwāḥ"
+    },
+    {
+     "basis": "mata",
+     "from": "Mata",
+     "to": "mata"
+    },
+    {
+     "basis": "mawlid sharaf al-anam",
+     "from": "Mawlid sharaf al-anām",
+     "to": "Mawlid Sharaf al-Anām"
+    },
+    {
+     "basis": "mangala sutta",
+     "from": "Maṅgala Sutta",
+     "to": "Mangala Sutta"
+    },
+    {
+     "basis": "mangala sutta (phuk 2)",
+     "from": "Maṅgala Sutta (phuk 2)",
+     "to": "Maṅgala Sutta (phuk  2)"
+    },
+    {
+     "basis": "mangala sutta (phuk 3)",
+     "from": "Maṅgala Sutta (phuk 3)",
+     "to": "Maṅgala Sutta (phuk  3)"
+    },
+    {
+     "basis": "mangala sutta (phuk ton)",
+     "from": "Maṅgala Sutta (phuk ton)",
+     "to": "Maṅgala Sutta (phuk  ton)"
+    },
+    {
+     "basis": "medical treatise",
+     "from": "Medical treatise",
+     "to": "Medical Treatise"
+    },
+    {
+     "basis": "message of the earth",
+     "from": "Message of the earth",
+     "to": "Message of the Earth"
+    },
+    {
+     "basis": "metteyya sutta (phuk 2)",
+     "from": "Metteyya Sutta (Phuk 2)",
+     "to": "Metteyya Sutta (phuk 2)"
+    },
+    {
+     "basis": "metteyya sutta (phuk 4)",
+     "from": "Metteyya Sutta (Phuk 4)",
+     "to": "Metteyya Sutta (phuk 4)"
+    },
+    {
+     "basis": "metteyya sutta (phuk ton)",
+     "from": "Metteyya Sutta (Phuk Ton)",
+     "to": "Metteyya Sutta (phuk ton)"
+    },
+    {
+     "basis": "metteyyasutta, third fascicle",
+     "from": "Metteyyasutta, third fascicle",
+     "to": "Metteyyasutta, Third fascicle"
+    },
+    {
+     "basis": "metteyyasutta, phuk iii",
+     "from": "Metteyyasūtta, Phūk III",
+     "to": "Metteyyasutta, Phūk III"
+    },
+    {
+     "basis": "minhaj al-talibin",
+     "from": "Minhāj al-Ṭālibīn",
+     "to": "Minhāj al-Ṭālibīn"
+    },
+    {
+     "basis": "minhaj al-talibin",
+     "from": "Minhāj al-ṭālibīn",
+     "to": "Minhāj al-Ṭālibīn"
+    },
+    {
+     "basis": "monk dhananjaya",
+     "from": "Monk Dhananjaya",
+     "to": "Monk Dhanañjaya"
+    },
+    {
+     "basis": "monk gandha",
+     "from": "Monk Gandha",
+     "to": "Monk Gandhā"
+    },
+    {
+     "basis": "monk guna",
+     "from": "Monk Guṇā",
+     "to": "Monk Guṇa"
+    },
+    {
+     "basis": "monk kuna",
+     "from": "Monk Kuṇā",
+     "to": "Monk Kunā"
+    },
+    {
+     "basis": "monk mahavamsa",
+     "from": "Monk Mahāvaṃsā",
+     "to": "Monk Mahāvaṃsa"
+    },
+    {
+     "basis": "monk sommana",
+     "from": "Monk Sommaṇa",
+     "to": "Monk Sommana"
+    },
+    {
+     "basis": "mr mun net",
+     "from": "Mr Mün Net",
+     "to": "Mr. Mün Net"
+    },
+    {
+     "basis": "mr nan (ex-monk) chaiyawong",
+     "from": "Mr. Nan (ex-monk) Chaiyawong",
+     "to": "Mr. Nan (ex-monk)  Chaiyawong"
+    },
+    {
+     "basis": "mullasikkha",
+     "from": "Mullasikkhā",
+     "to": "Mullasikkha"
+    },
+    {
+     "basis": "murad al-‘ishq",
+     "from": "Murād al-‘ishq",
+     "to": "Murād al-‘Ishq"
+    },
+    {
+     "basis": "mulanibbana sutta",
+     "from": "Mūlanibbāna Sutta",
+     "to": "Mūlanibbāna Sūtta"
+    },
+    {
+     "basis": "nagon, nagara",
+     "from": "Nagòn, Nagara",
+     "to": "Nagon, Nagara"
+    },
+    {
+     "basis": "narada jataka",
+     "from": "Narada Jataka",
+     "to": "Nārada Jātaka"
+    },
+    {
+     "basis": "narajiva (phuk 2)",
+     "from": "Narajīva (phuk  2)",
+     "to": "Narajiva (Phuk 2)"
+    },
+    {
+     "basis": "narajiva (phuk 3)",
+     "from": "Narajīva (phuk  3)",
+     "to": "Narajiva (Phuk 3)"
+    },
+    {
+     "basis": "narajiva (phuk ton)",
+     "from": "Narajīva (phuk  ton)",
+     "to": "Narajiva (Phuk Ton)"
+    },
+    {
+     "basis": "nation history",
+     "from": "Nation history",
+     "to": "Nation History"
+    },
+    {
+     "basis": "ngiloilo",
+     "from": "Ngiloilo",
+     "to": "NgiloIlo"
+    },
+    {
+     "basis": "nibbana sutta",
+     "from": "Nibbana Sutta",
+     "to": "Nibbāna Sutta"
+    },
+    {
+     "basis": "nibbana sutta",
+     "from": "Nibbāna Sūtta",
+     "to": "Nibbāna Sutta"
+    },
+    {
+     "basis": "nibbanasutta",
+     "from": "Nibbānasūtta",
+     "to": "Nibbānasutta"
+    },
+    {
+     "basis": "niyai nok noi",
+     "from": "Niyāi Nok Nòi",
+     "to": "Niyai Nok Nòi"
+    },
+    {
+     "basis": "novice bodhilanka",
+     "from": "Novice Bodhilaṇkā",
+     "to": "Novice Bodhilaṅkā"
+    },
+    {
+     "basis": "novice dhammajaya",
+     "from": "Novice Dhammajaya.",
+     "to": "Novice Dhammajaya"
+    },
+    {
+     "basis": "novice dhananjaya",
+     "from": "Novice Dhananjaya",
+     "to": "Novice Dhanañjaya"
+    },
+    {
+     "basis": "novice gandha",
+     "from": "Novice Gandha",
+     "to": "Novice Gandhā"
+    },
+    {
+     "basis": "novice inda",
+     "from": "Novice Indā",
+     "to": "Novice Inda"
+    },
+    {
+     "basis": "novice jayamangala",
+     "from": "Novice Jayamaṇgala",
+     "to": "Novice Jayamaṅgala"
+    },
+    {
+     "basis": "novice kongchai",
+     "from": "Novice Kongchai",
+     "to": "Novice Kòngchai"
+    },
+    {
+     "basis": "novice mangala",
+     "from": "Novice Maṇgala",
+     "to": "Novice Maṅgala"
+    },
+    {
+     "basis": "niti sara",
+     "from": "Níti Sāra",
+     "to": "Niti Sara"
+    },
+    {
+     "basis": "nai cong taka mat",
+     "from": "Nāi Còng Takā Māt",
+     "to": "Nāi Còng Takā Mat"
+    },
+    {
+     "basis": "nai kham lu",
+     "from": "Nāi Kham Lü",
+     "to": "Nāi Kham Lū"
+    },
+    {
+     "basis": "nai macchera and nang maloli",
+     "from": "Nāi Macchera and Nāng Malòlī",
+     "to": "Nai Macchera and Nang Maloli"
+    },
+    {
+     "basis": "nang cam",
+     "from": "Nāng Cām.",
+     "to": "Nāng Cām"
+    },
+    {
+     "basis": "narada",
+     "from": "Nārada",
+     "to": "Narada"
+    },
+    {
+     "basis": "or 2445",
+     "from": "Or 2445",
+     "to": "Or. 2445"
+    },
+    {
+     "basis": "or 8154",
+     "from": "Or 8154",
+     "to": "Or. 8154"
+    },
+    {
+     "basis": "pak chaek village",
+     "from": "Pak Chaek Village",
+     "to": "Pak Chaek village"
+    },
+    {
+     "basis": "pak chaek village, pak u district, luang prabang province",
+     "from": "Pak Chaek Village, Pak U District, Luang Prabang Province",
+     "to": "Pak Chaek village, Pak U district, Luang Prabang province"
+    },
+    {
+     "basis": "pak chaek monastery, pak u district, luang prabang province",
+     "from": "Pak Chaek monastery, Pak U district, Luang Prabang province",
+     "to": "Pak Chaek Monastery, Pak U district, Luang Prabang province"
+    },
+    {
+     "basis": "pali chanting",
+     "from": "Pali chanting",
+     "to": "Pali Chanting"
+    },
+    {
+     "basis": "pangiwa brahma kusumasari",
+     "from": "Pangiwa Brahma kusumaśari",
+     "to": "Pangiwa Brahma Kusumasari"
+    },
+    {
+     "basis": "pangraksa jiwa",
+     "from": "Pangraksa jiwa",
+     "to": "Pangraksa Jiwa"
+    },
+    {
+     "basis": "pangunyan sasih",
+     "from": "Pangunyan sasih",
+     "to": "Pangunyan Sasih"
+    },
+    {
+     "basis": "pangenduh",
+     "from": "Pangĕnduh",
+     "to": "Pangenduh"
+    },
+    {
+     "basis": "paniki baru",
+     "from": "Paniki baru",
+     "to": "Paniki Baru"
+    },
+    {
+     "basis": "panji story",
+     "from": "Panji story",
+     "to": "Panji Story"
+    },
+    {
+     "basis": "panugrahan bhatara ring dalem",
+     "from": "Panugrahan Bhatara ring Dalem",
+     "to": "Panugrahan Bhatara Ring Dalem"
+    },
+    {
+     "basis": "panembahan",
+     "from": "Panĕmbahan",
+     "to": "Panembahan"
+    },
+    {
+     "basis": "parami",
+     "from": "Parami",
+     "to": "Pāramī"
+    },
+    {
+     "basis": "parami",
+     "from": "Paramī",
+     "to": "Pāramī"
+    },
+    {
+     "basis": "pathama sambodhi (phuk 2)",
+     "from": "Pathama sambodhi (phuk 2)",
+     "to": "Pathama Sambodhi (Phuk 2)"
+    },
+    {
+     "basis": "pathama sambodhi (phuk 4)",
+     "from": "Pathama sambodhi (phuk 4)",
+     "to": "Pathama Sambodhi (Phuk 4)"
+    },
+    {
+     "basis": "pathama sambodhi (phuk 8)",
+     "from": "Pathama sambodhi (phuk 8)",
+     "to": "Pathama Sambodhi (Phuk 8)"
+    },
+    {
+     "basis": "pathamasambodhi",
+     "from": "Paṭhamasambodhi",
+     "to": "Pathamasambodhi"
+    },
+    {
+     "basis": "pathamasambodhi, phuk i",
+     "from": "Paṭhamasambodhi, Phūk I",
+     "to": "Pathamasambodhi, Phūk I"
+    },
+    {
+     "basis": "pathamasambodhi, phuk ii",
+     "from": "Paṭhamasambodhi, Phūk II",
+     "to": "Pathamasambodhi, Phūk II"
+    },
+    {
+     "basis": "pathamasambodhi, phuk iii",
+     "from": "Paṭhamasambodhi, Phūk III",
+     "to": "Pathamasambodhi, Phūk III"
+    },
+    {
+     "basis": "pathamasambodhi, phuk iv",
+     "from": "Paṭhamasambodhi, Phūk IV",
+     "to": "Pathamasambodhi, Phūk IV"
+    },
+    {
+     "basis": "pathamasambodhi, phuk v",
+     "from": "Paṭhamasambodhi, Phūk V",
+     "to": "Pathamasambodhi, Phūk V"
+    },
+    {
+     "basis": "pathamasambodhi, phuk vi",
+     "from": "Paṭhamasambodhi, Phūk Vi",
+     "to": "Pathamasambodhi, Phūk VI"
+    },
+    {
+     "basis": "pemangku manual",
+     "from": "Pemangku manual",
+     "to": "Pemangku Manual"
+    },
+    {
+     "basis": "personal notes",
+     "from": "Personal notes",
+     "to": "Personal Notes"
+    },
+    {
+     "basis": "phra (monk) maniwan",
+     "from": "Phra (Monk) Maniwan",
+     "to": "Phra (monk) Maniwan"
+    },
+    {
+     "basis": "phra (monk) indavichai",
+     "from": "Phra (monk) Indavichai",
+     "to": "Phra (Monk) Indavichai"
+    },
+    {
+     "basis": "phra (monk) vinayadhammasara",
+     "from": "Phra (monk) Vinayadhammasara",
+     "to": "Phra (monk) Vinayadhammasāra"
+    },
+    {
+     "basis": "phra cao thaen nam nom mae",
+     "from": "Phra cao thaen nam nom mae",
+     "to": "Phra Cao Thaen Nam Nom Mae"
+    },
+    {
+     "basis": "pho (father) of i (ms) nyui and his wife along with their parents",
+     "from": "Phò (father) of I (Ms.) Nyui and his wife along with their parents.",
+     "to": "Pho (father) of I (Ms.) Nyui and his wife along with their parents"
+    },
+    {
+     "basis": "pho sing",
+     "from": "Phò Sing",
+     "to": "Pho Sing"
+    },
+    {
+     "basis": "pho thao saen sitthinavon",
+     "from": "Phò Thao Saen Sitthinavon",
+     "to": "Phò Thao Saen Sitthinavòn"
+    },
+    {
+     "basis": "pho i nyui (the father of ms nyui) together with his wife and parents",
+     "from": "Phò Ī Nyui (the father of Ms. Nyui) together with his wife and parents.",
+     "to": "Phò Ī Nyui (the father of Ms. Nyui) together with his wife and parents"
+    },
+    {
+     "basis": "pitaka rom",
+     "from": "Pitaka Rom",
+     "to": "Piṭaka Ròm"
+    },
+    {
+     "basis": "pitaka tan sam -vinaya",
+     "from": "Pitaka Taṅ Sām -Vinaya",
+     "to": "Piṭaka Taṅ sām -Vinaya"
+    },
+    {
+     "basis": "pitaka tan sam – suttanta pitaka",
+     "from": "Pitaka Taṅ Sām – Suttanta Piṭaka",
+     "to": "Pitaka Taṅ sām – Suttanta Piṭaka"
+    },
+    {
+     "basis": "pitaka tan sam -vinaya",
+     "from": "Pitaka Taṅ sām -Vinaya",
+     "to": "Piṭaka Taṅ sām -Vinaya"
+    },
+    {
+     "basis": "pitaka tan sam – abhidhamma pitaka",
+     "from": "Pitaka Taṅ sām – Abhidhamma Piṭaka",
+     "to": "Pitaka Taṅ Sām – Abhidhamma Piṭaka"
+    },
+    {
+     "basis": "pitaka tan sam – anisansa pitaka",
+     "from": "Pitaka Taṅ sām – Ānisaṅsa Piṭaka",
+     "to": "Pitaka Taṅ Sām – Ānisaṅsa Piṭaka"
+    },
+    {
+     "basis": "pitaka tan sam – suttanta pitaka",
+     "from": "Piṭaka Taṅ sām – Suttanta Piṭaka",
+     "to": "Pitaka Taṅ sām – Suttanta Piṭaka"
+    },
+    {
+     "basis": "prayer and divination",
+     "from": "Prayer and divination",
+     "to": "Prayer and Divination"
+    },
+    {
+     "basis": "prayers (doa)",
+     "from": "Prayers (Doa)",
+     "to": "Prayers (doa)"
+    },
+    {
+     "basis": "prophecy",
+     "from": "Prophecy",
+     "to": "prophecy"
+    },
+    {
+     "basis": "prose of the prophet abraham",
+     "from": "Prose of the Prophet Abraham",
+     "to": "Prose of The Prophet Abraham"
+    },
+    {
+     "basis": "pregolan",
+     "from": "Prĕgolan",
+     "to": "Pregolan"
+    },
+    {
+     "basis": "pubbanarong (phuk ton)",
+     "from": "Pubbanārong (Phuk Ton)",
+     "to": "Pubbanarong (Phuk Ton)"
+    },
+    {
+     "basis": "purwo agung",
+     "from": "Purwo Agung",
+     "to": "Purwo  Agung"
+    },
+    {
+     "basis": "patimokkha",
+     "from": "Pāṭimokkha",
+     "to": "Pātimokkha"
+    },
+    {
+     "basis": "puja kalib",
+     "from": "Pūjā Kalib",
+     "to": "Puja Kalib"
+    },
+    {
+     "basis": "qasidah al-burdah",
+     "from": "Qaṣīdah al-Burdah",
+     "to": "Qaṣidah al-Burdah"
+    },
+    {
+     "basis": "qur'anic recitation",
+     "from": "Qur'anic recitation",
+     "to": "Qur'anic Recitation"
+    },
+    {
+     "basis": "quranic exegesis (tafsir)",
+     "from": "Quranic Exegesis (tafsīr)",
+     "to": "Quranic Exegesis (tafsir)"
+    },
+    {
+     "basis": "quranic science",
+     "from": "Quranic science",
+     "to": "Quranic Science"
+    },
+    {
+     "basis": "qur’an",
+     "from": "Qur’ān",
+     "to": "Qur’an"
+    },
+    {
+     "basis": "raden (ardi) kusuma romance",
+     "from": "Raden (Ardi) Kusuma romance",
+     "to": "Raden (Ardi) Kusuma  romance"
+    },
+    {
+     "basis": "raffles papers",
+     "from": "Raffles Papers",
+     "to": "RAFFLES PAPERS"
+    },
+    {
+     "basis": "ramayana kakawin",
+     "from": "Ramayana Kakawin",
+     "to": "Rāmāyana Kakawin"
+    },
+    {
+     "basis": "ramayana illustrations",
+     "from": "Ramayana illustrations",
+     "to": "Ramayana Illustrations"
+    },
+    {
+     "basis": "religious treatise",
+     "from": "Religious treatise",
+     "to": "Religious Treatise"
+    },
+    {
+     "basis": "ritual",
+     "from": "Ritual.",
+     "to": "Ritual"
+    },
+    {
+     "basis": "rothenbuhler",
+     "from": "Rothenbühler",
+     "to": "Rothenbuhler"
+    },
+    {
+     "basis": "rupm nbi aiberhi",
+     "from": "Rupm nbi aibErhi",
+     "to": "rupm nbi aibErhi"
+    },
+    {
+     "basis": "raja peni",
+     "from": "Rāja Peni",
+     "to": "Raja Peni"
+    },
+    {
+     "basis": "ramayana",
+     "from": "Rāmāyana",
+     "to": "Ramayana"
+    },
+    {
+     "basis": "ramayana kakawin",
+     "from": "Rāmāyaṇa Kakawin",
+     "to": "Rāmāyana Kakawin"
+    },
+    {
+     "basis": "sab patimokkha",
+     "from": "Sab Patimokkha",
+     "to": "Sab Pātimokkha"
+    },
+    {
+     "basis": "sab gatha dhammapada (phuk ton)",
+     "from": "Sab gāthā Dhammapada (phuk ton)",
+     "to": "Sab Gāthā Dhammapada (Phuk Ton)"
+    },
+    {
+     "basis": "sabbanavara, (phuk ton)",
+     "from": "Sabbanavāra,  (Phuk Ton)",
+     "to": "Sabbanavāra, (Phuk Ton)"
+    },
+    {
+     "basis": "saddavimala",
+     "from": "Saddavimala",
+     "to": "Saddāvimālā"
+    },
+    {
+     "basis": "saddavimala",
+     "from": "Saddāvimāla",
+     "to": "Saddāvimālā"
+    },
+    {
+     "basis": "sakarat al-mawt",
+     "from": "Sakarat al-mawt",
+     "to": "Sakarat al-Mawt"
+    },
+    {
+     "basis": "salong khao padap din",
+     "from": "Salòng khao padap din",
+     "to": "Salòng Khao Padap Din"
+    },
+    {
+     "basis": "salong sabba dhung",
+     "from": "Salòng sabba dhung",
+     "to": "Salòng Sabba Dhung"
+    },
+    {
+     "basis": "salakarikasutta",
+     "from": "Salākarikasutta",
+     "to": "Salakarikasutta"
+    },
+    {
+     "basis": "samanera",
+     "from": "Samanera",
+     "to": "Sāmaṇera"
+    },
+    {
+     "basis": "samanera (novice) inda",
+     "from": "Samanera (Novice) Inda",
+     "to": "Samanera (novice) Inda"
+    },
+    {
+     "basis": "samanera (novice) inprom",
+     "from": "Samanera (novice) Inprom",
+     "to": "Sāmanera (novice) Inprom"
+    },
+    {
+     "basis": "samanera (novice) insom",
+     "from": "Samanera (novice) Insom",
+     "to": "Sāmanera (novice) Insom"
+    },
+    {
+     "basis": "samat kinnali",
+     "from": "Samat Kinnali",
+     "to": "Samāt Kinnalī"
+    },
+    {
+     "basis": "samat sisudhon",
+     "from": "Samāt Sīsudhon",
+     "to": "Samat Sisudhon"
+    },
+    {
+     "basis": "sarakarivijja sutta",
+     "from": "Sarākarivijja Sutta",
+     "to": "Sarakarivijja Sutta"
+    },
+    {
+     "basis": "sarakarivijja sutta",
+     "from": "Sarākarivijjā Sutta",
+     "to": "Sarakarivijja Sutta"
+    },
+    {
+     "basis": "sarakarivija sutta",
+     "from": "Sarākarivijā Sutta",
+     "to": "Sarakarivija Sutta"
+    },
+    {
+     "basis": "sasirep",
+     "from": "Sasirĕp",
+     "to": "Sasirep"
+    },
+    {
+     "basis": "sathu pho foei, abbot of vat hat kho",
+     "from": "Sathu Phò Foei, Abbot of Vat Hat Khò",
+     "to": "Sathu Phò Foei, abbot of Vat Hat Khò"
+    },
+    {
+     "basis": "sathu pho foei, abbot of vat hat kho",
+     "from": "Sathu Phò Foei, abbot of Vat Hat Khò.",
+     "to": "Sathu Phò Foei, abbot of Vat Hat Khò"
+    },
+    {
+     "basis": "sathu pho fong",
+     "from": "Sathu Phò Fòng",
+     "to": "Sathu Phò Fong"
+    },
+    {
+     "basis": "sayr al-salikin",
+     "from": "Sayr al-sālikīn",
+     "to": "Sayr al-Sālikīn"
+    },
+    {
+     "basis": "scenes from the ramayana kakawin",
+     "from": "Scenes from the Rāmāyana Kakawin",
+     "to": "Scenes from the  Rāmāyaṇa Kakawin"
+    },
+    {
+     "basis": "secular chronicle",
+     "from": "Secular Chronicle",
+     "to": "Secular chronicle"
+    },
+    {
+     "basis": "secular literary work",
+     "from": "Secular literary work",
+     "to": "Secular Literary Work"
+    },
+    {
+     "basis": "sei buluh",
+     "from": "Sei. Buluh",
+     "to": "Sei Buluh"
+    },
+    {
+     "basis": "selamat",
+     "from": "Selamat",
+     "to": "selamat"
+    },
+    {
+     "basis": "serat rama",
+     "from": "Serat Rama",
+     "to": "Sĕrat Rama"
+    },
+    {
+     "basis": "setrajaya",
+     "from": "Setrajaya",
+     "to": "Sĕtrajaya"
+    },
+    {
+     "basis": "shams al-din al-sumatrani",
+     "from": "Shams al-Dīn al-Sumatrani",
+     "to": "Shams al-Dīn al-Sumaṭranī"
+    },
+    {
+     "basis": "shams al-din al-sumatrani",
+     "from": "Shams al-Dīn al-Sumaṭrānī",
+     "to": "Shams al-Dīn al-Sumaṭranī"
+    },
+    {
+     "basis": "shams al-din al-sumatra’i",
+     "from": "Shams al-Dīn al-Sumaṭrā’ī",
+     "to": "Shams al-Dīn al-Sumatrā’ī"
+    },
+    {
+     "basis": "sharf al-anam",
+     "from": "Sharf al-anām",
+     "to": "Sharf al-Anām"
+    },
+    {
+     "basis": "sharh umm al-barahin",
+     "from": "Sharh umm al-barahin",
+     "to": "Sharḥ Umm al-Barāhīn"
+    },
+    {
+     "basis": "sharh umm al-barahin",
+     "from": "Sharḥ Umm al-barāhīn",
+     "to": "Sharḥ Umm al-Barāhīn"
+    },
+    {
+     "basis": "sharh al-hikam",
+     "from": "Sharḥ al-ḥikam",
+     "to": "Sharḥ al-Ḥikam"
+    },
+    {
+     "basis": "sharh al-‘awamil",
+     "from": "Sharḥ al-‘awāmil",
+     "to": "Sharḥ al-‘Awāmil"
+    },
+    {
+     "basis": "shu‘ab al-iman",
+     "from": "Shu‘ab al-īmān",
+     "to": "Shu‘ab al-Īmān"
+    },
+    {
+     "basis": "siao savat (phuk 10)",
+     "from": "Siao Savat (phuk 10)",
+     "to": "Siao Savāt (Phuk 10)"
+    },
+    {
+     "basis": "siao savat (phuk 5)",
+     "from": "Siao Savat (phuk 5)",
+     "to": "Siao Savāt (Phuk 5)"
+    },
+    {
+     "basis": "siao savat (phuk 6)",
+     "from": "Siao Savat (phuk 6)",
+     "to": "Siao Savāt (Phuk 6)"
+    },
+    {
+     "basis": "siao savat (phuk 7)",
+     "from": "Siao Savat (phuk 7)",
+     "to": "Siao Savāt (Phuk 7)"
+    },
+    {
+     "basis": "siao savat (phuk 8)",
+     "from": "Siao Savat (phuk 8)",
+     "to": "Siao Savāt (Phuk 8)"
+    },
+    {
+     "basis": "siao savat (phuk 9)",
+     "from": "Siao Savat (phuk 9)",
+     "to": "Siao Savāt (Phuk 9)"
+    },
+    {
+     "basis": "siao savat (phuk 11)",
+     "from": "Siao Savāt (Phuk 11)",
+     "to": "Siao Savat (phuk 11)"
+    },
+    {
+     "basis": "siao savat (phuk 12)",
+     "from": "Siao Savāt (Phuk 12)",
+     "to": "Siao Savat (phuk 12)"
+    },
+    {
+     "basis": "sibio bio",
+     "from": "Sibio bio",
+     "to": "Sibio Bio"
+    },
+    {
+     "basis": "sigala-gala",
+     "from": "Sigala-gala",
+     "to": "Sigala-Gala"
+    },
+    {
+     "basis": "sirat al-mustaqim",
+     "from": "Sirat al-mustaqim",
+     "to": "Ṣirāṭ al-Mustaqīm"
+    },
+    {
+     "basis": "sloane collection",
+     "from": "Sloane collection",
+     "to": "Sloane Collection"
+    },
+    {
+     "basis": "soe",
+     "from": "Soe",
+     "to": "SoE"
+    },
+    {
+     "basis": "soreang, bandung",
+     "from": "Soreang,  Bandung",
+     "to": "Soreang, Bandung"
+    },
+    {
+     "basis": "sufism",
+     "from": "Sufism.",
+     "to": "Sufism"
+    },
+    {
+     "basis": "sullam al-tawfiq",
+     "from": "Sullam al-Tawfīq",
+     "to": "Sullam al-tawfīq"
+    },
+    {
+     "basis": "sumber jaya",
+     "from": "Sumber Jaya",
+     "to": "Sumber  Jaya"
+    },
+    {
+     "basis": "sumber makmur",
+     "from": "Sumber makmur",
+     "to": "Sumber Makmur"
+    },
+    {
+     "basis": "sumenep",
+     "from": "Sumenep",
+     "to": "Sumĕnĕp"
+    },
+    {
+     "basis": "sunanda jataka",
+     "from": "Sunanda Jātaka",
+     "to": "Sunanda Jataka"
+    },
+    {
+     "basis": "sungpayat tika tesana",
+     "from": "Sungpayat Tika Tesanā",
+     "to": "Sungpayat Tika Tesana"
+    },
+    {
+     "basis": "sutta manta",
+     "from": "Sutta Manta",
+     "to": "Sūtta Manta"
+    },
+    {
+     "basis": "suttanta doctrine",
+     "from": "Suttanta Doctrine",
+     "to": "Suttanta doctrine"
+    },
+    {
+     "basis": "suttanta pitaka",
+     "from": "Suttanta Pitaka",
+     "to": "Suttanta Piṭaka"
+    },
+    {
+     "basis": "suttanta pitaka (basket of dhamma)",
+     "from": "Suttanta Pitaka (Basket of Dhamma)",
+     "to": "Suttanta Piṭaka (Basket of Dhamma)"
+    },
+    {
+     "basis": "suttanta pitaka (basket of discourse)",
+     "from": "Suttanta Piṭaka (Basket of Discourse)",
+     "to": "Suttanta Pitaka (Basket of Discourse)"
+    },
+    {
+     "basis": "swamandala",
+     "from": "Swamaṇḍala",
+     "to": "Swamandala"
+    },
+    {
+     "basis": "swara wyanjana",
+     "from": "Swara Wyanjana",
+     "to": "Swara Wyañjana"
+    },
+    {
+     "basis": "syair perahu",
+     "from": "Syair perahu",
+     "to": "Syair Perahu"
+    },
+    {
+     "basis": "song buddha rupa",
+     "from": "Sòng buddha rūpa",
+     "to": "Sòng Buddha Rūpa"
+    },
+    {
+     "basis": "song dokmai",
+     "from": "Sòng dòkmai",
+     "to": "Sòng Dòkmai"
+    },
+    {
+     "basis": "song sabba dhung",
+     "from": "Sòng sabba dhung",
+     "to": "Sòng Sabba Dhung"
+    },
+    {
+     "basis": "salim ibn 'abd allah ibn sa’ad ibn sumayr al-hadrami",
+     "from": "Sālim ibn 'Abd Allāh ibn Sa’ad ibn Sumayr al-Ḥaḍrāmī",
+     "to": "Sālim ibn 'Abd Allāh ibn Sa’ad ibn Sumayr al-Haḍrāmī"
+    },
+    {
+     "basis": "samanera",
+     "from": "Sāmanera",
+     "to": "Sāmaṇera"
+    },
+    {
+     "basis": "samanera (novice) inda",
+     "from": "Sāmanera (novice) Inda",
+     "to": "Samanera (novice) Inda"
+    },
+    {
+     "basis": "samanera (novice) wutthiphon",
+     "from": "Sāmaṇera (novice) Wutthiphon",
+     "to": "Sāmanera (novice) Wutthiphon"
+    },
+    {
+     "basis": "semarang",
+     "from": "Sĕmarang",
+     "to": "Semarang"
+    },
+    {
+     "basis": "serat anbiya",
+     "from": "Sĕrat Anbiya.",
+     "to": "Sĕrat Anbiya"
+    },
+    {
+     "basis": "serat babad pakunegaran",
+     "from": "Sĕrat Babad Pakunegaran",
+     "to": "Sĕrat Babad Pakunĕgaran"
+    },
+    {
+     "basis": "sisudhon",
+     "from": "Sīsudhon",
+     "to": "Sisudhon"
+    },
+    {
+     "basis": "surat al-baqarah",
+     "from": "Sūrat al-Baqarah",
+     "to": "Surat al-Baqarah"
+    },
+    {
+     "basis": "sutta manta",
+     "from": "Sūtta manta",
+     "to": "Sūtta Manta"
+    },
+    {
+     "basis": "taddhitta, second fascicle",
+     "from": "Taddhitta, Second fascicle",
+     "to": "Taddhitta, Second Fascicle"
+    },
+    {
+     "basis": "tafsir al-qur’an",
+     "from": "Tafsīr al-Qur’ān",
+     "to": "Tafsīr Al-Qur’ān"
+    },
+    {
+     "basis": "taj al-salatin",
+     "from": "Taj al-salatin",
+     "to": "Tāj al-salāṭīn"
+    },
+    {
+     "basis": "tamnan dhatu takon",
+     "from": "Tamnān Dhātu Takoṅ",
+     "to": "Tamnān Dhātu Takòṅ"
+    },
+    {
+     "basis": "tanjung lalang",
+     "from": "Tanjung lalang",
+     "to": "Tanjung Lalang"
+    },
+    {
+     "basis": "taqwim al-lisan",
+     "from": "Taqwīm al-lisān",
+     "to": "Taqwīm al-Lisān"
+    },
+    {
+     "basis": "targhib al-a‘mal",
+     "from": "Targhīb al-a‘māl",
+     "to": "Targhīb al-A‘māl"
+    },
+    {
+     "basis": "tatengeran​ cetik​",
+     "from": "Tatěngěran​ cětik​",
+     "to": "Tatěngěran​ Cětik​"
+    },
+    {
+     "basis": "tegalarum",
+     "from": "Tegalarum",
+     "to": "Tĕgalarum"
+    },
+    {
+     "basis": "telaga baru",
+     "from": "Telaga baru",
+     "to": "Telaga Baru"
+    },
+    {
+     "basis": "telaga langsat",
+     "from": "Telaga langsat",
+     "to": "Telaga Langsat"
+    },
+    {
+     "basis": "tengger",
+     "from": "Tengger",
+     "to": "Tĕnggĕr"
+    },
+    {
+     "basis": "the first enlightenment (fascicle 4)",
+     "from": "The First Enlightenment (fascicle 4)",
+     "to": "The first enlightenment (fascicle 4)"
+    },
+    {
+     "basis": "the great king",
+     "from": "The Great King",
+     "to": "The great king"
+    },
+    {
+     "basis": "the great volume",
+     "from": "The Great Volume",
+     "to": "The great volume"
+    },
+    {
+     "basis": "the himalaya forest",
+     "from": "The Himalaya forest",
+     "to": "The Himalaya Forest"
+    },
+    {
+     "basis": "the story of bermana sakti",
+     "from": "The Story of  Bermana Sakti",
+     "to": "The Story of Bermana Sakti"
+    },
+    {
+     "basis": "the story of samaun",
+     "from": "The Story of  Samaun",
+     "to": "The Story of Samaun"
+    },
+    {
+     "basis": "the story of suryakanta",
+     "from": "The Story of  Suryakanta",
+     "to": "The Story of Suryakanta"
+    },
+    {
+     "basis": "the ten blessings",
+     "from": "The Ten Blessings",
+     "to": "The ten blessings"
+    },
+    {
+     "basis": "the book of pairs",
+     "from": "The book of pairs",
+     "to": "The Book of Pairs"
+    },
+    {
+     "basis": "the chronicle of mount don tao",
+     "from": "The chronicle of Mount Dòn Tao",
+     "to": "The chronicle of Mount Don Tao"
+    },
+    {
+     "basis": "the first enlightenment (fascicle 10)",
+     "from": "The first enlightenment (fascicle 10)",
+     "to": "The First Enlightenment (fascicle 10)"
+    },
+    {
+     "basis": "the first enlightenment (fascicle 2)",
+     "from": "The first enlightenment (fascicle 2)",
+     "to": "The First Enlightenment (fascicle 2)"
+    },
+    {
+     "basis": "the first enlightenment (fascicle 3)",
+     "from": "The first enlightenment (fascicle 3)",
+     "to": "The First Enlightenment (fascicle 3)"
+    },
+    {
+     "basis": "the first enlightenment (fascicle 5)",
+     "from": "The first enlightenment (fascicle 5)",
+     "to": "The First Enlightenment (fascicle 5)"
+    },
+    {
+     "basis": "the first enlightenment (fascicle 6)",
+     "from": "The first enlightenment (fascicle 6)",
+     "to": "The First Enlightenment (fascicle 6)"
+    },
+    {
+     "basis": "the first enlightenment (fascicle 7)",
+     "from": "The first enlightenment (fascicle 7)",
+     "to": "The First Enlightenment (fascicle 7)"
+    },
+    {
+     "basis": "the first enlightenment (fascicle 8)",
+     "from": "The first enlightenment (fascicle 8)",
+     "to": "The First Enlightenment (fascicle 8)"
+    },
+    {
+     "basis": "the first enlightenment (fascicle 9)",
+     "from": "The first enlightenment (fascicle 9)",
+     "to": "The First Enlightenment (fascicle 9)"
+    },
+    {
+     "basis": "the fundamental precepts",
+     "from": "The fundamental precepts",
+     "to": "The Fundamental Precepts"
+    },
+    {
+     "basis": "the legend of takong pagoda",
+     "from": "The legend of Takong pagoda",
+     "to": "The legend of Takong Pagoda"
+    },
+    {
+     "basis": "the merit derived from making a flag with iron sheets",
+     "from": "The merit derived from making a flag with iron sheets.",
+     "to": "The merit derived from making a flag with iron sheets"
+    },
+    {
+     "basis": "the merit derived from making various flags in order to worship the triple gem",
+     "from": "The merit derived from making various flags in order to worship the Triple Gem.",
+     "to": "The merit derived from making various flags in order to worship the Triple Gem"
+    },
+    {
+     "basis": "the merit derived from offering flowers to worship the triple gem",
+     "from": "The merit derived from offering flowers to worship the Triple Gem.",
+     "to": "The merit derived from offering flowers to worship the Triple Gem"
+    },
+    {
+     "basis": "the merit derived from offering food to be distributed by tickets or ticket-food",
+     "from": "The merit derived from offering food to be distributed by tickets or ticket-food.",
+     "to": "The merit derived from offering food to be distributed by tickets or ticket-food"
+    },
+    {
+     "basis": "the merit derived from the making of the manuscripts of the three volumes of the teachings of the buddha",
+     "from": "The merit derived from the making of the manuscripts of the three volumes of the Teachings of the Buddha.",
+     "to": "The merit derived from the making of the manuscripts of the three volumes of the Teachings of the Buddha"
+    },
+    {
+     "basis": "the secret of java land spirit",
+     "from": "The secret of Java Land Spirit",
+     "to": "The Secret of Java Land Spirit"
+    },
+    {
+     "basis": "the section on the great forest, fascicle 9",
+     "from": "The section on the great forest, fascicle 9",
+     "to": "The Section on the Great Forest, fascicle 9"
+    },
+    {
+     "basis": "the story of phra malai",
+     "from": "The story of Phra Malai",
+     "to": "The story of Phra  Malai"
+    },
+    {
+     "basis": "the story of prince sisudhon",
+     "from": "The story of Prince Sisudhon",
+     "to": "The Story of Prince Sisudhon"
+    },
+    {
+     "basis": "the story of selarasa",
+     "from": "The story of Selarasa",
+     "to": "The Story of Selarasa"
+    },
+    {
+     "basis": "the story of yusuf",
+     "from": "The story of Yusuf",
+     "to": "The Story of Yusuf"
+    },
+    {
+     "basis": "the words of the buddha’s path of wisdom (fascicle 1)",
+     "from": "The words of the Buddha’s path of wisdom (fascicle 1)",
+     "to": "The words of the Buddha’s Path of Wisdom (fascicle 1)"
+    },
+    {
+     "basis": "tiga",
+     "from": "Tiga",
+     "to": "tiga"
+    },
+    {
+     "basis": "traditional medicine",
+     "from": "Traditional medicine",
+     "to": "Traditional Medicine"
+    },
+    {
+     "basis": "tridayasakti",
+     "from": "Tridayasakti",
+     "to": "TridayaSakti"
+    },
+    {
+     "basis": "tubayyin mulahazah al-muwahhid wa al-mulhid fi dhikrillah",
+     "from": "Tubayyin Mulāḥaẓah al-Muwaḥḥid wa al-Mulḥid fī dhikrillāh",
+     "to": "Tubayyin Mulāḥaẓah al-Muwaḥḥid wa al-Mulḥid fī Dhikrillāh"
+    },
+    {
+     "basis": "tutur gong besi",
+     "from": "Tutur Gong Besi",
+     "to": "Tutur Gong Bĕsi"
+    },
+    {
+     "basis": "tuvattasutta",
+     "from": "Tuvaṭṭasutta",
+     "to": "Tuvattasutta"
+    },
+    {
+     "basis": "tuhfat al-mursalah ila al-nabi",
+     "from": "Tuḥfat al-Mursalāh ilā al-Nabī",
+     "to": "Tuḥfat al-Mursalah ilā al-Nabī"
+    },
+    {
+     "basis": "tuhfat al-mursalah ila al-nabi",
+     "from": "Tuḥfat al-mursālah ilā al-nabī",
+     "to": "Tuḥfat al-Mursalah ilā al-Nabī"
+    },
+    {
+     "basis": "ujung-ujung",
+     "from": "Ujung-ujung",
+     "to": "Ujung-Ujung"
+    },
+    {
+     "basis": "umm al-barahin",
+     "from": "Umm al-Barāhin",
+     "to": "Umm al-barāhīn"
+    },
+    {
+     "basis": "umm al-barahin",
+     "from": "Umm al-Barāhīn",
+     "to": "Umm al-barāhīn"
+    },
+    {
+     "basis": "umm al-barahin",
+     "from": "Umm al-Bārāhīn",
+     "to": "Umm al-barāhīn"
+    },
+    {
+     "basis": "umm al-barahin",
+     "from": "Umm al-barāhin",
+     "to": "Umm al-barāhīn"
+    },
+    {
+     "basis": "unnahassavijaya",
+     "from": "Unnahassavijaya",
+     "to": "Uṇṇahassavijaya"
+    },
+    {
+     "basis": "usada buda kecapi",
+     "from": "Usada Buda Kĕcapi",
+     "to": "Usada Buda Kecapi"
+    },
+    {
+     "basis": "usadha babai",
+     "from": "Usadhā Babai",
+     "to": "Usadha Babai"
+    },
+    {
+     "basis": "usana jawa",
+     "from": "Usāna Jawa",
+     "to": "Usana Jawa"
+    },
+    {
+     "basis": "usada tuju",
+     "from": "Uśada Tuju",
+     "to": "Usada Tuju"
+    },
+    {
+     "basis": "unhassavijaya",
+     "from": "Uṇhassavijaya",
+     "to": "Unhassavijaya"
+    },
+    {
+     "basis": "usada tuju",
+     "from": "Uṣada Tuju",
+     "to": "Usada Tuju"
+    },
+    {
+     "basis": "usadha",
+     "from": "Uṣadha",
+     "to": "Usadha"
+    },
+    {
+     "basis": "usadha rare",
+     "from": "Uṣadha Rare",
+     "to": "Usadha Rare"
+    },
+    {
+     "basis": "vat pak chaek monastery, pak u district, luang prabang province",
+     "from": "Vat Pak Chaek monastery, Pak U district, Luang Prabang province",
+     "to": "Vat Pak Chaek Monastery, Pak U district, Luang Prabang province"
+    },
+    {
+     "basis": "vessantara jataka",
+     "from": "Vessantara Jataka",
+     "to": "Vessantara Jātaka"
+    },
+    {
+     "basis": "vidhura jataka",
+     "from": "Vidhura Jātaka",
+     "to": "Vidhura Jataka"
+    },
+    {
+     "basis": "vidhura jataka",
+     "from": "Vidhūra Jātaka",
+     "to": "Vidhura Jataka"
+    },
+    {
+     "basis": "vijanasutta",
+     "from": "Vijanasutta",
+     "to": "Vijānasūtta"
+    },
+    {
+     "basis": "vijjana sutta",
+     "from": "Vijjāna Sūtta",
+     "to": "Vijjāna Sutta"
+    },
+    {
+     "basis": "vinaya pitaka",
+     "from": "Vinaya Pitaka",
+     "to": "Vinaya Piṭaka"
+    },
+    {
+     "basis": "vinaya pitaka (basket of discipline)",
+     "from": "Vinaya Piṭaka (Basket of Discipline)",
+     "to": "Vinaya Pitaka (Basket of Discipline)"
+    },
+    {
+     "basis": "vinaya doctrine",
+     "from": "Vinaya doctrine",
+     "to": "Vinaya Doctrine"
+    },
+    {
+     "basis": "vinaya pitaka thang 4 (phuk 2)",
+     "from": "Vinaya pitaka thang 4 (Phuk 2)",
+     "to": "Vinaya Pitaka Thang 4 (Phuk 2)"
+    },
+    {
+     "basis": "visakha",
+     "from": "Visakha",
+     "to": "Visākhā"
+    },
+    {
+     "basis": "wat phai luang, nan",
+     "from": "Wat Phai Luang, Nan",
+     "to": "Wat Phai Lüang, Nan"
+    },
+    {
+     "basis": "wat si kaeo don mun",
+     "from": "Wat Si Kaeo Dòn Mun.",
+     "to": "Wat Si Kaeo Dòn Mun"
+    },
+    {
+     "basis": "watu-watu",
+     "from": "Watu-watu",
+     "to": "Watu-Watu"
+    },
+    {
+     "basis": "wawacan samaun",
+     "from": "Wawacan  Samaun",
+     "to": "Wawacan Samaun"
+    },
+    {
+     "basis": "wawacan suryakanta",
+     "from": "Wawacan  Suryakanta",
+     "to": "Wawacan Suryakanta"
+    },
+    {
+     "basis": "wawacan pua-pua bermana sakti",
+     "from": "Wawacan Pua-Pua Bermana Sakti",
+     "to": "Wawacan  Pua-Pua Bermana Sakti"
+    },
+    {
+     "basis": "wayang gedog texts",
+     "from": "Wayang Gĕdog  texts",
+     "to": "Wayang  gĕdog  texts"
+    },
+    {
+     "basis": "wayang gedog text",
+     "from": "Wayang gĕḍog  text",
+     "to": "Wayang gĕdog  text"
+    },
+    {
+     "basis": "wayang texts",
+     "from": "Wayang texts",
+     "to": "Wayang  texts"
+    },
+    {
+     "basis": "white magic",
+     "from": "White Magic",
+     "to": "White magic"
+    },
+    {
+     "basis": "wia-wia",
+     "from": "Wia-wia",
+     "to": "Wia-Wia"
+    },
+    {
+     "basis": "wisada lare",
+     "from": "Wisada Laré",
+     "to": "Wisada Lare"
+    },
+    {
+     "basis": "wrati sasana",
+     "from": "Wrati Śāsana",
+     "to": "Wrati Sasana"
+    },
+    {
+     "basis": "xiang (ex-novice) phomma",
+     "from": "Xiang (Ex-novice) Phomma",
+     "to": "Xiang (ex-novice) Phomma"
+    },
+    {
+     "basis": "xiang (ex-novice) duang and his wife together with their children and relatives",
+     "from": "Xiang (ex-novice) Duang and his wife together with their children and relatives.",
+     "to": "Xiang (ex-novice) Duang and his wife together with their children and relatives"
+    },
+    {
+     "basis": "yandun desana",
+     "from": "Yandun desanā",
+     "to": "Yandun Desanā"
+    },
+    {
+     "basis": "zakariya al-ansari",
+     "from": "Zakariya al-Ansari",
+     "to": "Zakariyā al-Anṣārī"
+    },
+    {
+     "basis": "zakariyya al-ansari",
+     "from": "Zakariyyā al-Anṣarī",
+     "to": "Zakariyyā al-Anṣārī"
+    },
+    {
+     "basis": "zakariya al-ansari",
+     "from": "Zakarīya al-Anṣārī",
+     "to": "Zakariyā al-Anṣārī"
+    },
+    {
+     "basis": "[al-qur’an al-karim]",
+     "from": "[Al-Qur’an al-Karīm]",
+     "to": "[Al-Qur’ān al-Karīm]"
+    },
+    {
+     "basis": "[al-sarf]",
+     "from": "[Al-Ṣarf]",
+     "to": "[al-Ṣarf]"
+    },
+    {
+     "basis": "[arabic grammar]",
+     "from": "[Arabic grammar]",
+     "to": "[Arabic Grammar]"
+    },
+    {
+     "basis": "[arabic morphology]",
+     "from": "[Arabic morphology]",
+     "to": "[Arabic Morphology]"
+    },
+    {
+     "basis": "[bot sutmon]",
+     "from": "[Bot sūtmon]",
+     "to": "[Bot Sūtmon]"
+    },
+    {
+     "basis": "[collection of prayers]",
+     "from": "[Collection of prayers]",
+     "to": "[Collection of Prayers]"
+    },
+    {
+     "basis": "[compilation of litanies]",
+     "from": "[Compilation of Litanies]",
+     "to": "[Compilation of litanies]"
+    },
+    {
+     "basis": "[compilation of texts]",
+     "from": "[Compilation of texts]",
+     "to": "[Compilation of Texts]"
+    },
+    {
+     "basis": "[gatha lae horasat]",
+     "from": "[Gāthā lae horāsāt]",
+     "to": "[Gāthā lae Horāsāt]"
+    },
+    {
+     "basis": "[gatha agom]",
+     "from": "[Gāthā Āgom]",
+     "to": "[Gāthā āgom]"
+    },
+    {
+     "basis": "[history of the prophet muhammad]",
+     "from": "[History of the Prophet Muhammad]",
+     "to": "[History of  the Prophet Muhammad]"
+    },
+    {
+     "basis": "[horasat]",
+     "from": "[Horasāt]",
+     "to": "[Horāsāt]"
+    },
+    {
+     "basis": "[ilmu kalam]",
+     "from": "[Ilmu Kalām]",
+     "to": "[Ilmu Kalam]"
+    },
+    {
+     "basis": "[islamic jurisprudence]",
+     "from": "[Islamic jurisprudence]",
+     "to": "[Islamic Jurisprudence]"
+    },
+    {
+     "basis": "[islamic theology]",
+     "from": "[Islamic theology]",
+     "to": "[Islamic Theology]"
+    },
+    {
+     "basis": "[kalimatay al-shahadat]",
+     "from": "[Kalimatay al-shahādat]",
+     "to": "[Kalimatay al-Shahādat]"
+    },
+    {
+     "basis": "[kitab fiqih]",
+     "from": "[Kitāb Fiqih]",
+     "to": "[Kitab Fiqih]"
+    },
+    {
+     "basis": "[kitab kempalan donga]",
+     "from": "[Kitāb Kěmpalan Donga]",
+     "to": "[Kitab Kĕmpalan Donga]"
+    },
+    {
+     "basis": "[kitab al-fiqh]",
+     "from": "[Kitāb al-Fiqh]",
+     "to": "[Kitāb al-fiqh]"
+    },
+    {
+     "basis": "[kitab al-nikah]",
+     "from": "[Kitāb al-nikāḥ]",
+     "to": "[Kitāb al-Nikāḥ]"
+    },
+    {
+     "basis": "[kitab al-iman]",
+     "from": "[Kitāb al-īmān]",
+     "to": "[Kitāb al-Īmān]"
+    },
+    {
+     "basis": "[kitab al-damir]",
+     "from": "[Kitāb al-Ḍamīr]",
+     "to": "[Kitab al-Ḍamīr]"
+    },
+    {
+     "basis": "[kumpulan doa]",
+     "from": "[Kumpulan doa]",
+     "to": "[Kumpulan Doa]"
+    },
+    {
+     "basis": "[maha mullanibbana sutta]",
+     "from": "[Mahā Mūllanibbāna Sutta]",
+     "to": "[Mahā Mullanibbāna Sutta]"
+    },
+    {
+     "basis": "[majmu'at al-qasidah]",
+     "from": "[Majmū'āt al-Qasidah]",
+     "to": "[Majmū'at al-Qaṣīdah]"
+    },
+    {
+     "basis": "[majmu‘at al-awrad]",
+     "from": "[Majmū‘at al-awrād]",
+     "to": "[Majmū‘at al-awrad]"
+    },
+    {
+     "basis": "[makna la ilaha illallah]",
+     "from": "[Makna lā ilāha illallāh]",
+     "to": "[Makna Lā ilāha illallāh]"
+    },
+    {
+     "basis": "[mantiq]",
+     "from": "[Manṭiq]",
+     "to": "[Mantiq]"
+    },
+    {
+     "basis": "[nahwu]",
+     "from": "[Naḥwu]",
+     "to": "[Nahwu]"
+    },
+    {
+     "basis": "[obat-obatan]",
+     "from": "[Obat-obatan]",
+     "to": "[Obat-Obatan]"
+    },
+    {
+     "basis": "[prayers and charms]",
+     "from": "[Prayers and charms]",
+     "to": "[Prayers and Charms]"
+    },
+    {
+     "basis": "[siao savat]",
+     "from": "[Siao Savāt]",
+     "to": "[Siao Savat]"
+    },
+    {
+     "basis": "[tafsir jalalain]",
+     "from": "[Tafsir Jalālain]",
+     "to": "[Tafsir Jalalain]"
+    },
+    {
+     "basis": "[tafsir al-qur’an]",
+     "from": "[Tafsīr Al-Qur’ān]",
+     "to": "[Tafsir al-Qur’an]"
+    },
+    {
+     "basis": "[tamla ya]",
+     "from": "[Tamlā Yā]",
+     "to": "[Tamlā yā]"
+    },
+    {
+     "basis": "[tauhid]",
+     "from": "[Tauḥīd]",
+     "to": "[Tauhid]"
+    },
+    {
+     "basis": "[tawhid]",
+     "from": "[Tawhīd]",
+     "to": "[Tawḥīd]"
+    },
+    {
+     "basis": "[tasrif]",
+     "from": "[Taṣrif]",
+     "to": "[Tasrif]"
+    },
+    {
+     "basis": "[tasrif]",
+     "from": "[Taṣrīf]",
+     "to": "[Tasrif]"
+    },
+    {
+     "basis": "[the book of islamic theology]",
+     "from": "[The book of Islamic theology]",
+     "to": "[The Book of Islamic Theology]"
+    },
+    {
+     "basis": "[the letter from mecca]",
+     "from": "[The letter from Mecca]",
+     "to": "[The Letter from Mecca]"
+    },
+    {
+     "basis": "[the story of prophet muhammad]",
+     "from": "[The story of Prophet Muhammad]",
+     "to": "[The Story of Prophet Muhammad]"
+    },
+    {
+     "basis": "[the story of yusuf]",
+     "from": "[The story of Yusuf]",
+     "to": "[The Story of Yusuf]"
+    },
+    {
+     "basis": "[the story of the prophets]",
+     "from": "[The story of the prophets]",
+     "to": "[The story of the Prophets]"
+    },
+    {
+     "basis": "[usul al-fiqh]",
+     "from": "[Uṣūl al-fiqh]",
+     "to": "[Uṣūl al-Fiqh]"
+    },
+    {
+     "basis": "[al-samarqandi]",
+     "from": "[al-Samarqandī]",
+     "to": "[Al-Samarqandī]"
+    },
+    {
+     "basis": "[al-tasrif]",
+     "from": "[al-Taṣrīf]",
+     "to": "[Al-Taṣrīf]"
+    },
+    {
+     "basis": "[jampi-jampian]",
+     "from": "[jampi-jampian]",
+     "to": "[Jampi-jampian]"
+    },
+    {
+     "basis": "[kumpulan doa]",
+     "from": "[kumpulan doa]",
+     "to": "[Kumpulan Doa]"
+    },
+    {
+     "basis": "[spells]",
+     "from": "[spells]",
+     "to": "[Spells]"
+    },
+    {
+     "basis": "[salawat]",
+     "from": "[Ṣalawat]",
+     "to": "[Salawat]"
+    },
+    {
+     "basis": "[salawat]",
+     "from": "[Ṣalawāt]",
+     "to": "[Salawat]"
+    },
+    {
+     "basis": "[‘ilm al-fiqh]",
+     "from": "[‘Ilm al-fiqh]",
+     "to": "[‘Ilm al-Fiqh]"
+    },
+    {
+     "basis": "a copy of the ‘long’ version",
+     "from": "a copy of the ‘long’ version",
+     "to": "A copy of the ‘long’ version"
+    },
+    {
+     "basis": "acquired",
+     "from": "acquired",
+     "to": "Acquired"
+    },
+    {
+     "basis": "agama",
+     "from": "agama",
+     "to": "Agama"
+    },
+    {
+     "basis": "al-ajurumiyah",
+     "from": "al-Ajurūmiyah",
+     "to": "Al-Ājurūmīyah"
+    },
+    {
+     "basis": "al-miftah fi sharh ma‘rifat al-islam wa-al-iman",
+     "from": "al-Miftāḥ fī sharḥ ma‘rifat al-Islām wa-al-īmān",
+     "to": "Al-Miftāḥ fī sharḥ ma‘rifat al-Islām wa-al-īmān"
+    },
+    {
+     "basis": "al-misbah",
+     "from": "al-Miṣbāḥ",
+     "to": "Al-Miṣbāḥ"
+    },
+    {
+     "basis": "al-qur'an",
+     "from": "al-Qur'an",
+     "to": "Al-Qur'an"
+    },
+    {
+     "basis": "al-sittin",
+     "from": "al-Sittīn",
+     "to": "Al-Sittīn"
+    },
+    {
+     "basis": "al-tilmisani",
+     "from": "al-Tilmisānī",
+     "to": "Al-Tilmisānī"
+    },
+    {
+     "basis": "al-sarf",
+     "from": "al-Ṣarf",
+     "to": "Al-Ṣarf"
+    },
+    {
+     "basis": "al-‘awamil",
+     "from": "al-‘Awāmil",
+     "to": "Al-‘Awāmil"
+    },
+    {
+     "basis": "all their children",
+     "from": "all their children.",
+     "to": "all their children"
+    },
+    {
+     "basis": "amulets",
+     "from": "amulets",
+     "to": "Amulets"
+    },
+    {
+     "basis": "arabic",
+     "from": "arabic",
+     "to": "Arabic"
+    },
+    {
+     "basis": "calendar",
+     "from": "calendar",
+     "to": "Calendar"
+    },
+    {
+     "basis": "carita satus",
+     "from": "carita satus",
+     "to": "Carita satus"
+    },
+    {
+     "basis": "children",
+     "from": "children.",
+     "to": "children"
+    },
+    {
+     "basis": "divination",
+     "from": "divination",
+     "to": "Divination"
+    },
+    {
+     "basis": "doa",
+     "from": "doa",
+     "to": "Doa"
+    },
+    {
+     "basis": "fiqh",
+     "from": "fiqh",
+     "to": "Fiqh"
+    },
+    {
+     "basis": "found",
+     "from": "found",
+     "to": "Found"
+    },
+    {
+     "basis": "genealogy",
+     "from": "genealogy",
+     "to": "Genealogy"
+    },
+    {
+     "basis": "hagiografi",
+     "from": "hagiografi",
+     "to": "Hagiografi"
+    },
+    {
+     "basis": "heaven",
+     "from": "heaven",
+     "to": "Heaven"
+    },
+    {
+     "basis": "her family members",
+     "from": "her family members.",
+     "to": "her family members"
+    },
+    {
+     "basis": "his children",
+     "from": "his children.",
+     "to": "his children"
+    },
+    {
+     "basis": "his family members",
+     "from": "his family members.",
+     "to": "his family members"
+    },
+    {
+     "basis": "his wife mrs oei",
+     "from": "his wife Mrs Oei",
+     "to": "his wife Mrs. Oei"
+    },
+    {
+     "basis": "islamic theology",
+     "from": "islamic Theology",
+     "to": "Islamic Theology"
+    },
+    {
+     "basis": "islamic jurisprudence",
+     "from": "islamic jurisprudence",
+     "to": "Islamic Jurisprudence"
+    },
+    {
+     "basis": "jatisari",
+     "from": "jatisari",
+     "to": "Jatisari"
+    },
+    {
+     "basis": "literature",
+     "from": "literature",
+     "to": "Literature"
+    },
+    {
+     "basis": "magic",
+     "from": "magic",
+     "to": "Magic"
+    },
+    {
+     "basis": "novice",
+     "from": "novice",
+     "to": "Novice"
+    },
+    {
+     "basis": "other relative",
+     "from": "other relative.",
+     "to": "other relative"
+    },
+    {
+     "basis": "other relatives",
+     "from": "other relatives.",
+     "to": "other relatives"
+    },
+    {
+     "basis": "philosophy",
+     "from": "philosophy",
+     "to": "Philosophy"
+    },
+    {
+     "basis": "primbon",
+     "from": "primbon",
+     "to": "Primbon"
+    },
+    {
+     "basis": "purchased",
+     "from": "purchased",
+     "to": "Purchased"
+    },
+    {
+     "basis": "religion",
+     "from": "religion",
+     "to": "Religion"
+    },
+    {
+     "basis": "ritual",
+     "from": "ritual",
+     "to": "Ritual"
+    },
+    {
+     "basis": "syair",
+     "from": "syair",
+     "to": "Syair"
+    },
+    {
+     "basis": "tamba saluir lara",
+     "from": "tamba saluir lara",
+     "to": "Tamba Saluir Lara"
+    },
+    {
+     "basis": "tutur",
+     "from": "tutur",
+     "to": "Tutur"
+    },
+    {
+     "basis": "upside down",
+     "from": "upside down",
+     "to": "Upside down"
+    },
+    {
+     "basis": "wawacan ogin",
+     "from": "wawacan Ogin",
+     "to": "Wawacan Ogin"
+    },
+    {
+     "basis": "abhidhamma pitaka",
+     "from": "Ābhidhamma Piṭaka",
+     "to": "Abhidhamma Piṭaka"
+    },
+    {
+     "basis": "abhidhamma kancae",
+     "from": "Ābhidhammā Kancae",
+     "to": "Abhidhamma Kancae"
+    },
+    {
+     "basis": "adiparwa",
+     "from": "Ādiparwa",
+     "to": "Adiparwa"
+    },
+    {
+     "basis": "anisamsa (merit)",
+     "from": "Ānisaṃsa (Merit)",
+     "to": "Ānisaṃsa (merit)"
+    },
+    {
+     "basis": "anisamsa maha vessantara",
+     "from": "Ānisaṃsa Mahā Vessantara",
+     "to": "Anisaṃsa Mahā Vessantara"
+    },
+    {
+     "basis": "anisamsa patipa",
+     "from": "Ānisaṃsa Patipa",
+     "to": "Ānisaṃsa Patīpa"
+    },
+    {
+     "basis": "anisamsa pitaka",
+     "from": "Ānisaṃsa Pitaka",
+     "to": "Ānisaṃsa Piṭaka"
+    },
+    {
+     "basis": "ᨔᨈᨕᨙ ᨔᨗᨕᨚᨌᨗᨐ - ᨔᨄᨘᨒᨚ ᨈᨒᨘ",
+     "from": "ᨔᨈᨕᨙ ᨔᨗᨕᨚᨌᨗᨐ - ᨔᨄᨘᨒᨚ ᨈᨒᨘ",
+     "to": "ᨔᨈᨕᨙ ᨔᨗᨕᨚᨌᨗᨐ -  ᨔᨄᨘᨒᨚ ᨈᨒᨘ"
+    },
+    {
+     "basis": "sirat al-mustaqim",
+     "from": "Ṣirat al-Mustaqīm",
+     "to": "Ṣirāṭ al-Mustaqīm"
+    },
+    {
+     "basis": "‘abd al-qahir ibn ‘abd al-rahman al-jurjani",
+     "from": "‘Abd al-Qāhir Ibn ‘Abd al-Raḥmān al-Jurjānī",
+     "to": "‘Abd al-Qāhir ibn ‘Abd al-Raḥmān al-Jurjānī"
+    },
+    {
+     "basis": "‘abd al-samad al-palimbani",
+     "from": "‘Abd al-Ṣamad al-Palimbanī",
+     "to": "‘Abd al-Ṣamad al-Palimbani"
+    },
+    {
+     "basis": "‘abd al-samad al-palimbani",
+     "from": "‘Abd al-Ṣamad al-Palimbānī",
+     "to": "‘Abd al-Ṣamad al-Palimbani"
+    },
+    {
+     "basis": "‘aqidat al-‘awwam",
+     "from": "‘Aqīdat al-‘Awwām",
+     "to": "‘Aqīdat al-‘awwām"
+    },
+    {
+     "basis": "‘umdat al-ansab",
+     "from": "‘Umdāt al-Ansāb",
+     "to": "‘Umdat al-Ansāb"
+    }
+   ],
+   "writes": [
+    "FOLDS_TO"
+   ]
+  },
+  "gloss": {
+   "leads": 12,
+   "parameters": {
+    "anchor": "a read or a column of layer 1 names one of the two words elsewhere; the KB never anchors",
+    "pairs_considered": 31
+   },
+   "reads": [
+    "one value pairs two strings (5.8)",
+    "what reaches a string (5.1), as the anchor"
+   ],
+   "refused": [
+    {
+     "gloss": "sic",
+     "glossed": "Iswara",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "Trunajaya",
+     "glossed": "Jaya",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "sic",
+     "glossed": "Kanjĕng",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "sic",
+     "glossed": "Mangkunĕgaran",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "sic",
+     "glossed": "Muharam",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "Panĕmbahan",
+     "glossed": "Panamhehan",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "September",
+     "glossed": "Sebteber",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "Suyudana",
+     "glossed": "Siyudana",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "Surapati",
+     "glossed": "Weerapatty",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "editing",
+     "glossed": "completed",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "metashihkan",
+     "glossed": "daripada",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "kriscs",
+     "glossed": "kreeses",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "magical",
+     "glossed": "of",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "tiga",
+     "glossed": "puluh",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "sic",
+     "glossed": "qitab",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "sic",
+     "glossed": "sahudara",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "mata",
+     "glossed": "selamat",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "sic",
+     "glossed": "three",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "sic",
+     "glossed": "wetah",
+     "reason": "neither word is named by a read or a column elsewhere"
+    },
+    {
+     "gloss": "sic",
+     "glossed": "ḍana",
+     "reason": "neither word is named by a read or a column elsewhere"
+    }
+   ],
+   "resolved": [
+    {
+     "basis": "anchor: Blilling named by a read",
+     "gloss": "Boleleng",
+     "glossed": "Blilling",
+     "records": 1
+    },
+    {
+     "basis": "anchor: Blilling named by a read",
+     "gloss": "Buleleng",
+     "glossed": "Blilling",
+     "records": 2
+    },
+    {
+     "basis": "anchor: Cheribon named by a read",
+     "gloss": "Cirĕbon",
+     "glossed": "Cheribon",
+     "records": 4
+    },
+    {
+     "basis": "anchor: Crawford named by a read",
+     "gloss": "Crawford",
+     "glossed": "me",
+     "records": 1
+    },
+    {
+     "basis": "anchor: Sumeneb named by a read",
+     "gloss": "Madura",
+     "glossed": "Sumeneb",
+     "records": 1
+    },
+    {
+     "basis": "anchor: Sumĕnĕp named by a read",
+     "gloss": "Sumĕnĕp",
+     "glossed": "Samanap",
+     "records": 2
+    },
+    {
+     "basis": "anchor: Sumĕnĕp named by a read",
+     "gloss": "Sumĕnĕp",
+     "glossed": "Sumanap",
+     "records": 2
+    },
+    {
+     "basis": "anchor: Surabaya named by a read and a column",
+     "gloss": "Surabaya",
+     "glossed": "Sourabaya",
+     "records": 1
+    },
+    {
+     "basis": "anchor: Suribaija named by a read",
+     "gloss": "Surabaya",
+     "glossed": "Suribaija",
+     "records": 1
+    },
+    {
+     "basis": "anchor: Surakarta named by a read",
+     "gloss": "Surakarta",
+     "glossed": "Solo",
+     "records": 1
+    },
+    {
+     "basis": "anchor: Yogyakarta named by a read",
+     "gloss": "Yogyakarta",
+     "glossed": "takusuman",
+     "records": 1
+    }
+   ],
+   "variants": [
+    {
+     "basis": "both gloss Blilling",
+     "from": "Boleleng",
+     "to": "Buleleng"
+    }
+   ],
+   "writes": [
+    "GLOSS_OF",
+    "VARIANT_OF"
+   ]
+  },
+  "identifier_form": {
+   "leads": 42,
+   "notation_check": [],
+   "parameters": {
+    "abbreviations": [
+     "ms"
+    ],
+    "collection_words": [
+     "Add",
+     "Egerton",
+     "Harley",
+     "IO",
+     "Ind",
+     "MSS",
+     "Mss",
+     "Or",
+     "Sloane"
+    ],
+    "dataset": "british-library",
+    "identifiers": 482
+   },
+   "reads": [
+    "the identifier of a record (5.6), with the notation of its dataset"
+   ],
+   "refused": [
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "Add MS 12280, 12287"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "Add. 12294 (A)"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "Add. 12346 (B)"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "Add. 12346 (G"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "Add. 12346 (G)"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "Add. 12354-7"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "Add. 30353"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "Add.12386"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "Add.] 12354-12356"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "Harley"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "IO 2484"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "MSS Eur C 214"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "MSS Jav 43 (E)"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "MSS Jav 55"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "MSS Jav 90 and 93"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "MSS Jav. 50 (A)"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "MSS Jav. 55"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "MSS Malay D.12"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "MSS collection"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "MSS.Eur.D.520"
+    },
+    {
+     "reason": "no identifier matches under the notation",
+     "value": "Sloane collection"
+    }
+   ],
+   "resolved": [
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 11546",
+     "to": "Add MS 11546"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12278",
+     "to": "Add MS 12278"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12280",
+     "to": "Add MS 12280"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12282",
+     "to": "Add MS 12282"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12283",
+     "to": "Add MS 12283"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12286",
+     "to": "Add MS 12286"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12287",
+     "to": "Add MS 12287"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12289",
+     "to": "Add MS 12289"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12295",
+     "to": "Add MS 12295"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12296",
+     "to": "Add MS 12296"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12297",
+     "to": "Add MS 12297"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12302",
+     "to": "Add MS 12302"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12313",
+     "to": "Add MS 12313"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12318",
+     "to": "Add MS 12318"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12320",
+     "to": "Add MS 12320"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12332",
+     "to": "Add MS 12332"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12333",
+     "to": "Add MS 12333"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12336",
+     "to": "Add MS 12336"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12340",
+     "to": "Add MS 12340"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12353",
+     "to": "Add MS 12353"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12354",
+     "to": "Add MS 12354"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12356",
+     "to": "Add MS 12356"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12357",
+     "to": "Add MS 12357"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12358",
+     "to": "Add MS 12358"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12360",
+     "to": "Add MS 12360"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12365",
+     "to": "Add MS 12365"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12367",
+     "to": "Add MS 12367"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12371",
+     "to": "Add MS 12371"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 12373",
+     "to": "Add MS 12373"
+    },
+    {
+     "basis": "notation of british-library: ms dropped",
+     "from": "Add. 4726",
+     "to": "Add MS 4726"
+    },
+    {
+     "basis": "notation of british-library: dots and whitespace",
+     "from": "Add. MS 12321",
+     "to": "Add MS 12321"
+    },
+    {
+     "basis": "notation of british-library: dots and whitespace",
+     "from": "Add. MS 12373",
+     "to": "Add MS 12373"
+    },
+    {
+     "basis": "notation of british-library: dots and whitespace",
+     "from": "MSS Jav. 10",
+     "to": "MSS Jav 10"
+    },
+    {
+     "basis": "notation of british-library: dots and whitespace",
+     "from": "MSS Jav. 33",
+     "to": "MSS Jav 33"
+    },
+    {
+     "basis": "notation of british-library: dots and whitespace",
+     "from": "MSS Jav. 41",
+     "to": "MSS Jav 41"
+    },
+    {
+     "basis": "notation of british-library: dots and whitespace",
+     "from": "MSS Jav. 53 gg",
+     "to": "MSS Jav 53 gg"
+    },
+    {
+     "basis": "notation of british-library: dots and whitespace",
+     "from": "MSS Jav. 58",
+     "to": "MSS Jav 58"
+    },
+    {
+     "basis": "notation of british-library: dots and whitespace",
+     "from": "MSS Jav. 60",
+     "to": "MSS Jav 60"
+    },
+    {
+     "basis": "notation of british-library: dots and whitespace",
+     "from": "MSS Jav. 77",
+     "to": "MSS Jav 77"
+    },
+    {
+     "basis": "notation of british-library: dots and whitespace",
+     "from": "MSS Jav. 96",
+     "to": "MSS Jav 96"
+    },
+    {
+     "basis": "notation of british-library: dots and whitespace",
+     "from": "Or. 2445",
+     "to": "Or 2445"
+    },
+    {
+     "basis": "notation of british-library: dots and whitespace",
+     "from": "Or. 8154",
+     "to": "Or 8154"
+    }
+   ],
+   "writes": [
+    "FORMS_TO"
+   ]
+  },
+  "kb_label": {
+   "leads": 0,
+   "parameters": {
+    "refusals": "the KB at a distance is refused (item 53); several identifiers stop the lead at the label (item 52)",
+    "scope_terms": [
+     "copied_place",
+     "place",
+     "places"
+    ],
+    "writes": "nothing; FOLDS_TO carries the fold and CALLED carries the identifier"
+   },
+   "reads": [
+    "a row of the KB (5.7)",
+    "the strings a reading took as places (5.2)"
+   ],
+   "refused": [
+    {
+     "reason": "not in the KB",
+     "value": "Ambon"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Amsterdam"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Anak Sungai"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Angkola"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Arabic"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Asmara Supi"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "BL"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Bali"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Balinese"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Batak"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Batavia"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Bengal"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Bengkulu"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Berlin"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Betawi"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Bintan"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Blilling"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Bojanĕgari"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Boleleng"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Bonhams,  Islamic & Indian Art"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Bonn"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Borneo"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Brakel"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "British Library"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Brunei"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Bunto Pane"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Celebes"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Cheribon"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Christie's South Kensington"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Christie’s South Kensington"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Cirebon"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Cirĕbon"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Cooch"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Damascus"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Damĕse'"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Djocjakarta[Yogyakarta]"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Dolok Simaninggir"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Dorchester"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Dwarawati"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "East Coast"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "East Coast of the Malay peninsula"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "East Indies"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "East Java"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "England"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Ephesus"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "France"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Gagĕlang"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Geriya Gunung Sari"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Geriya Gunung Sari, Pliatan, Bali"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Giri Gejah"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Gonda"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Great Britain"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Gria Gunong Sari"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Gria Gunung Sari, Peliatan, Bali"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Groningen"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Gyanyar"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Hadha ashkala"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Halmahera"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Holland"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Indera Perjangga"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "India"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Indonesia"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Java"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Javanese"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Jawa"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Jimakir"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Jong Biru"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kadiri"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kampung Boyan"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kampung Cina"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kampung Melayu, Semarang"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kampung Salemba"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kampung Tawang"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kampung Telengkira"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kasatela"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kasinoman, Ketralingga"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kauman, Yogyakarta"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kedah"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kelantan"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kembayat"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Ketralingga"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "King Street"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kota Setar Dar al-Aman"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kulon Praga"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kuntara"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Kuntara , from Tĕlaga Ĕning"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Lake Toba"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Lam Kubu"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Lam Siwi"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Lam Tul"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Lam Tul [in Aceh]"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Langkam Jaya"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Larut"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Larut, Taiping"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Leiden"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Magelan"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Maguindanao"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Malari"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Malay"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Malay States"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Mandura"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Mangewi"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Mangkubumen, Yogyakarta"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Mecca"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Medina"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Medinah"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Mekkah"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Melaka"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Mercu Negara"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Middle Javanese"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Mindanao"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Moluccas"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Muara Cerucuk"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Mĕdayin"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Mĕkah"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Narendra"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Naripetma"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Ngastina"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Ngurawan"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Ngĕrum"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Pabuharan"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Pajang Mĕtawis"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Parĕsi"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Peliatan"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Phillips sale, Sotheby’s"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Phuket"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Pliatan"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Pliatan, Bali"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Pontianak, west Kalimantan"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Poriaha"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Puspagiri"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Pĕgambiran"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Rappĕng"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Ratu Kalinyamat"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Reman"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Semarang"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Sidenreng"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Sigompulon"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Silayar"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Simalungun"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Singapore"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Singkel"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Sobhamrta"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Soppeng"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "South Celebes"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "South Sulaweesi"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "South Sulawesi"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "South Sumatra"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Southern Ocean"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Spain"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Sulawesi"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Sumatra"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Sumatran"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Sumeneb"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Sungai Lawang"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Suribaija"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Suribaija [Surabaya]"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Sĕmarang"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Tagala"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Taif"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Taiping"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Tallo'"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Tanatĕkko"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Tapanuli"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Terengganu"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Tiro, Aceh"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Tĕgil"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Tĕlaga Ĕning"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Utrecht"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Wewanriu'"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Yogyakarta"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Yogyakarta  kraton"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "al-Samarkandiya"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "buda"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "heaven"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "near Singaraja"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "negeri l.m.s.y.n"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "port of Kedah"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "the department"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "Ḥuṭānah"
+    },
+    {
+     "reason": "not in the KB",
+     "value": "‘Bagor’ (Bogor)"
+    }
+   ],
+   "resolved": [
+    {
+     "how": "a label as printed",
+     "identifier": "Q24036595",
+     "label": "Aceh",
+     "value": "Aceh"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q12472716",
+     "label": "Astina",
+     "value": "Astina"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q4200392",
+     "label": "Bangli",
+     "value": "Bangli"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q25249718",
+     "label": "Banten",
+     "value": "Banten"
+    },
+    {
+     "how": "a label after the fold",
+     "identifier": "Q25249718",
+     "label": "Banten",
+     "value": "Bantĕn"
+    },
+    {
+     "how": "a label after the fold",
+     "identifier": "Q3874044",
+     "label": "Demak",
+     "value": "Dĕmak"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q7699747",
+     "label": "Gresik",
+     "value": "Gresik"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q3630",
+     "label": "Jakarta",
+     "value": "Jakarta"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q24073712",
+     "label": "Jawi",
+     "value": "Jawi"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q24349033",
+     "label": "Johor",
+     "value": "Johor"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q12488707",
+     "label": "Kalimantan",
+     "value": "Kalimantan"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q25201358",
+     "label": "London",
+     "value": "London"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q8407546",
+     "label": "Madiun",
+     "value": "Madiun"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q26475544",
+     "label": "Majapahit",
+     "value": "Majapahit"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q14634",
+     "label": "Makassar",
+     "value": "Makassar"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q25818886",
+     "label": "Pajang",
+     "value": "Pajang"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q12502258",
+     "label": "Palembang",
+     "value": "Palembang"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q26237744",
+     "label": "Palopo",
+     "value": "Palopo"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q12503205",
+     "label": "Paris",
+     "value": "Paris"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q4135102",
+     "label": "Pati",
+     "value": "Pati"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q20584173",
+     "label": "Penang",
+     "value": "Penang"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q12505090",
+     "label": "Perlis",
+     "value": "Perlis"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q11773508",
+     "label": "Sumenep",
+     "value": "Sumenep"
+    },
+    {
+     "how": "a label after the fold",
+     "identifier": "Q11773508",
+     "label": "Sumenep",
+     "value": "Sumĕnĕp"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q4190462",
+     "label": "Tanah Jawa",
+     "value": "Tanah Jawa"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q19748939",
+     "label": "Ternate",
+     "value": "Ternate"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q26758447",
+     "label": "Tiro",
+     "value": "Tiro"
+    },
+    {
+     "how": "a label as printed",
+     "identifier": "Q25111581",
+     "label": "Wirasaba",
+     "value": "Wirasaba"
+    }
+   ],
+   "stopped_at_label": [
+    {
+     "identifiers": 2,
+     "label": "Badung",
+     "value": "Badung"
+    },
+    {
+     "identifiers": 3,
+     "label": "Bagor",
+     "value": "Bagor"
+    },
+    {
+     "identifiers": 2,
+     "label": "Banjarmasin",
+     "value": "Banjarmasin"
+    },
+    {
+     "identifiers": 4,
+     "label": "Baringin",
+     "value": "Baringin"
+    },
+    {
+     "identifiers": 2,
+     "label": "Barus",
+     "value": "Barus"
+    },
+    {
+     "identifiers": 7,
+     "label": "Bone",
+     "value": "Bone"
+    },
+    {
+     "identifiers": 2,
+     "label": "Boni",
+     "value": "Boni"
+    },
+    {
+     "identifiers": 5,
+     "label": "Bugis",
+     "value": "Bugis"
+    },
+    {
+     "identifiers": 3,
+     "label": "Buleleng",
+     "value": "Buleleng"
+    },
+    {
+     "identifiers": 2,
+     "label": "Daha",
+     "value": "Daha"
+    },
+    {
+     "identifiers": 3,
+     "label": "Gegelang",
+     "value": "Gegelang"
+    },
+    {
+     "identifiers": 3,
+     "label": "Goa",
+     "value": "Goa"
+    },
+    {
+     "identifiers": 3,
+     "label": "Jambi",
+     "value": "Jambi"
+    },
+    {
+     "identifiers": 8,
+     "label": "Jipang",
+     "value": "Jipang"
+    },
+    {
+     "identifiers": 3,
+     "label": "Kalibawang",
+     "value": "Kalibawang"
+    },
+    {
+     "identifiers": 11,
+     "label": "Kalisalak",
+     "value": "Kalisalak"
+    },
+    {
+     "identifiers": 2,
+     "label": "Kampar",
+     "value": "Kampar"
+    },
+    {
+     "identifiers": 3,
+     "label": "Kartasura",
+     "value": "Kartasura"
+    },
+    {
+     "identifiers": 2,
+     "label": "Kasinoman",
+     "value": "Kasinoman"
+    },
+    {
+     "identifiers": 5,
+     "label": "Kayangan",
+     "value": "Kayangan"
+    },
+    {
+     "identifiers": 3,
+     "label": "Kudus",
+     "value": "Kudus"
+    },
+    {
+     "identifiers": 27,
+     "label": "Kuripan",
+     "value": "Kuripan"
+    },
+    {
+     "identifiers": 14,
+     "label": "Kuta",
+     "value": "Kuta"
+    },
+    {
+     "identifiers": 12,
+     "label": "Labuan",
+     "value": "Labuan"
+    },
+    {
+     "identifiers": 3,
+     "label": "Lasem",
+     "value": "Lasĕm"
+    },
+    {
+     "identifiers": 2,
+     "label": "Lombok",
+     "value": "Lombok"
+    },
+    {
+     "identifiers": 4,
+     "label": "Madura",
+     "value": "Madura"
+    },
+    {
+     "identifiers": 2,
+     "label": "Mataram",
+     "value": "Mataram"
+    },
+    {
+     "identifiers": 3,
+     "label": "Mengwi",
+     "value": "Mengwi"
+    },
+    {
+     "identifiers": 10,
+     "label": "Pasuruhan",
+     "value": "Pasuruhan"
+    },
+    {
+     "identifiers": 2,
+     "label": "Patani",
+     "value": "Patani"
+    },
+    {
+     "identifiers": 2,
+     "label": "Pintu Bosi",
+     "value": "Pintu Bosi"
+    },
+    {
+     "identifiers": 2,
+     "label": "Pontianak",
+     "value": "Pontianak"
+    },
+    {
+     "identifiers": 2,
+     "label": "Pulau Pinang",
+     "value": "Pulau Pinang"
+    },
+    {
+     "identifiers": 7,
+     "label": "Rembang",
+     "value": "Rembang"
+    },
+    {
+     "identifiers": 3,
+     "label": "Salatiga",
+     "value": "Salatiga"
+    },
+    {
+     "identifiers": 4,
+     "label": "Samarang",
+     "value": "Samarang"
+    },
+    {
+     "identifiers": 2,
+     "label": "Sidoarjo",
+     "value": "Sidoarjo"
+    },
+    {
+     "identifiers": 2,
+     "label": "Singaraja",
+     "value": "Singaraja"
+    },
+    {
+     "identifiers": 4,
+     "label": "Singkil",
+     "value": "Singkil"
+    },
+    {
+     "identifiers": 3,
+     "label": "Sipirok",
+     "value": "Sipirok"
+    },
+    {
+     "identifiers": 2,
+     "label": "Sumbawa",
+     "value": "Sumbawa"
+    },
+    {
+     "identifiers": 7,
+     "label": "Surabaya",
+     "value": "Surabaya"
+    },
+    {
+     "identifiers": 5,
+     "label": "Surakarta",
+     "value": "Surakarta"
+    },
+    {
+     "identifiers": 2,
+     "label": "Tabanan",
+     "value": "Tabanan"
+    },
+    {
+     "identifiers": 5,
+     "label": "Tanete",
+     "value": "Tanete"
+    },
+    {
+     "identifiers": 6,
+     "label": "Tanggung",
+     "value": "Tanggung"
+    },
+    {
+     "identifiers": 2,
+     "label": "Tegalreja",
+     "value": "Tegalreja"
+    },
+    {
+     "identifiers": 2,
+     "label": "Toba",
+     "value": "Toba"
+    },
+    {
+     "identifiers": 3,
+     "label": "Tuban",
+     "value": "Tuban"
+    },
+    {
+     "identifiers": 9,
+     "label": "Tegalarum",
+     "value": "Tĕgalarum"
+    },
+    {
+     "identifiers": 6,
+     "label": "Tengger",
+     "value": "Tĕnggĕr"
+    },
+    {
+     "identifiers": 2,
+     "label": "Ubud",
+     "value": "Ubud"
+    },
+    {
+     "identifiers": 6,
+     "label": "Gunung",
+     "value": "gunung"
+    }
+   ],
+   "writes": []
+  },
+  "kind_by_structure": {
+   "leads": 28284,
+   "parameters": {
+    "note": "no rule on strings; the disagreements stay readable and undecided",
+    "register_nouns": [
+     "AUTHORED_BY",
+     "CONTAINS",
+     "COPIED_AT",
+     "COPIED_BY",
+     "HAS_SUBJECT",
+     "HELD_BY",
+     "IN_COLLECTION",
+     "IN_SCRIPT",
+     "LOCATED_IN",
+     "ORIGINATED_IN",
+     "SPONSORED_BY",
+     "TITLED",
+     "WRITTEN_IN"
+    ]
+   },
+   "reads": [
+    "what reaches a string (5.1)",
+    "how a reading takes it (5.2)"
+   ],
+   "refused": [],
+   "register": {
+    "AUTHORED_BY": "author",
+    "CONTAINS": "title",
+    "COPIED_AT": "place",
+    "COPIED_BY": "copyist",
+    "HAS_SUBJECT": "subject",
+    "HELD_BY": "holder",
+    "IN_COLLECTION": "collection",
+    "IN_SCRIPT": "script",
+    "LOCATED_IN": "place",
+    "ORIGINATED_IN": "origin",
+    "SPONSORED_BY": "sponsor",
+    "TITLED": "title",
+    "WRITTEN_IN": "language"
+   },
+   "resolved_count": 28284,
+   "writes": [
+    "USED_AS"
+   ]
+  },
+  "near_name": {
+   "leads": 22,
+   "parameters": {
+    "hub_records": 5,
+    "initial_max": 2,
+    "one_letter_min": 5,
+    "solid_min": 3,
+    "word_min": 4
+   },
+   "reads": [
+    "the reach (5.3)",
+    "one record names both (5.4)",
+    "the frame (5.5)",
+    "how a reading takes it (5.2)"
+   ],
+   "refused": [
+    {
+     "hub": "John Leyden",
+     "reason": "1 leading word of the hub left out, one letter",
+     "value": "Leiden"
+    }
+   ],
+   "resolved": [
+    {
+     "basis": "persons",
+     "from": "A. Acri",
+     "leg": "read alike",
+     "to": "Andrea Acri"
+    },
+    {
+     "basis": "verb",
+     "from": "Aquired",
+     "leg": "read alike",
+     "to": "Acquired"
+    },
+    {
+     "basis": "verb",
+     "from": "Aquired",
+     "leg": "read alike",
+     "to": "acquired"
+    },
+    {
+     "basis": "persons | 1814",
+     "from": "Crawford",
+     "leg": "the frame",
+     "to": "Crawfurd"
+    },
+    {
+     "basis": "british-library:Add MS 12321",
+     "from": "Crawford",
+     "leg": "one record names both",
+     "to": "John Crawfurd"
+    },
+    {
+     "basis": "british-library:Add MS 12279",
+     "from": "Crawfurd",
+     "leg": "one record names both",
+     "to": "John Crawfurd"
+    },
+    {
+     "basis": "british-library:Add MS 12277",
+     "from": "J. Crawfurd",
+     "leg": "one record names both",
+     "to": "John Crawfurd"
+    },
+    {
+     "basis": "from_party | 1842",
+     "from": "John Crawdurd",
+     "leg": "the frame",
+     "to": "John Crawfurd"
+    },
+    {
+     "basis": "places | 1812",
+     "from": "Mandura",
+     "leg": "the frame",
+     "to": "Madura"
+    },
+    {
+     "basis": "dreamsea:2249",
+     "from": "Phikkhu",
+     "leg": "one record names both",
+     "to": "Bhikkhu"
+    },
+    {
+     "basis": "verb | 1842",
+     "from": "Puchased",
+     "leg": "the frame",
+     "to": "Purchased"
+    },
+    {
+     "basis": "verb | 1842",
+     "from": "Puchased",
+     "leg": "the frame",
+     "to": "purchased"
+    },
+    {
+     "basis": "monk",
+     "from": "Samaner",
+     "leg": "read alike",
+     "to": "Samanera"
+    },
+    {
+     "basis": "monk",
+     "from": "Samaner",
+     "leg": "read alike",
+     "to": "Sāmanera"
+    },
+    {
+     "basis": "monk",
+     "from": "Samaner",
+     "leg": "read alike",
+     "to": "Sāmaṇera"
+    },
+    {
+     "basis": "place",
+     "from": "Samarang",
+     "leg": "read alike",
+     "to": "Semarang"
+    },
+    {
+     "basis": "place",
+     "from": "Samarang",
+     "leg": "read alike",
+     "to": "Sĕmarang"
+    },
+    {
+     "basis": "british-library:MSS Jav 61",
+     "from": "Sourabaya",
+     "leg": "one record names both",
+     "to": "Surabaya"
+    },
+    {
+     "basis": "place",
+     "from": "Sumatran",
+     "leg": "read alike",
+     "to": "Sumatra"
+    },
+    {
+     "basis": "persons",
+     "from": "Uli Kozok",
+     "leg": "read alike",
+     "to": "U. Kozok"
+    },
+    {
+     "basis": "british-library:Or 16913",
+     "from": "Yusuf",
+     "leg": "one record names both",
+     "to": "Carita Yusup"
+    },
+    {
+     "basis": "works",
+     "from": "Yusup",
+     "leg": "read alike",
+     "to": "Carita Yusup"
+    }
+   ],
+   "writes": [
+    "VARIANT_OF"
+   ]
+  }
+ },
+ "interpretation": {
+  "bySource": {
+   "pattern:cf_shelfmark": 13,
+   "pattern:collection_of": 133,
+   "pattern:gloss": 74,
+   "pattern:monk": 2743,
+   "pattern:ruler_title": 229,
+   "pattern:year": 1528,
+   "read:acquisition": 1113,
+   "read:content": 2930,
+   "read:custody": 261
+  },
+  "failuresByKind": {},
+  "interpretations": 9024,
+  "mentions": 7966
+ },
+ "ledger": [
+  {
+   "basis": "read alike: persons",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "A. Acri -> Andrea Acri"
+  },
+  {
+   "basis": "read alike: verb",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Aquired -> Acquired"
+  },
+  {
+   "basis": "read alike: verb",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Aquired -> acquired"
+  },
+  {
+   "basis": "the frame: persons | 1814",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Crawford -> Crawfurd"
+  },
+  {
+   "basis": "one record names both: british-library:Add MS 12321",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Crawford -> John Crawfurd"
+  },
+  {
+   "basis": "one record names both: british-library:Add MS 12279",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Crawfurd -> John Crawfurd"
+  },
+  {
+   "basis": "one record names both: british-library:Add MS 12277",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "J. Crawfurd -> John Crawfurd"
+  },
+  {
+   "basis": "the frame: from_party | 1842",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "John Crawdurd -> John Crawfurd"
+  },
+  {
+   "basis": "the frame: places | 1812",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Mandura -> Madura"
+  },
+  {
+   "basis": "one record names both: dreamsea:2249",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Phikkhu -> Bhikkhu"
+  },
+  {
+   "basis": "the frame: verb | 1842",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Puchased -> Purchased"
+  },
+  {
+   "basis": "the frame: verb | 1842",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Puchased -> purchased"
+  },
+  {
+   "basis": "read alike: monk",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Samaner -> Samanera"
+  },
+  {
+   "basis": "read alike: monk",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Samaner -> Sāmanera"
+  },
+  {
+   "basis": "read alike: monk",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Samaner -> Sāmaṇera"
+  },
+  {
+   "basis": "read alike: place",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Samarang -> Semarang"
+  },
+  {
+   "basis": "read alike: place",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Samarang -> Sĕmarang"
+  },
+  {
+   "basis": "one record names both: british-library:MSS Jav 61",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Sourabaya -> Surabaya"
+  },
+  {
+   "basis": "read alike: place",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Sumatran -> Sumatra"
+  },
+  {
+   "basis": "read alike: persons",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Uli Kozok -> U. Kozok"
+  },
+  {
+   "basis": "one record names both: british-library:Or 16913",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Yusuf -> Carita Yusup"
+  },
+  {
+   "basis": "read alike: works",
+   "heuristic": "near_name",
+   "lead": "VARIANT_OF",
+   "pair": "Yusup -> Carita Yusup"
+  },
+  {
+   "basis": "anchor: Blilling named by a read",
+   "heuristic": "gloss",
+   "lead": "GLOSS_OF",
+   "pair": "Boleleng -> Blilling"
+  },
+  {
+   "basis": "anchor: Blilling named by a read",
+   "heuristic": "gloss",
+   "lead": "GLOSS_OF",
+   "pair": "Buleleng -> Blilling"
+  },
+  {
+   "basis": "anchor: Cheribon named by a read",
+   "heuristic": "gloss",
+   "lead": "GLOSS_OF",
+   "pair": "Cirĕbon -> Cheribon"
+  },
+  {
+   "basis": "anchor: Crawford named by a read",
+   "heuristic": "gloss",
+   "lead": "GLOSS_OF",
+   "pair": "Crawford -> me"
+  },
+  {
+   "basis": "anchor: Sumeneb named by a read",
+   "heuristic": "gloss",
+   "lead": "GLOSS_OF",
+   "pair": "Madura -> Sumeneb"
+  },
+  {
+   "basis": "anchor: Sumĕnĕp named by a read",
+   "heuristic": "gloss",
+   "lead": "GLOSS_OF",
+   "pair": "Sumĕnĕp -> Samanap"
+  },
+  {
+   "basis": "anchor: Sumĕnĕp named by a read",
+   "heuristic": "gloss",
+   "lead": "GLOSS_OF",
+   "pair": "Sumĕnĕp -> Sumanap"
+  },
+  {
+   "basis": "anchor: Surabaya named by a read and a column",
+   "heuristic": "gloss",
+   "lead": "GLOSS_OF",
+   "pair": "Surabaya -> Sourabaya"
+  },
+  {
+   "basis": "anchor: Suribaija named by a read",
+   "heuristic": "gloss",
+   "lead": "GLOSS_OF",
+   "pair": "Surabaya -> Suribaija"
+  },
+  {
+   "basis": "anchor: Surakarta named by a read",
+   "heuristic": "gloss",
+   "lead": "GLOSS_OF",
+   "pair": "Surakarta -> Solo"
+  },
+  {
+   "basis": "anchor: Yogyakarta named by a read",
+   "heuristic": "gloss",
+   "lead": "GLOSS_OF",
+   "pair": "Yogyakarta -> takusuman"
+  },
+  {
+   "basis": "both gloss Blilling",
+   "heuristic": "gloss",
+   "lead": "VARIANT_OF",
+   "pair": "Boleleng -> Buleleng"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 11546 -> Add MS 11546"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12278 -> Add MS 12278"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12280 -> Add MS 12280"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12282 -> Add MS 12282"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12283 -> Add MS 12283"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12286 -> Add MS 12286"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12287 -> Add MS 12287"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12289 -> Add MS 12289"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12295 -> Add MS 12295"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12296 -> Add MS 12296"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12297 -> Add MS 12297"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12302 -> Add MS 12302"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12313 -> Add MS 12313"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12318 -> Add MS 12318"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12320 -> Add MS 12320"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12332 -> Add MS 12332"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12333 -> Add MS 12333"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12336 -> Add MS 12336"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12340 -> Add MS 12340"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12353 -> Add MS 12353"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12354 -> Add MS 12354"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12356 -> Add MS 12356"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12357 -> Add MS 12357"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12358 -> Add MS 12358"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12360 -> Add MS 12360"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12365 -> Add MS 12365"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12367 -> Add MS 12367"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12371 -> Add MS 12371"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 12373 -> Add MS 12373"
+  },
+  {
+   "basis": "notation of british-library: ms dropped",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. 4726 -> Add MS 4726"
+  },
+  {
+   "basis": "notation of british-library: dots and whitespace",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. MS 12321 -> Add MS 12321"
+  },
+  {
+   "basis": "notation of british-library: dots and whitespace",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Add. MS 12373 -> Add MS 12373"
+  },
+  {
+   "basis": "notation of british-library: dots and whitespace",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "MSS Jav. 10 -> MSS Jav 10"
+  },
+  {
+   "basis": "notation of british-library: dots and whitespace",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "MSS Jav. 33 -> MSS Jav 33"
+  },
+  {
+   "basis": "notation of british-library: dots and whitespace",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "MSS Jav. 41 -> MSS Jav 41"
+  },
+  {
+   "basis": "notation of british-library: dots and whitespace",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "MSS Jav. 53 gg -> MSS Jav 53 gg"
+  },
+  {
+   "basis": "notation of british-library: dots and whitespace",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "MSS Jav. 58 -> MSS Jav 58"
+  },
+  {
+   "basis": "notation of british-library: dots and whitespace",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "MSS Jav. 60 -> MSS Jav 60"
+  },
+  {
+   "basis": "notation of british-library: dots and whitespace",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "MSS Jav. 77 -> MSS Jav 77"
+  },
+  {
+   "basis": "notation of british-library: dots and whitespace",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "MSS Jav. 96 -> MSS Jav 96"
+  },
+  {
+   "basis": "notation of british-library: dots and whitespace",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Or. 2445 -> Or 2445"
+  },
+  {
+   "basis": "notation of british-library: dots and whitespace",
+   "heuristic": "identifier_form",
+   "lead": "FORMS_TO",
+   "pair": "Or. 8154 -> Or 8154"
+  }
+ ]
+}
