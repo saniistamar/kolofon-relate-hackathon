@@ -13,9 +13,11 @@ export interface Chapter {
   readonly title: string
   /** Where and when, printed under the number: "Buleleng · 1814". */
   readonly kicker: string
-  /** One paragraph. A <Ref to="…"> inside it opens that evidence. */
+  /** A few short paragraphs. They prime the reader for the widget and no
+   * more; a <Ref to="…"> inside them opens that evidence. */
   readonly prose: ReactNode
-  /** <Evidence> elements, in tab order. The first one is open. */
+  /** <Evidence> elements, in tab order. The first one is open. A chapter
+   * carries five at most. */
   readonly evidence: ReactNode
 }
 
@@ -97,6 +99,15 @@ export interface ShelfSquare {
   readonly m: string
 }
 
+export interface LeftOut {
+  /** The table the column sits in. */
+  readonly table: string
+  /** The column the hand-off emptied. */
+  readonly column: string
+  /** How many rows carried a value before it was emptied. */
+  readonly rows: number
+}
+
 export interface ArticleData {
   /** The store's digest: the page prints it, and the bake refuses a mismatch. */
   readonly digest: string
@@ -108,4 +119,8 @@ export interface ArticleData {
   readonly shelf: readonly ShelfSquare[]
   readonly silent: { readonly total: number; readonly withHistory: number }
   readonly counts: { readonly records: number }
+  /** Wikidata's labels, by qid, as the fetched table prints them. */
+  readonly labels: Readonly<Record<string, string>>
+  /** What the hand-off left out of the public tables. */
+  readonly leftout: readonly LeftOut[]
 }

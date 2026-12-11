@@ -25,6 +25,124 @@
   "records": 482
  },
  "digest": "7bf1c131e14aba78b53ab9c585df62582c5525dde969f1f595a8a3fb419b5718",
+ "labels": {
+  "Q1013537": "Singaraja",
+  "Q104203666": "Balinese Cultural Documentation Library Office",
+  "Q104636480": "I Ketut Dharnawa Gautama",
+  "Q104827844": "Pustaka Lontar Museum",
+  "Q108887941": "Mpu Tantular",
+  "Q11059": "Sanskrit",
+  "Q11087": "Lumajang",
+  "Q11298169": "Gianyar",
+  "Q11472": "paper",
+  "Q11506": "Denpasar",
+  "Q123570397": "Gria Tegal Lantang",
+  "Q12474365": "Banjar Tegal",
+  "Q12475742": "Beng",
+  "Q12483706": "geguritan",
+  "Q12488366": "Kabuyutan Ciburuy",
+  "Q12490738": "Ministry of Religious Affairs",
+  "Q12499653": "Mpu Tantular Museum",
+  "Q12523319": "Dwijendra University",
+  "Q1294047": "Sasak",
+  "Q12973658": "Goverment Oriental Manuscripts Library and Research Centre",
+  "Q131454": "Library of Congress",
+  "Q1318295": "narrative",
+  "Q131868537": "Digital Repository of Endangered and Affected Manuscripts in Southeast Asia",
+  "Q131869189": "Repositori Wanantara",
+  "Q13267": "Sinhala",
+  "Q1363377": "folio",
+  "Q1368166": "San Diego Museum of Art",
+  "Q14475767": "Semarajaya Museum",
+  "Q14655849": "Pendem",
+  "Q14721484": "Sesetan",
+  "Q14723019": "Sidemen",
+  "Q14744583": "Subagan",
+  "Q1535227": "Kambar",
+  "Q160236": "Metropolitan Museum of Art",
+  "Q1641020": "palm-leaf manuscript",
+  "Q170109": "Berlin State Library",
+  "Q19739056": "Sanur",
+  "Q23308": "British Library",
+  "Q234460": "text",
+  "Q2427245": "Kakawin",
+  "Q24284595": "I Gusti Ngurah Made Agung",
+  "Q249697": "eulogy",
+  "Q252": "Indonesia",
+  "Q25293629": "Karangasem",
+  "Q25293630": "Padangkerta",
+  "Q3100067": "Gedong Kirtya",
+  "Q3125978": "Bali",
+  "Q3196405": "Kidung",
+  "Q3305213": "painting",
+  "Q33070": "Balinese",
+  "Q3331189": "version, edition or translation",
+  "Q33549": "Javanese",
+  "Q34002": "Sundanese",
+  "Q36727": "Pali",
+  "Q4207786": "Empu Sedah",
+  "Q43631": "Leiden",
+  "Q49338": "Mpu Prapanca",
+  "Q49340": "Old Javanese",
+  "Q49341": "Kawi",
+  "Q52633662": "Balinese Language Center",
+  "Q5885": "Tamil",
+  "Q60776625": "International Institute of Tamil Studies",
+  "Q623578": "National Library of Australia",
+  "Q627102": "National Library of Indonesia",
+  "Q638395": "Leiden University Library",
+  "Q657415": "Cleveland Museum of Art",
+  "Q67654737": "Endangered Archives Programme",
+  "Q74432286": "Leiden University Library",
+  "Q804984": "Balinese",
+  "Q81165073": "School of Oriental and African Studies (SOAS) Archives, University of London",
+  "Q87167": "manuscript",
+  "Q9237": "Malay",
+  "Q9240": "Indonesian",
+  "Q9253771": "Empu Panuluh"
+ },
+ "leftout": [
+  {
+   "column": "url",
+   "rows": 24,
+   "table": "bl_record"
+  },
+  {
+   "column": "value",
+   "rows": 24,
+   "table": "bl_field"
+  },
+  {
+   "column": "collection",
+   "rows": 2502,
+   "table": "dreamsea_listing"
+  },
+  {
+   "column": "iiif_manifest",
+   "rows": 8791,
+   "table": "dreamsea_detail"
+  },
+  {
+   "column": "name_of_collection",
+   "rows": 2502,
+   "table": "dreamsea_detail"
+  },
+  {
+   "column": "param_image",
+   "rows": 3868,
+   "table": "wikisource_index"
+  },
+  {
+   "column": "proofread_user",
+   "rows": 29914,
+   "table": "wikisource_leaf"
+  },
+  {
+   "column": "wd_P18",
+   "rows": 815,
+   "table": "wikidata_palmleaf"
+  }
+ ],
  "plate": {
   "holes": 3,
   "leafMm": [
@@ -37,190 +155,210 @@
   "source": "physical_characteristics"
  },
  "queries": {
-  "both": {
+  "archive": {
    "columns": [
-    "record"
+    "dataset",
+    "gave",
+    "n"
    ],
-   "empty": "no record names the two collectors together",
-   "question": "Does one record name Crawfurd and Mackenzie together?",
-   "rows": [],
-   "statement": "MATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(c:Name),\n      (r)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(k:Name)\nWHERE c.name CONTAINS \"Crawfurd\" AND k.name CONTAINS \"Mackenzie\"\nRETURN r.name AS record"
-  },
-  "collectors": {
-   "columns": [
-    "record",
-    "name"
-   ],
-   "question": "Who else reached that court?",
+   "question": "What did each dataset give, beyond its records?",
    "rows": [
     {
-     "name": "John Crawfurd",
-     "record": "british-library:Add MS 12321"
+     "dataset": "Balinese Wikisource",
+     "gave": "scans",
+     "n": 3884
     },
     {
-     "name": "Sumanap",
-     "record": "british-library:Add MS 12321"
+     "dataset": "Balinese Wikisource",
+     "gave": "leaves",
+     "n": 29945
     },
     {
-     "name": "Sumĕnĕp",
-     "record": "british-library:Add MS 12321"
+     "dataset": "DREAMSEA",
+     "gave": "colophons",
+     "n": 4112
     },
     {
-     "name": "John Crawfurd",
-     "record": "british-library:Add MS 12336"
+     "dataset": "DREAMSEA",
+     "gave": "copyists",
+     "n": 1208
     },
     {
-     "name": "Sumenep",
-     "record": "british-library:Add MS 12336"
-    },
-    {
-     "name": "Mackenzie Collection",
-     "record": "british-library:MSS Jav 25"
-    },
-    {
-     "name": "Samanap",
-     "record": "british-library:MSS Jav 25"
-    },
-    {
-     "name": "Sumĕnĕp",
-     "record": "british-library:MSS Jav 25"
-    },
-    {
-     "name": "Sumĕnĕp",
-     "record": "british-library:MSS Jav 25"
-    },
-    {
-     "name": "Mackenzie Collection",
-     "record": "british-library:MSS Jav 31"
-    },
-    {
-     "name": "Madura",
-     "record": "british-library:MSS Jav 31"
-    },
-    {
-     "name": "Sumanap",
-     "record": "british-library:MSS Jav 31"
-    },
-    {
-     "name": "Sumĕnĕp",
-     "record": "british-library:MSS Jav 31"
-    },
-    {
-     "name": "Mackenzie collection",
-     "record": "british-library:MSS Jav 61"
-    },
-    {
-     "name": "Samanap",
-     "record": "british-library:MSS Jav 61"
-    },
-    {
-     "name": "Sumĕnĕp",
-     "record": "british-library:MSS Jav 61"
-    },
-    {
-     "name": "‘The Javanese alphabet used at Cheribon [Cirĕbon] by Ravidjah [Rawijah, Mackenzie’s translator]’",
-     "record": "british-library:MSS Jav 61"
-    },
-    {
-     "name": "Madura",
-     "record": "british-library:MSS Malay A 3"
-    },
-    {
-     "name": "T.S. Raffles",
-     "record": "british-library:MSS Malay A 3"
+     "dataset": "KB gazetteer",
+     "gave": "place names",
+     "n": 92053
     }
    ],
-   "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(n:Name)\nWHERE r.name IN [\"british-library:Add MS 12321\", \"british-library:Add MS 12336\", \"british-library:MSS Jav 25\", \"british-library:MSS Jav 31\", \"british-library:MSS Jav 61\", \"british-library:MSS Malay A 3\"]\n  AND (n.name CONTAINS \"Crawfurd\" OR n.name CONTAINS \"Mackenzie\" OR n.name CONTAINS \"Raffles\"\n       OR n.name IN [\"Sumanap\", \"Samanap\", \"Sumĕnĕp\", \"Sumenep\", \"Madura\"])\nRETURN r.name AS record, n.name AS name\nORDER BY record, name"
+   "statement": "MATCH (r:Record)-[:READ_FROM]->(t:Table {name: \"wikisource:wikisource_index\"})\nRETURN \"Balinese Wikisource\" AS dataset, \"scans\" AS gave, count(DISTINCT r) AS n\nUNION ALL\nMATCH (p:Page)\nRETURN \"Balinese Wikisource\" AS dataset, \"leaves\" AS gave, count(p) AS n\nUNION ALL\nMATCH (r:Record)-[:HAS_COLOPHON]->(c:Colophon)\nRETURN \"DREAMSEA\" AS dataset, \"colophons\" AS gave, count(DISTINCT c) AS n\nUNION ALL\nMATCH (r:Record)-[:READ_FROM]->(t:Table {name: \"dreamsea:dreamsea_detail\"})\nMATCH (r)-[:COPIED_BY]->(c:Name)\nRETURN \"DREAMSEA\" AS dataset, \"copyists\" AS gave, count(DISTINCT c) AS n\nUNION ALL\nMATCH (t:Table {name: \"kb-gazetteer:kb_place\"})\nRETURN \"KB gazetteer\" AS dataset, \"place names\" AS gave, t.rows AS n"
   },
-  "confessions": {
+  "bali1985": {
    "columns": [
     "record",
-    "as_written"
+    "place",
+    "support",
+    "colophon"
    ],
-   "question": "What does the catalogue admit it does not know?",
+   "empty": "no Balinese colophon in DREAMSEA carries a date after 1950",
+   "question": "Which Balinese colophons say they were copied after 1950?",
    "rows": [
     {
-     "as_written": "Wrongly identified",
-     "record": "british-library:Add MS 12310"
+     "colophon": "Kamis Wage pujut, 19 September 1985, Disalin dari Koleksi Gria Purnama",
+     "place": "Gianyar",
+     "record": "dreamsea:8035",
+     "support": "Palm-leaf"
     },
     {
-     "as_written": "actually belongs on Add. 12336",
-     "record": "british-library:Add MS 12321"
-    },
-    {
-     "as_written": "actually belongs on Add MS 12321",
-     "record": "british-library:Add MS 12336"
-    },
-    {
-     "as_written": "not belonging",
-     "record": "british-library:Add MS 12348"
-    },
-    {
-     "as_written": "not belonging to the diary",
-     "record": "british-library:Add MS 12350"
-    },
-    {
-     "as_written": "Supposed to be a Javan Cherita or story from Solo",
-     "record": "british-library:MSS Jav 101"
-    },
-    {
-     "as_written": "Upside down",
-     "record": "british-library:MSS Jav 21"
-    },
-    {
-     "as_written": "Upside down",
-     "record": "british-library:MSS Jav 21"
-    },
-    {
-     "as_written": "misbound",
-     "record": "british-library:MSS Jav 36"
-    },
-    {
-     "as_written": "Leaves out of order",
-     "record": "british-library:MSS Jav 53 cc"
-    },
-    {
-     "as_written": "perhaps from an unrelated MS",
-     "record": "british-library:MSS Jav 79"
-    },
-    {
-     "as_written": "misbound",
-     "record": "british-library:MSS Malay B 10"
-    },
-    {
-     "as_written": "wrongly described",
-     "record": "british-library:Mss Eur Mack Private 42"
-    },
-    {
-     "as_written": "Part of a larger work",
-     "record": "british-library:Or 13828"
-    },
-    {
-     "as_written": "inscribed erroneously",
-     "record": "british-library:Or 15510 A"
-    },
-    {
-     "as_written": "inscribed erroneously",
-     "record": "british-library:Or 15510 B"
-    },
-    {
-     "as_written": "misbound",
-     "record": "british-library:Or 16678"
-    },
-    {
-     "as_written": "upside down",
-     "record": "british-library:Or 16767"
-    },
-    {
-     "as_written": "upside down",
-     "record": "british-library:Or 16767"
-    },
-    {
-     "as_written": "originally assumed to be part of Or 16997",
-     "record": "british-library:Or 16999"
+     "colophon": "Senin Pahing Langkir 2 September 1985 salinan dari Gria Purnama",
+     "place": "Gianyar",
+     "record": "dreamsea:8051",
+     "support": "Palm-leaf"
     }
    ],
-   "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:INTERPRETED_AS]->(:Term {name: \"defect_note\"})\nMATCH (m)-[:HAS_STRING]->(s:Name)\nRETURN r.name AS record, s.name AS as_written\nORDER BY record, as_written"
+   "statement": "MATCH (r:Record)-[:READ_FROM]->(:Table)-[:TABLE_OF]->(:Dataset {name: \"dreamsea\"})\nMATCH (r)-[:LOCATED_IN]->(p:Name) WHERE p.name IN [\"Gianyar\", \"Denpasar (Bali)\"]\nMATCH (r)-[:HAS_COLOPHON]->(c:Colophon)\nWHERE c.text_as_written =~ \".*(19[5-9][0-9]|20[0-9][0-9]).*\"\nRETURN DISTINCT r.name AS record, p.name AS place, r.support AS support, c.text_as_written AS colophon\nORDER BY record"
+  },
+  "century": {
+   "columns": [
+    "place",
+    "copies",
+    "on_palm",
+    "first",
+    "last"
+   ],
+   "empty": "DREAMSEA dates no manuscript to this century",
+   "question": "Where were the manuscripts of this century copied?",
+   "rows": [
+    {
+     "copies": 19,
+     "first": "2000",
+     "last": "2016",
+     "on_palm": 9,
+     "place": "Luang Prabang"
+    },
+    {
+     "copies": 5,
+     "first": "2016",
+     "last": "2018",
+     "on_palm": 5,
+     "place": "Indramayu (Jawa Barat)"
+    },
+    {
+     "copies": 5,
+     "first": "2001",
+     "last": "2020",
+     "on_palm": 5,
+     "place": "Lombok Tengah (Nusa Tenggara Barat)"
+    },
+    {
+     "copies": 2,
+     "first": "2015",
+     "last": "2015",
+     "on_palm": 0,
+     "place": "Pak Ou (Luang Prabang)"
+    },
+    {
+     "copies": 1,
+     "first": "2014",
+     "last": "2014",
+     "on_palm": 0,
+     "place": "Chiang Mai"
+    },
+    {
+     "copies": 1,
+     "first": "2004",
+     "last": "2004",
+     "on_palm": 0,
+     "place": "Garut"
+    },
+    {
+     "copies": 1,
+     "first": "2002",
+     "last": "2002",
+     "on_palm": 0,
+     "place": "Sijunjung (Sumatera Barat)"
+    },
+    {
+     "copies": 1,
+     "first": "2000",
+     "last": "2000",
+     "on_palm": 0,
+     "place": "Sumenep (Jawa Timur)"
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:READ_FROM]->(t:Table {name: \"dreamsea:dreamsea_detail\"})\nWHERE r.copied_on_gregorian =~ \"20[0-9][0-9].*\"\nOPTIONAL MATCH (r)-[:LOCATED_IN {level: \"city_province\"}]->(c:Name)\nRETURN coalesce(c.name, \"not stated\") AS place, count(DISTINCT r) AS copies,\n       count(DISTINCT CASE WHEN toLower(r.support) CONTAINS \"palm\" THEN r END) AS on_palm,\n       min(substring(r.copied_on_gregorian, 0, 4)) AS first, max(substring(r.copied_on_gregorian, 0, 4)) AS last\nORDER BY copies DESC, place"
+  },
+  "colophon": {
+   "columns": [
+    "colophon",
+    "support",
+    "places",
+    "field",
+    "at",
+    "till",
+    "string",
+    "read_as",
+    "copied",
+    "native"
+   ],
+   "question": "What does one Balinese colophon say, and what was read in it?",
+   "rows": [
+    {
+     "at": 0,
+     "colophon": "Telas sinurat ring Ketepeng Reges, sang aparab I Made Kajeng, mbonten wruha ring tyekaning aksara, winudadnyana, denya kweh paratra. Duk puput tinurat ring dina, Su, Ka, wara Tolu, tang ping, 7, sasih Sada, Isaka warsa 1832. (p. 33v)",
+     "copied": "1910",
+     "field": "colophon",
+     "native": "1832 Saka",
+     "places": [
+      "Indonesia",
+      "Denpasar (Bali)"
+     ],
+     "read_as": [
+      "act_of_copying"
+     ],
+     "string": "Telas sinurat ring Ketepeng Reges, sang aparab I Made Kajeng, mbonten wruha ring tyekaning aksara, winudadnyana, denya kweh paratra",
+     "support": "Palm-leaf",
+     "till": 131
+    },
+    {
+     "at": 47,
+     "colophon": "Telas sinurat ring Ketepeng Reges, sang aparab I Made Kajeng, mbonten wruha ring tyekaning aksara, winudadnyana, denya kweh paratra. Duk puput tinurat ring dina, Su, Ka, wara Tolu, tang ping, 7, sasih Sada, Isaka warsa 1832. (p. 33v)",
+     "copied": "1910",
+     "field": "colophon",
+     "native": "1832 Saka",
+     "places": [
+      "Indonesia",
+      "Denpasar (Bali)"
+     ],
+     "read_as": [
+      "signature"
+     ],
+     "string": "I Made Kajeng",
+     "support": "Palm-leaf",
+     "till": 60
+    }
+   ],
+   "statement": "MATCH (r:Record {name: \"dreamsea:1727\"})-[:HAS_COLOPHON]->(c:Colophon)\nOPTIONAL MATCH (r)-[:LOCATED_IN]->(p:Name)\nOPTIONAL MATCH (r)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(n:Name)\nOPTIONAL MATCH (m)-[:INTERPRETED_AS]->(t:Term)\nRETURN c.text_as_written AS colophon, r.support AS support, collect(DISTINCT p.name) AS places, m.field AS field, m.start AS at, m.end AS till, n.name AS string, collect(DISTINCT t.name) AS read_as, r.copied_on_gregorian AS copied, r.copied_on_native AS native\nORDER BY field, at"
+  },
+  "copiers": {
+   "columns": [
+    "manuscripts",
+    "copyists",
+    "copied",
+    "sponsors",
+    "sponsored",
+    "colophons"
+   ],
+   "question": "How many copyists and sponsors does DREAMSEA name?",
+   "rows": [
+    {
+     "colophons": 4112,
+     "copied": 2221,
+     "copyists": 1208,
+     "manuscripts": 8791,
+     "sponsored": 2185,
+     "sponsors": 1829
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:READ_FROM]->(t:Table {name: \"dreamsea:dreamsea_detail\"})\nWITH count(DISTINCT r) AS manuscripts\nMATCH (r:Record)-[:READ_FROM]->(t:Table {name: \"dreamsea:dreamsea_detail\"})\nMATCH (r)-[:COPIED_BY]->(c:Name)\nWITH manuscripts, count(DISTINCT c) AS copyists, count(DISTINCT r) AS copied\nMATCH (r:Record)-[:READ_FROM]->(t:Table {name: \"dreamsea:dreamsea_detail\"})\nMATCH (r)-[:SPONSORED_BY]->(s:Name)\nWITH manuscripts, copyists, copied, count(DISTINCT s) AS sponsors, count(DISTINCT r) AS sponsored\nMATCH (r:Record)-[:READ_FROM]->(t:Table {name: \"dreamsea:dreamsea_detail\"})\nOPTIONAL MATCH (r)-[:HAS_COLOPHON]->(co:Colophon)\nRETURN manuscripts, copyists, copied, sponsors, sponsored, count(DISTINCT co) AS colophons"
   },
   "cycles": {
    "columns": [
@@ -320,55 +458,100 @@
    ],
    "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(n:Name)\nWHERE r.name IN [\"british-library:Add MS 12277\", \"british-library:Add MS 12278\"]\n  AND m.field = \"custodial_history\"\nRETURN r.name AS record, m.start AS at, n.name AS name\nORDER BY record, at"
   },
-  "grounds": {
+  "holders": {
    "columns": [
-    "spelling",
-    "record"
+    "holder",
+    "items"
    ],
-   "question": "What vouches for a spelling?",
+   "empty": "Wikidata names no keeper of a palm-leaf manuscript",
+   "question": "Who keeps the palm-leaf manuscripts Wikidata knows?",
    "rows": [
     {
-     "record": "british-library:Add MS 12321",
-     "spelling": "Crawford"
+     "holder": "Q638395",
+     "items": 130
     },
     {
-     "record": "british-library:Add MS 12279",
-     "spelling": "Crawfurd"
+     "holder": "Q67654737",
+     "items": 69
     },
     {
-     "record": "british-library:Add MS 12324",
-     "spelling": "Crawfurd"
+     "holder": "Q131868537",
+     "items": 62
     },
     {
-     "record": "british-library:Add MS 12326",
-     "spelling": "Crawfurd"
+     "holder": "Q3100067",
+     "items": 23
     },
     {
-     "record": "british-library:Add MS 12356",
-     "spelling": "Crawfurd"
+     "holder": "Q131869189",
+     "items": 21
     },
     {
-     "record": "british-library:Add MS 12389",
-     "spelling": "Crawfurd"
+     "holder": "Q23308",
+     "items": 15
     },
     {
-     "record": "british-library:Add MS 12277",
-     "spelling": "J. Crawfurd"
+     "holder": "Q12490738",
+     "items": 14
     },
     {
-     "record": "british-library:Add MS 12277",
-     "spelling": "J. Crawfurd"
+     "holder": "Q52633662",
+     "items": 9
     },
     {
-     "record": "british-library:Add MS 12278",
-     "spelling": "J. Crawfurd"
+     "holder": "Q104203666",
+     "items": 8
     },
     {
-     "record": "british-library:Add MS 12278",
-     "spelling": "J. Crawfurd"
+     "holder": "Q12499653",
+     "items": 3
+    },
+    {
+     "holder": "Q627102",
+     "items": 3
+    },
+    {
+     "holder": "Q74432286",
+     "items": 2
+    },
+    {
+     "holder": "Q12488366",
+     "items": 1
+    },
+    {
+     "holder": "Q12973658",
+     "items": 1
+    },
+    {
+     "holder": "Q1368166",
+     "items": 1
+    },
+    {
+     "holder": "Q14475767",
+     "items": 1
+    },
+    {
+     "holder": "Q160236",
+     "items": 1
+    },
+    {
+     "holder": "Q60776625",
+     "items": 1
+    },
+    {
+     "holder": "Q623578",
+     "items": 1
+    },
+    {
+     "holder": "Q657415",
+     "items": 1
+    },
+    {
+     "holder": "Q81165073",
+     "items": 1
     }
    ],
-   "statement": "MATCH (v:Name)-[:VARIANT_OF]->(hub:Name {name: \"John Crawfurd\"})\nMATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(v)\nMATCH (r)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(hub)\nRETURN v.name AS spelling, r.name AS record\nORDER BY spelling, record"
+   "statement": "MATCH (r:Record)-[:READ_FROM]->(:Table)-[:TABLE_OF]->(:Dataset {name: \"wikidata\"})\nMATCH (r)-[:HELD_BY]->(h:Name)\nRETURN h.name AS holder, count(DISTINCT r) AS items ORDER BY items DESC, holder"
   },
   "hooks": {
    "columns": [
@@ -435,6 +618,52 @@
     }
    ],
    "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(n:Name)\nWHERE n.name IN [\"Blilling\", \"Boleleng\", \"Buleleng\", \"Raja of Buleleng\"]\nRETURN n.name AS spelling, collect(DISTINCT r.name) AS records, count(DISTINCT r) AS n\nORDER BY n DESC"
+  },
+  "labels": {
+   "columns": [
+    "kind",
+    "n"
+   ],
+   "question": "What does the store hold, by kind of node?",
+   "rows": [
+    {
+     "kind": "Name",
+     "n": 182750
+    },
+    {
+     "kind": "Page",
+     "n": 29945
+    },
+    {
+     "kind": "Record",
+     "n": 14370
+    },
+    {
+     "kind": "Mention",
+     "n": 9429
+    },
+    {
+     "kind": "Colophon",
+     "n": 4112
+    },
+    {
+     "kind": "Publication",
+     "n": 448
+    },
+    {
+     "kind": "Term",
+     "n": 33
+    },
+    {
+     "kind": "Table",
+     "n": 12
+    },
+    {
+     "kind": "Dataset",
+     "n": 5
+    }
+   ],
+   "statement": "MATCH (n) RETURN labels(n)[0] AS kind, count(n) AS n ORDER BY n DESC"
   },
   "leiden": {
    "columns": [
@@ -646,6 +875,52 @@
    ],
    "statement": "MATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(s:Name {name: \"Raja of Buleleng\"})\nMATCH (r)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(n:Name)\nRETURN r.name AS record, m.field AS field, n.name AS name\nORDER BY record, field, name"
   },
+  "origin": {
+   "columns": [
+    "place",
+    "records"
+   ],
+   "question": "Where does the Library say its manuscripts came from?",
+   "rows": [
+    {
+     "place": "not stated",
+     "records": 325
+    },
+    {
+     "place": "Java",
+     "records": 81
+    },
+    {
+     "place": "Sumatra",
+     "records": 31
+    },
+    {
+     "place": "Bali",
+     "records": 17
+    },
+    {
+     "place": "Lombok",
+     "records": 12
+    },
+    {
+     "place": "Indonesia",
+     "records": 8
+    },
+    {
+     "place": "Yogyakarta, Java",
+     "records": 6
+    },
+    {
+     "place": "Java and England",
+     "records": 1
+    },
+    {
+     "place": "Semarang, Java",
+     "records": 1
+    }
+   ],
+   "statement": "MATCH (r:Record) WHERE r.name STARTS WITH \"british-library:\"\nOPTIONAL MATCH (r)-[:ORIGINATED_IN]->(n:Name)\nRETURN coalesce(n.name, \"not stated\") AS place, count(DISTINCT r) AS records\nORDER BY records DESC, place"
+  },
   "place": {
    "columns": [
     "spelling",
@@ -755,60 +1030,19 @@
    ],
    "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention {field: \"source_of_acquisition\"})-[:HAS_STRING]->(n:Name)\nWHERE r.name IN [\"british-library:Add MS 12277\", \"british-library:Add MS 12278\"]\nRETURN r.name AS record, m.start AS at, n.name AS name\nORDER BY record, at"
   },
-  "rulers": {
+  "relations": {
    "columns": [
-    "title",
-    "record",
-    "read_as"
+    "relations",
+    "kinds"
    ],
-   "question": "Who are the rulers, as the catalogue writes them?",
+   "question": "How many relations join them?",
    "rows": [
     {
-     "read_as": [
-      "ruler_title"
-     ],
-     "record": "british-library:Add MS 45273",
-     "title": "Panembahan of Sumenep"
-    },
-    {
-     "read_as": [
-      "ruler_title"
-     ],
-     "record": "british-library:MSS Jav 25",
-     "title": "Panembahan of Sumenep"
-    },
-    {
-     "read_as": [
-      "ruler_title"
-     ],
-     "record": "british-library:MSS Jav 31",
-     "title": "Panembahan of Sumenep"
-    },
-    {
-     "read_as": [
-      "persons"
-     ],
-     "record": "british-library:Add MS 12336",
-     "title": "Prince of Sumanap"
-    },
-    {
-     "read_as": [
-      "ruler_title",
-      "from_party"
-     ],
-     "record": "british-library:Add MS 12277",
-     "title": "Raja of Buleleng"
-    },
-    {
-     "read_as": [
-      "ruler_title",
-      "from_party"
-     ],
-     "record": "british-library:Add MS 12278",
-     "title": "Raja of Buleleng"
+     "kinds": 30,
+     "relations": 362061
     }
    ],
-   "statement": "MATCH (r:Record)-[:MENTIONS]->(m:Mention)-[:HAS_STRING]->(t:Name)\nWHERE t.name IN [\"Raja of Buleleng\", \"Prince of Sumanap\", \"Panembahan of Sumenep\"]\nOPTIONAL MATCH (m)-[:INTERPRETED_AS]->(x:Term)\nRETURN t.name AS title, r.name AS record, collect(DISTINCT x.name) AS read_as\nORDER BY title, record"
+   "statement": "MATCH ()-[e]->() RETURN count(e) AS relations, count(DISTINCT type(e)) AS kinds"
   },
   "script": {
    "columns": [
@@ -974,27 +1208,195 @@
    "rows": [],
    "statement": "MATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(a:Name),\n      (r)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(b:Name)\nWHERE a.name = \"Lord Crawford\" AND b.name CONTAINS \"Crawfurd\"\nRETURN r.name AS record"
   },
-  "three": {
+  "sumenep": {
    "columns": [
-    "collector",
-    "records"
+    "support",
+    "manuscripts"
    ],
-   "question": "How many records name each collector?",
+   "empty": "DREAMSEA holds no manuscript located at Sumenep",
+   "question": "What are the manuscripts at Sumenep written on?",
    "rows": [
     {
-     "collector": "Crawfurd",
-     "records": 131
+     "manuscripts": 46,
+     "support": "Dluwang"
     },
     {
-     "collector": "Mackenzie",
-     "records": 123
+     "manuscripts": 6,
+     "support": "European paper"
     },
     {
-     "collector": "Raffles",
-     "records": 24
+     "manuscripts": 3,
+     "support": "Lined paper"
+    },
+    {
+     "manuscripts": 2,
+     "support": "Paper"
+    },
+    {
+     "manuscripts": 2,
+     "support": "not stated"
     }
    ],
-   "statement": "MATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(n:Name)\nWHERE n.name CONTAINS \"Crawfurd\"\nRETURN \"Crawfurd\" AS collector, count(DISTINCT r) AS records\nUNION\nMATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(n:Name)\nWHERE n.name CONTAINS \"Mackenzie\"\nRETURN \"Mackenzie\" AS collector, count(DISTINCT r) AS records\nUNION\nMATCH (r:Record)-[:MENTIONS]->(:Mention)-[:HAS_STRING]->(n:Name)\nWHERE n.name CONTAINS \"Raffles\"\nRETURN \"Raffles\" AS collector, count(DISTINCT r) AS records"
+   "statement": "MATCH (r:Record)-[:READ_FROM]->(:Table)-[:TABLE_OF]->(:Dataset {name: \"dreamsea\"})\nMATCH (r)-[:LOCATED_IN]->(p:Name) WHERE p.name STARTS WITH \"Sumenep\"\nRETURN coalesce(r.support, \"not stated\") AS support, count(DISTINCT r) AS manuscripts\nORDER BY manuscripts DESC, support"
+  },
+  "sumenepScript": {
+   "columns": [
+    "script",
+    "manuscripts"
+   ],
+   "question": "What scripts are the manuscripts at Sumenep written in?",
+   "rows": [
+    {
+     "manuscripts": 52,
+     "script": "Pegon"
+    },
+    {
+     "manuscripts": 45,
+     "script": "Arabic"
+    },
+    {
+     "manuscripts": 11,
+     "script": "Jawa"
+    },
+    {
+     "manuscripts": 1,
+     "script": "Javanese"
+    },
+    {
+     "manuscripts": 1,
+     "script": "Jawi"
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:READ_FROM]->(:Table)-[:TABLE_OF]->(:Dataset {name: \"dreamsea\"})\nMATCH (r)-[:LOCATED_IN]->(p:Name) WHERE p.name STARTS WITH \"Sumenep\"\nMATCH (r)-[:IN_SCRIPT]->(s:Name)\nRETURN s.name AS script, count(DISTINCT r) AS manuscripts ORDER BY manuscripts DESC, script"
+  },
+  "titles": {
+   "columns": [
+    "dataset",
+    "records",
+    "titles"
+   ],
+   "empty": "no record is titled with the epic or the code",
+   "question": "Which datasets hold a title that carries the name of the epic or the code?",
+   "rows": [
+    {
+     "dataset": "dreamsea",
+     "records": 8,
+     "titles": [
+      "Ramayana (fascicle 1)",
+      "Ramayana (first fascicle)",
+      "Ramayana (fascicle 2)",
+      "Ramayana (fascicle 3)",
+      "Ramayana (fascicle 4)",
+      "Prasi Ramayana",
+      "Ramayana illustrations",
+      "Ramayana Illustrations",
+      "Kakawin Ramayana",
+      "Ramayana"
+     ]
+    },
+    {
+     "dataset": "british-library",
+     "records": 6,
+     "titles": [
+      "Kutāra Mānawa",
+      "Undang Wangsul Kutara Manawa Sastra,  extracts from the Ramayana in Old Javanese and Javanese, and and eye-copy of the Old Javanese Cane charter",
+      "Kuṭāra Mānawa",
+      "Illustrated scenes from  Ramayana Kakawin",
+      "Ramayana Kakawin",
+      "Scenes from the  Rāmāyaṇa Kakawin"
+     ]
+    },
+    {
+     "dataset": "wikidata",
+     "records": 4,
+     "titles": [
+      "Paparikan Ramayana",
+      "Kutara Manawa",
+      "Kutaramanawa",
+      "Kutāra Mānawa",
+      "Kakawin Ramayana",
+      "Kekawin Ramayana",
+      "Serat Ramayana"
+     ]
+    },
+    {
+     "dataset": "wikisource",
+     "records": 3,
+     "titles": [
+      "Kekawin Ramayana 112",
+      "Kekawin Ramayana 113",
+      "Kekawin Ramayana"
+     ]
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:READ_FROM]->(:Table)-[:TABLE_OF]->(d:Dataset)\nMATCH (r)-[:TITLED|CONTAINS]->(n:Name)\nWITH r, d.name AS dataset, n.name AS title,\n     toLower(n.name) CONTAINS \"ramayana\" OR toLower(n.name) CONTAINS \"rāmāyaṇa\"\n     OR ((toLower(n.name) CONTAINS \"kut\" OR toLower(n.name) CONTAINS \"kuṭ\" OR toLower(n.name) CONTAINS \"kun\" OR toLower(n.name) CONTAINS \"cun\")\n         AND (toLower(n.name) CONTAINS \"manawa\" OR toLower(n.name) CONTAINS \"mānawa\")) AS named\nWHERE named\nRETURN dataset, count(DISTINCT r) AS records, collect(DISTINCT title) AS titles\nORDER BY records DESC"
+  },
+  "works": {
+   "columns": [
+    "work",
+    "datasets"
+   ],
+   "empty": "no work is held by records of three datasets",
+   "question": "Which works sit in three or more datasets?",
+   "rows": [
+    {
+     "datasets": [
+      "dreamsea",
+      "wikidata",
+      "wikisource"
+     ],
+     "work": "Pangunyan Sasih"
+    },
+    {
+     "datasets": [
+      "dreamsea",
+      "wikidata",
+      "wikisource"
+     ],
+     "work": "Pangusadan"
+    },
+    {
+     "datasets": [
+      "dreamsea",
+      "wikidata",
+      "wikisource"
+     ],
+     "work": "Sang Hyang Lokanata"
+    },
+    {
+     "datasets": [
+      "dreamsea",
+      "wikidata",
+      "wikisource"
+     ],
+     "work": "Tutur Aji Saraswati"
+    },
+    {
+     "datasets": [
+      "british-library",
+      "dreamsea",
+      "wikidata"
+     ],
+     "work": "Usada"
+    },
+    {
+     "datasets": [
+      "dreamsea",
+      "wikidata",
+      "wikisource"
+     ],
+     "work": "Wariga"
+    },
+    {
+     "datasets": [
+      "dreamsea",
+      "wikidata",
+      "wikisource"
+     ],
+     "work": "Wariga Dewasa"
+    }
+   ],
+   "statement": "MATCH (r:Record)-[:READ_FROM]->(:Table)-[:TABLE_OF]->(d:Dataset)\nMATCH (r)-[:TITLED|CONTAINS]->(n:Name)\nWITH n.name AS work, collect(DISTINCT d.name) AS datasets, count(DISTINCT d.name) AS held\nWHERE held >= 3\nRETURN work, datasets ORDER BY work"
   },
   "world": {
    "columns": [
@@ -1021,6 +1423,52 @@
     }
    ],
    "statement": "MATCH (r:Record)-[:READ_FROM]->(:Table)-[:TABLE_OF]->(d:Dataset)\nRETURN d.name AS dataset, count(DISTINCT r) AS records\nORDER BY records DESC"
+  },
+  "wsState": {
+   "columns": [
+    "state",
+    "leaves"
+   ],
+   "question": "How far has the Wikisource proofread its leaves?",
+   "rows": [
+    {
+     "leaves": 21418,
+     "state": "proofread"
+    },
+    {
+     "leaves": 7562,
+     "state": "validated"
+    },
+    {
+     "leaves": 575,
+     "state": "not proofread"
+    },
+    {
+     "leaves": 349,
+     "state": "without text"
+    },
+    {
+     "leaves": 41,
+     "state": "problematic"
+    }
+   ],
+   "statement": "MATCH (p:Page)\nRETURN CASE p.level WHEN \"4\" THEN \"validated\" WHEN \"3\" THEN \"proofread\" WHEN \"2\" THEN \"problematic\" WHEN \"1\" THEN \"not proofread\" ELSE \"without text\" END AS state, count(p) AS leaves\nORDER BY leaves DESC"
+  },
+  "wsTouched": {
+   "columns": [
+    "first",
+    "last",
+    "leaves"
+   ],
+   "question": "When was a Wikisource leaf last touched?",
+   "rows": [
+    {
+     "first": "2021-07-23T05:07:51Z",
+     "last": "2026-12-01T08:58:14Z",
+     "leaves": 29945
+    }
+   ],
+   "statement": "MATCH (p:Page) WHERE p.revised_at IS NOT NULL\nRETURN min(p.revised_at) AS first, max(p.revised_at) AS last, count(p) AS leaves"
   },
   "year": {
    "columns": [
@@ -1155,6 +1603,7 @@
  },
  "records": {
   "Add MS 12274": {
+   "ancestor_title": "Add MS 12273-12401  :  Collection of Oriental Manuscripts purchased from John Crawford, Esq., author of the \" History of the Indian…\nAdd MS 12274  :  Arjunawiwāha Kakawin",
    "custodial_history": "",
    "date_range": "Early 19th century",
    "extent": "1 item; 59 folios",
@@ -1168,6 +1617,7 @@
    "url": "http://access.bl.uk/item/viewer/ark:/81055/vdc_100181063710.0x000001  (digital images currently unavailable)"
   },
   "Add MS 12276": {
+   "ancestor_title": "Add MS 12273-12401  :  Collection of Oriental Manuscripts purchased from John Crawford, Esq., author of the \" History of the Indian…\nAdd MS 12276  :  Rāmāyana Kakawin",
    "custodial_history": "",
    "date_range": "Early 19th century",
    "extent": "1 item; 24 folios",
@@ -1181,6 +1631,7 @@
    "url": "http://access.bl.uk/item/viewer/ark:/81055/vdc_100181063809.0x000001  (digital images currently unavailable)"
   },
   "Add MS 12277": {
+   "ancestor_title": "Add MS 12273-12401  :  Collection of Oriental Manuscripts purchased from John Crawford, Esq., author of the \" History of the Indian…\nAdd MS 12277  :  Kutāra Mānawa",
    "custodial_history": "Presented to John Crawfurd by the Raja of Buleleng, 1814",
    "date_range": "1814",
    "extent": "1 item; 63 folios",
@@ -1194,6 +1645,7 @@
    "url": "http://access.bl.uk/item/viewer/ark:/81055/vdc_100181063838.0x000001  (digital images currently unavailable)"
   },
   "Add MS 12278": {
+   "ancestor_title": "Add MS 12273-12401  :  Collection of Oriental Manuscripts purchased from John Crawford, Esq., author of the \" History of the Indian…\nAdd MS 12278  :  Rāmāyana",
    "custodial_history": "Given to John Crawfurd by the Raja of Buleleng, 1814",
    "date_range": "Early 19th century",
    "extent": "1 item; 27 folios",
@@ -1207,6 +1659,7 @@
    "url": "http://access.bl.uk/item/viewer/ark:/81055/vdc_100181063874.0x000001  (digital images currently unavailable)"
   },
   "Add MS 12279": {
+   "ancestor_title": "Add MS 12273-12401  :  Collection of Oriental Manuscripts purchased from John Crawford, Esq., author of the \" History of the Indian…\nAdd MS 12279  :  Bhāratayuddha",
    "custodial_history": "",
    "date_range": "1814",
    "extent": "1 volume; 178 folios",
@@ -1220,6 +1673,7 @@
    "url": "http://www.bl.uk/manuscripts/Viewer.aspx?ref=add_ms_12279  (digital images currently unavailable)"
   },
   "Add MS 12284": {
+   "ancestor_title": "Add MS 12273-12401  :  Collection of Oriental Manuscripts purchased from John Crawford, Esq., author of the \" History of the Indian…\nAdd MS 12284  :  Sĕrat Rama Kĕling",
    "custodial_history": "",
    "date_range": "1814",
    "extent": "1 item",
@@ -1233,6 +1687,7 @@
    "url": "http://www.bl.uk/manuscripts/Viewer.aspx?ref=add_ms_12284  (digital images currently unavailable)"
   },
   "Add MS 12321": {
+   "ancestor_title": "Add MS 12273-12401  :  Collection of Oriental Manuscripts purchased from John Crawford, Esq., author of the \" History of the Indian…\nAdd MS 12321  :  Undang Wangsul Kutara Manawa Sastra, extracts from the Ramayana in Old Javanese and Javanese, and and eye-copy of the Old Javanese…",
    "custodial_history": "",
    "date_range": "1814",
    "extent": "1 item",
@@ -1246,6 +1701,7 @@
    "url": "http://www.bl.uk/manuscripts/Viewer.aspx?ref=add_ms_12321  (digital images currently unavailable)"
   },
   "Add MS 12334": {
+   "ancestor_title": "Add MS 12273-12401  :  Collection of Oriental Manuscripts purchased from John Crawford, Esq., author of the \" History of the Indian…\nAdd MS 12334  :  Various texts in Javanese",
    "custodial_history": "",
    "date_range": "1814",
    "extent": "1 item; 87 folios",
@@ -1259,6 +1715,7 @@
    "url": "https://www.bl.uk/manuscripts/Viewer.aspx?ref=add_ms_12334  (digital images currently unavailable)"
   },
   "Add MS 12336": {
+   "ancestor_title": "Add MS 12273-12401  :  Collection of Oriental Manuscripts purchased from John Crawford, Esq., author of the \" History of the Indian…\nAdd MS 12336  :  Kuṭāra Mānawa",
    "custodial_history": "",
    "date_range": "1814",
    "extent": "1 item; 46 folios",
@@ -1271,7 +1728,22 @@
    "title": "Kuṭāra Mānawa",
    "url": "https://www.bl.uk/manuscripts/FullDisplay.aspx?index=0&ref=Add_MS_12336  (digital images currently unavailable)"
   },
+  "Add MS 18578": {
+   "ancestor_title": "Add MS 18578  :  Javanese-English dictionary",
+   "custodial_history": "",
+   "date_range": "19th century",
+   "extent": "1 item; 131 folios",
+   "language": "English\nJavanese",
+   "physical_characteristics": "Dimensions: 255 x 195 mm. 131 ff.; European paper, watermarked; f. 1r inscribed 'John Crawfurd, Athenaeum, Pall Mall, London' on English paper watermarked 'S Wise & Patch 1824'. Brown and red ink. Binding: full brown leather binding with stamped frame bands and ornaments.",
+   "place_of_origin": "",
+   "scope_and_content": "Javanese-English dictionary, by John Crawfurd.\nContaining approximately 12,000 entries.\nJavanese entries in Javanese script, the English entries in a very faint red ink. Apparently this is one of the volumes used in von Humboldt, 1836-9 (see vol. i, p. v).",
+   "script": "Javanese\nLatin",
+   "source_of_acquisition": "Purchased from John Crawfurd in 1842, but received in the British Museum on 25 March 1851.",
+   "title": "Javanese-English dictionary",
+   "url": "https://www.bl.uk/manuscripts/Viewer.aspx?ref=add_ms_18578  (digital images currently unavailable)"
+  },
   "MSS Jav 25": {
+   "ancestor_title": "MSS Jav 25  :  Bhāratayuddha",
    "custodial_history": "From the son of the Panembahan of Sumenep.",
    "date_range": "1812",
    "extent": "122 folios; 1 volume",
@@ -1285,6 +1757,7 @@
    "url": "https://www.bl.uk/manuscripts/Viewer.aspx?ref=mss_jav_25  (digital images currently unavailable)"
   },
   "MSS Jav 31": {
+   "ancestor_title": "MSS Jav 31  :  Sajarah Sumĕnĕp",
    "custodial_history": "From the son of the Panembahan of Sumenep.",
    "date_range": "1812",
    "extent": "147 folios; 1 volume",
@@ -1298,6 +1771,7 @@
    "url": ""
   },
   "MSS Jav 61": {
+   "ancestor_title": "MSS Jav 61  :  Collection of Alphabets and MSS in the Javanese and other languages and characters of Java 1811 and 1812",
    "custodial_history": "",
    "date_range": "1812",
    "extent": "1 volume; 52 folios",
@@ -1311,6 +1785,7 @@
    "url": ""
   },
   "MSS Malay A 3": {
+   "ancestor_title": "MSS Malay A 3  :  Malay-Javanese-Madurese vocabulary",
    "custodial_history": "From Pangeran Suta Adiningrat of Madura.",
    "date_range": "Early 19th century",
    "extent": "1 volume, 114 folios",
@@ -1322,6 +1797,20 @@
    "source_of_acquisition": "From T.S. Raffles.",
    "title": "Malay-Javanese-Madurese vocabulary",
    "url": "http://www.bl.uk/manuscripts/FullDisplay.aspx?ref=MSS_Malay_A_3  (digital images currently unavailable)"
+  },
+  "Or 14858": {
+   "ancestor_title": "Or 14858  :  Malay letter from Pangeran of Sumenep to Captain James Clark, 1815",
+   "custodial_history": "",
+   "date_range": "1815",
+   "extent": "1 letter; 2 folios",
+   "language": "Malay",
+   "physical_characteristics": "2 ff.; 240 x 190 mm (currently sealed in melinex as a single bifolium, 240 x 385 mm). Dutch paper, 'J Honig & Zoonen'; rebacked with English paper, 'C.Wilmott 1813'. Small neat cursive hand; brown ink; 9 lines of text.",
+   "place_of_origin": "",
+   "scope_and_content": "In Malay in Jawi script. Letter from Pangeran Nata Negara of Sumenep, Madura, to Captain James Clark, Resident of Sumenep, 19 Jumadilawal 1230 (Saturday 29 April 1815). The writer states that he is sending as a present a Malay-style keris and a brazier belonging to his late father, the Panembahan.\nPangeran Nata Negara later ruled Sumenep as Panembahan Nata Kusuma and then as Sultan Paku Nata Ningrat; information on James Clark can be found in de Haan (Bijdragen, Vol.92, 1935, p.516).\nMalay text\nQawluhu al-Haqq\nBahwa warkat al-ikhlas yang termaktub di dalamnya beberapa tabik dan hormat yang beserta selamat al-khair selama-lamanya datang mengadap ke hadapan majlis sahudara saya Tuan Kaptin Jims Klarq Residint di dalam negeri Sumeneb adanya. Wa-baadahu maka adalah saya melayangkan nubdhah yang sedharrah ini ke hadapan majlis sahudara akan seperti saya sendiri bertemu dengan sahudara, lain tiada hanya saya hendak kasih kepada sahudara satu pertanda daripada saya yang saya sudah dapat pusaka daripada sahudara [sic] punya bapa Panembahan yang sudah meninggal, iaitu satu keris cara Melayu lagi satu tempat bara api, keduanya itu dahulu Panembahan punya pakaian, melainkan saya harab sahudara terima tiada dengan sepertinya hanya cuma pertanda sahabat, demikian adanya.\nTersurat kepada 19 hari bulan Jumadilawal sanat 1230.\n[signature] Thalib al-da‘i al-Pangeran Nata Negara al-amir\nTranslation\nHis Word is the Truth\nThis sincere epistle, containing greetings and respects together with eternal best wishes, is sent into the presence of my brother Captain James Clark, Resident of Sumeneb. After that, the reason I am sending this fragment of a note into my brother’s presence, in lieu of our meeting, is that my only wish is to give my brother a memento from me which I inherited from brother’s [sic, i.e. my] father the late Panembahan, namely a Malay-style keris and a brazier, both of the Panembahan’s own using, and I hope my brother will accept these, though they are not as they should be, but are merely a token of friendship.\nWritten on the 19th of Jumadilawal in the year 1230.\n[signature] Student of The Summoner, the Pangeran Nata Negara, the prince",
+   "script": "Arabic",
+   "source_of_acquisition": "Given by Lt.Col. J. de D. Yule, 1994.",
+   "title": "Malay letter from Pangeran of Sumenep to Captain James Clark, 1815",
+   "url": "http://www.bl.uk/manuscripts/FullDisplay.aspx?ref=Or_14858  (digital images currently unavailable)"
   }
  },
  "shelf": [

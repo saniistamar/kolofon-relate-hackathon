@@ -18,6 +18,8 @@ const data = (): ArticleData => ({
   shelf: [],
   silent: { total: 0, withHistory: 0 },
   counts: { records: 0 },
+  labels: {},
+  leftout: [],
 })
 
 const chapter = (over: Partial<Chapter>): Chapter => ({
@@ -65,6 +67,18 @@ describe("the rules of the content", () => {
     expect(problems([chapter({ prose })])).toContain(
       "an <Evidence> sits in the words; it belongs in the chapter's evidence",
     )
+  })
+
+  it("refuses a sixth tab, and passes five", () => {
+    const five = (
+      <>
+        <Evidence label="one" /><Evidence label="two" /><Evidence label="three" />
+        <Evidence label="four" /><Evidence label="five" />
+      </>
+    )
+    const six = <>{five}<Evidence label="six" /></>
+    expect(problems([chapter({ evidence: five })])).toEqual([])
+    expect(problems([chapter({ evidence: six })])).toContain("carries 6 tabs; 5 is the cap")
   })
 
   it("refuses a part that names a question the bake never ran", () => {

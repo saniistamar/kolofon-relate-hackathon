@@ -20,11 +20,16 @@ A chapter is one file in `article/content/chapter/`. Its shape is
 | --- | --- |
 | `title` | The chapter's name, as the index and the masthead print it. |
 | `kicker` | Where and when, printed under the number. |
-| `prose` | One paragraph, as JSX. A `<Ref to="…">` opens that evidence. |
-| `evidence` | `<Evidence>` elements, in tab order. The first is open. |
+| `prose` | A few short paragraphs, as JSX. They set the reader up for the widget; a `<Ref to="…">` opens that evidence. |
+| `evidence` | `<Evidence>` elements, in tab order, five at most. The first is open. |
 
 A chapter is one screen: the words and their widget fit the viewport.
 A chapter that cannot fit is a drafting defect, and the gate fails it.
+
+The words are a primer, not the chapter. They say just enough to give
+context for what is on the widget, in a storyteller's voice, and the
+caveats live in the evidence, in its notes. The type of the primer is
+set small on purpose: the widget is the chapter.
 
 ## Evidence
 
@@ -86,7 +91,9 @@ carries, per question: the question in plain words, the statement as it
 ran, the columns and the rows, and the reason when the answer is empty;
 beside them, the catalogue's own words on the records the article
 quotes, the shelf, the custody count, the five datasets' licences, the
-plate's catalogue row, and the store's digest.
+plate's catalogue row, Wikidata's labels for its identifiers, the
+columns the hand-off emptied before the tables were published, and the
+store's digest.
 
 The bake reads a snapshot of the store it copied for itself, and refuses
 a digest that is not the one `data/store-manifest.json` records (D3).
@@ -104,7 +111,7 @@ JavaScript gets.
 build fails on any of these:
 
 - a `<Ref>` naming no evidence; one id on two tabs; an `<Evidence>` in
-  the words;
+  the words; a sixth tab in a chapter;
 - a part naming a question the bake did not run, a record the bake does
   not hold, or a field that record does not carry;
 - a quotation the record does not carry, code point for code point — a
@@ -120,9 +127,11 @@ The rules are pure functions in `article/src/rules.ts`, and each has a
 test that proves it fails on a defect.
 
 `article/scripts/gate.mjs` runs after the build, on the installed Edge,
-headless: every chapter one screen at two widths, no panel overflow, a
-reference that opens its tab, the chapter index, and `read.html` holding
-every chapter and every evidence line.
+headless: every chapter one screen at two widths, every tab of every
+chapter opened and measured against its panel, every reference clicked
+and found to open the tab it names, the chapter index holding every
+chapter, and `read.html` holding every chapter and every evidence line.
+Its counts are read from the page; none is typed.
 
 ## The rules of publication
 

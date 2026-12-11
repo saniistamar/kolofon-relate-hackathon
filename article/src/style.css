@@ -1,7 +1,7 @@
 /* Kolofon — Courts and Collectors. Prototype.
    Tokens from the designer's stylesheet: ink on ivory, vermilion references.
    Instrument Serif for display, Newsreader for reading, Geist for the panel.
-   A chapter is one paragraph on the left and one widget on the right, on one screen. */
+   A chapter is a short primer on the left and one widget on the right, on one screen. */
 
 :root{
   --paper:#f5efe3; --ink:#211e18; --red:#a6321e; --rule:#bfb6a5;
@@ -49,15 +49,18 @@ header.top.reading{background:var(--paper);border-bottom:1px solid #211e1826}
 .begin svg{transition:transform .4s}
 .begin:hover svg{transform:translateY(3px)}
 
-/* a chapter: one paragraph left, one widget right, one screen */
+/* a chapter: a primer left, a widget right, one screen */
 .chapter{width:82%;max-width:1440px;margin:auto;display:grid;grid-template-columns:44% 44%;gap:12%;min-height:100svh;padding:calc(var(--head) + 3svh) 0 4svh;align-items:start}
 @media (max-width:1200px){.chapter{grid-template-columns:40% 50%;gap:10%}}
-.prose{font-size:clamp(1.23rem,1.65vw,1.75rem);line-height:1.48;text-wrap:pretty;min-width:0}
+/* the primer is set small on purpose: it says just enough to set the reader up for the widget */
+.prose{font-size:clamp(1.08rem,1.22vw,1.38rem);line-height:1.5;text-wrap:pretty;min-width:0}
 .prose .kicker{font:550 .81rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:0 0 20px}
-.prose h2{font-size:clamp(2.7rem,4.2vw,4.6rem);line-height:1;letter-spacing:-.03em;text-wrap:balance;margin:0 0 26px}
-.prose p{font-size:1.14em;line-height:1.36;letter-spacing:-.014em}
+.prose h2{font-size:clamp(2.7rem,4.2vw,4.6rem);line-height:1;letter-spacing:-.03em;text-wrap:balance;margin:0 0 22px}
+.prose .words p{margin:0 0 .8em;letter-spacing:-.008em}
+.prose .words p:last-child{margin-bottom:0}
 .prose i,.prose em{font-style:italic}
 .prose a{color:var(--red);text-decoration:none;border-bottom:1px solid var(--rule)}
+.prose a.ref{color:inherit;border-bottom:1px solid var(--red);border-bottom-color:var(--red);padding-bottom:1px;cursor:pointer}
 sup.ps{font:550 .8rem/0 var(--sans);margin-left:3px;white-space:nowrap}
 .ref{display:inline;color:inherit;border-bottom:1px solid var(--red);padding-bottom:1px}
 .ref sup{font:550 .62em/0 var(--sans);color:var(--red);margin-left:3px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
@@ -91,7 +94,7 @@ dd{margin:0;flex:1;min-width:0}
 /* the question, as put */
 .query{margin:10px 0 2px;border-top:1px solid var(--rule);padding-top:8px}
 .qhead,summary{font:550 .72rem/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#534d43}
-.qhead b,summary b{color:var(--ink);font-weight:550;margin-left:6px;letter-spacing:0}
+.qhead b,summary b{color:var(--ink);font-weight:550;margin-left:6px;letter-spacing:0;white-space:nowrap}
 .query pre{margin:6px 0 0;padding:8px 10px;background:#eae1cf;font:400 .72rem/1.45 var(--mono);white-space:pre-wrap;word-break:break-word;max-height:7.5em;overflow:auto;color:#211e18}
 details.more summary{cursor:pointer;list-style:none;display:flex;gap:6px;align-items:baseline}
 details.more summary::before{content:"+";color:var(--red);font-weight:600}
@@ -116,10 +119,33 @@ details.more[open] summary{margin-bottom:6px}
 
 /* shapes */
 .bars{margin:10px 0 6px}
-.bars>div{display:grid;grid-template-columns:84px 1fr 3ch;align-items:center;gap:10px;font-size:.92rem;line-height:2.1;font-variant-numeric:tabular-nums}
+.bars>div{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:10px;font-size:.92rem;line-height:2.1;font-variant-numeric:tabular-nums}
 .bars b{display:block;height:9px;background:var(--ink);transform-origin:left}
 .bars b.red{background:var(--red)}
-.bars span:last-child{text-align:right}
+.bars span:last-child{text-align:right;white-space:nowrap}
+.bars.wide>div{grid-template-columns:minmax(150px,52%) 1fr auto}
+
+/* the catalogue's own line needs the room, the label less */
+.roomy dt{flex-basis:26%}
+
+/* copies by place: a bar, a count, and the years and support in words */
+.copies{margin:10px 0 6px}
+.copies>div{display:grid;grid-template-columns:minmax(128px,40%) 1fr auto auto;align-items:center;gap:10px;font-size:.9rem;line-height:2.2;font-variant-numeric:tabular-nums}
+.copies b{display:block;height:9px;background:var(--ink);transform-origin:left}
+.copies b.palm{background:var(--red)}
+.copies span:last-child{font-size:.78rem;line-height:1.3;color:#534e44;white-space:nowrap;text-align:right}
+
+/* a colophon as printed, with what a reading found in it */
+.colophon{font:italic 1.12rem/1.45 var(--serif);margin:.7em 0 .4em}
+.colophon mark{background:none;color:inherit;border-bottom:2px dotted var(--red);padding-bottom:1px}
+.colophon mark.sig{border-bottom:0;color:var(--red);font-weight:500}
+
+/* the year: a hub, and a bead a record that writes it */
+.year{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 18px;margin:8px 0 0}
+.year .hub{font:4.2rem/1 var(--display);color:var(--red);letter-spacing:-.02em}
+.year .beads{display:flex;flex-wrap:wrap;gap:5px}
+.year .beads i{display:block;width:13px;height:13px;border-radius:50%;background:#cfc6b4}
+.year .beads i.hit{background:var(--red)}
 .dots{display:grid;grid-template-columns:repeat(22,1fr);gap:5px;margin:18px 0}
 .dots b{display:block;aspect-ratio:1;border-radius:50%;background:#cfc6b4}
 .dots .hit{background:var(--red)}
@@ -229,7 +255,7 @@ main,footer{background:var(--paper)}
   .current{display:none}
   .chapter{grid-template-columns:1fr;gap:28px;min-height:0;width:88%;padding:8svh 0 9svh}
   .panel{max-height:none;overflow:visible}
-  .prose{font-size:1.29rem}
+  .prose{font-size:1.18rem}
   .prose h2{font-size:3.22rem}
   .hero{padding-top:calc(var(--head) + 4svh)}
   .title{font-size:17.4vw}

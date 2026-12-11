@@ -8,14 +8,15 @@ export interface ProseProps {
   readonly entry: ChapterEntry
 }
 
-/* The words: the number, where and when, the title, the paragraph. The
-   paragraph is the chapter's own JSX; its <Ref> marks open a tab. */
+/* The words: the number, where and when, the title, and the primer: a
+   few short paragraphs that set the reader up for the widget. The
+   paragraphs are the chapter's own JSX; a <Ref> in them opens a tab. */
 export function Prose({ entry }: ProseProps) {
   return (
     <div className="prose">
       <p className="kicker">{pad(entry.number)} · {entry.kicker}</p>
       <h2>{entry.title}</h2>
-      <p>{entry.prose}</p>
+      <div className="words">{entry.prose}</div>
     </div>
   )
 }

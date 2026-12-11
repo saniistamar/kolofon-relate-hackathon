@@ -17,20 +17,20 @@ explorer is the instrument the team works the store with.
 ## Who it is for
 
 **The reader who knows nothing of graphs** gets the article. It reads
-as a list of chapters, one screen each, the words on the left and one
-piece of evidence on the right. Every count is fed by the article's own
-questions, baked from the store, so the reader never has to trust a
-figure they cannot check. The reveal shows them, once, what was walking
-underneath.
+as a list of chapters, one screen each: a short primer on the left that
+sets the scene, and the evidence on the right, a tab apiece and five to a
+chapter at most. Every count is fed by the article's own questions,
+baked from the store, so the reader never has to trust a figure they
+cannot check. The reveal shows them, once, what was walking underneath.
 
 **The team that works on the graph** gets the explorer: the Relate
 engine running in the page over the store's own rows, read-only.
 They search a name, grow one hop from a selection, read the evidence
 on a relation, narrow the desk with the lens, find the path between
 two nodes — and run the book's forty named queries from a picker,
-with a statement box beside it that refuses a write. The project
-rules the explorer a technical instrument, not a deliverable of its
-own; the article is the public door.
+with a statement box beside it that refuses a write. The explorer
+stays the team's instrument; the article is the public door, and its
+last chapter holds that door open to any reader.
 
 ## The two surfaces
 
@@ -47,8 +47,9 @@ own; the article is the public door.
   search any node, grow one hop, evidence on a relation, the lens by
   label, the path between two nodes within six hops.
 
-Both are Vite projects in the pnpm workspace, vanilla TypeScript,
-built offline; nothing phones home. Verified in Edge, headless,
+Both are Vite projects in the pnpm workspace, the article on React
+and the explorer on vanilla TypeScript, built offline; nothing phones
+home. Verified in Edge, headless,
 through `playwright-core`; Firefox and Safari are untested.
 
 ## What the store holds
@@ -88,13 +89,14 @@ can be read, not just trusted.
 - **No engine in the article, and no write from the explorer.** The
   article reads the bake; the explorer is read-only by construction.
   One store, one truth, and nothing to drift.
-- **No deploy.** The pages are static files built offline. Nothing
-  ships anywhere tonight.
+- **No deploy from the repo.** The pages are static files built
+  offline and published to Cloudflare Pages from a scratch folder
+  (kolofon/004 R28); nothing of the publication enters the repository.
 - **No withheld material.** The page builds only from the public
   tables and the store (kolofon/001 D6); the hand-off gate emptied
   the columns the project does not publish. DREAMSEA's images are
   never shown; the records of Cigugur, a living community's law and
-  history, print as counts until their review (kolofon/000 D12).
+  history, print as counts, as their review settled (kolofon/000 D12).
 - **No read past its ceiling.** The colophon round read 2,485 states
   for 0.27 US dollars under `schema-colophon.toml`, and stopped
   there.
@@ -108,9 +110,9 @@ can be read, not just trusted.
   datasets and their licences.
 - **No fact the record does not carry.** The name of the Raja of
   Buleleng is not on the page, because the catalogue gives only a
-  title; the general knowledge is marked drafts in
-  `article/content/general-knowledge.md` (R4), and none of it enters
-  the graph.
+  title; the general knowledge is cited where the page uses it,
+  marked `W` or `C` and listed in the footer's notes, and none of it
+  enters the graph.
 
 ## Where it stands
 

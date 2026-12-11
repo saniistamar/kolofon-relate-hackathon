@@ -16,6 +16,10 @@ import { Ref } from "./parts/Ref"
 import { read, type EvidenceEntry } from "./store"
 import type { ArticleData, Chapter, RefProps } from "./types"
 
+/** The most tabs a chapter carries. Five sit in two rows, and a reader
+    can hold five doors in mind; a sixth is a chapter asking to be two. */
+export const TABS_AT_MOST = 5
+
 export interface Finding {
   /** Where the defect sits, as a hand editor finds it. */
   readonly where: string
@@ -99,6 +103,12 @@ export function review(chapters: readonly Chapter[], data: ArticleData): Review 
         findings.push({ where, problem: "an <Evidence> sits in the words; it belongs in the chapter's evidence" })
       }
     })
+    if (chapter.evidence.length > TABS_AT_MOST) {
+      findings.push({
+        where,
+        problem: `carries ${chapter.evidence.length} tabs; ${TABS_AT_MOST} is the cap`,
+      })
+    }
   }
 
   /* The references: every one names a tab, and a crossing one is listed. */

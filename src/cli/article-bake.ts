@@ -9,8 +9,9 @@
  *  - the article's own questions, article/queries/*.cypher, each planned
  *    against the declared model and run read-only;
  *  - the public tables: the British Library's records, for the words the
- *    page quotes and the shelf it draws, and MANIFEST.json for the
- *    datasets' licences.
+ *    page quotes and the shelf it draws; MANIFEST.json for the datasets'
+ *    licences and for the columns the hand-off emptied; and the labels
+ *    Wikidata gives its identifiers.
  *
  * No number is typed here. A count is a question's rows or a table's
  * field; a quotation is the table's own text.
@@ -20,7 +21,7 @@ import { Command } from "effect/cli"
 import { Console, Effect, FileSystem } from "effect"
 import { DATASETS, parseManifest } from "../domain/manifest.ts"
 import { parseOntology } from "../domain/ontology.ts"
-import { cmpStr, parseJson, type Json } from "../domain/json.ts"
+import { cmpStr, isJsonObject, parseJson, type Json } from "../domain/json.ts"
 import { unrecognizedFindings } from "../domain/questions.ts"
 import { parseCsv } from "../platform/csv.ts"
 import { KolofonPaths } from "../platform/paths.ts"
@@ -99,13 +100,15 @@ const vocabulary = Effect.gen(function*() {
    reaches the page. */
 const FIELDS = [
   "title", "date_range", "extent", "physical_characteristics", "language", "script",
-  "place_of_origin", "custodial_history", "source_of_acquisition", "scope_and_content", "url",
+  "place_of_origin", "ancestor_title", "custodial_history", "source_of_acquisition",
+  "scope_and_content", "url",
 ] as const
 
 /** The records the article quotes or draws, by shelfmark. */
 const QUOTED = [
   "Add MS 12274", "Add MS 12276", "Add MS 12277", "Add MS 12278", "Add MS 12279", "Add MS 12284",
-  "Add MS 12321", "Add MS 12334", "Add MS 12336", "MSS Jav 25", "MSS Jav 31", "MSS Jav 61", "MSS Malay A 3",
+  "Add MS 12321", "Add MS 12334", "Add MS 12336", "Add MS 18578", "MSS Jav 25", "MSS Jav 31",
+  "MSS Jav 61", "MSS Malay A 3", "Or 14858",
 ] as const
 
 const DISPLAY: Readonly<Record<string, string>> = {
@@ -300,11 +303,37 @@ export const articleBuild = Command.make("build", {}, () =>
       : null
 
     /* The attribution: the five datasets and their licences, from the manifest. */
-    const manifest = parseManifest(
-      new TextDecoder().decode(yield* fs.readFile(`${paths.normalized}/MANIFEST.json`)),
-    )
+    const manifestText = new TextDecoder().decode(yield* fs.readFile(`${paths.normalized}/MANIFEST.json`))
+    const manifest = parseManifest(manifestText)
     if (manifest.manifest === undefined || manifest.failures.length > 0) {
       return yield* new RelateError({ message: "article: MANIFEST.json refused" })
+    }
+
+    /* What the hand-off left out: for each table, the columns it emptied
+     * and how many rows each carried. The manifest says it, and the page
+     * prints it, so a reader knows what the store does not hold. */
+    const manifestRaw = parseJson(manifestText)
+    if (!isJsonObject(manifestRaw) || !Array.isArray(manifestRaw["tables"])) {
+      return yield* new RelateError({ message: "article: MANIFEST.json carries no tables" })
+    }
+    const leftout: Array<Json> = []
+    for (const table of manifestRaw["tables"]) {
+      if (!isJsonObject(table) || typeof table["table"] !== "string" || !isJsonObject(table["gates_applied"])) continue
+      for (const [column, rows] of Object.entries(table["gates_applied"])) {
+        if (typeof rows === "number") leftout.push({ table: table["table"], column, rows } as Json)
+      }
+    }
+
+    /* Wikidata's labels: the qids the store holds as literals, with the
+     * names the fetched table gives them. A public table, read as it stands. */
+    const labelCells = parseCsv(new TextDecoder().decode(yield* fs.readFile(`${paths.normalized}/wikidata_labels.csv`)))
+    const labelHead = labelCells[0] ?? []
+    const at = (head: ReadonlyArray<string>, name: string): number => head.indexOf(name)
+    const labels: Record<string, Json> = {}
+    for (const row of labelCells.slice(1)) {
+      const qid = (row[at(labelHead, "qid")] ?? "").trim()
+      const label = (row[at(labelHead, "label_en")] ?? "").trim() || (row[at(labelHead, "label_fallback")] ?? "").trim()
+      if (qid.length > 0 && label.length > 0) labels[qid] = label
     }
     const licences = new Map<string, string>()
     for (const table of manifest.manifest.tables) {
@@ -334,6 +363,8 @@ export const articleBuild = Command.make("build", {}, () =>
       shelf,
       silent,
       counts: { records: rows.length },
+      labels,
+      leftout,
     }
     yield* fs.writeFileString(out, sortedJson(file) + "\n")
     yield* fs.remove(snapshot)

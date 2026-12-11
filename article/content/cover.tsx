@@ -22,8 +22,8 @@ export const cover: CoverWords = {
   ),
   info: (
     <>
-      A red thread joins each chapter to its evidence:<br />
-      a catalogue record, or a question put to all of them.
+      The words only set the scene. The evidence sits beside them,<br />
+      a tab apiece, and a red thread joins the words to the tab they mean.
     </>
   ),
 }

@@ -52,13 +52,14 @@ per law, and each law has a negative test. `docs/laws.md` is the list.
 ## The article
 
 `article/` is the public page: one list of chapters, one screen a
-chapter, the words on the left and the evidence on the right. Every
-count is fed by the article's own questions (`article/queries/`). No
-engine runs in the page: the bake writes `article/data/article.json`
-from the store, and every number, row and quotation on the page comes
-from that file. A chapter is one file in `article/content/chapter/`, and
-both the interactive page and the text edition read it there. The
-contract is `docs/article.md`.
+chapter, the words on the left and the evidence on the right. The words
+only set the scene: each chapter carries five tabs of evidence at most,
+and the widget is the chapter. Every count is fed by the article's own
+questions (`article/queries/`). No engine runs in the page: the bake
+writes `article/data/article.json` from the store, and every number, row
+and quotation on the page comes from that file. A chapter is one file in
+`article/content/chapter/`, and both the interactive page and the text
+edition read it there. The contract is `docs/article.md`.
 
 ## The explorer
 

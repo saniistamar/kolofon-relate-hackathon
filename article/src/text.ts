@@ -50,7 +50,7 @@ function proseOf(node: ReactNode, at: ReadonlyMap<string, number>): string {
   if (node.type === Cite) return `<a href="${esc(String(props.href ?? ""))}">${inside}</a>`
   if (typeof node.type === "string") {
     if (node.type === "br") return "<br>"
-    if (["i", "em", "b", "strong", "sup", "q"].includes(node.type)) return `<${node.type}>${inside}</${node.type}>`
+    if (["i", "em", "b", "strong", "sup", "q", "p"].includes(node.type)) return `<${node.type}>${inside}</${node.type}>`
     return inside
   }
   /* A part of the page, in the words only: its children, or nothing. */
@@ -87,7 +87,7 @@ export function renderText(chapters: readonly Chapter[], data: ArticleData, titl
       `<section class="chapter" id="${esc(`ch-${entry.number}`)}">`,
       `<p class="kicker">${String(entry.number).padStart(2, "0")} · ${esc(entry.kicker)}</p>`,
       `<h2>${esc(entry.title)}</h2>`,
-      `<p class="prose">${proseOf(entry.prose, at)}</p>`,
+      `<div class="prose">${proseOf(entry.prose, at)}</div>`,
       evidence.length === 0 ? "" : `<h3>The evidence</h3>\n${evidence}`,
       `</section>`,
     ].filter(Boolean).join("\n")
@@ -112,6 +112,7 @@ h3{font-size:1.1rem;margin:1.6em 0 .4em;font-family:Newsreader,Georgia,serif;col
 .masthead{font:500 .82rem/1.4 "Geist Sans",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .kicker{font:550 .8rem/1.4 "Geist Sans",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:2.4em 0 0}
 .prose{font-size:1.18rem;line-height:1.6}
+.prose p{margin:0 0 .7em}
 .ev{font:550 .62em/0 "Geist Sans",Arial,sans-serif;color:var(--red);margin-left:2px}
 .evidence{font:400 .88rem/1.5 "Geist Sans",Arial,sans-serif;color:#534e44;padding:9px 0;border-bottom:1px solid #201d172d}
 .evidence .id{color:var(--red);font-weight:550;margin-right:8px}
