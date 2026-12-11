@@ -104,10 +104,14 @@ function leafTexture(seed: number, lines: number, holeCount: number): HTMLCanvas
   g.fillStyle = "#f3e8d0"
   g.fillRect(0, 0, W, H)
   marks(g, r, W, lines, holeCount)
-  for (let j = 0; j < lines; j++) {
-    const baseY = 57 + (j * (246 - 57)) / (lines - 1)
-    g.fillStyle = "#1d161363"
-    g.fillRect(25, baseY + 20, 2350, 1.3)
+  /* With one line per leaf there is nothing to space, so the leaf
+     renders no rule lines rather than NaN (F4). */
+  if (lines > 1) {
+    for (let j = 0; j < lines; j++) {
+      const baseY = 57 + (j * (246 - 57)) / (lines - 1)
+      g.fillStyle = "#1d161363"
+      g.fillRect(25, baseY + 20, 2350, 1.3)
+    }
   }
   for (let j = 0; j < 2400; j++) {
     g.fillStyle = "#31211571"

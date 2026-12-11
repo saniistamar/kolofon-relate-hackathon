@@ -24,9 +24,10 @@
       guards the article's own data.
 */
 
-import { readFileSync, readdirSync, statSync } from "node:fs"
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs"
 import { join, dirname } from "node:path"
 import { fileURLToPath } from "node:url"
+import { spawnSync } from "node:child_process"
 
 const article = join(dirname(fileURLToPath(import.meta.url)), "..")
 const clone = join(article, "..")
@@ -211,12 +212,13 @@ function queryFile(token) {
   return null
 }
 
-/* bl_field.csv, parsed with its quoted multi-line values. */
+/* bl_field.csv, parsed with its quoted multi-line values: a Map from
+   "record\0field" to the field's byte value. */
 let blFields = null
 function fieldTable(source) {
   if (!/^British Library/.test(source)) return null
   if (blFields) return blFields
-  blFields = new Set()
+  blFields = new Map()
   const text = readFileSync(join(clone, "data", "normalized", "bl_field.csv"), "utf8")
   let row = [""]
   let field = 0
@@ -251,10 +253,53 @@ function fieldTable(source) {
     row[field] += ch
   }
   for (const r of rows) {
-    if (r.length >= 2 && r[0] && r[1]) blFields.add(`${r[0]}\u0000${r[1]}`)
+    if (r.length >= 3 && r[0] && r[1]) blFields.set(`${r[0]}\u0000${r[1]}`, r[2] ?? "")
   }
   return blFields
 }
+
+function tableValue(record, field) {
+  const table = fieldTable("British Library")
+  if (!table) return null
+  const value = table.get(`${record}\u0000${field}`)
+  return value === undefined ? null : value
+}
+
+/* F2 stopgap: the store's own names, read once through relate. The
+   bake carries the authoritative check; this one holds the fixture to
+   the store that exists. Every comparison is by code points. */
+let storeIndexCache = null
+function storeIndex() {
+  if (storeIndexCache) return storeIndexCache
+  const index = { names: new Set(), datasets: new Set(), tables: new Set(), relations: new Set() }
+  storeIndexCache = index
+  const storeFile = join(clone, "kolofon.rl")
+  if (!existsSync(storeFile)) {
+    failures.push("the store kolofon.rl is missing; the byte checks against the store cannot run")
+    return index
+  }
+  const run = (statement) => {
+    const r = spawnSync("relate", ["query", statement, "-d", storeFile, "--jsonl", "--max-rows", "0"], {
+      encoding: "utf8",
+      maxBuffer: 1024 * 1024 * 128,
+    })
+    if (r.status !== 0) {
+      failures.push(`relate could not read the store: ${(r.stderr.split("\n")[0] ?? "").slice(0, 140)}`)
+      return []
+    }
+    return r.stdout
+      .split("\n")
+      .filter((l) => l.trim().startsWith("{"))
+      .map((l) => JSON.parse(l))
+  }
+  for (const row of run("MATCH (n:Name) RETURN DISTINCT n.name AS name")) index.names.add(row.name)
+  for (const row of run("MATCH (d:Dataset) RETURN d.name AS name")) index.datasets.add(row.name)
+  for (const row of run("MATCH (t:Table) RETURN t.name AS name")) index.tables.add(row.name)
+  for (const row of run("MATCH ()-[e]->() RETURN DISTINCT type(e) AS type")) index.relations.add(row.type)
+  return index
+}
+
+const shelfmarkPattern = /^(Add\.? ?MS|Or \d|MSS |IO |Q\d{3,})/
 
 for (const id of fileActs.keys()) {
   if (!bakedIds.has(id)) failures.push(`acts.json does not cover ${id} (content/prose carries it)`)
@@ -266,6 +311,18 @@ for (const id of bakedIds) {
 for (const act of acts.acts ?? []) {
   if (!act.movement || act.movement.trim().length === 0) failures.push(`${act.id}: the act carries no movement`)
   if (!act.title || act.title.trim().length === 0) failures.push(`${act.id}: the act carries no title`)
+
+  /* Surface note (c): the movement and the title cannot drift between
+     acts.json and the prose file's front matter. */
+  const doc = fileActs.get(act.id)
+  if (doc) {
+    if (act.movement !== doc.fields.get("movement")) {
+      failures.push(`${act.id}: acts.json's movement differs from the prose file's front matter`)
+    }
+    if (act.title !== doc.fields.get("title")) {
+      failures.push(`${act.id}: acts.json's title differs from the prose file's front matter`)
+    }
+  }
 
   /* F2: if the bake still carries prose, it must equal the file's text. */
   if (act.prose !== undefined) {
@@ -297,6 +354,30 @@ for (const act of acts.acts ?? []) {
         if (!table.has(key)) {
           failures.push(`${act.id}/${q.id}: the quotation cites field "${q.quote.field}" on ${q.quote.record}, which the dataset's table does not carry`)
         }
+      }
+    }
+
+    /* F2 stopgap: what the panel prints must be a string the store holds. */
+    const names = storeIndex().names
+    for (const row of q.result?.rows ?? []) {
+      const label = row[0]
+      for (const cell of row.slice(1)) {
+        if (typeof cell !== "string") continue
+        if (shelfmarkPattern.test(cell) && !names.has(cell)) {
+          failures.push(`${act.id}/${q.id}: the row prints "${cell}", which is no Name in the store`)
+        }
+        if ((label === "Title" || label === "Text") && !names.has(cell)) {
+          failures.push(`${act.id}/${q.id}: the ${label} row prints "${cell}", which is no Name in the store`)
+        }
+      }
+    }
+    if (q.quote) {
+      if (!names.has(q.quote.record)) {
+        failures.push(`${act.id}/${q.id}: the quotation's record "${q.quote.record}" is no Name in the store`)
+      }
+      const value = tableValue(q.quote.record, q.quote.field)
+      if (value !== null && !value.includes(q.quote.text)) {
+        failures.push(`${act.id}/${q.id}: the quoted text occurs verbatim nowhere in ${q.quote.record}'s ${q.quote.field}`)
       }
     }
   }
@@ -335,6 +416,41 @@ for (const act of acts.acts ?? []) {
       if (!carried.some((p) => p.includes(pin))) {
         failures.push(`${act.id}: the thread's pin sits on no sentence of this act's prose`)
       }
+    }
+  }
+}
+
+/* F4: the plate's claims are held to the store, too. */
+if (acts.plate) {
+  const names = storeIndex().names
+  if (!names.has(acts.plate.record)) {
+    failures.push(`plate: the record "${acts.plate.record}" is no Name in the store`)
+  }
+  if (tableValue(acts.plate.record, acts.plate.source) === null) {
+    failures.push(`plate: the source field "${acts.plate.source}" is no field of ${acts.plate.record} in the dataset's table`)
+  }
+}
+
+/* F2: the reveal's walks step through nodes and relation types the
+   store actually holds. */
+for (const p of acts.reveal?.paths ?? []) {
+  const index = storeIndex()
+  for (const step of p.path ?? []) {
+    const at = step.indexOf(" · ")
+    if (at > 0) {
+      const label = step.slice(0, at)
+      const value = step.slice(at + 3)
+      if (label === "Dataset") {
+        if (!index.datasets.has(value)) failures.push(`reveal/${p.id}: the walk steps to Dataset "${value}", which the store does not hold`)
+      } else if (label === "Table") {
+        if (!index.tables.has(value)) failures.push(`reveal/${p.id}: the walk steps to Table "${value}", which the store does not hold`)
+      } else if (label === "Record" || label === "Name") {
+        if (!index.names.has(value)) failures.push(`reveal/${p.id}: the walk steps to ${label} "${value}", which the store does not hold`)
+      } else {
+        failures.push(`reveal/${p.id}: the walk steps under the label "${label}", which the store does not hold`)
+      }
+    } else if (!index.relations.has(step)) {
+      failures.push(`reveal/${p.id}: the walk crosses "${step}", which is no relation type in the store`)
     }
   }
 }

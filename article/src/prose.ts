@@ -24,7 +24,7 @@ export function parseDoc(source: string): Doc {
   const paragraphs = body
     .split(/\n\s*\n/)
     .map((p) => p.trim())
-    .filter((p) => p.length > 0 && !p.startsWith("<!--"))
+    .filter(Boolean)
   return { fields, paragraphs }
 }
 

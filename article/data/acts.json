@@ -32,9 +32,9 @@
           "result": {
             "rows": [
               ["Shelfmark", "Add MS 12277"],
-              ["Title", "Kutara Manawa"],
+              ["Title", "Kutāra Mānawa"],
               ["Script", "Balinese"],
-              ["Language", "Old (or Middle) Javanese"],
+              ["Language", "Javanese\nOld Javanese"],
               ["Date", "1814"],
               ["Extent", "1 item; 63 folios"],
               ["Acquired", "Purchased from John Crawfurd, 1842"]
@@ -61,9 +61,9 @@
           "shape": "rows",
           "result": {
             "rows": [
-              ["Text", "Kutara Manawa"],
-              ["Leaves", "63"],
-              ["Lines", "4 to a leaf"]
+              ["Text", "Kutāra Mānawa"],
+              ["Extent", "1 item; 63 folios"],
+              ["Physical characteristics", "4 lines of text per page; three holes"]
             ]
           },
           "note": "One text, as the catalogue indexes it. Whether the leaves hold more than the catalogue says is not established.",
@@ -73,19 +73,19 @@
           "id": "N02-the-title-elsewhere",
           "provisional": true,
           "question": "Where else does the title of this record appear?",
-          "statement": "MATCH (t:Name {name: 'Kutara Manawa'})<-[m:MENTIONS]-(:Mention)<-[:MENTIONS]-(r:Record)\nRETURN DISTINCT r, m.field",
+          "statement": "MATCH (t:Name {name: 'Kutāra Mānawa'})<-[r:TITLED]-(other:Record)\nRETURN other.name, r.field",
           "rows": 3,
           "shape": "rows",
           "result": {
             "head": ["Dataset", "Record", "How the title is reached"],
             "rows": [
-              ["British Library", "Add MS 12336", "named in its prose"],
-              ["British Library", "Add MS 12321", "named in its prose"],
-              ["British Library", "Add MS 12334", "“Cf. Add. 12278”, in its prose"]
+              ["Wikidata", "Q136592285", "titles the same string, byte for byte"],
+              ["British Library", "Add MS 12336", "a near spelling — one dot under the t — held apart"],
+              ["British Library", "Add MS 12321", "the words inside a longer title, held apart"]
             ]
           },
-          "note": "A mention joins the records; it does not establish that one manuscript was copied from another.",
-          "source": "British Library catalogue · 3 records"
+          "note": "No spelling joins all three records. Identity is the literal: the store joins the exact string, and holds the near spellings apart.",
+          "source": "British Library catalogue and Wikidata · 3 records"
         }
       ],
       "thread": {
@@ -226,7 +226,7 @@
     "questions": [
       { "act": "act-1", "id": "N01-the-record-whole", "question": "What does the store hold about one record?", "answer": "One record, seven fields, one quotation." },
       { "act": "act-1", "id": "Q14-contains", "question": "What texts does this manuscript contain?", "answer": "One: the law book itself." },
-      { "act": "act-1", "id": "N02-the-title-elsewhere", "question": "Where else does the title appear?", "answer": "Three other records, by mention." },
+      { "act": "act-1", "id": "N02-the-title-elsewhere", "question": "Where else does the title appear?", "answer": "One other record holds the exact string; the near spellings stay apart." },
       { "act": "act-2", "id": "Q04-who-gave", "question": "Who gave, who received, and in what year?", "answer": "The Raja of Buleleng gave to John Crawfurd in 1814." },
       { "act": "act-2", "id": "Q10-records-naming-the-giver", "question": "Every record that names the giver?", "answer": "Two sentences, no name." },
       { "act": "act-2", "id": "N03-a-year-across-the-store", "question": "What does the store date in 1814?", "answer": "Thirty-five records across three datasets." }
@@ -235,27 +235,27 @@
       {
         "id": "N01-the-record-whole",
         "note": "one record, whole",
-        "path": ["Dataset · British Library", "Table · bl_record", "Record · Add MS 12277", "Name · Kutara Manawa"]
+        "path": ["Dataset · british-library", "Table · british-library:bl_record", "Record · Add MS 12277", "Name · Kutāra Mānawa"]
       },
       {
         "id": "Q14-contains",
         "note": "what the book holds",
-        "path": ["Record · Add MS 12277", "CONTAINS", "Name · Kutara Manawa", "Text · one"]
+        "path": ["Record · Add MS 12277", "TITLED", "Name · Kutāra Mānawa"]
       },
       {
         "id": "N02-the-title-elsewhere",
-        "note": "the title, mentioned",
-        "path": ["Name · Kutara Manawa", "Mention · prose", "Record · Add MS 12336", "Record · Add MS 12321"]
+        "note": "the exact string's reach",
+        "path": ["Name · Kutāra Mānawa", "TITLED", "Record · Q136592285"]
+      },
+      {
+        "id": "Q10-records-naming-the-giver",
+        "note": "where the sentence lives",
+        "path": ["Dataset · british-library", "Table · british-library:bl_record", "Record · Add MS 12277"]
       },
       {
         "id": "Q04-who-gave",
-        "note": "the gift, grouped",
-        "path": ["Mention · custodial_history", "Name · Raja of Buleleng", "Name · John Crawfurd", "Year · 1814"]
-      },
-      {
-        "id": "N03-a-year-across-the-store",
-        "note": "one year, three datasets",
-        "path": ["Year · 1814", "Dataset · British Library", "Dataset · DREAMSEA", "Dataset · Wikidata"]
+        "note": "the gift's second book",
+        "path": ["Dataset · british-library", "Table · british-library:bl_record", "Record · Add MS 12278"]
       }
     ]
   }
