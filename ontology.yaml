@@ -878,8 +878,8 @@ relationships:
     from: { node: Name }
     to: { node: Name }
     description: >-
-      The first string is the hub under another spelling. Declared
-      here; no code writes it yet. Resolution.
+      The first string is the hub under another spelling. Written by the
+      resolution layer.
     properties:
       heuristic:
         type: STRING
@@ -913,7 +913,7 @@ relationships:
     to: { node: Term }
     description: >-
       A relation or a reading takes the string as this term. Declared
-      here; no code writes it yet. Resolution.
+      Written by the resolution layer.
     properties:
       heuristic:
         type: STRING

@@ -1,96 +1,126 @@
 # Kolofon
 
-Five open datasets about Nusantara manuscripts. One graph. An agent can
-search it and follow it, and every fact it finds carries the sentence
-it was read from.
+Five open datasets about Nusantara manuscripts. One graph in four
+layers. An agent can search it and follow it, every fact it finds
+carries the sentence it was read from, and nothing merges: two
+spellings are two nodes, and a lead between them names the structure
+that holds it.
 
 The datasets describe the same manuscripts from different desks. The
 British Library catalogued them. DREAMSEA photographed them. Wikisource
-proofreads them. Wikidata knows the places. The KB gazetteer knows the
-names. No desk talks to another. Kolofon makes them talk, and it keeps
-the receipts when they do.
+proofreads them. Wikidata knows the items. The KB gazetteer knows the
+names. No desk talks to another. Kolofon projects them into one store,
+layer by layer, and keeps the receipts when it does.
 
-## The model
+## The store, in four layers
 
-A manuscript is a node. So is a text, a name, a place, a collection, a
-language, a script. A relation is a fact one dataset states about one
-node: copied here, written in that, kept by them, given to him.
+`kolofon.rl` is a Relate store built by `mise run build`, offline, from
+committed inputs. Today it holds 239,162 nodes and 356,755 relations
+over 9 labels and 30 relation types; the digest hashes 595,917 rows,
+and two builds give one digest.
 
-Prose becomes a relation one way only: as a verbatim span of the text
-it was read from. If the value is not in the text, there is no
-relation. Evidence rides on the relation itself — which field, which
-span, which sentence, how confident, and who said it first.
+- **Layer 0 — the raw datasets.** Every dataset is a node, every table
+  a node, and every record carries `READ_FROM` to its table and
+  `TABLE_OF` to its dataset. A row is a locator on the relation, never
+  a node. Layer 0 interprets nothing.
+- **Layer 1 — the structure.** The register of fields
+  (`docs/fields.md`) says what each dataset means by each column, and
+  one emitter per column turns cells into relations and properties.
+  Every relation carries `origin` and `field`. The layer stops at the
+  sentence: it does not say what a sentence means, and it does no
+  entity resolution between datasets.
+- **Layer 2 — the interpretation.** Mentions (`MENTIONS` and
+  `HAS_STRING`) carry the address of a string in a field. A source — a
+  model read or a declared pattern — reads a place and writes
+  `INTERPRETED_AS` to a Term, with its source and its confidence. The
+  layer is attributed, never asserted, and disposable.
+- **The resolution layer.** Six declared heuristics read eight
+  structural properties of the graph and write leads beside the
+  strings: `FOLDS_TO`, `FORMS_TO`, `VARIANT_OF`, `GLOSS_OF`, `USED_AS`.
+  A lead carries `heuristic` and `basis`. Nothing merges; the count of
+  every label is the same before and after the layer runs. The register
+  is `docs/layers.md`.
 
-Three origins: `native`, a dataset column said so; `inferred`, a model
-read said so and the span proves it; `decided`, we said so, in the
-open, in `data/decisions/`.
+Identity is the literal. A node's name is the string as printed, and
+the only joins past the literal are the ones a dataset publishes. The
+twelve laws hold the build to this; `mise run check` prints one line
+per law, and each law has a negative test. `docs/laws.md` is the list.
 
-Identity is the literal. Two spellings are two people. No merges, no
-guesses, no resolution. Boring on purpose. Boring survives.
+## The article
 
-The model is declared once, in `ontology.yaml`, in the shape the
-engine itself stores. The store applies it as its graph type, so the
-graph knows its own labels, its own relation types and the type of
-every property — 163 constraints say so.
+`article/` is the public page: ten acts in five movements and a coda,
+then the reveal. Every scene is fed by named queries from the book of
+forty (`queries/`, the wiring in `analysis/acts.yaml`). No engine runs
+in the page: the bake writes `article/data/acts.json` from the store,
+and every number, row and quotation on the page comes from that file.
+The prose lives in `article/content/prose/`, marked provisional, and
+both the interactive page and the text edition read it there.
 
-## The vault
+Today `acts.json` is a fixture: it is marked `fixture: true`, its
+statements are marked provisional, and the page says so. The bake
+replaces the fixture wholesale when it runs from the store; the
+contract is `docs/article.md`.
 
-`kolofon.rl` is the vault: a Relate store, built by one streaming
-`relate import` from the projected rows, committed here. 122,487
-nodes, 121,290 relations, 3.7 MB.
+## The explorer
 
-    relate query "MATCH (m:Manuscript)-[r]->(x) RETURN m.name, type(r) LIMIT 5" --database kolofon.rl --read-only
-
-A node's name is the literal as printed — a shelfmark, a title, a
-place — and every relation carries its evidence: which field, which
-sentence, which span, how confident, who said it first.
+`explorer/` is the team's instrument on the same store. The Relate
+engine runs in the page from `@relate/relate-wasm`, and the store's
+rows ride beside the page as a compressed asset of 5.54 MB, baked by a
+script and committed. Five powers: search any node, grow one hop from
+a selection, evidence on every relation, the lens by label, and the
+path between two nodes. Beside them, the query book: the forty named
+queries' baked results, and a statement box that runs read-only against
+the live store.
 
 ## The commands
 
-    mise run build       # rebuild the vault from data/, offline
-    mise run check       # the ten laws; exit 0 when they hold
+Run them from the repository root:
+
+    mise run setup       # install the tools and the packages
+    mise run compile     # type-check and compile to dist/
+    mise run build       # rebuild kolofon.rl from data/, offline
+    mise run check       # the twelve laws; exit 0 when they hold
     mise run digest      # hash every row; prints how many it hashed
-    mise run query       # the twenty-three questions, and their answers
-    mise run blocks      # the eight story blocks and their anchors
-    mise run diorama     # write diorama.html
-    mise run read        # model reads of the prose; needs OPENROUTER_API_KEY
+    mise run model       # write docs/model.md from ontology.yaml
+    mise run test        # the test suite
+    mise run query -- Q01-citations   # one named query
+    mise run query -- --all           # the book, with the lint
+    mise run outline     # the acts against the book; writes docs/outline-check.md
+
+The two pages build inside the workspace:
+
+    pnpm --filter article build     # lint, then vite build
+    pnpm --filter explorer build    # vite build
 
 A clean clone rebuilds everything with no network and no key. The
-inputs are committed: the normalized tables and the read cache. `read`
-is the only step that talks to a model, and it stops without the key.
-
-## The diorama
-
-`diorama.html` is one file and the vault's explorer: the Relate engine
-and the store's rows travel inside it, and the page answers every
-gesture with a query to that engine. Search any node, select nodes to
-hold one hop from each on the desk, narrow the desk with the lens,
-read the sentence and span on every relation, and find the shortest
-path between two nodes with each hop's evidence. Nothing selected, the desk is empty
-and says what to do. Open it straight from
-a downloaded zip — no server, no install. Every number on it is an
-answer the engine gave, and the budgets are stated in words.
+inputs are committed: the normalized tables and the read cache.
 
 ## The data
 
 | Path | What it is |
 | --- | --- |
 | `data/normalized/` | the ten tables, one per source view, plus `MANIFEST.json` |
-| `data/calls/` | the cache of model reads; the record of what was read and what came back |
-| `data/decisions/` | column-to-relation mappings, with the note that earns each one |
-| `ontology.yaml` | the declared model |
-| `kolofon.rl` | the vault |
-| `queries/` | the questions, their results, and the lint |
-| `analysis/` | the story blocks and their anchors |
-| `diorama.html` | the vault's explorer, in one file |
+| `data/calls/` | the read cache; the record of what was read and what came back |
+| `data/decisions/verdicts.csv` | the ledger of verdicts: a `reject` suppresses a lead's pair, an `accept` marks it decided |
+| `data/resolution/report.json` | per heuristic: what it resolved, what it refused, and why |
+| `data/store-manifest.json` | the counts the store answers for |
+| `ontology.yaml` | the declared model: 9 labels, 30 relation types |
+| `kolofon.rl` | the store |
+| `queries/` | the forty named queries, their results, and the lint |
+| `analysis/acts.yaml` | the acts' named queries, in order |
+| `article/` | the article: the page, the bake, the prose |
+| `explorer/` | the explorer: the engine in the page, the store beside it |
 | `src/` | the pipeline, in TypeScript on Effect |
+| `docs/` | the laws, the pipeline, the register, the layers, the article contract |
 
 ## Licences
 
 Every table names its licence in `data/normalized/MANIFEST.json`. The
-five sources here are open: British Library catalogue metadata,
-DREAMSEA, Wikisource (CC BY-SA 4.0), Wikidata (CC0), and the KB
-gazetteer. Sources that are not open are not here at all.
+five sources here are open: British Library catalogue metadata (CC0
+1.0), DREAMSEA (CC BY-NC 4.0), Balinese Wikisource (CC BY-SA 4.0),
+Wikidata (CC0 1.0), and the KB gazetteer (CC BY 4.0). Sources that are
+not open are not here at all. The page builds only from the public
+tables and the store, never from a withheld list.
 
 ## Licence
 

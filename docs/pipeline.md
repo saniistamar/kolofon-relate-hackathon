@@ -1,79 +1,179 @@
 # The pipeline
 
-One command: `mise run build`.
+One command builds the store: `mise run build`. It compiles, then
+rebuilds `kolofon.rl` from `data/`, offline. Everything runs offline
+except the reads, which are cached and committed.
 
-    readings -> native -> projection -> import -> the model -> kolofon.rl
+    data/normalized + data/calls
+        -> layer 0: the raw datasets
+        -> layer 1: the structure
+        -> layer 2: the interpretation
+        -> the resolution layer: the leads
+        -> projection, import, the model
+        -> kolofon.rl
 
-Everything after the read runs offline. The read is the only step
-that talks to a model, and it stops without the key.
+The layers stand in this order and each can be removed without
+touching the ones before it. Delete the resolution layer's rows and
+layers 0 to 2 are whole and true.
 
-## Inputs, committed
+## The inputs, committed
 
-- `data/normalized/*.csv` — ten tables, the hand-off from the private
-  build, gated (no gazetteer persons, no private collectors, no
-  proofreader names, no image links). `MANIFEST.json` carries each
-  table's rows, sha256 and licence.
-- `data/calls/<schema-hash>.jsonl` — the read cache. One line per
-  request: the schema hash, the key (class, record, index, state
-  hash), the exact request, and the response with account metadata
-  scrubbed.
+- `data/normalized/*.csv` — the ten tables, one per source view, with
+  `MANIFEST.json`: rows, sha256 and licence per table. The tables are
+  read, not written: law 12 holds their bytes.
+- `data/calls/dbdcfb4f481cd5c2.jsonl` — the read cache, 1,212 lines.
+  One line per request: the schema hash, the key (class, record,
+  index, state hash), the exact request, and the response with the
+  account metadata scrubbed. Its key is the sha256 of `schema.toml`,
+  which never changes.
 
-## The read
+## Layer 0 — the raw datasets
 
-`kolofon read` posts one request per state to the extraction
-endpoint and appends to the cache. The key comes from the
-environment; without it, the step stops. A rerun makes no call: the
-cache is an append log and the reader supersedes, so the last good
-line for a key wins and a truncated read is taken again. The schema
-(`schema.toml`) fixes the fields, and its sha256 keys the cache — so
-that file never changes.
+Writes `Dataset` (5), `Table` (10), `TABLE_OF` and `READ_FROM`, all
+from `MANIFEST.json`. A dataset is a node, not a property value; a row
+is a locator on `READ_FROM` (`row`), never a node. A DREAMSEA Record
+carries two `READ_FROM` relations, one per table. The layer
+interprets nothing, and it writes nothing that the manifest does not
+declare.
 
-## The readings
+## Layer 1 — the structure
 
-`src/domain/readings.ts` turns cache lines into relation rows. The
-law runs here: a value that does not occur verbatim in its state
-produces no row, only a failure record — and a value that names a
-manuscript is not a work at all. Custody is one sentence per state;
-acquisition and content are one record per state.
+The register of fields (`docs/fields.md`) says what each dataset means
+by each column; one emitter per dataset turns the cells into rows
+(`src/domain/native.ts`). The layer writes `Record`, `Page`,
+`Colophon`, `Publication` and `Name`, and the layer-1 relations:
+`IDENTIFIED_BY`, `TITLED`, `CONTAINS`, `HAS_PAGE`, `HAS_COLOPHON`,
+`DESCRIBED_IN`, `HELD_BY`, `LOCATED_IN`, `ORIGINATED_IN`, `WRITTEN_IN`,
+`IN_SCRIPT`, `AUTHORED_BY`, `COPIED_BY`, `SPONSORED_BY`, `COPIED_AT`,
+`IN_COLLECTION`, `RELATED_TO`, `EXHIBITED_IN`, `HAS_SUBJECT`,
+`MENTIONS` and `CALLED`. Every relation carries `origin` and `field`;
+a relation fed by an item carries `slot`; a located relation carries
+`level`; `CONTAINS` carries `script_as_written`; `CALLED` carries
+`table` and `row`, because it does not start at a Record.
 
-## The native rows
+What the layer refuses:
 
-`src/domain/native.ts` turns the committed columns into relation
-rows, one emitter per mapped column, through
-`data/decisions/mapping.csv`. `Anonymous` and empty mean not stated:
-no edge. Refused columns are refused in the mapping, with the note
-that says why.
+- A value that states nothing — empty, `Anonymous`, `none`, `n/a`,
+  `-` — makes no edge and no node.
+- A column with no earning note joins no relation. The register is
+  the agreement.
+- No entity resolution between datasets. Two datasets may write one
+  string; the string is one Name, and the datasets stay apart.
+- No reading of a sentence. The layer stops at the sentence: it says
+  that a field holds a string at a place, never what the sentence
+  means. The verbs, roles and dates that v0 put on prose edges leave.
+- A Wikisource index's parameters ride only on a trusted page (the
+  title fits the scan); otherwise the Record stands with no
+  properties from it.
 
-## The projection and the import
+## Layer 2 — the interpretation
+
+The interpretation step (`src/domain/interpretation.ts`) turns the
+cache lines into mentions and readings. A mention is an address: the
+Record, the field, and `start` to `end` in it. Rule B finds the
+whole-word places of an answer that carries no span, so an
+interpretation always has a place to sit. The layer writes `MENTIONS`
+and `HAS_STRING` from the Record, and `INTERPRETED_AS` from the
+Mention to a Term, with `source`, `confidence` and, when the source
+gives one, a `value`.
+
+Two sources exist. A read is one run of the model over one text:
+custody per sentence, acquisition and content per record. A pattern
+reads the form of one value and needs nothing from outside it; six are
+declared — the ruler title, the bracket gloss, the monk or novice
+title, the shelfmark after "Cf.", the four-digit year, and the
+collection word. Today the layer holds 7,966 mentions and 9,024
+interpretations, 4,304 from the reads and 4,720 from the patterns.
+
+What the layer refuses:
+
+- An interpretation never leaves its input: it compares nothing, not
+  two records, not two datasets, not two strings. Law 3 holds it to
+  the place it was made from.
+- An interpretation attaches to a Mention and to nothing else. A Name
+  is one node for a string; a reading on it would speak for every
+  record at once.
+- The layer is disposable: delete one read's lines or one pattern's
+  output and layer 1 is whole.
+
+## The resolution layer
+
+Six heuristics, one per file under `src/domain/resolution/`, each
+naming the structural properties it reads. The layer writes leads
+beside the strings — `FOLDS_TO`, `FORMS_TO`, `VARIANT_OF`,
+`GLOSS_OF`, `USED_AS` — and every lead carries `heuristic` and
+`basis`. The register, the properties, and what each heuristic
+resolved and refused on this store are `docs/layers.md`.
+
+What the layer refuses:
+
+- A merge. The count of every label is the same before and after the
+  layer runs (law 5); a resolved family is read by traversal.
+- A value we know. A heuristic names no string of the store outside
+  the notation a dataset declares; the lint beside the laws holds the
+  heuristic sources to it.
+- The KB at a distance (item 53). A place resolves to a gazetteer
+  identifier only by its label, as printed or after the fold.
+- A label that several identifiers answer to stops the lead at the
+  label (item 52); only one identifier lets it through.
+- A mark of a script other than Latin survives the fold; a fold blind
+  to the script joins 64 wrong groups in the DREAMSEA titles, and the
+  measurement refused it.
+
+The ledger `data/decisions/verdicts.csv` stands beside the layer: a
+`reject` suppresses the lead of that pair, an `accept` marks it
+decided, and the build reads the file. The report
+`data/resolution/report.json` prints per heuristic what it resolved,
+what it refused, and why.
+
+## The projection, the import, the model
 
 `src/domain/vault.ts` writes the rows as CSVs under `data/import/`
-(uncommitted) and one `relate import` builds `kolofon.rl`: a
-streaming pass, no WAL, no write transactions. A node's name is the
-literal and it is the node's id, so the import refuses a duplicate
-identity and an endpoint it cannot resolve. `data/store-manifest.json`
-records the counts; `mise run check` makes the store prove them.
+(uncommitted), and one `relate import` builds `kolofon.rl`: a
+streaming pass, no WAL, no write transactions. The import's JSON
+report is read back — the counts per label and per type must equal
+the counts the projection wrote, and the rejected rows must be zero.
+The build records the counts in `data/store-manifest.json` and the
+digest of the store it wrote. It then opens the store once for
+writing, stores the document from `ontology.yaml`, applies it as the
+graph type, and writes `docs/model.md` (also on demand: `mise run
+model`).
 
-## The model
+## The laws, the digest
 
-The build then opens the store once for writing and gives it its
-model: `db.ontology.set` stores the document from `ontology.yaml`, and
-`db.ontology.apply` makes it the store's graph type — 163
-constraints. The schema declaration is in `ontology.yaml`; the store
-carries it; `docs/model.md` is written from it.
+`mise run check` prints the twelve laws, one line each, and exits 0
+when they hold; the laws and their negative tests are `docs/laws.md`.
+`mise run digest` hashes the engine's own text over every node and
+relation, and prints how many rows it hashed. The bytes of
+`kolofon.rl` change at every build; the digest is the gate, and the
+build's recorded digest is what the check compares.
 
-## The laws
+## The queries and the outline
 
-`mise run check` prints one line per law and exits 0 when they hold.
-See `docs/laws.md`. `mise run digest` hashes the engine's own text —
-every node and every relation with all its properties — and prints
-how many rows it hashed, so two builds can prove they built the same
-vault and a short answer can never pass for a whole one.
+`mise run query -- <name>` runs one named query of the book; `mise
+run questions` runs all forty with the lint and writes
+`queries/results/`. The lint plans each statement first: a name the
+declared model does not hold is refused in the engine's own words, so
+a question cannot answer nothing silently. A query that returns no
+rows carries its reason, on file and in the results.
 
-## The questions
+`mise run outline` checks the acts of `analysis/acts.yaml` against
+the book and the store, and writes `docs/outline-check.md`: per act,
+its queries in order, what the store answered, and the zero-row
+answers with their reasons.
 
-`mise run query` runs the twenty-three questions, and
-`mise run blocks` checks the story blocks' anchors. Each statement is
-planned with `EXPLAIN` first: a name the declared model does not
-hold is refused in the engine's own words, so a question cannot
-answer nothing silently again. The answers land in `queries/results/`
-and the blocks' verdict in `docs/outline-check.md`.
+## The two bakes
+
+No engine runs in the article. The bake writes
+`article/data/acts.json` from the store — per act, its named queries
+with the statement, the question in plain words, the result in its
+shape, the numbers by rule, and the confidence when the reading has
+one — and the page and the text edition read it at build time. Today
+the file is a fixture, marked `fixture: true`; the contract and the
+publication rules are `docs/article.md`.
+
+The explorer's bake (`pnpm --filter explorer bake`, after the root
+package is compiled) reads the built store with the pinned binary and
+writes the compressed asset beside the page: the meta with the digest
+and the declared model, then the nodes and the relations, sorted. Two
+bakes, one file. The build fails loudly when the asset is missing.
