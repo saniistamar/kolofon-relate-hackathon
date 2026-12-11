@@ -1,83 +1,128 @@
-/* Sound, off unless the reader asks for it (K22). A small generative
-   ring: soft partials at quiet intervals, faded in and out.
-   The AudioContext is created on the first gesture and resumed there;
-   the control's state follows what the page actually delivers. The
-   state is set before the first ring is scheduled (F3), and a stale
-   gain node is disconnected on re-enable so toggles do not leak. */
+/* The recording the designer supplied: Xylophone by adamfk, Freesound
+   83614, CC0. The phrases are joined at the measured repeat so the loop
+   is phase aligned, and a raised-cosine crossfade of two seconds carries
+   the seam. The recording is not fetched until the reader asks for it:
+   sound is off unless asked (K22), and the page opens without a network
+   request it did not ask the reader for.
+
+   The control follows what actually plays. A refused context leaves the
+   button saying so, and the next click retries. */
+
+const MEASURED_RATE = 44_100
+const MEASURED_PERIOD = 2_649_485
 
 export interface Sound {
   toggle(): void
   on(): boolean
 }
 
+/* The seam, in samples, for a recording at any rate. Written back into
+   the decoded buffer: the phrase before the loop point is crossfaded
+   onto the phrase after the period. */
+export function joinPhrases(buffer: AudioBuffer): { loopStart: number; loopEnd: number } {
+  const rate = buffer.sampleRate
+  const period = Math.round((MEASURED_PERIOD * rate) / MEASURED_RATE)
+  const start = 2 * rate
+  const fade = 2 * rate
+  if (buffer.length < period + start + fade) throw new Error("incomplete recording")
+  for (let channel = 0; channel < buffer.numberOfChannels; channel += 1) {
+    const pcm = buffer.getChannelData(channel)
+    for (let i = 0; i < fade; i += 1) {
+      const t = (1 - Math.cos((Math.PI * i) / (fade - 1))) / 2
+      const j = start + i
+      pcm[j + period] = pcm[j + period]! * (1 - t) + pcm[j]! * t
+    }
+  }
+  return { loopStart: (start + fade) / rate, loopEnd: (period + start + fade) / rate }
+}
+
 export function initSound(button: HTMLButtonElement, label: HTMLElement): Sound {
   let ctx: AudioContext | null = null
-  let out: GainNode | null = null
-  let ringing = 0
+  let gain: GainNode | null = null
+  let source: AudioBufferSourceNode | null = null
+  let status: "off" | "loading" | "on" | "error" = "off"
 
-  function setOn(on: boolean): void {
-    button.setAttribute("aria-pressed", String(on))
-    button.setAttribute("aria-label", on ? "Mute sound" : "Enable sound")
-    label.textContent = on ? "Sound on" : "Sound off"
-    button.classList.toggle("on", on)
+  function show(next: typeof status): void {
+    status = next
+    const playing = next === "on"
+    button.setAttribute("aria-pressed", String(playing))
+    button.setAttribute(
+      "aria-label",
+      next === "error" ? "Retry sound" : playing ? "Mute sound" : "Enable sound",
+    )
+    label.textContent = next === "error" ? "Retry sound" : playing ? "Sound on" : "Sound off"
+    button.classList.toggle("on", playing)
+    button.classList.toggle("error", next === "error")
   }
 
-  /* A ring plays and schedules the next one. The state guard lives in
-     the scheduler below, not here: ring() must never be blocked by the
-     state it is about to run under. */
-  function ring(): void {
-    if (!out || !ctx) return
-    const base = [146.83, 220, 293.66, 329.63, 440, 587.33][Math.floor(Math.random() * 6)] ?? 220
-    for (const i of [1, 2.005, 3.01]) {
-      const osc = ctx.createOscillator()
-      const gain = ctx.createGain()
-      const t = ctx.currentTime
-      osc.frequency.value = base * i
-      osc.connect(gain)
-      gain.connect(out)
-      gain.gain.setValueAtTime(0.0001, t)
-      gain.gain.exponentialRampToValueAtTime(0.28 / (i * i), t + 0.057)
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 7 / i)
-      osc.start(t)
-      osc.stop(t + 7.1)
-    }
-    ringing = window.setTimeout(() => {
-      if (button.getAttribute("aria-pressed") === "true") ring()
-    }, 1700 + Math.random() * 2900)
+  function close(): void {
+    ctx?.close().catch(() => undefined)
+    ctx = null
+    gain = null
+    source = null
   }
 
-  async function enable(): Promise<boolean> {
+  async function enable(): Promise<void> {
+    if (status === "loading") return
+    show("loading")
     try {
-      ctx = ctx ?? new AudioContext()
+      ctx = ctx ?? new AudioContext({ sampleRate: MEASURED_RATE })
       await ctx.resume()
-      out?.disconnect()
-      out = ctx.createGain()
-      out.gain.value = 0
-      out.connect(ctx.destination)
-      out.gain.setTargetAtTime(0.17, ctx.currentTime, 0.85)
-      setOn(true)
-      ring()
-      return ctx.state === "running"
+      if (ctx.state !== "running") throw new Error("the context did not start")
+      const response = await fetch("assets/xylophone.mp3")
+      if (!response.ok) throw new Error("the recording is unavailable")
+      const buffer = await ctx.decodeAudioData(await response.arrayBuffer())
+      if (ctx !== null && ctx.state !== "running") await ctx.resume()
+      const player = ctx
+      if (player === null) throw new Error("the context went away")
+      gain = player.createGain()
+      gain.gain.setValueAtTime(0, player.currentTime)
+      gain.connect(player.destination)
+      source = player.createBufferSource()
+      source.buffer = buffer
+      Object.assign(source, joinPhrases(buffer))
+      source.loop = true
+      source.connect(gain)
+      gain.gain.linearRampToValueAtTime(0.32, player.currentTime + 1.8)
+      source.start(player.currentTime)
+      show(player.state === "running" ? "on" : "error")
     } catch {
-      setOn(false)
-      return false
+      close()
+      show("error")
     }
   }
 
-  async function toggle(): Promise<void> {
-    if (button.getAttribute("aria-pressed") === "true") {
-      setOn(false)
-      window.clearTimeout(ringing)
-      if (out && ctx) {
-        out.gain.setTargetAtTime(0, ctx.currentTime, 0.16)
-      }
+  async function disable(): Promise<void> {
+    const player = ctx
+    const g = gain
+    const s = source
+    show("off")
+    if (player === null || g === null || s === null) {
+      close()
       return
     }
-    await enable()
+    const now = player.currentTime
+    const value = g.gain
+    if (typeof value.cancelAndHoldAtTime === "function") value.cancelAndHoldAtTime(now)
+    else {
+      const held = value.value
+      value.cancelScheduledValues(now)
+      value.setValueAtTime(held, now)
+    }
+    value.linearRampToValueAtTime(0, now + 0.65)
+    s.onended = () => close()
+    try {
+      s.stop(now + 0.68)
+    } catch {
+      close()
+    }
   }
 
   button.addEventListener("click", () => {
-    void toggle()
+    if (status === "on" || status === "loading") void disable()
+    else void enable()
   })
-  return { toggle: () => void toggle(), on: () => button.getAttribute("aria-pressed") === "true" }
+
+  show("off")
+  return { toggle: () => button.click(), on: () => status === "on" }
 }

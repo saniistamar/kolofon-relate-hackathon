@@ -1,10 +1,11 @@
 /* The contract of a chapter file.
 
-   A chapter is one screen: its words on the left, its evidence on the
-   right. The words and the bodies of the evidence are free JSX; the
-   fields here are data. Numbers are never data: a chapter is numbered by
-   its place in the list, an evidence by its place after the evidence
-   before it, in document order. */
+   A chapter is one stage: its words on the left, its evidence on the
+   right, and a step for every evidence as the reader scrolls. The words
+   and the bodies of the evidence are free JSX; the fields here are data.
+   Numbers are never data: a chapter is numbered by its place in the list,
+   an evidence by its place after the evidence before it, in document
+   order. */
 
 import type { ReactNode } from "react"
 

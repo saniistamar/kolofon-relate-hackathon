@@ -1,12 +1,12 @@
 # The article: the contract
 
-The article is `article/`: one list of chapters, one screen a chapter,
-the words on the left and the evidence on the right. A chapter stands on
-its own: there is no act and no group above it. Every number, row and
-quotation on the page is read from `article/data/article.json`, which the
-bake writes from the store and the article's own questions. The graph does
-not tell the story (kolofon/004 D3); this page is the contract, and when
-this page and the code disagree, the entry wins.
+The article is `article/`: one list of chapters, one stage for the whole
+story, the words on the left and the evidence on the right. A chapter
+stands on its own: there is no act and no group above it. Every number,
+row and quotation on the page is read from `article/data/article.json`,
+which the bake writes from the store and the article's own questions. The
+graph does not tell the story (kolofon/004 D3); this page is the contract,
+and when this page and the code disagree, the entry wins.
 
 ## The spine
 
@@ -23,8 +23,19 @@ A chapter is one file in `article/content/chapter/`. Its shape is
 | `prose` | A few short paragraphs, as JSX. They set the reader up for the widget; a `<Ref to="…">` opens that evidence. |
 | `evidence` | `<Evidence>` elements, in tab order, five at most. The first is open. |
 
-A chapter is one screen: the words and their widget fit the viewport.
-A chapter that cannot fit is a drafting defect, and the gate fails it.
+A chapter is one screen on the stage: its name, its primer and its
+panel share the viewport, and the evidence steps past the primer as the
+reader scrolls. A step that cannot fit the stage is a drafting defect,
+and the gate fails it. A panel taller than the stage scrolls, and the
+scrollbar says so.
+
+The story is one stage. `.reader` pins for the whole list, and every
+evidence is a step inside it; native scroll chooses the step. A tab, a
+citation, the left rail and the chapter index all jump to a step. The
+primer is one element for its chapter, so a step within the chapter
+re-enters nothing; only the underline moves. Under reduced motion the
+stage unpins and the steps are laid out in order, so the page reads
+continuously.
 
 The words are a primer, not the chapter. They say just enough to give
 context for what is on the widget, in a storyteller's voice, and the
@@ -140,11 +151,12 @@ The rules are pure functions in `article/src/rules.ts`, and each has a
 test that proves it fails on a defect.
 
 `article/scripts/gate.mjs` runs after the build, on the installed Edge,
-headless: every chapter one screen at two widths, every tab of every
-chapter opened and measured against its panel, every reference clicked
-and found to open the tab it names, the chapter index holding every
-chapter, and `read.html` holding every chapter and every evidence line.
-Its counts are read from the page; none is typed.
+headless: every chapter on one stage at four widths, every step reached
+with its words and panel inside the stage, every tab opened and measured,
+every reference clicked and found to open the evidence it names, the
+chapter index and the rail holding every chapter, the motion switch
+stilling and returning the page, and `read.html` holding every chapter and
+every evidence line. Its counts are read from the page; none is typed.
 
 ## The rules of publication
 
@@ -164,7 +176,12 @@ Its counts are read from the page; none is typed.
 
 ## What the page is not
 
-The plate and the sound are the designer's. The staged scroll motion of
-the design sheet is not built: the page moves as the reader scrolls, and
-a reduced-motion preference stills the plate. Mobile is untested, and the
-text edition is the reader's fallback there.
+The plate and the sound are the designer's. The plate is the designer's
+carving over the bake's own row, and its lettering is a display sample in
+Noto Sans Balinese, never a transcription; the licences sit beside the
+assets. The sound is the designer's xylophone recording (adamfk, CC0),
+looped at its measured seam and silent until the reader asks for it. The
+staged scroll of the design sheet is built: one sticky stage, a step for
+every evidence, and a reduced-motion preference that lays the steps out in
+order. Mobile is gated at 390 pixels, and the text edition is still every
+reader's fallback.

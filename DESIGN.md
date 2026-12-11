@@ -42,27 +42,40 @@ stands in the built page. The red thread is gone: the page marks
 the citation whose evidence is open, and draws no line to the panel.
 
 Refused, on the user's ruling (R3): the designer's prose, which is
-provisional by definition, and the page code, which was React. React
-is dropped (R7); the page is vanilla TypeScript with GSAP 3.15.1 for
-the entrances (D5, R16), and no UI state library — the parts did not
-need one. The Balinese face of the artifact's plate lettering is
-dropped too: the project holds no licence for it, and a licence the
-project does not hold is a non-goal. The plate is drawn instead —
-canvas lettering that says it is decorative and never a
-transcription — and the carving image of the artifact is not carried;
-the plate is drawn rather than the designer's carving.
+provisional by definition. What the first rebuild refused on licence
+grounds is now carried (kolofon/010): the artifact ships the Noto Sans
+Balinese face under the SIL Open Font License, and its carving is the
+designer's reconstruction. The plate draws the bake's own row over that
+carving, and its lettering is a display sample, never a transcription;
+the footer credits both and the licence file sits beside the assets.
+
+The page is React 19.3.1 (kolofon/005 D1); GSAP 3.15.1 runs the cover's
+entrance and its scroll. The stage is built: one sticky reading stage,
+a step for every evidence, and still mode that unpins it and reads in
+order.
 
 ## The decisions of this rebuild
 
-- **The page is vanilla TypeScript.** Vite builds it; GSAP runs the
-  named entrances; nothing else frames it. No CDN, no network at
-  runtime; the build runs offline.
-- **The panel and the plate.** The panel carries the named query's
-  result in its shape, with the statement one click away. The plate is
-  the canvas lontar behind the words, opening as the reader scrolls.
-  The red thread that once ran from the active passage to its panel is
-  gone; a citation is a number in the words, and the one whose evidence
-  is open is underlined.
+- **The page is React 19.3.1.** Vite builds it from the tsconfig's
+  jsx transform (kolofon/005 D1); GSAP runs the cover's entrance and its
+  scroll; nothing else frames it. No CDN, no network at runtime; the
+  build runs offline.
+- **The stage.** The story is one sticky stage, and a step for every
+  evidence. The chapter's words stand on the left and the panel on the
+  right; native scroll turns the step, the chapter title fans out at a
+  boundary and settles at the next, and the rail, the step controls,
+  the tabs and the chapter index all jump. The primer is one element
+  for the chapter, so moving evidence within a chapter re-enters no
+  words: only the underline moves. The panel scrolls when its evidence
+  is taller than the stage. Still mode unpins the stage and lays every
+  step out in order.
+- **The cover.** The title parts as the reader leaves it, the
+  conjunction drifting out letter by letter, and the plate opens and
+  turns with the scroll. The plate is the canvas lontar behind the
+  words; its cover is the designer's carving, its lettering a display
+  sample in Noto Sans Balinese. The red thread that once ran from the
+  active passage to its panel is gone; a citation is a number in the
+  words, and the one whose evidence is open is underlined.
 - **Ink on ivory, and the vermilion.** Four tokens carry the page:
   paper `#f5efe3`, ink `#211e18`, vermilion `#a6321e`, rule
   `#bfb6a5`. Vermilion is the reference and nothing else — the
@@ -72,8 +85,10 @@ the plate is drawn rather than the designer's carving.
   through @fontsource, pinned by the lockfile, each under the SIL
   licence with the licence file beside it (step 2.1): Instrument
   Serif for the title, Newsreader for continuous reading, Geist Sans
-  for navigation and database fields. The system faces set nothing
-  but fallbacks.
+  for navigation and database fields. The plate's lettering adds Noto
+  Sans Balinese, self-hosted from the artifact under the same licence
+  and credited in `article/public/assets/font-licenses.txt`. The
+  system faces set nothing but fallbacks.
 - **The numbers by rule.** A number never renders from the page's
   source; the lint fails the build on a typed number. Where two
   sources gave two numbers, a query settled them and the page prints
@@ -85,9 +100,14 @@ the plate is drawn rather than the designer's carving.
   row's extent — 63 leaves, 35 by 280 mm, four lines to a leaf,
   three holes — and the plate reads its proportions from it, with
   the designer's proportions as the fallback for a row that does not
-  carry them, and the page says which it used (R17).
+  carry them, and the page says which it used (R17). The carving is
+  the designer's reconstruction; the page carries no photograph of the
+  manuscript.
 - **Sound is an option, off unless the reader asks for it** (K22),
-  and the control follows what actually plays.
+  and the control follows what actually plays. The recording is the
+  designer's xylophone (adamfk, Freesound 83614, CC0), decoded when the
+  reader enables it, looped at its measured seam with a two-second
+  crossfade and a 1.8 s fade in. Nothing is fetched before the click.
 - **The reveal is a scene after the coda** (R1): the questions put to
   the graph, in the order they were asked, and the paths of five of
   them, drawn in the page's own ink and vermilion. No statement on

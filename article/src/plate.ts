@@ -3,8 +3,12 @@
    63 leaves, each 35 by 280 millimetres, four lines to a leaf, two
    carved wooden covers, three holes, a binding cord. Centimetre
    proportions are normalised to a leaf width of one: a leaf spans
-   eight units by one. The textures are procedural; the page bundles
-   no photograph of the manuscript and no font for its script.
+   eight units by one.
+
+   The carving is the designer's reconstruction, carried as the cover
+   texture; the lettering is a display sample in Noto Sans Balinese,
+   never a transcription of the manuscript. Both are named in the
+   footer and the licences sit beside them.
 
    The motion numbers are the ones the design sheet carries. Reduced
    motion freezes the drift and the opening still answers to scroll. */
@@ -35,101 +39,6 @@ function surface(w: number, h: number): CanvasRenderingContext2D {
   return g
 }
 
-/* Procedural marks in the rhythm of a written line. They quote no text:
-   the about sheet says so, and the page bundles no Balinese face.
-   The rows follow the row's own count of writing lines. */
-function marks(g: CanvasRenderingContext2D, r: RNG, W: number, lines: number, holeCount: number): void {
-  const firstBase = 57
-  const lastBase = 246
-  const step = lines > 1 ? (lastBase - firstBase) / (lines - 1) : 0
-  const middle = Math.floor((lines - 1) / 2)
-  const clearRows = new Set([middle, middle + 1])
-  g.fillStyle = "#241e15"
-  for (let row = 0; row < lines; row++) {
-    let x = 80 + r() * 24
-    const baseY = firstBase + row * step
-    while (x < W - 116) {
-      const width = 14 + r() * 26
-      const height = 30 + r() * 14
-      if (clearRows.has(row)) {
-        const positions = holePositions(holeCount)
-        const blocking = positions.some((hx) => x < hx + 56 && x + width > hx - 52)
-        if (blocking) {
-          x = positions[positions.length - 1]! + 56 + 6
-          continue
-        }
-      }
-      const y = baseY + 3 * sin(x * 0.03) + r() * 3
-      const tilt = r() * 0.08 - 0.04
-      g.save()
-      g.translate(x, y)
-      g.rotate(tilt)
-      g.lineWidth = 3 + r() * 2
-      g.strokeStyle = "#241e15"
-      g.lineCap = "round"
-      /* the stem */
-      g.beginPath()
-      g.moveTo(width / 2, -height * 0.55)
-      g.lineTo(width / 2, height * 0.45)
-      g.stroke()
-      /* the bowls, one to three, hung on the stem */
-      const bowls = 1 + Math.floor(r() * 3)
-      for (let b = 0; b < bowls; b++) {
-        const by = -height * 0.4 + (b * height) / 3.2
-        const bw = width * (0.36 + r() * 0.3)
-        g.beginPath()
-        if (r() > 0.5) g.arc(bw * 0.6, by, bw * 0.5, -0.6, 2.4)
-        else g.ellipse(bw * 0.5, by, bw * 0.55, bw * 0.34, r() * 0.6 - 0.3, 0, 2 * Math.PI)
-        g.stroke()
-      }
-      /* a vowel mark above or below, sometimes */
-      if (r() > 0.55) {
-        const above = r() > 0.5
-        g.beginPath()
-        g.moveTo(width * 0.2, above ? -height * 0.72 : height * 0.6)
-        g.lineTo(width * 0.2 + 8 + r() * 8, above ? -height * 0.86 : height * 0.72)
-        g.stroke()
-      }
-      g.restore()
-      x += width + 6 + r() * 10
-    }
-  }
-}
-
-function leafTexture(seed: number, lines: number, holeCount: number): HTMLCanvasElement {
-  const W = 2400
-  const H = 300
-  const g = surface(W, H)
-  const r = rng(seed)
-  g.fillStyle = "#f3e8d0"
-  g.fillRect(0, 0, W, H)
-  marks(g, r, W, lines, holeCount)
-  /* With one line per leaf there is nothing to space, so the leaf
-     renders no rule lines rather than NaN (F4). */
-  if (lines > 1) {
-    for (let j = 0; j < lines; j++) {
-      const baseY = 57 + (j * (246 - 57)) / (lines - 1)
-      g.fillStyle = "#1d161363"
-      g.fillRect(25, baseY + 20, 2350, 1.3)
-    }
-  }
-  for (let j = 0; j < 2400; j++) {
-    g.fillStyle = "#31211571"
-    g.fillRect(r() * W, r() > 0.5 ? r() ** 4 * 20 : H - r() ** 4 * 20, r() * 24, 1 + r() * 3)
-  }
-  const shade = g.createLinearGradient(0, 0, 0, H)
-  shade.addColorStop(0, "#30251e69")
-  shade.addColorStop(0.22, "#4031200c")
-  shade.addColorStop(1, "#ffffff00")
-  g.fillStyle = shade
-  g.fillRect(0, 0, W, H)
-  holes(g, holeCount)
-  g.strokeStyle = "#211e18"
-  g.lineWidth = 6
-  g.strokeRect(1, 1, W - 2, H - 2)
-  return g.canvas
-}
-
 /* The holes the row declares: the designer's three sit where the
    original sits; other counts spread evenly between the ends. */
 function holePositions(count: number): number[] {
@@ -154,6 +63,75 @@ function holes(g: CanvasRenderingContext2D, count: number): void {
       g.fill()
     }
   }
+}
+
+/* A display sample of the script in the face the designer chose. The
+   words are illustrative: no leaf of Add MS 12277 is transcribed. */
+const GLYPHS = Array.from("ᬓᬕᬘᬚᬜᬡᬢᬤᬦᬧᬩᬫᬬᬭᬮᬯᬲᬳᬅᬇ᭞ᬱᬖᬰ")
+const MARKS = ["ᬸ", "ᬶ", "ᬾ", "ᬵ"]
+
+function marks(g: CanvasRenderingContext2D, r: RNG, W: number, lines: number, holeCount: number): void {
+  const firstBase = 57
+  const lastBase = 246
+  const step = lines > 1 ? (lastBase - firstBase) / (lines - 1) : 0
+  const clear = new Set([Math.floor((lines - 1) / 2), Math.floor((lines - 1) / 2) + 1])
+  const positions = holePositions(holeCount)
+  g.fillStyle = "#241e15"
+  g.font = "43px Bali, serif"
+  for (let row = 0; row < lines; row++) {
+    let x = 80
+    const baseY = firstBase + row * step
+    while (x < W - 116) {
+      const glyph = GLYPHS[Math.floor(r() * GLYPHS.length)] ?? GLYPHS[0]!
+      const char = glyph + (r() > 0.6 ? MARKS[Math.floor(r() * MARKS.length)] ?? "" : "")
+      const width = g.measureText(char).width
+      if (clear.has(row)) {
+        const blocking = positions.some((hx) => x < hx + 56 && x + width > hx - 52)
+        if (blocking) {
+          x = (positions[positions.length - 1] ?? x) + 56 + 6
+          continue
+        }
+      }
+      g.save()
+      g.translate(x, baseY + 3 * sin(x * 0.03) + r() * 3)
+      g.rotate(r() * 0.08 - 0.04)
+      g.fillText(char, 0, 0)
+      g.restore()
+      x += width + r() * 4 + 2
+    }
+  }
+}
+
+function leafTexture(seed: number, lines: number, holeCount: number): HTMLCanvasElement {
+  const W = 2400
+  const H = 300
+  const g = surface(W, H)
+  const r = rng(seed)
+  g.fillStyle = "#f3e8d0"
+  g.fillRect(0, 0, W, H)
+  marks(g, r, W, lines, holeCount)
+  if (lines > 1) {
+    for (let j = 0; j < lines; j++) {
+      const baseY = 57 + (j * (246 - 57)) / (lines - 1)
+      g.fillStyle = "#1d161363"
+      g.fillRect(25, baseY + 20, 2350, 1.3)
+    }
+  }
+  for (let j = 0; j < 2400; j++) {
+    g.fillStyle = "#31211571"
+    g.fillRect(r() * W, r() > 0.5 ? r() ** 4 * 20 : H - r() ** 4 * 20, r() * 24, 1 + r() * 3)
+  }
+  const shade = g.createLinearGradient(0, 0, 0, H)
+  shade.addColorStop(0, "#30251e69")
+  shade.addColorStop(0.22, "#4031200c")
+  shade.addColorStop(1, "#ffffff00")
+  g.fillStyle = shade
+  g.fillRect(0, 0, W, H)
+  holes(g, holeCount)
+  g.strokeStyle = "#211e18"
+  g.lineWidth = 6
+  g.strokeRect(1, 1, W - 2, H - 2)
+  return g.canvas
 }
 
 function edgeTexture(seed: number, plies: number): HTMLCanvasElement {
@@ -185,53 +163,43 @@ function edgeTexture(seed: number, plies: number): HTMLCanvasElement {
   return g.canvas
 }
 
-/* A carved cover, drawn: dark filigree on cream, with the row's holes. */
-function coverTexture(seed: number, holeCount: number): HTMLCanvasElement {
+/* The designer's carving, carried as the cover texture. A bake with no
+   image draws the fallback: dark filigree on cream. */
+function coverTexture(seed: number, holeCount: number, carving: HTMLImageElement): HTMLCanvasElement {
   const W = 2400
   const H = 300
   const g = surface(W, H)
   const r = rng(seed)
   g.fillStyle = "#f3e8d0"
   g.fillRect(0, 0, W, H)
-  g.save()
-  g.strokeStyle = "#2a2318"
-  g.fillStyle = "#2a2318"
-  g.lineCap = "round"
-  const ornament = (cx: number, cy: number, radius: number, petals: number): void => {
-    for (let p = 0; p < petals; p++) {
-      const a = (p / petals) * 2 * Math.PI + r() * 0.12
-      const pr = radius * (0.4 + r() * 0.34)
-      g.lineWidth = 4 + r() * 5
-      g.beginPath()
-      g.arc(cx + cos(a) * radius * 0.42, cy + sin(a) * radius * 0.42, pr, a - 1.1, a + 1.1)
-      g.stroke()
-    }
-    g.lineWidth = 5
-    g.beginPath()
-    g.arc(cx, cy, radius * 0.2, 0, 2 * Math.PI)
-    g.stroke()
-  }
-  const clusters = 9
-  for (let c = 0; c < clusters; c++) {
-    const cx = 200 + (c * (W - 400)) / (clusters - 1) + (r() - 0.5) * 90
-    const cy = 40 + r() * (H - 90)
-    ornament(cx, cy, 60 + r() * 66, 6 + Math.floor(r() * 5))
-    /* vines running out of the rosette */
-    for (let v = 0; v < 3; v++) {
-      g.lineWidth = 2.6 + r() * 2.4
-      g.beginPath()
-      let x = cx
-      let y = cy
-      g.moveTo(x, y)
-      for (let s = 0; s < 5; s++) {
-        x += (r() - 0.5) * 220
-        y += (r() - 0.5) * 130
-        g.quadraticCurveTo(x + (r() - 0.5) * 60, y + (r() - 0.5) * 60, x, y)
+  if (carving.naturalWidth > 0) {
+    g.drawImage(carving, 0, 0, W, H)
+  } else {
+    g.save()
+    g.strokeStyle = "#2a2318"
+    g.fillStyle = "#2a2318"
+    g.lineCap = "round"
+    const clusters = 9
+    for (let c = 0; c < clusters; c++) {
+      const cx = 200 + (c * (W - 400)) / (clusters - 1) + (r() - 0.5) * 90
+      const cy = 40 + r() * (H - 90)
+      const radius = 60 + r() * 66
+      const petals = 6 + Math.floor(r() * 5)
+      for (let p = 0; p < petals; p++) {
+        const a = (p / petals) * 2 * Math.PI + r() * 0.12
+        const pr = radius * (0.4 + r() * 0.34)
+        g.lineWidth = 4 + r() * 5
+        g.beginPath()
+        g.arc(cx + cos(a) * radius * 0.42, cy + sin(a) * radius * 0.42, pr, a - 1.1, a + 1.1)
+        g.stroke()
       }
+      g.lineWidth = 5
+      g.beginPath()
+      g.arc(cx, cy, radius * 0.2, 0, 2 * Math.PI)
       g.stroke()
     }
+    g.restore()
   }
-  g.restore()
   for (let j = 0; j < 1600; j++) {
     g.fillStyle = "#31211571"
     g.fillRect(r() * W, r() > 0.5 ? r() ** 4 * 20 : H - r() ** 4 * 20, r() * 24, 1 + r() * 3)
@@ -272,10 +240,13 @@ export function initPlate(canvas: HTMLCanvasElement, still: boolean, spec?: Plat
   let py = 0
   let dirty = true
   let ended = false
-  const leaves = [2, 5, 8, 23].map((n) => leafTexture(n * 7919, lines, holeCount))
-  const top = coverTexture(104729, holeCount)
-  const edge = edgeTexture(15485863, leavesCount)
-  canvas.classList.add("ready")
+  let ready = false
+  let leaves: HTMLCanvasElement[] = []
+  let top: HTMLCanvasElement | null = null
+  let edge: HTMLCanvasElement | null = null
+
+  const carving = new Image()
+  carving.src = "assets/carving.webp"
 
   function resize(): void {
     width = canvas.clientWidth
@@ -298,6 +269,22 @@ export function initPlate(canvas: HTMLCanvasElement, still: boolean, spec?: Plat
   window.addEventListener("scroll", change, { passive: true })
   window.addEventListener("pointermove", pointer)
 
+  /* The textures wait for the carving and the face: lettering drawn
+     before the font lands would set in the fallback. A missing asset
+     is not fatal — the fallback draws. */
+  void Promise.allSettled([
+    carving.decode(),
+    document.fonts.load("43px Bali", "ᬭ"),
+  ]).then(() => {
+    if (ended) return
+    leaves = [2, 5, 8, 23].map((n) => leafTexture(n * 7919, lines, holeCount))
+    top = coverTexture(104729, holeCount, carving)
+    edge = edgeTexture(15485863, leavesCount)
+    ready = true
+    dirty = true
+    canvas.classList.add("ready")
+  })
+
   const clamp = (x: number) => min(1, Math.max(0, x))
   const smooth = (x: number) => {
     const c = clamp(x)
@@ -306,7 +293,8 @@ export function initPlate(canvas: HTMLCanvasElement, still: boolean, spec?: Plat
 
   function draw(time: number): void {
     frame = requestAnimationFrame(draw)
-    if ((!dirty && (still || window.scrollY > height || time - prev < 40)) || document.hidden) return
+    if (!ready || (!dirty && (still || window.scrollY > height || time - prev < 40)) || document.hidden) return
+    if (top === null || edge === null) return
     dirty = false
     prev = time
     const w = width
@@ -412,6 +400,8 @@ export function initPlate(canvas: HTMLCanvasElement, still: boolean, spec?: Plat
     }
     tail(L, -1)
     tail(R, 1)
+    const cover = top
+    const side = edge
     function board(y: number, z: number, thickness: number, tex: HTMLCanvasElement, wood = false, tilt = 0, fan = 0): (x: number, b: number) => [number, number] {
       const X = wood ? leafRatio * 0.5075 : leafRatio / 2
       const Y = wood ? 0.527 : 0.5
@@ -424,12 +414,12 @@ export function initPlate(canvas: HTMLCanvasElement, still: boolean, spec?: Plat
       const Cb = v(-X, Y, -thickness)
       const Db = v(X, Y, -thickness)
       const sign = yaw + fan > 0 ? -1 : 1
-      const side = [v(sign * X, -Y), v(sign * X, Y), v(sign * X, Y, -thickness), v(sign * X, -Y, -thickness)]
-      poly(side, "#393329")
+      const flank = [v(sign * X, -Y), v(sign * X, Y), v(sign * X, Y, -thickness), v(sign * X, -Y, -thickness)]
+      poly(flank, "#393329")
       if (thickness > 0.04) {
-        map(edge, side[0] ?? [0, 0], side[1] ?? [0, 0], side[3] ?? [0, 0])
-        poly(side, wood ? "#1c170fb0" : "#231f1640")
-        map(edge, C, D, Cb)
+        map(side, flank[0] ?? [0, 0], flank[1] ?? [0, 0], flank[3] ?? [0, 0])
+        poly(flank, wood ? "#1c170fb0" : "#231f1640")
+        map(side, C, D, Cb)
       }
       poly([C, D, Db, Cb], wood ? "#140f0bbd" : thickness < 0.04 ? "#5b4d3c" : null)
       if (wood) {
@@ -448,12 +438,12 @@ export function initPlate(canvas: HTMLCanvasElement, still: boolean, spec?: Plat
       poly([A, B, D, C], null)
       return (x: number, b: number) => v(x, b)
     }
-    board(0.29, -0.38, 0.126, top, true)
-    board(0.29, 0.16, 0.54, leaves[0] ?? top)
+    board(0.29, -0.38, 0.126, cover, true)
+    board(0.29, 0.16, 0.54, leaves[0] ?? cover)
     for (let i = 1; i <= 3; i++) {
-      board(0.29 - open * 0.39 * i, 0.16 + i * open * 0.29, 0.021, leaves[i] ?? top, false, i * 0.028, i * 0.024 * open)
+      board(0.29 - open * 0.39 * i, 0.16 + i * open * 0.29, 0.021, leaves[i] ?? cover, false, i * 0.028, i * 0.024 * open)
     }
-    const cap = board(yTop, zTop, 0.113, top, true, open * 0.18, -0.024 * open)
+    const cap = board(yTop, zTop, 0.113, cover, true, open * 0.18, -0.024 * open)
     for (const x of [-leafRatio * 0.44125, leafRatio * 0.44125]) {
       const [ax, ay] = cap(x, 0)
       const path = new Path2D()
@@ -476,6 +466,5 @@ export function initPlate(canvas: HTMLCanvasElement, still: boolean, spec?: Plat
     window.removeEventListener("resize", resize)
     window.removeEventListener("scroll", change)
     window.removeEventListener("pointermove", pointer)
-    void ended
   }
 }

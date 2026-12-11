@@ -17,6 +17,12 @@ export function Sources({ data }: { readonly data: ArticleData }) {
             ))}
           </ul>
           <p className="digest">Store digest · {data.digest.slice(0, 16)}… · {data.counts.records} records</p>
+          <p className="credit">
+            Plate: the designer's reconstruction of the lontar; the carving and the
+            lettering are illustrative. Music: adamfk,{" "}
+            <a href="https://freesound.org/people/adamfk/sounds/83614/" target="_blank" rel="noopener">Xylophone</a>{" "}
+            (CC0), looped.
+          </p>
         </div>
         {notes}
       </div>

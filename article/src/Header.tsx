@@ -43,7 +43,10 @@ export function Header({ current, total, kicker, onChapters }: HeaderProps) {
 
   return (
     <header className={`top${reading ? " reading" : ""}`}>
-      <a className="logo" href="#cover">Kolofon</a>
+      <a className="logo" href="#cover">
+        <img src="/mark.svg" alt="" />
+        Kolofon
+      </a>
       <button className="current" onClick={onChapters} hidden={!reading || current === 0} aria-label="Current chapter, and the index">
         <span>{pad(current)} / {pad(total)}</span>
         <i />
@@ -51,7 +54,7 @@ export function Header({ current, total, kicker, onChapters }: HeaderProps) {
       </button>
       <nav className="actions">
         <button className="sound" ref={soundButton} aria-pressed="false" aria-label="Enable sound">
-          <svg width="25" height="24" viewBox="0 0 25 24" aria-hidden="true">
+          <svg width="25" height="24" viewBox="0 0 25 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
             <path d="M2 9v6" /><path d="M6 5v14" /><path d="M10 8v8" />
             <path d="M14 3v18" /><path d="M18 7v10" /><path d="M22 10v4" />
           </svg>

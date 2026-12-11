@@ -1,6 +1,5 @@
 import { useReader } from "./numbers"
-import type { ChapterEntry } from "./store"
-import type { EvidenceEntry } from "./store"
+import type { ChapterEntry, EvidenceEntry } from "./store"
 
 function pad(n: number): string {
   return String(n).padStart(2, "0")
@@ -8,17 +7,15 @@ function pad(n: number): string {
 
 export interface WidgetProps {
   readonly entry: ChapterEntry
+  readonly active: EvidenceEntry
 }
 
-/* The panel: the chapter's tabs, and the one evidence open under them.
-   The first tab is open until a <Ref> chooses another. */
-export function Widget({ entry }: WidgetProps) {
+/* The panel: the chapter's tabs, and the evidence the step holds open.
+   The tab strip is the same in every step; the one open is the step the
+   reader is on. A click jumps to that step. */
+export function Widget({ entry, active }: WidgetProps) {
   const reader = useReader()
   const open = reader.openedIn(entry.number)
-  const active: EvidenceEntry | undefined =
-    entry.evidence.find((evidence) => evidence.number === open) ?? entry.evidence[0]
-  if (active === undefined) return null
-
   return (
     <aside className="panel" aria-label={`Evidence of chapter ${pad(entry.number)}`}>
       <div className="panelBar">
@@ -31,7 +28,8 @@ export function Widget({ entry }: WidgetProps) {
             key={evidence.number}
             type="button"
             role="tab"
-            aria-selected={evidence.number === active.number}
+            aria-selected={evidence.number === open}
+            tabIndex={evidence.number === open ? 0 : -1}
             onClick={() => reader.open(evidence)}
           >
             <b>[{evidence.number}]</b> {evidence.label}

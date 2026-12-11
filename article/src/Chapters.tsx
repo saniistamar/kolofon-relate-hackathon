@@ -9,10 +9,13 @@ export interface ChaptersProps {
   readonly entries: readonly ChapterEntry[]
   readonly open: boolean
   readonly onClose: () => void
+  readonly still: boolean
+  readonly onStill: (still: boolean) => void
 }
 
-/* The index: every chapter, in order, by number, name and place. */
-export function Chapters({ entries, open, onClose }: ChaptersProps) {
+/* The index: every chapter, in order, by number, name and place. The
+   secondary row carries the ways out and the motion switch. */
+export function Chapters({ entries, open, onClose, still, onStill }: ChaptersProps) {
   const dialog = useRef<HTMLDialogElement | null>(null)
 
   useEffect(() => {
@@ -24,7 +27,7 @@ export function Chapters({ entries, open, onClose }: ChaptersProps) {
 
   const go = (entry: ChapterEntry): void => {
     onClose()
-    document.getElementById(addressOf(entry))?.scrollIntoView({ behavior: "smooth" })
+    document.getElementById(addressOf(entry))?.scrollIntoView({ behavior: still ? "auto" : "smooth" })
   }
 
   return (
@@ -52,11 +55,12 @@ export function Chapters({ entries, open, onClose }: ChaptersProps) {
         ))}
       </nav>
       <div className="secondary">
-        <a href="#sources" onClick={(event) => {
-          event.preventDefault()
+        <button onClick={() => {
           onClose()
-          document.getElementById("sources")?.scrollIntoView({ behavior: "smooth" })
-        }}>Sources &amp; notes</a>
+          document.getElementById("sources")?.scrollIntoView({ behavior: still ? "auto" : "smooth" })
+        }}>Sources &amp; notes</button>
+        <a href="read.html">Text edition</a>
+        <button onClick={() => onStill(!still)}>{still ? "Enable motion" : "Reduce motion"}</button>
       </div>
     </dialog>
   )

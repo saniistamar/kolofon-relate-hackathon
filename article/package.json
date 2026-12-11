@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "The Kolofon article: one chapter a screen, its words on the left and its evidence on the right, every count baked from the store.",
+  "description": "The Kolofon article: one stage, a step for every evidence, its words on the left and its evidence on the right, every count baked from the store.",
   "license": "MIT",
   "scripts": {
     "dev": "vite --port 4319 --strictPort",
@@ -16,6 +16,7 @@
     "@fontsource/geist-sans": "5.3.1",
     "@fontsource/instrument-serif": "5.3.1",
     "@fontsource/newsreader": "5.3.1",
+    "gsap": "3.15.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
