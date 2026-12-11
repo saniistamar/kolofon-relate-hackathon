@@ -17,21 +17,6 @@ import "./style.css"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import data from "../data/acts.json"
-import coverSource from "../content/prose/cover.md?raw"
-import aboutSource from "../content/prose/about.md?raw"
-import objectSource from "../content/prose/object.md?raw"
-import footerSource from "../content/prose/footer.md?raw"
-import afterwordSource from "../content/prose/afterword.md?raw"
-import act01Source from "../content/prose/act-01.md?raw"
-import act02Source from "../content/prose/act-02.md?raw"
-import act03Source from "../content/prose/act-03.md?raw"
-import act04Source from "../content/prose/act-04.md?raw"
-import act05Source from "../content/prose/act-05.md?raw"
-import act06Source from "../content/prose/act-06.md?raw"
-import act07Source from "../content/prose/act-07.md?raw"
-import act08Source from "../content/prose/act-08.md?raw"
-import act09Source from "../content/prose/act-09.md?raw"
-import act10Source from "../content/prose/act-10.md?raw"
 import { initPlate } from "./plate"
 import { initThread, type Thread } from "./thread"
 import { initPanel, type Panel } from "./panel"
@@ -39,31 +24,10 @@ import { initSheet, type Sheet } from "./sheet"
 import { initSound } from "./audio"
 import { initReveal } from "./reveal"
 import { el } from "./shapes"
-import { parseDoc, slot, fillParagraph } from "./prose"
+import { fillParagraph } from "./prose"
 import type { ActsData, Act, Query } from "./types"
 
 const acts = data as unknown as ActsData
-
-/* The prose lives once, in the files (F2): the page reads them at
-   build time, the text edition reads the same files, and acts.json
-   does not carry prose. */
-const proseById = new Map<string, string[]>()
-for (const source of [
-  act01Source,
-  act02Source,
-  act03Source,
-  act04Source,
-  act05Source,
-  act06Source,
-  act07Source,
-  act08Source,
-  act09Source,
-  act10Source,
-]) {
-  const doc = parseDoc(source)
-  const id = doc.fields.get("id")
-  if (id) proseById.set(id, doc.paragraphs)
-}
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -75,13 +39,13 @@ let gsapContext: gsap.Context | null = null
 let sheet: Sheet
 
 /* ------------------------------------------------------------------ */
-/* The hero, from the provisional prose of the cover.                 */
+/* The hero, from the baked prose of the cover.                       */
 /* ------------------------------------------------------------------ */
 
-const cover = parseDoc(coverSource)
+const coverTitle = acts.prose?.cover.title ?? "Kolofon"
+const coverDeck = acts.prose?.cover.deck ?? ""
 const titleEl = document.getElementById("title")
 const deckEl = document.getElementById("deck")
-const coverTitle = cover.fields.get("title") ?? "Kolofon"
 const plainTitle = coverTitle.replace(/\*/g, "")
 if (titleEl) {
   titleEl.setAttribute("aria-label", plainTitle)
@@ -95,9 +59,8 @@ if (titleEl) {
     titleEl.append(span, document.createTextNode(" "))
   }
 }
-if (deckEl) {
-  const deck = cover.fields.get("deck")
-  if (deck) fillParagraph(deckEl, deck)
+if (deckEl && coverDeck.length > 0) {
+  fillParagraph(deckEl, coverDeck)
 }
 
 /* ------------------------------------------------------------------ */
@@ -111,7 +74,7 @@ const threads: Thread[] = []
 const panels: { panel: Panel; pin: HTMLElement; wrap: HTMLElement }[] = []
 
 function renderAct(act: Act, actIndex: number): void {
-  const section = el("section", "passage")
+  const section = el("section", act.queries.length > 0 ? "passage" : "passage solo")
   section.id = act.id
   section.dataset.ch = String(actIndex + 1)
 
@@ -123,7 +86,7 @@ function renderAct(act: Act, actIndex: number): void {
   prose.append(h2)
 
   let pin: HTMLElement | null = null
-  const paragraphs = proseById.get(act.id) ?? act.prose ?? []
+  const paragraphs = act.prose ?? []
   paragraphs.forEach((paragraphText) => {
     const p = el("p")
     fillParagraph(p, paragraphText)
@@ -167,21 +130,18 @@ function renderAct(act: Act, actIndex: number): void {
 }
 
 for (const [i, act] of acts.acts.entries()) renderAct(act, i)
-initReveal(walkEl, acts, afterwordSource)
+initReveal(walkEl, acts)
 
 /* ------------------------------------------------------------------ */
 /* The footer: the five datasets and their licences, from the bake,   */
-/* and the editorial notes from the provisional prose.                */
+/* and the editorial notes from the baked prose.                      */
 /* ------------------------------------------------------------------ */
 
 const refs = document.getElementById("refs")
 if (refs) {
-  const footer = parseDoc(footerSource)
-  const slots = new Map<string, string>()
-  for (const paragraph of footer.paragraphs) {
-    const s = slot(paragraph)
-    slots.set(s.key, s.text)
-  }
+  const slots = new Map<string, string>(
+    Object.entries(acts.prose?.footer ?? { data: "", scholarship: "", draft: "" })
+  )
   const dataCol = el("div")
   dataCol.append(el("h3", undefined, "The data"))
   const dataText = el("p")
@@ -224,7 +184,7 @@ function startPlate(): void {
   destroyPlate?.()
   const canvas = document.getElementById("plate")
   if (canvas instanceof HTMLCanvasElement) {
-    destroyPlate = initPlate(canvas, still, acts.plate)
+    destroyPlate = initPlate(canvas, still, acts.plate ?? undefined)
   }
 }
 
@@ -276,7 +236,6 @@ sheet = initSheet(
   dialogEl,
   sheetBody,
   acts,
-  { about: aboutSource, object: objectSource },
   go,
   { still, toggle: () => setStill(!still) },
 )

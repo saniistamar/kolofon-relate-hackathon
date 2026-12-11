@@ -13,6 +13,8 @@ import { modelPage } from "./model-page.ts"
 import { Vault } from "./vault.ts"
 import type { Row } from "./rows.ts"
 import {
+  afterLedgerCounts,
+  applyVerdictLedger,
   claimsFindings,
   countsAgree,
   digestFindings,
@@ -24,6 +26,7 @@ import {
   mentionPlaceFindings,
   modelPageFindings,
   ontologyAgreementFindings,
+  reportLeadCounts,
   rowModelFindings,
   secretFindings,
   silentShortfallFindings,
@@ -235,7 +238,7 @@ describe("law 3: an interpretation never leaves its input", () => {
 
 // --- law 4 -------------------------------------------------------------------
 
-describe("law 4: identity is the literal", () => {
+describe("law 4: no two Names share one string", () => {
   it("holds when no two Names share one string", () => {
     expect(duplicateNameFindings(["alpha", "beta"])).toEqual([])
   })
@@ -305,6 +308,18 @@ describe("law 5: nothing merges", () => {
     after.add(nodeRow("Name", "alpha/beta")) // a merge by the back door
     expect(labelCountsStable(countsOf(before), countsOf(after)))
       .toEqual(["Name: 2 before the resolution layer, 3 after"])
+  })
+
+  it("caps its lines at ten with the true remainder", () => {
+    const before: Record<string, number> = {}
+    const after: Record<string, number> = {}
+    for (let i = 0; i < 12; i++) {
+      before[`L${i}`] = 1
+      after[`L${i}`] = 2
+    }
+    const found = labelCountsStable(before, after)
+    expect(found).toHaveLength(11)
+    expect(found[10]).toBe("...and 2 more")
   })
 })
 
@@ -420,7 +435,7 @@ describe("law 8: the store gives back what the projection wrote", () => {
 
 // --- law 9 -------------------------------------------------------------------
 
-describe("law 9: two builds, one digest", () => {
+describe("law 9: the store equals its recorded digest", () => {
   it("holds when the recorded digest is the store's", () => {
     expect(digestFindings("abc", "abc")).toEqual([])
   })
@@ -499,5 +514,58 @@ describe("law 12: nothing secret, and the manifest agrees", () => {
     expect(manifestAgreementFindings(
       declared, [{ file: "t.csv", sha256: "AAA", rows: 5 }], ["t.csv", "u.csv"]
     ).join("\n")).toContain("does not declare it")
+  })
+})
+
+// --- the ledger, as the build applies it --------------------------------------
+
+describe("the verdict ledger, as the build applies it", () => {
+  const leadRow = (src: string, tgt: string, heuristic: string): Row => ({
+    origin: "resolved",
+    dataset: "d",
+    src_label: "Name",
+    src_name: src,
+    relation: "FOLDS_TO",
+    tgt_label: "Name",
+    tgt_name: tgt,
+    props: { heuristic, basis: `${src}->${tgt}` }
+  })
+
+  it("keeps the layer's rows and counts the rejects per heuristic", () => {
+    const rows = [leadRow("a", "b", "fold"), leadRow("c", "d", "fold"), leadRow("e", "f", "gloss")]
+    const verdictOf = new Map([["a -> b\u0000fold", "reject"]])
+    const r = applyVerdictLedger(rows, verdictOf)
+    expect(r.kept).toHaveLength(2)
+    expect(r.accepted).toEqual([])
+    expect(r.suppressed).toEqual(["a -> b (fold)"])
+    expect(r.rejectedByHeuristic).toEqual({ fold: 1 })
+  })
+
+  it("marks an accepted pair decided and keeps its row", () => {
+    const rows = [leadRow("a", "b", "near_name")]
+    const r = applyVerdictLedger(rows, new Map([["a -> b\u0000near_name", "accept"]]))
+    expect(r.kept).toHaveLength(1)
+    expect(r.accepted).toEqual(["a -> b (near_name)"])
+    expect(r.rejectedByHeuristic).toEqual({})
+  })
+
+  it("keeps both numbers apart: written minus rejected", () => {
+    expect(afterLedgerCounts({ fold: 3, gloss: 2 }, { fold: 1 }))
+      .toEqual({ fold: 2, gloss: 2 })
+    expect(afterLedgerCounts({ fold: 3 }, {})).toEqual({ fold: 3 })
+  })
+})
+
+describe("the report's lead counts, as law 8 compares them", () => {
+  it("prefers what stands after the ledger, and falls back to the layer's own", () => {
+    const report = {
+      heuristics: {
+        fold: { leads: 667, leads_after_ledger: 666 },
+        gloss: { leads: 12 }
+      }
+    }
+    expect(reportLeadCounts(report)).toEqual({ fold: 666, gloss: 12 })
+    expect(reportLeadCounts(undefined)).toBeUndefined()
+    expect(reportLeadCounts({ nope: true })).toBeUndefined()
   })
 })

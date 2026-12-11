@@ -357,12 +357,15 @@ for (const act of acts.acts ?? []) {
       }
     }
 
-    /* F2 stopgap: what the panel prints must be a string the store holds. */
+    /* F2 stopgap: what the panel prints must be a string the store holds.
+       A cell joined with " · " is a display join of several values, not
+       one claimed Name, so it is not held to the single-string check. */
     const names = storeIndex().names
     for (const row of q.result?.rows ?? []) {
       const label = row[0]
       for (const cell of row.slice(1)) {
         if (typeof cell !== "string") continue
+        if (cell.includes(" · ")) continue
         if (shelfmarkPattern.test(cell) && !names.has(cell)) {
           failures.push(`${act.id}/${q.id}: the row prints "${cell}", which is no Name in the store`)
         }
@@ -376,8 +379,13 @@ for (const act of acts.acts ?? []) {
         failures.push(`${act.id}/${q.id}: the quotation's record "${q.quote.record}" is no Name in the store`)
       }
       const value = tableValue(q.quote.record, q.quote.field)
-      if (value !== null && !value.includes(q.quote.text)) {
-        failures.push(`${act.id}/${q.id}: the quoted text occurs verbatim nowhere in ${q.quote.record}'s ${q.quote.field}`)
+      if (value !== null) {
+        /* the panel may mark an excerpt with ellipses; the text between
+           them is what must occur verbatim in the field */
+        const quoted = q.quote.text.replace(/^… /, "").replace(/ …$/, "")
+        if (!value.includes(quoted)) {
+          failures.push(`${act.id}/${q.id}: the quoted text occurs verbatim nowhere in ${q.quote.record}'s ${q.quote.field}`)
+        }
       }
     }
   }
@@ -392,6 +400,7 @@ for (const act of acts.acts ?? []) {
         continue
       }
       const fileStatement = readFileSync(file, "utf8")
+        .replace(/\r\n/g, "\n")
         .split("\n")
         .filter((line) => !line.trim().startsWith("//"))
         .join("\n")

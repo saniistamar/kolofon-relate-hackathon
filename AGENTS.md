@@ -57,7 +57,12 @@ Two sit above the twelve, because no program can check them:
 A lint stands beside the second: the code of a heuristic holds no
 string of the store outside the notation a dataset declares, the
 declared heuristic names, the Terms, and the model's own vocabulary.
-The check prints it as `lint:`.
+It matches whole literals of two characters or more, reads the store's
+values from the Name labels only, and scans the non-test files of
+`src/domain/resolution/` only. The pattern words of layer 2 sit
+outside it by construction, because they are values by design: they
+are the Terms the interpretations write, not strings a heuristic
+guesses. The check prints it as `lint:`.
 
 ## The commands
 

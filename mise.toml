@@ -61,6 +61,10 @@ run = "node dist/cli/main.js outline"
 description = "Model reads of the prose; needs OPENROUTER_API_KEY"
 run = "node dist/cli/main.js read"
 
+[tasks.article]
+description = "Bake article/data/acts.json from the store, the acts and the query book"
+run = "pnpm run build && node dist/cli/main.js article build"
+
 [tasks.serve]
 description = "Serve the store read-only over HTTP and MCP"
 run = "relate serve --read-only --database kolofon.rl --http 7474 --mcp stdio"

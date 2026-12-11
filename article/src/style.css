@@ -541,6 +541,16 @@ pre {
   header { height: 60px; }
 }
 
+/* D1: a heading brought into view by a jump sits clear of the masthead. */
+.passage, .hero, .reveal { scroll-margin-top: calc(clamp(72px, 9.8vh, 110px) + 24px); }
+
+/* D2: an act with no evidence panel takes the measure it deserves. */
+.passage.solo { display: block; }
+.passage.solo .prose { max-width: 62ch; margin: 0 auto; }
+
+/* The baked answers run long; a panel's finding scrolls its own height. */
+.finding { max-height: 72svh; overflow-y: auto; }
+
 /* ------------------------------------------------------------------ */
 /* Still motion                                                        */
 /* ------------------------------------------------------------------ */

@@ -2,6 +2,7 @@
  "heuristics": {
   "fold": {
    "leads": 667,
+   "leads_after_ledger": 667,
    "parameters": {
     "marks": "case, the combining marks of Latin letters, the ASCII full stop, runs of whitespace",
     "refused": "a mark is kept where its base letter is not Latin"
@@ -3353,6 +3354,7 @@
   },
   "gloss": {
    "leads": 12,
+   "leads_after_ledger": 12,
    "parameters": {
     "anchor": "a read or a column of layer 1 names one of the two words elsewhere; the KB never anchors",
     "pairs_considered": 31
@@ -3545,6 +3547,7 @@
   },
   "identifier_form": {
    "leads": 42,
+   "leads_after_ledger": 42,
    "notation_check": [],
    "parameters": {
     "abbreviations": [
@@ -3871,6 +3874,7 @@
   },
   "kb_label": {
    "leads": 0,
+   "leads_after_ledger": 0,
    "parameters": {
     "refusals": "the KB at a distance is refused (item 53); several identifiers stop the lead at the label (item 52)",
     "scope_terms": [
@@ -5056,6 +5060,7 @@
   },
   "kind_by_structure": {
    "leads": 28284,
+   "leads_after_ledger": 28284,
    "parameters": {
     "note": "no rule on strings; the disagreements stay readable and undecided",
     "register_nouns": [
@@ -5101,6 +5106,7 @@
   },
   "near_name": {
    "leads": 22,
+   "leads_after_ledger": 22,
    "parameters": {
     "hub_records": 5,
     "initial_max": 2,

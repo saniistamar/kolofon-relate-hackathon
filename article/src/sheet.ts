@@ -1,9 +1,9 @@
 /* The sheets: the chapters index, the about page, the object sheet and
-   the statement dialog — one native dialog, four pages. */
+   the statement dialog — one native dialog, four pages. The prose comes
+   from the baked acts.json (D6); nothing is typed here. */
 
 import type { ActsData, Query } from "./types"
 import { el, elNS } from "./shapes"
-import { parseDoc, fillParagraph } from "./prose"
 
 export type SheetPage = "chapters" | "about" | "object" | { statement: Query }
 
@@ -21,7 +21,6 @@ export function initSheet(
   dialog: HTMLDialogElement,
   body: HTMLElement,
   data: ActsData,
-  docs: { about: string; object: string },
   go: (id: string) => void,
   motion: { still: boolean; toggle(): void },
 ): Sheet {
@@ -61,6 +60,13 @@ export function initSheet(
     head.append(h2, closeBtn)
     return head
   }
+  function paragraphsOf(source: string[] | undefined): HTMLElement[] {
+    return (source ?? []).map((p) => {
+      const node = el("p")
+      node.textContent = p
+      return node
+    })
+  }
   function chapters(): HTMLElement[] {
     const nav = el("nav")
     data.acts.forEach((act, i) => {
@@ -95,30 +101,14 @@ export function initSheet(
     return [nav, secondary]
   }
   function about(): HTMLElement[] {
-    const doc = parseDoc(docs.about)
-    const paras = doc.paragraphs.map((p) => {
-      const node = el("p")
-      fillParagraph(node, p)
-      return node
-    })
+    const paras = paragraphsOf(data.prose?.about)
     const digest = el("p", "note")
     digest.textContent = `Store digest · ${data.digest}`
-    if (data.fixture) {
-      const fixture = el("p", "note")
-      fixture.textContent =
-        "The data on this page is a fixture, written by hand while the bake is still to run. Every number will come from the store once the bake lands; nothing here pretends otherwise."
-      paras.push(fixture)
-    }
     paras.push(digest)
     return paras
   }
   function object(): HTMLElement[] {
-    const doc = parseDoc(docs.object)
-    const paras = doc.paragraphs.map((p) => {
-      const node = el("p")
-      fillParagraph(node, p)
-      return node
-    })
+    const paras = paragraphsOf(data.prose?.object)
     /* F4: the page says which proportions the plate used. */
     const plate = data.plate
     const which = el("p", "note")
@@ -131,25 +121,37 @@ export function initSheet(
   function statement(q: Query): HTMLElement[] {
     const h3 = el("h3", undefined, q.question)
     const source = el("p", "note", q.source ?? "")
-    const pre = el("pre")
-    const code = el("code")
-    code.textContent = q.statement
-    pre.append(code)
-    const count = el("p", "note")
-    if (data.fixture) {
-      count.textContent =
-        q.provisional === true
-          ? `A placeholder, written by hand while the bake is still to run: the bake replaces it with the query file's statement, and the query book's lint checks that statement against the declared model. The fixture records ${q.rows} row${q.rows === 1 ? "" : "s"} behind this panel. This sheet makes no claim that the placeholder ran against the graph.`
-          : `The fixture records ${q.rows} row${q.rows === 1 ? "" : "s"} behind this panel. This sheet makes no claim that the statement ran against the graph.`
+    const out: HTMLElement[] = [h3, source]
+    if (q.statement.trim().length > 0) {
+      const pre = el("pre")
+      const code = el("code")
+      code.textContent = q.statement
+      pre.append(code)
+      out.push(pre)
     } else {
-      count.textContent =
-        q.rows === 0
-          ? `The statement ran against the graph and returned no rows: ${q.empty ?? "no reason recorded"}.`
-          : `The statement ran against the graph, in the dialect of relate, and returned ${q.rows} row${q.rows === 1 ? "" : "s"}. The panel shows the recorded finding with its editorial context.`
+      const none = el("p", "note")
+      none.textContent = "No statement ran for this panel: its rows come from the resolution layer's report, not from a query against the graph."
+      out.push(none)
     }
+    const entries = Object.entries(q.params ?? {})
+    if (entries.length > 0) {
+      const withParams = el("p", "note")
+      withParams.textContent =
+        "The query's own parameters, as the query book declares them: " +
+        entries.map(([k, v]) => `$${k} = ${v}`).join("; ") +
+        "."
+      out.push(withParams)
+    }
+    const count = el("p", "note")
+    count.textContent =
+      q.rows === 0
+        ? `The statement ran against the graph and returned no rows: ${q.empty ?? "no reason recorded"}.`
+        : `The statement ran against the graph, in the dialect of relate, and returned ${q.rows} row${q.rows === 1 ? "" : "s"}. The panel shows the recorded finding with its editorial context.`
+    out.push(count)
     const back = el("button", "inspect", "Back")
     back.addEventListener("click", close)
-    return [h3, source, pre, count, back]
+    out.push(back)
+    return out
   }
   dialog.addEventListener("cancel", (e) => {
     e.preventDefault()

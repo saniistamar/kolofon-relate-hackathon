@@ -69,15 +69,38 @@ await mkdir(screens, { recursive: true })
 await page.goto(base + "/", { waitUntil: "networkidle" })
 await page.evaluate(() => document.fonts.ready)
 await page.waitForTimeout(2000)
-await clipShot("section.hero", join(screens, "act-00-hero.png"))
+/* D1: the captures are taken at the page's own width — a viewport
+   screenshot, never a page-absolute clip, so a clipped word cannot be
+   read as a page defect. */
+await page.screenshot({ path: join(screens, "act-00-hero.png") })
 
 const acts = await page.locator("section.passage").all()
 for (const [i, section] of acts.entries()) {
-  await clipShotAt(section, join(screens, `act-${String(i + 1).padStart(2, "0")}.png`))
+  await section.scrollIntoViewIfNeeded()
+  await page.evaluate(() => window.scrollBy(0, -140))
+  await page.waitForTimeout(1200)
+  await page.screenshot({ path: join(screens, `act-${String(i + 1).padStart(2, "0")}.png`) })
 }
 
-await clipShotAt(page.locator("#reveal"), join(screens, "reveal.png"))
-await clipShotAt(page.locator("footer"), join(screens, "footer.png"))
+/* D1 at three widths: the defect act, at 1024 and 768. */
+for (const width of [1024, 768]) {
+  await page.setViewportSize({ width, height: 900 })
+  const defect = page.locator("section.passage").nth(4)
+  await defect.scrollIntoViewIfNeeded()
+  await page.evaluate(() => window.scrollBy(0, -120))
+  await page.waitForTimeout(900)
+  await page.screenshot({ path: join(screens, `act-05-w${width}.png`) })
+}
+await page.setViewportSize({ width: 1440, height: 900 })
+
+await page.locator("#reveal").scrollIntoViewIfNeeded()
+await page.evaluate(() => window.scrollBy(0, -140))
+await page.waitForTimeout(1200)
+await page.screenshot({ path: join(screens, "reveal.png") })
+
+await page.locator("footer").scrollIntoViewIfNeeded()
+await page.waitForTimeout(600)
+await page.screenshot({ path: join(screens, "footer.png") })
 
 await page.goto(base + "/read.html", { waitUntil: "networkidle" })
 await page.waitForTimeout(400)
@@ -86,30 +109,9 @@ await page.screenshot({ path: join(screens, "text-edition.png") })
 await browser.close()
 server.close()
 
-/* A section is scrolled below the fixed header, then captured by a
-   page-absolute clip with a small margin, so flush-set numerals are
-   not shaved by the element box's rounding. */
-async function clipShot(selector, path) {
-  await clipShotAt(page.locator(selector), path)
-}
-async function clipShotAt(target, path) {
-  await target.scrollIntoViewIfNeeded()
-  await page.evaluate(() => window.scrollBy(0, -140))
-  await page.waitForTimeout(1100)
-  const box = await target.boundingBox()
-  const scrollY = await page.evaluate(() => window.scrollY)
-  const docWidth = await page.evaluate(() => document.documentElement.scrollWidth)
-  const docHeight = await page.evaluate(() => document.documentElement.scrollHeight)
-  const x = Math.max(0, box.x - 16)
-  const y = Math.max(0, box.y + scrollY - 8)
-  const width = Math.min(box.width + 32, docWidth - x)
-  const height = Math.min(box.height + 16, docHeight - y)
-  await page.screenshot({ path, fullPage: true, clip: { x, y, width, height } })
-}
-
 if (errors.length > 0) {
   for (const e of errors) console.error("shots: " + e)
   console.error(`shots: ${errors.length} console error${errors.length === 1 ? "" : "s"}`)
   process.exit(1)
 }
-console.log(`shots: ${acts.length + 4} screenshots in ${screens.replace(workshop + "\\", "")}; no console error`)
+console.log(`shots: ${acts.length + 7} screenshots at the page's own widths in ${screens.replace(workshop + "\\", "")}; no console error`)

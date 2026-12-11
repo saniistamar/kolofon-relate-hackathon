@@ -31,8 +31,12 @@ export type Shape =
 
 export interface Query {
   id: string
+  /** The short label a panel's tab carries. */
+  label?: string
   question: string
   statement: string
+  /** The query's own params, shown beside the statement. */
+  params?: Record<string, string>
   rows: number
   shape: Shape
   result: Result
@@ -123,7 +127,16 @@ export interface ActsData {
   acts: Act[]
   reveal: { questions: RevealQuestion[]; paths: RevealPath[] }
   fixture?: boolean
-  plate?: PlateSpec
+  plate?: PlateSpec | null
+  /** The cover, about, object, footer and afterword prose, baked from
+      article/content/prose/. */
+  prose?: {
+    cover: { title: string; deck: string }
+    about: string[]
+    object: string[]
+    footer: { data: string; scholarship: string; draft: string }
+    afterword: { movement: string; title: string; paragraphs: string[] }
+  }
 }
 
 export interface Doc {

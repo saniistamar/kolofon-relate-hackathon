@@ -21,6 +21,8 @@ import type { OntologyDoc } from "./ontology.ts"
 import { nodeRowProblems, ontologyDiffs, relRowProblems } from "./ontology.ts"
 import { modelPage } from "./model-page.ts"
 import { datasetOfRecord } from "./resolution/graph.ts"
+import type { Row } from "./rows.ts"
+import type { Vault } from "./vault.ts"
 
 /** One node of the store, as the digest's own rows carry it. */
 export interface StoreNode {
@@ -299,9 +301,10 @@ export const duplicateNameFindings = (names: ReadonlyArray<string>): Array<strin
 // --- law 5: nothing merges -------------------------------------------------------
 
 /**
- * Resolution adds relations only: the count of every label is the
- * same before and after its rows. The check projects the rows twice —
- * without and with the resolution layer's rows — and compares.
+ * The store's counts per label against the snapshot the build recorded
+ * before the resolution layer ran (`labels_before_resolution` in
+ * `data/store-manifest.json`). The law audits the artifact: the store
+ * on disk against the build's own record, not a re-run.
  */
 export const labelCountsStable = (
   before: Readonly<Record<string, number>>,
@@ -314,7 +317,14 @@ export const labelCountsStable = (
     const a = after[l] ?? 0
     if (a !== b) found.push(`${l}: ${b} before the resolution layer, ${a} after`)
   }
-  return found
+  return cap(found)
+}
+
+/** The label counts of one projection, as the Vault holds it. */
+export const labelCounts = (v: Vault): Record<string, number> => {
+  const out: Record<string, number> = {}
+  for (const [label, names] of v.nodes) out[label] = names.size
+  return out
 }
 
 // --- law 6: every lead is declared and grounded ----------------------------------
@@ -429,9 +439,12 @@ export const countsAgree = (
 // --- law 9: two builds, one digest --------------------------------------------------
 
 /**
- * The build records the digest of the store it wrote; the check
- * recomputes the store's digest and compares. The gate of the step
- * runs `build` twice and compares the digests the command prints.
+ * The check's half of law 9: the store on disk is the store the build
+ * wrote — the digest the build recorded in `data/store-manifest.json`
+ * equals the digest `kolofon digest` (`mise run digest`) prints for
+ * the store now. The law's other half — two builds give one digest —
+ * is the gate's to prove: it runs the build twice and compares the
+ * digests the command prints. The two halves are not the same check.
  */
 export const digestFindings = (recorded: string | undefined, actual: string): Array<string> => {
   if (recorded === undefined) return ["the store-manifest records no digest; rerun build"]
@@ -608,14 +621,21 @@ export interface LintSource {
 }
 
 /**
- * The code of a heuristic holds no string of the store outside the
- * notation a dataset declares. `storeNames` are the store's Name
- * strings — the data. `declared` holds what a declaration covers: the
- * Terms (the vocabulary of the readings), the notation a dataset
- * declares (its collection words and abbreviations), the declared
- * heuristic names, and the model's own vocabulary (labels, relation
- * types, property keys). A literal fails when it is a Name and no
- * declaration covers it — a heuristic holding on a value we know.
+ * The scope of the lint, in one place. It reads the non-test `.ts`
+ * files of `src/domain/resolution/` only — the heuristics. It matches
+ * whole string literals of two characters or more (quoted strings and
+ * the static chunks of template literals; comments and import
+ * specifiers never count). The store's values it checks against are
+ * the Name labels only — the data. What it exempts is what a
+ * declaration covers: the Terms (the vocabulary the readings and the
+ * register write), the notation a dataset declares (its collection
+ * words and its declared abbreviations), the declared heuristic
+ * names, and the model's own vocabulary (labels, relation types,
+ * property keys). The pattern words of layer 2 sit outside it by
+ * construction, because they are values by design: they are the Terms
+ * the interpretations write, not strings a heuristic guesses. A
+ * literal fails when it is a Name and no declaration covers it — a
+ * heuristic holding on a value we know.
  */
 export const heuristicLintFindings = (
   sources: ReadonlyArray<LintSource>,
@@ -634,4 +654,116 @@ export const heuristicLintFindings = (
     }
   }
   return cap(found)
+}
+
+// --- the ledger of verdicts, as the build applies it --------------------------
+
+/**
+ * The ledger of verdicts applied to the resolution layer's own rows:
+ * a reject suppresses the lead of that pair from that heuristic; an
+ * accept marks it decided. The result separates the kept rows, the
+ * accepted and suppressed pairs, and the rejects per heuristic, so the
+ * build can record what the layer wrote and what stands after the
+ * ledger without editing either — the build does not edit its own
+ * evidence. `verdictOf` maps `<src> -> <tgt>\u0000<heuristic>` to
+ * accept or reject.
+ */
+export interface LedgerResult {
+  readonly kept: Array<Row>
+  readonly accepted: Array<string>
+  readonly suppressed: Array<string>
+  readonly rejectedByHeuristic: Record<string, number>
+}
+
+export const applyVerdictLedger = (
+  rows: ReadonlyArray<Row>,
+  verdictOf: ReadonlyMap<string, string>
+): LedgerResult => {
+  const kept: Array<Row> = []
+  const accepted: Array<string> = []
+  const suppressed: Array<string> = []
+  const rejectedByHeuristic: Record<string, number> = {}
+  for (const r of rows) {
+    if (r.relation !== null) {
+      const heuristic = String(r.props["heuristic"] ?? "")
+      const v = verdictOf.get(`${r.src_name} -> ${r.tgt_name}\u0000${heuristic}`)
+      if (v === "reject") {
+        suppressed.push(`${r.src_name} -> ${r.tgt_name} (${heuristic})`)
+        rejectedByHeuristic[heuristic] = (rejectedByHeuristic[heuristic] ?? 0) + 1
+        continue
+      }
+      if (v === "accept") accepted.push(`${r.src_name} -> ${r.tgt_name} (${heuristic})`)
+    }
+    kept.push(r)
+  }
+  return { kept, accepted, suppressed, rejectedByHeuristic }
+}
+
+/**
+ * What stands after the ledger: what the resolution layer wrote,
+ * minus the rejects. The report keeps both numbers — `leads` is the
+ * layer's own output, `leads_after_ledger` is this one — and the
+ * manifest records this one, because the store holds the post-ledger
+ * rows.
+ */
+export const afterLedgerCounts = (
+  written: Readonly<Record<string, number>>,
+  rejectedByHeuristic: Readonly<Record<string, number>>
+): Record<string, number> => {
+  const out: Record<string, number> = {}
+  for (const [h, c] of Object.entries(written)) {
+    out[h] = c - (rejectedByHeuristic[h] ?? 0)
+  }
+  return out
+}
+
+// --- the store-side helpers the check reads the artifacts with ---------------
+
+/**
+ * The report's per-heuristic lead counts, as law 8 compares them: what
+ * stands after the ledger (`leads_after_ledger`), falling back to what
+ * the layer wrote (`leads`) when the file predates the second number.
+ * The file on disk says which is which.
+ */
+export const reportLeadCounts = (
+  report: Json | undefined
+): Record<string, number> | undefined => {
+  if (report === null || typeof report !== "object" || Array.isArray(report)) return undefined
+  const hs = (report as Record<string, Json>)["heuristics"]
+  if (hs === null || typeof hs !== "object" || Array.isArray(hs)) return undefined
+  const out: Record<string, number> = {}
+  for (const [k, v] of Object.entries(hs as Record<string, Json>)) {
+    if (v === null || typeof v !== "object" || Array.isArray(v)) continue
+    const e = v as Record<string, Json>
+    if (typeof e["leads_after_ledger"] === "number") {
+      out[k] = e["leads_after_ledger"] as number
+    } else if (typeof e["leads"] === "number") {
+      out[k] = e["leads"] as number
+    }
+  }
+  return Object.keys(out).length === 0 ? undefined : out
+}
+
+/**
+ * The identifiers per dataset, read out of the store's own
+ * IDENTIFIED_BY rows: the notation's raw material, audited from the
+ * artifact rather than re-projected from the emitters.
+ */
+export const identifiersByDataset = (
+  rels: ReadonlyArray<StoreRel>
+): Map<string, Array<string>> => {
+  const sets = new Map<string, Set<string>>()
+  for (const r of rels) {
+    if (r.type !== "IDENTIFIED_BY" || r.fromLabel !== "Record") continue
+    const ds = datasetOfRecord(r.from)
+    let set = sets.get(ds)
+    if (set === undefined) {
+      set = new Set()
+      sets.set(ds, set)
+    }
+    set.add(r.to)
+  }
+  const out = new Map<string, Array<string>>()
+  for (const [k, v] of sets) out.set(k, Array.from(v).sort(cmpStr))
+  return out
 }

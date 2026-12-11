@@ -5,8 +5,9 @@
  * stdout carries the program's own answer and nothing else: the
  * logger is turned to stderr so a machine can read stdout.
  *
- * Commands: version, schema, rows, read, build, model, check, digest,
- * query, outline. Every relate statement feeds on stdin and runs with
+ * Commands: version, schema, rows, read, build, article, model,
+ * digest, query, outline; the check is ./check.ts. Every relate
+ * statement feeds on stdin and runs with
  * --read-only and --max-rows 0; the envelope's `truncated` flag is
  * checked. A named query is a typed record, linted twice before it
  * runs: the engine's own EXPLAIN refuses what the store does not know,
@@ -27,61 +28,46 @@ import { Command, Flag, Argument } from "effect/cli"
 import { FileSystem, Path } from "effect"
 import { Console, Effect, Layer, Logger, Option } from "effect"
 import { Digest } from "effect/crypto"
-import { createHash } from "node:crypto"
+import type { PlatformError } from "effect/PlatformError"
 import { pins } from "../domain/pins.ts"
-import { parseSchema, type SchemaDef } from "../domain/schema.ts"
-import { schemaHash } from "../domain/hash.ts"
 import { canonicalJson, cmpStr, parseJson, type Json } from "../domain/json.ts"
 import {
   parseOntology,
-  ontologyFromJson,
   cypherStringLiteral,
   type OntologyDoc,
   type ParsedOntology
 } from "../domain/ontology.ts"
 import { modelPage } from "../domain/model-page.ts"
-import { readings, type CacheLine } from "../domain/readings.ts"
-import { parseManifest, type Manifest } from "../domain/manifest.ts"
-import { interpretationRows, PATTERN_INPUTS } from "../domain/interpretation.ts"
-import { nativeRows, type Tables } from "../domain/native.ts"
-import { runResolution, DECLARED_HEURISTICS } from "../domain/resolution/run.ts"
-import { DECLARED as DECLARED_ABBREVIATIONS, declareNotation } from "../domain/resolution/notation.ts"
-import {
-  claimsFindings,
-  countsAgree,
-  digestFindings,
-  duplicateNameFindings,
-  heuristicLintFindings,
-  interpretationInputFindings,
-  labelCountsStable,
-  leadFindings,
-  manifestAgreementFindings,
-  mentionPlaceFindings,
-  modelPageFindings,
-  ontologyAgreementFindings,
-  rowModelFindings,
-  secretFindings,
-  silentShortfallFindings,
-  traceFindings,
-  type Claim,
-  type PlaceMention,
-  type QueryResult,
-  type StoreNode,
-  type StoreRel
-} from "../domain/laws.ts"
+import { readings } from "../domain/readings.ts"
+import { interpretationRows } from "../domain/interpretation.ts"
+import { nativeRows } from "../domain/native.ts"
+import { runResolution } from "../domain/resolution/run.ts"
+import { applyVerdictLedger, afterLedgerCounts, labelCounts } from "../domain/laws.ts"
 import { Vault, project } from "../domain/vault.ts"
-import {
-  parseQuestionFile,
-  unrecognizedFindings,
-  EMPTY_REASON
-} from "../domain/questions.ts"
+import { unrecognizedFindings, EMPTY_REASON } from "../domain/questions.ts"
 import type { Row } from "../domain/rows.ts"
-import type { PlatformError } from "effect/PlatformError"
 import { parseCsvRows } from "../platform/csv.ts"
-import { parse as parseYaml } from "yaml"
 import { KolofonPaths, type KolofonPathsShape } from "../platform/paths.ts"
 import { Relate, type RelateShape, RelateError } from "../platform/relate.ts"
 import { Reader } from "../platform/read-run.ts"
+import {
+  loadCacheLines,
+  loadManifest,
+  loadSchema,
+  loadTables,
+  type LoadCacheR,
+  type LoadManifestE,
+  type LoadSchemaE,
+  type LoadTablesR
+} from "./loaders.ts"
+import { digestOf } from "./store-queries.ts"
+import { parseActsDoc, parseQueryRecord, type ActsDoc } from "./query-book.ts"
+import { checkCommand } from "./check.ts"
+import { article } from "./article-bake.ts"
+
+// the query book's records live in ./query-book.ts now; the article's
+// bake imports them from here, so they re-export
+export { parseActsDoc, parseQueryRecord, type ActsDoc, type QueryRecord } from "./query-book.ts"
 
 const VERSION = "0.2.0"
 
@@ -94,121 +80,6 @@ const relateVersion = Effect.gen(function*() {
   const first = out.split("\n").find((line) => line.trim().length > 0) ?? ""
   return first.trim()
 })
-
-// --- shared loaders -------------------------------------------------------
-
-type LoadSchemaR = FileSystem.FileSystem | KolofonPaths | Digest.Digest
-type LoadSchemaE = RelateError | PlatformError
-
-const loadSchema: Effect.Effect<LoadedSchema, LoadSchemaE, LoadSchemaR> = Effect.gen(
-  function*() {
-    const fs = yield* FileSystem.FileSystem
-    const paths = yield* KolofonPaths
-    const bytes = yield* fs.readFile(paths.schemaToml)
-    const h = yield* schemaHash(bytes)
-    const { schema, failures } = parseSchema(new TextDecoder().decode(bytes))
-    if (failures.length > 0) {
-      for (const f of failures) yield* Console.error(`FAIL: ${f}`)
-      return yield* new RelateError({ message: "schema.toml refused" })
-    }
-    return { schema, hash: h }
-  }
-)
-
-interface LoadedSchema {
-  readonly schema: SchemaDef
-  readonly hash: string
-}
-
-type LoadTablesR = FileSystem.FileSystem | KolofonPaths
-
-const loadTables: Effect.Effect<Tables, PlatformError, LoadTablesR> =
-  Effect.gen(function*() {
-    const fs = yield* FileSystem.FileSystem
-    const paths = yield* KolofonPaths
-    const readTable = (name: string) =>
-      Effect.gen(function*() {
-        const bytes = yield* fs.readFile(`${paths.normalized}/${name}.csv`)
-        return parseCsvRows(new TextDecoder().decode(bytes))
-      })
-    return {
-      bl_record: yield* readTable("bl_record"),
-      dreamsea_listing: yield* readTable("dreamsea_listing"),
-      dreamsea_detail: yield* readTable("dreamsea_detail"),
-      wikisource_index: yield* readTable("wikisource_index"),
-      wikisource_leaf: yield* readTable("wikisource_leaf"),
-      wikidata_palmleaf: yield* readTable("wikidata_palmleaf"),
-      kb_place: yield* readTable("kb_place")
-    }
-  })
-
-type LoadManifestE = PlatformError | RelateError
-
-/** MANIFEST.json: the ten tables of layer 0, as they stand. */
-const loadManifest: Effect.Effect<Manifest, LoadManifestE, LoadTablesR> =
-  Effect.gen(function*() {
-    const fs = yield* FileSystem.FileSystem
-    const paths = yield* KolofonPaths
-    const bytes = yield* fs.readFile(`${paths.normalized}/MANIFEST.json`)
-    const { manifest, failures } = parseManifest(new TextDecoder().decode(bytes))
-    if (manifest === undefined || failures.length > 0) {
-      for (const f of failures) yield* Console.error(`FAIL: ${f}`)
-      return yield* new RelateError({
-        message: `MANIFEST.json refused: ${failures.length} failures`
-      })
-    }
-    return manifest
-  })
-
-type LoadCacheR = FileSystem.FileSystem | KolofonPaths | Digest.Digest
-
-const loadCacheLines: Effect.Effect<
-  LoadedCache,
-  LoadSchemaE,
-  LoadCacheR
-> = Effect.gen(function*() {
-  const fs = yield* FileSystem.FileSystem
-  const paths = yield* KolofonPaths
-  const loaded = yield* loadSchema
-  const cacheFile = `${paths.calls}/${loaded.hash}.jsonl`
-  const lines: Array<CacheLine> = []
-  const exists = yield* fs.exists(cacheFile)
-  if (exists) {
-    const text = yield* fs.readFileString(cacheFile)
-    for (const line of text.split("\n")) {
-      if (line.trim().length === 0) continue
-      const parsed = parseJson(line)
-      if (parsed === undefined || typeof parsed !== "object" || parsed === null) continue
-      const obj = parsed as Record<string, Json>
-      const k = obj["key"]
-      const req = obj["request"]
-      if (typeof k !== "object" || k === null || Array.isArray(k)) continue
-      if (typeof req !== "object" || req === null || Array.isArray(req)) continue
-      const keyObj = k as Record<string, Json>
-      const reqObj = req as Record<string, Json>
-      const state = reqObj["state"]
-      lines.push({
-        key: {
-          class: typeof keyObj["class"] === "string" ? keyObj["class"] : "",
-          record: typeof keyObj["record"] === "string" ? keyObj["record"] : "",
-          index: typeof keyObj["index"] === "number" ? keyObj["index"] : 0,
-          state_hash: typeof keyObj["state_hash"] === "string" ? keyObj["state_hash"] : ""
-        },
-        request: { state: typeof state === "string" ? state : "" },
-        status: typeof obj["status"] === "number" ? obj["status"] : 0,
-        response: obj["response"] ?? null
-      })
-    }
-  }
-  return { schema: loaded.schema, hash: loaded.hash, lines, cacheFile }
-})
-
-interface LoadedCache {
-  readonly schema: SchemaDef
-  readonly hash: string
-  readonly lines: Array<CacheLine>
-  readonly cacheFile: string
-}
 
 const readingsRows: Effect.Effect<Array<Row>, LoadSchemaE, LoadCacheR | LoadTablesR> =
   Effect.gen(function*() {
@@ -308,39 +179,6 @@ const printLines = (lines: ReadonlyArray<string>): Effect.Effect<void> =>
     for (let i = 0; i < lines.length; i += 500) {
       yield* Console.log(lines.slice(i, i + 500).join("\n"))
     }
-  })
-
-const countFromEnvelope = (
-  rows: ReadonlyArray<{ readonly [k: string]: Json }>
-): number | undefined => {
-  const first = rows[0]
-  if (first === undefined) return undefined
-  const v = first["c"]
-  return typeof v === "number" ? v : undefined
-}
-
-const storeCount = (
-  relate: RelateShape,
-  store: string,
-  statement: string
-): Effect.Effect<number | undefined, RelateError> =>
-  Effect.map(relate.queryEnvelope(store, statement), (env) =>
-    countFromEnvelope(env.rows))
-
-/** Counts grouped by one key: label, type, heuristic. */
-const storeGroupCounts = (
-  relate: RelateShape,
-  store: string,
-  statement: string
-): Effect.Effect<Record<string, number>, RelateError> =>
-  Effect.map(relate.queryEnvelope(store, statement), (env) => {
-    const out: Record<string, number> = {}
-    for (const row of env.rows) {
-      const k = row["k"]
-      const c = row["c"]
-      if (typeof k === "string" && typeof c === "number") out[k] = c
-    }
-    return out
   })
 
 // --- commands ---------------------------------------------------------------
@@ -445,6 +283,10 @@ const build = Command.make("build", {}, () =>
     const tables = yield* loadTables
     const inter = interpretationRows(loaded.lines, loaded.schema, tables.bl_record, tables.dreamsea_detail)
     for (const r of inter.rows) vault.add(r)
+    // law 5's snapshot: the labels before the resolution layer runs,
+    // recorded in the manifest so the check audits the built store
+    // against it (F2: the law audits the artifact, not a re-run)
+    const labelsBeforeResolution = labelCounts(vault)
     const blByRef = new Map(tables.bl_record.map((r) => [(r["reference"] ?? "").trim(), r]))
     const textOf = (record: string, field: string): string | undefined => {
       if (!record.startsWith("british-library:")) return undefined
@@ -454,43 +296,32 @@ const build = Command.make("build", {}, () =>
     const resolution = runResolution(vault, inter.stats, textOf)
     // the ledger of verdicts (step 1.9): a reject suppresses the lead
     // of that pair from that heuristic; an accept marks it decided.
-    // The lead rows stay as the heuristic wrote them; the verdict
-    // rides the report, never the store.
+    // The verdict rides the report, never the store, and the build
+    // never edits the resolution layer's own evidence (F1): the report
+    // keeps both numbers — `leads`, what the layer wrote, and
+    // `leads_after_ledger`, what stands after the verdicts.
     const verdicts = yield* loadVerdicts(fs, paths)
-    const resolutionRows: Array<Row> = []
-    const suppressed: Array<string> = []
-    const accepted: Array<string> = []
     const verdictOf = new Map<string, string>()
     for (const v of verdicts) verdictOf.set(`${v.pair}\u0000${v.heuristic}`, v.verdict)
-    for (const r of resolution.rows) {
-      if (r.relation !== null) {
-        const heuristic = String(r.props["heuristic"] ?? "")
-        const v = verdictOf.get(`${r.src_name} -> ${r.tgt_name}\u0000${heuristic}`)
-        if (v === "reject") {
-          suppressed.push(`${r.src_name} -> ${r.tgt_name} (${heuristic})`)
-          const c = resolution.report.heuristics[heuristic]
-          if (typeof c === "number") resolution.report.heuristics[heuristic] = c - 1
-          // the report's own lead count follows, so the store's counts
-          // per heuristic keep equalling the report (law 8)
-          const jh = (resolution.report.json as { heuristics?: Record<string, Json> })["heuristics"]
-          const entry = jh?.[heuristic]
-          if (
-            entry !== null && typeof entry === "object" && !Array.isArray(entry) &&
-            typeof (entry as Record<string, Json>)["leads"] === "number"
-          ) {
-            const e = entry as Record<string, Json>
-            e["leads"] = (e["leads"] as number) - 1
-          }
-          continue
+    const ledger = applyVerdictLedger(resolution.rows, verdictOf)
+    const accepted = ledger.accepted
+    const suppressed = ledger.suppressed
+    const afterLedger = afterLedgerCounts(resolution.report.heuristics, ledger.rejectedByHeuristic)
+    const reportJson = resolution.report.json as Record<string, Json> & {
+      ledger?: Array<Record<string, Json>>
+    }
+    const reportHeuristics = reportJson["heuristics"]
+    if (
+      reportHeuristics !== null && typeof reportHeuristics === "object" &&
+      !Array.isArray(reportHeuristics)
+    ) {
+      for (const [h, entry] of Object.entries(reportHeuristics as Record<string, Json>)) {
+        if (entry !== null && typeof entry === "object" && !Array.isArray(entry)) {
+          ;(entry as Record<string, Json>)["leads_after_ledger"] = afterLedger[h] ?? 0
         }
-        if (v === "accept") accepted.push(`${r.src_name} -> ${r.tgt_name} (${heuristic})`)
       }
-      resolutionRows.push(r)
     }
     if (verdicts.length > 0) {
-      const reportJson = resolution.report.json as Record<string, Json> & {
-        ledger?: Array<Record<string, Json>>
-      }
       reportJson["verdicts"] = {
         accepted: accepted.length,
         rejected: suppressed.length,
@@ -504,7 +335,7 @@ const build = Command.make("build", {}, () =>
         if (v === "reject") entry["verdict"] = "rejected (suppressed)"
       }
     }
-    for (const r of resolutionRows) vault.add(r)
+    for (const r of ledger.kept) vault.add(r)
     const projection = project(vault)
 
     // data/import/csv/ — the projection's CSVs, not committed
@@ -570,7 +401,8 @@ const build = Command.make("build", {}, () =>
     const manifest: Json = {
       nodes: projection.nodeCounts,
       edges: projection.edgeCounts,
-      heuristics: resolution.report.heuristics,
+      heuristics: afterLedger,
+      labels_before_resolution: labelsBeforeResolution,
       digest: written.hash,
       rows: written.count,
       store: "kolofon.rl"
@@ -633,7 +465,7 @@ const sameCounts = (
 }
 
 /** json.dumps(obj, ensure_ascii=False, indent=1, sort_keys=True). */
-const sortedJson = (value: Json): string => {
+export const sortedJson = (value: Json): string => {
   const sortKeys = (v: Json): Json => {
     if (Array.isArray(v)) return v.map(sortKeys)
     if (v !== null && typeof v === "object") {
@@ -646,41 +478,6 @@ const sortedJson = (value: Json): string => {
   return JSON.stringify(sortKeys(value), null, 1)
 }
 
-const NODE_ROWS =
-  "MATCH (n) RETURN labels(n)[0] AS l, n.name AS name, properties(n) AS p"
-const REL_ROWS =
-  "MATCH (a)-[r]->(b) RETURN labels(a)[0] AS al, a.name AS an, type(r) AS t, " +
-  "labels(b)[0] AS bl, b.name AS bn, properties(r) AS p"
-
-interface DigestResult {
-  readonly hash: string
-  readonly count: number
-  /** the engine's own jsonl lines, sorted per statement */
-  readonly nodeLines: Array<string>
-  readonly relLines: Array<string>
-}
-
-/** Hash the store's engine text; the statements concatenate. */
-const digestOf = (
-  relate: RelateShape,
-  store: string
-): Effect.Effect<DigestResult, RelateError> =>
-  Effect.gen(function*() {
-    const h = createHash("sha256")
-    let count = 0
-    const nodeLines = yield* relate.queryLines(store, NODE_ROWS)
-    const relLines = yield* relate.queryLines(store, REL_ROWS)
-    for (const lines of [nodeLines, relLines]) {
-      lines.sort(cmpStr)
-      for (const line of lines) {
-        h.update(line, "utf8")
-        h.update("\n", "utf8")
-        count += 1
-      }
-    }
-    return { hash: h.digest("hex"), count, nodeLines, relLines }
-  })
-
 const digest = Command.make("digest", {}, () =>
   Effect.gen(function*() {
     const relate = yield* Relate
@@ -692,431 +489,8 @@ const digest = Command.make("digest", {}, () =>
   })
 ).pipe(Command.withDescription("Hash the store's engine text; prints how many rows it hashed"))
 
-const check = Command.make("check", {}, () =>
-  Effect.gen(function*() {
-    const relate = yield* Relate
-    yield* relate.assertVersion
-    const fs = yield* FileSystem.FileSystem
-    const paths = yield* KolofonPaths
-    const path = yield* Path.Path
-
-    let failed = 0
-    const law = (
-      name: string,
-      findings: ReadonlyArray<string>
-    ): Effect.Effect<void> =>
-      Effect.gen(function*() {
-        yield* Console.log(name)
-        for (const f of findings.slice(0, 40)) yield* Console.log(`  - ${f}`)
-        if (findings.length > 40) yield* Console.log(`  ...and ${findings.length - 40} more`)
-        failed += findings.length
-      })
-
-    // --- the store, read once: the digest's own rows, parsed
-    const d = yield* digestOf(relate, paths.store)
-    const nodes: Array<StoreNode> = []
-    for (const line of d.nodeLines) {
-      const row = parseJson(line)
-      if (row === null || typeof row !== "object" || Array.isArray(row)) continue
-      const o = row as Record<string, Json>
-      nodes.push({
-        label: typeof o["l"] === "string" ? o["l"] : "",
-        name: typeof o["name"] === "string" ? o["name"] : "",
-        props: (typeof o["p"] === "object" && o["p"] !== null && !Array.isArray(o["p"])
-          ? o["p"]
-          : {}) as Record<string, Json>
-      })
-    }
-    const rels: Array<StoreRel> = []
-    for (const line of d.relLines) {
-      const row = parseJson(line)
-      if (row === null || typeof row !== "object" || Array.isArray(row)) continue
-      const o = row as Record<string, Json>
-      rels.push({
-        fromLabel: typeof o["al"] === "string" ? o["al"] : "",
-        from: typeof o["an"] === "string" ? o["an"] : "",
-        type: typeof o["t"] === "string" ? o["t"] : "",
-        toLabel: typeof o["bl"] === "string" ? o["bl"] : "",
-        to: typeof o["bn"] === "string" ? o["bn"] : "",
-        props: (typeof o["p"] === "object" && o["p"] !== null && !Array.isArray(o["p"])
-          ? o["p"]
-          : {}) as Record<string, Json>
-      })
-    }
-
-    // --- the counts the store answers for itself (laws 8 and 11)
-    const nodeCount = yield* storeCount(relate, paths.store, "MATCH (n) RETURN count(n) AS c")
-    const relCount = yield* storeCount(relate, paths.store, "MATCH ()-[r]->() RETURN count(r) AS c")
-    const labelCounts = yield* storeGroupCounts(
-      relate, paths.store, "MATCH (n) RETURN labels(n)[0] AS k, count(n) AS c"
-    )
-    const typeCounts = yield* storeGroupCounts(
-      relate, paths.store, "MATCH ()-[r]->() RETURN type(r) AS k, count(r) AS c"
-    )
-    const heuristicCounts = yield* storeGroupCounts(
-      relate, paths.store,
-      "MATCH ()-[r]->() WHERE r.heuristic IS NOT NULL RETURN r.heuristic AS k, count(r) AS c"
-    )
-
-    // --- the declared model, and the document the store holds
-    const parsed = yield* loadOntology
-    const doc = parsed.doc
-    const heldRaw = yield* relate.ontologyEnvelope(
-      paths.store,
-      "CALL db.ontology.get('json') YIELD ontology RETURN ontology"
-    )
-    const heldText = heldRaw.rows[0]?.["ontology"]
-    const held = typeof heldText === "string"
-      ? ontologyFromJson(parseJson(heldText) ?? null).doc
-      : undefined
-
-    // the relations each law reads, from the model's own declarations:
-    // layer 1 is what declares origin and field; a lead is what
-    // declares heuristic
-    const layer1Types = new Set(
-      Object.values(doc.relationships)
-        .filter((r) => r.properties["origin"] !== undefined && r.properties["field"] !== undefined)
-        .map((r) => r.type)
-    )
-    const leadTypes = new Set(
-      Object.values(doc.relationships)
-        .filter((r) => r.properties["heuristic"] !== undefined)
-        .map((r) => r.type)
-    )
-
-    // --- the joins laws 1 to 3 read, out of the store's rows
-    const mentionString = new Map<string, string>()
-    const mentionRecord = new Map<string, string>()
-    for (const r of rels) {
-      if (r.type === "HAS_STRING" && r.fromLabel === "Mention") mentionString.set(r.from, r.to)
-      else if (r.type === "MENTIONS" && r.fromLabel === "Record" && r.toLabel === "Mention") {
-        mentionRecord.set(r.to, r.from)
-      }
-    }
-    const mentionField = new Map<string, string>()
-    for (const n of nodes) {
-      if (n.label !== "Mention") continue
-      mentionField.set(n.name, typeof n.props["field"] === "string" ? n.props["field"] : "")
-    }
-
-    // --- the field text behind the records (laws 2 and 5)
-    const tables = yield* loadTables
-    const normManifest = yield* loadManifest
-    const blByRef = new Map(tables.bl_record.map((r) => [(r["reference"] ?? "").trim(), r]))
-    const dsByMsid = new Map(tables.dreamsea_detail.map((r) => [(r["msid"] ?? "").trim(), r]))
-    const fieldTextOf = (record: string, field: string): string | undefined => {
-      const sep = record.indexOf(":")
-      if (sep < 0) return undefined
-      const dataset = record.slice(0, sep)
-      const key = record.slice(sep + 1)
-      const row = dataset === "british-library"
-        ? blByRef.get(key)
-        : dataset === "dreamsea" ? dsByMsid.get(key) : undefined
-      return row === undefined ? undefined : (row[field] ?? "")
-    }
-    // the gloss reads the Library fields only, as the build does; the
-    // check's resolution run must match the build's row for row
-    const blTextOf = (record: string, field: string): string | undefined => {
-      if (!record.startsWith("british-library:")) return undefined
-      const r = blByRef.get(record.slice("british-library:".length))
-      return r === undefined ? undefined : (r[field] ?? "")
-    }
-
-    // --- the mentions law 2 reads, joined out of the store's rows
-    const placeMentions: Array<PlaceMention> = []
-    for (const n of nodes) {
-      if (n.label !== "Mention") continue
-      const s = mentionString.get(n.name)
-      const rec = mentionRecord.get(n.name)
-      if (s === undefined || rec === undefined) continue // law 1 catches the missing join
-      const start = n.props["start"]
-      const end = n.props["end"]
-      placeMentions.push({
-        record: rec,
-        field: mentionField.get(n.name) ?? "",
-        start: typeof start === "number" ? start : -1,
-        end: typeof end === "number" ? end : -1,
-        string: s
-      })
-    }
-
-    // --- the interpretations law 3 reads
-    const loaded = yield* loadCacheLines
-    const recordFieldOf = (cls: string): string | undefined =>
-      loaded.schema.classes.find((c) => c.name === cls)?.recordField
-    const interps = rels
-      .filter((r) => r.type === "INTERPRETED_AS")
-      .map((r) => ({
-        record: mentionRecord.get(r.from) ?? "",
-        field: mentionField.get(r.from) ?? "",
-        source: typeof r.props["source"] === "string" ? r.props["source"] : ""
-      }))
-
-    // --- the projection, before and after the resolution layer (law 5)
-    const nat = nativeRows(tables, normManifest)
-    const inter = interpretationRows(
-      loaded.lines, loaded.schema, tables.bl_record, tables.dreamsea_detail
-    )
-    const vaultBefore = new Vault()
-    for (const r of nat) vaultBefore.add(r)
-    for (const r of inter.rows) vaultBefore.add(r)
-    const countsBefore: Record<string, number> = {}
-    for (const [label, names] of vaultBefore.nodes) countsBefore[label] = names.size
-    const resolution = runResolution(vaultBefore, inter.stats, blTextOf)
-    const vaultAfter = new Vault()
-    for (const r of nat) vaultAfter.add(r)
-    for (const r of inter.rows) vaultAfter.add(r)
-    for (const r of resolution.rows) vaultAfter.add(r)
-    const countsAfter: Record<string, number> = {}
-    for (const [label, names] of vaultAfter.nodes) countsAfter[label] = names.size
-
-    // --- what the build recorded (laws 8 and 9)
-    const manifestBytes = yield* fs.readFile(`${paths.data}/store-manifest.json`)
-    const storeManifest = parseJson(new TextDecoder().decode(manifestBytes))
-    const manifestObj =
-      storeManifest !== null && typeof storeManifest === "object" && !Array.isArray(storeManifest)
-        ? (storeManifest as Record<string, Json>)
-        : undefined
-    const recordedDigest = typeof manifestObj?.["digest"] === "string"
-      ? manifestObj?.["digest"] as string | undefined
-      : undefined
-    const reportParsed = parseJson(
-      yield* fs.readFileString(`${paths.data}/resolution/report.json`)
-    )
-    const reportHeuristics: Record<string, number> | undefined = (() => {
-      if (reportParsed === null || typeof reportParsed !== "object" || Array.isArray(reportParsed)) {
-        return undefined
-      }
-      const hs = (reportParsed as Record<string, Json>)["heuristics"]
-      if (hs === null || typeof hs !== "object" || Array.isArray(hs)) return undefined
-      const out: Record<string, number> = {}
-      for (const [k, v] of Object.entries(hs as Record<string, Json>)) {
-        if (
-          v !== null && typeof v === "object" && !Array.isArray(v) &&
-          typeof (v as Record<string, Json>)["leads"] === "number"
-        ) {
-          out[k] = (v as Record<string, Json>)["leads"] as number
-        }
-      }
-      return out
-    })()
-
-    // --- the model page (law 7)
-    const page = yield* fs.readFileString(paths.modelDoc).pipe(Effect.option)
-
-    // --- the acts and the book (law 10)
-    const actsText = yield* fs.readFileString(`${paths.analysis}/acts.yaml`)
-    const parsedActs = parseActsDoc(actsText)
-    const book = new Set<string>()
-    const queryNames = (yield* fs.readDirectory(paths.queries))
-      .filter((n) => /^[QN]\d{2}-[a-z0-9-]+\.cypher$/.test(n))
-      .sort(cmpStr)
-    for (const n of queryNames) {
-      const text = yield* fs.readFileString(path.join(paths.queries, n))
-      const { record } = parseQueryRecord(n, text)
-      if (record !== undefined) book.add(record.id)
-    }
-    const claims: Array<Claim> = []
-    if (parsedActs.doc !== undefined) {
-      for (const mv of parsedActs.doc.movements) {
-        for (const a of mv.acts) {
-          for (const q of a.queries) claims.push({ where: `act ${a.act}`, query: q })
-        }
-      }
-      for (const q of parsedActs.doc.afterword?.queries ?? []) {
-        claims.push({ where: "the afterword", query: q })
-      }
-    }
-
-    // --- the answers on file (law 11)
-    const results: Array<QueryResult> = []
-    if (yield* fs.exists(paths.results)) {
-      const resultNames = (yield* fs.readDirectory(paths.results))
-        .filter((n) => n.endsWith(".json"))
-        .sort(cmpStr)
-      for (const n of resultNames) {
-        const j = parseJson(yield* fs.readFileString(path.join(paths.results, n)))
-        if (j === null || typeof j !== "object" || Array.isArray(j)) continue
-        const o = j as Record<string, Json>
-        const reason = o["reason"]
-        results.push({
-          query: n,
-          status: typeof o["status"] === "string" ? o["status"] : "",
-          rowCount: typeof o["rowCount"] === "number" ? o["rowCount"] : -1,
-          ...(typeof reason === "string" && reason.length > 0 ? { reason } : {})
-        })
-      }
-    }
-
-    // --- the tracked files (law 12)
-    const git = yield* relate.runCaptured("git", ["-C", paths.root, "ls-files"])
-      .pipe(Effect.catch(() => Effect.succeed({ code: -1, stdout: "", stderr: "" })))
-    const tracked: Array<{ name: string; text: string }> = []
-    for (const name of git.stdout.split("\n")) {
-      const file = name.trim()
-      if (file.length === 0) continue
-      const full = `${paths.root}/${file}`
-      const stat = yield* fs.stat(full).pipe(Effect.option)
-      if (Option.isNone(stat) || stat.value.size >= 4_000_000) continue
-      const bytes = yield* fs.readFile(full).pipe(Effect.option)
-      if (Option.isNone(bytes)) continue
-      tracked.push({ name: file, text: new TextDecoder().decode(bytes.value) })
-    }
-
-    // --- the manifest of the tables (law 12)
-    const actualTables: Array<{ file: string; sha256: string; rows: number }> = []
-    for (const t of normManifest.tables) {
-      const p = `${paths.normalized}/${t.file}`
-      if (!(yield* fs.exists(p))) {
-        actualTables.push({ file: t.file, sha256: "", rows: -1 })
-        continue
-      }
-      const bytes = yield* fs.readFile(p)
-      actualTables.push({
-        file: t.file,
-        sha256: createHash("sha256").update(bytes).digest("hex"),
-        rows: parseCsvRows(new TextDecoder().decode(bytes)).length
-      })
-    }
-    const listedTables = (yield* fs.readDirectory(paths.normalized))
-      .filter((f) => f.endsWith(".csv"))
-      .sort(cmpStr)
-
-    // --- the declarations the lint honours: the Terms (the vocabulary
-    // of the readings), the notation the datasets declare, the declared
-    // heuristic names, and the model's own vocabulary
-    const declared = new Set<string>()
-    for (const n of nodes) if (n.label === "Term") declared.add(n.name)
-    for (const [ds, ids] of resolution.graph.identifiers) {
-      const notation = declareNotation(ds, Array.from(ids).sort(cmpStr)).notation
-      for (const s of [...notation.collectionWords, ...notation.abbreviations]) declared.add(s)
-    }
-    for (const list of Object.values(DECLARED_ABBREVIATIONS)) {
-      for (const a of list) declared.add(a)
-    }
-    for (const h of DECLARED_HEURISTICS) declared.add(h)
-    for (const n of Object.values(doc.nodes)) {
-      declared.add(n.label)
-      for (const k of Object.keys(n.properties)) declared.add(k)
-    }
-    for (const r of Object.values(doc.relationships)) {
-      declared.add(r.type)
-      for (const k of Object.keys(r.properties)) declared.add(k)
-    }
-    const storeNames = new Set(nodes.filter((n) => n.label === "Name").map((n) => n.name))
-    const lintSources: Array<{ file: string; text: string }> = []
-    const resolutionDir = `${paths.root}/src/domain/resolution`
-    if (yield* fs.exists(resolutionDir)) {
-      const sourceNames = (yield* fs.readDirectory(resolutionDir))
-        .filter((n) => n.endsWith(".ts") && !n.endsWith(".test.ts"))
-        .sort(cmpStr)
-      for (const n of sourceNames) {
-        lintSources.push({
-          file: `src/domain/resolution/${n}`,
-          text: yield* fs.readFileString(path.join(resolutionDir, n))
-        })
-      }
-    }
-
-    // --- the twelve laws, one line each
-    yield* Console.log(
-      "two sit above the laws, and no program checks them: identity is the " +
-        "literal, and a read adds no fact the record does not carry"
-    )
-    yield* law(
-      "lint: the heuristics name no string of the store outside the declarations",
-      heuristicLintFindings(lintSources, storeNames, declared)
-    )
-    yield* law(
-      "law 1: every statement traces to the dataset",
-      traceFindings(nodes, rels, layer1Types, leadTypes)
-    )
-    yield* law(
-      "law 2: a mention's place holds its string",
-      mentionPlaceFindings(placeMentions, fieldTextOf)
-    )
-    yield* law(
-      "law 3: an interpretation never leaves its input",
-      interpretationInputFindings(interps, recordFieldOf, PATTERN_INPUTS)
-    )
-    yield* law(
-      "law 4: identity is the literal",
-      duplicateNameFindings(nodes.filter((n) => n.label === "Name").map((n) => n.name))
-    )
-    yield* law("law 5: nothing merges", labelCountsStable(countsBefore, countsAfter))
-    yield* law(
-      "law 6: every lead is declared and grounded",
-      leadFindings(
-        rels
-          .filter((r) => leadTypes.has(r.type))
-          .map((r) => ({
-            type: r.type,
-            heuristic: typeof r.props["heuristic"] === "string" ? r.props["heuristic"] : "",
-            basis: typeof r.props["basis"] === "string" ? r.props["basis"] : ""
-          })),
-        leadTypes,
-        new Set(DECLARED_HEURISTICS)
-      )
-    )
-    yield* law("law 7: the store agrees with the declared model", [
-      ...ontologyAgreementFindings(doc, held),
-      ...rowModelFindings(doc, nodes, rels),
-      ...modelPageFindings(doc, labelCounts, Option.isSome(page) ? page.value : undefined)
-    ])
-    yield* law("law 8: the store gives back what the projection wrote", [
-      ...countsAgree("label", labelCounts, objectAt(storeManifest, "nodes")),
-      ...countsAgree("type", typeCounts, objectAt(storeManifest, "edges")),
-      ...countsAgree("heuristic", heuristicCounts, reportHeuristics)
-    ])
-    yield* law("law 9: two builds, one digest", digestFindings(recordedDigest, d.hash))
-    yield* law("law 10: every claim of the article is a named query", [
-      ...parsedActs.failures,
-      ...claimsFindings(claims, book)
-    ])
-    yield* law(
-      "law 11: no result is silently short",
-      silentShortfallFindings(d.count, nodeCount, relCount, results)
-    )
-    yield* law("law 12: nothing secret, and the manifest agrees", [
-      ...secretFindings(tracked),
-      ...manifestAgreementFindings(
-        normManifest.tables.map((t) => ({
-          dataset: t.dataset,
-          table: t.table,
-          file: t.file,
-          sha256: t.sha256,
-          rows: t.rows
-        })),
-        actualTables,
-        listedTables
-      )
-    ])
-
-    yield* Console.log("")
-    if (failed > 0) {
-      yield* Console.log(`CHECK FAILED: ${failed}`)
-      return yield* new RelateError({ message: "check: the laws do not hold" })
-    }
-    yield* Console.log("CHECK PASSED: every law holds")
-  })
-).pipe(Command.withDescription("The twelve laws; exit 0 when they hold"))
 
 
-const objectAt = (
-  v: Json | undefined,
-  key: string
-): Record<string, number> | undefined => {
-  if (v === undefined || typeof v !== "object" || Array.isArray(v)) return undefined
-  const child = (v as Record<string, Json>)[key]
-  if (child === undefined || typeof child !== "object" || Array.isArray(child)) {
-    return undefined
-  }
-  const out: Record<string, number> = {}
-  for (const [k, x] of Object.entries(child as Record<string, Json>)) {
-    out[k] = typeof x === "number" ? x : Number(x)
-  }
-  return out
-}
 
 // --- the ledger of verdicts ---------------------------------------------------
 
@@ -1204,7 +578,7 @@ interface QuestionServices {
 }
 
 /** The findings in the engine's own words, as JSON for the result file. */
-const findingsJson = (plan: {
+export const findingsJson = (plan: {
   readonly notifications?: ReadonlyArray<{
     readonly code?: string
     readonly severity?: string
@@ -1233,95 +607,9 @@ const errText = (e: unknown): string =>
     : String(e)
 
 /** The shapes the query book declares. */
-const SHAPES: ReadonlySet<string> = new Set([
-  "value", "rows", "quote", "list", "pair", "tree", "chain", "bars", "dots", "path", "empty"
-])
-
-const FIELD_RE = /^[ \t]*\/\/[ \t]*(id|act|shape|rule|expectation|reason|question|source):[ \t]*(.*?)[ \t]*$/
-
-/** A named query as a typed record (QUERY-BOOK.md): id, act, question,
- *  statement, params, shape, rule, expectation, reason, source. */
-interface QueryRecord {
-  readonly id: string
-  readonly act: number
-  readonly shape: string
-  readonly question: string
-  readonly rule?: string | undefined
-  readonly expectation?: string | undefined
-  readonly reason?: string | undefined
-  readonly source?: string | undefined
-  readonly params: Record<string, string>
-  readonly statement: string
-}
-
-const parseQueryRecord = (
-  file: string,
-  text: string
-): { record?: QueryRecord; failures: Array<string> } => {
-  const failures: Array<string> = []
-  const fields: Record<string, string> = {}
-  for (const line of text.split(/\r?\n/)) {
-    const m = FIELD_RE.exec(line)
-    if (m === null) continue
-    if (fields[m[1]!] !== undefined) failures.push(`${file}: field ${m[1]} declared twice`)
-    fields[m[1]!] = m[2]!
-  }
-  const id = fields["id"]
-  const base = file.replace(/\.cypher$/, "")
-  if (id === undefined) failures.push(`${file}: no id field`)
-  else if (id !== base.split("-")[0]) {
-    failures.push(`${file}: id ${id} does not match the file name's ${base.split("-")[0]}`)
-  }
-  const actRaw = fields["act"]
-  const act = Number(actRaw)
-  if (actRaw === undefined || !Number.isInteger(act) || act < 1 || act > 10) {
-    failures.push(`${file}: act must be 1 to 10`)
-  }
-  const shape = fields["shape"] ?? ""
-  if (!SHAPES.has(shape)) failures.push(`${file}: "${shape}" is not a shape of the book`)
-  const question = fields["question"] ?? ""
-  if (question.length === 0) failures.push(`${file}: no question field`)
-  const source = fields["source"]
-  const { params } = parseQuestionFile(text)
-  // the statement, with every $param substituted as the string its
-  // record declares: a year is a string the store compares byte for
-  // byte, never a number
-  let statement = text
-    .split(/\r?\n/)
-    .filter((l) => !l.trim().startsWith("//"))
-    .join("\n")
-    .trim()
-  for (const [k, v] of Object.entries(params)) {
-    const needle = `$${k}`
-    if (!statement.includes(needle)) continue
-    statement = statement.split(needle).join(JSON.stringify(v))
-  }
-  if (source === undefined || source === "store") {
-    if (statement.length === 0) failures.push(`${file}: no statement`)
-  } else if (source !== "resolution-report") {
-    failures.push(`${file}: unknown source ${source}`)
-  }
-  if (failures.length > 0) return { failures }
-  return {
-    record: {
-      id: id!,
-      act,
-      shape,
-      question,
-      rule: fields["rule"],
-      expectation: fields["expectation"],
-      reason: fields["reason"],
-      source,
-      params,
-      statement
-    },
-    failures: []
-  }
-}
-
 // --- the lint against the declared model -----------------------------------
 
-interface ModelVocabulary {
+export interface ModelVocabulary {
   readonly labels: ReadonlySet<string>
   readonly types: ReadonlySet<string>
   readonly propertyKeys: ReadonlySet<string>
@@ -1352,7 +640,7 @@ const queryVocabulary: Effect.Effect<ModelVocabulary, LoadOntologyE, LoadOntolog
  * are stripped first, so a literal never counts. The engine's own
  * UNRECOGNIZED findings stay the second half of the lint.
  */
-const modelLintFindings = (
+export const modelLintFindings = (
   statement: string,
   params: Record<string, string>,
   vocab: ModelVocabulary
@@ -1653,110 +941,6 @@ const query = Command.make(
 
 // --- the outline --------------------------------------------------------------
 
-interface ActEntry {
-  readonly act: number
-  readonly title: string
-  readonly queries: ReadonlyArray<string>
-}
-
-interface MovementEntry {
-  readonly id: string
-  readonly title: string
-  readonly acts: ReadonlyArray<ActEntry>
-}
-
-/** analysis/acts.yaml: the ten acts in five movements, with the coda
- *  and the afterword, each act owning its named queries in order. */
-interface ActsDoc {
-  readonly source: string
-  readonly movements: ReadonlyArray<MovementEntry>
-  readonly afterword?: { readonly title?: string; readonly queries?: ReadonlyArray<string> } | undefined
-}
-
-const isRecord = (v: unknown): v is Record<string, unknown> =>
-  typeof v === "object" && v !== null && !Array.isArray(v)
-
-const parseActsDoc = (text: string): { doc?: ActsDoc; failures: Array<string> } => {
-  const failures: Array<string> = []
-  let raw: unknown
-  try {
-    raw = parseYaml(text)
-  } catch (e) {
-    return { failures: [`acts.yaml does not parse: ${e}`] }
-  }
-  if (!isRecord(raw)) return { failures: ["acts.yaml is not a map"] }
-  const source = typeof raw["source"] === "string" ? raw["source"] : ""
-  const movementsRaw = raw["movements"]
-  if (!Array.isArray(movementsRaw)) return { failures: ["acts.yaml holds no movements list"] }
-  const movements: Array<MovementEntry> = []
-  const actNumbers = new Set<number>()
-  for (let i = 0; i < movementsRaw.length; i++) {
-    const m = movementsRaw[i]
-    const where = `movements[${i}]`
-    if (!isRecord(m)) {
-      failures.push(`${where}: a movement is not a map`)
-      continue
-    }
-    const id = typeof m["id"] === "string" ? m["id"] : ""
-    const title = typeof m["title"] === "string" ? m["title"] : ""
-    const actsRaw = m["acts"]
-    if (!Array.isArray(actsRaw)) {
-      failures.push(`${where}: movement ${id} holds no acts list`)
-      continue
-    }
-    const acts: Array<ActEntry> = []
-    for (let j = 0; j < actsRaw.length; j++) {
-      const a = actsRaw[j]
-      const at = `${where}.acts[${j}]`
-      if (!isRecord(a)) {
-        failures.push(`${at}: an act is not a map`)
-        continue
-      }
-      const act = Number(a["act"])
-      if (!Number.isInteger(act) || act < 1 || act > 10) {
-        failures.push(`${at}: act must be 1 to 10`)
-        continue
-      }
-      if (actNumbers.has(act)) failures.push(`${at}: act ${act} appears twice`)
-      actNumbers.add(act)
-      const queriesRaw = a["queries"] ?? []
-      if (!Array.isArray(queriesRaw)) {
-        failures.push(`${at}: queries is not a list`)
-        continue
-      }
-      const queries: Array<string> = []
-      for (const q of queriesRaw) {
-        if (typeof q === "string" && q.length > 0) queries.push(q)
-        else failures.push(`${at}: a query name is not a string`)
-      }
-      acts.push({
-        act,
-        title: typeof a["title"] === "string" ? a["title"] : "",
-        queries
-      })
-    }
-    movements.push({ id, title, acts })
-  }
-  const afterwordRaw = raw["afterword"]
-  let afterword: ActsDoc["afterword"] = undefined
-  if (afterwordRaw !== undefined) {
-    if (!isRecord(afterwordRaw)) {
-      failures.push("afterword is not a map")
-    } else {
-      const queriesRaw = afterwordRaw["queries"] ?? []
-      const queries = Array.isArray(queriesRaw)
-        ? queriesRaw.filter((q): q is string => typeof q === "string" && q.length > 0)
-        : []
-      afterword = {
-        title: typeof afterwordRaw["title"] === "string" ? afterwordRaw["title"] : "",
-        queries
-      }
-    }
-  }
-  if (failures.length > 0) return { failures }
-  return { doc: { source, movements, afterword }, failures: [] }
-}
-
 const mdCell = (s: string): string => s.replace(/\|/g, "\\|").replace(/\r?\n/g, " ")
 
 const statusOf = (o: QuestionOutcome | undefined): { readonly found: string; readonly status: string } => {
@@ -1966,12 +1150,14 @@ const outline = Command.make("outline", {}, () =>
 
 // --- the tree ---------------------------------------------------------------
 
+// --- the tree ---------------------------------------------------------------
+
 const kolofon = Command.make("kolofon").pipe(
   Command.withDescription(
     "Kolofon: five open manuscript datasets in one Relate store, with the evidence on every relation."
   ),
   Command.withSubcommands([
-    version, schema, rows, read, build, model, check, digest, query, outline
+    version, schema, rows, read, build, model, checkCommand, digest, query, outline, article
   ])
 )
 

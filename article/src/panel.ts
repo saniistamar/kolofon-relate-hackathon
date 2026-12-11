@@ -41,7 +41,7 @@ export function initPanel(act: Act, actIndex: number, onStatement: (q: Query) =>
     options.replaceChildren()
     for (const q of act.queries) {
       const button = el("button")
-      button.textContent = q.question
+      button.textContent = q.label ?? q.question
       button.title = q.question
       button.setAttribute("aria-pressed", String(q === active))
       button.addEventListener("click", () => {

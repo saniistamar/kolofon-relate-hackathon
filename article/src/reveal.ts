@@ -1,22 +1,22 @@
 /* The reveal: after the coda, one scene shows the walk — the questions
    in the order they were asked, and the paths of five of them, drawn
-   in the ink and vermilion of the page. */
+   in the ink and vermilion of the page. The prose comes from the bake. */
 
 import type { ActsData } from "./types"
 import { el } from "./shapes"
-import { parseDoc, fillParagraph } from "./prose"
+import { fillParagraph } from "./prose"
 
-export function initReveal(walk: HTMLElement, data: ActsData, afterwordSource: string): void {
-  const doc = parseDoc(afterwordSource)
+export function initReveal(walk: HTMLElement, data: ActsData): void {
+  const afterword = data.prose?.afterword ?? { movement: "Afterword", title: "The walk", paragraphs: [] }
   const section = el("section", "reveal")
   section.id = "reveal"
 
   const kicker = el("p", "movement")
-  kicker.textContent = doc.fields.get("movement") ?? "Afterword"
+  kicker.textContent = afterword.movement
   section.append(kicker)
-  const h2 = el("h2", undefined, doc.fields.get("title") ?? "The walk")
+  const h2 = el("h2", undefined, afterword.title)
   section.append(h2)
-  for (const p of doc.paragraphs) {
+  for (const p of afterword.paragraphs) {
     const node = el("p", "prose-p")
     fillParagraph(node, p)
     section.append(node)

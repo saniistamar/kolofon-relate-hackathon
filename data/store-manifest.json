@@ -40,6 +40,17 @@
   "kind_by_structure": 28284,
   "near_name": 22
  },
+ "labels_before_resolution": {
+  "Colophon": 4112,
+  "Dataset": 5,
+  "Mention": 7966,
+  "Name": 182276,
+  "Page": 29945,
+  "Publication": 448,
+  "Record": 14370,
+  "Table": 10,
+  "Term": 30
+ },
  "nodes": {
   "Colophon": 4112,
   "Dataset": 5,
