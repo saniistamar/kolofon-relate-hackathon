@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from "node:url"
 
 const here = dirname(fileURLToPath(import.meta.url))
 const article = join(here, "..")
-const bundle = join(article, "node_modules", ".lint", "text.mjs")
+const bundle = join(article, ".cache", "lint", "text.mjs")
 mkdirSync(dirname(bundle), { recursive: true })
 
 await build({

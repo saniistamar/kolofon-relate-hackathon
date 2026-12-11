@@ -3,6 +3,9 @@ node_modules/
 dist/
 *.tsbuildinfo
 
+# The article's own cache: the lint's bundles and the bake's snapshot.
+.cache/
+
 # The design review's captures, and any browser profile a tool leaves.
 .impeccable/review/.profile-*
 

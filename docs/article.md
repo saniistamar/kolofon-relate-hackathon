@@ -98,6 +98,19 @@ store's digest.
 The bake reads a snapshot of the store it copied for itself, and refuses
 a digest that is not the one `data/store-manifest.json` records (D3).
 
+## The local server
+
+`pnpm --filter article dev` serves the page live on port 4319, and
+`mise run dev` is the same thing. The dev server reads the committed
+`article/data/article.json`, so it needs no bake and no store; a change
+to a question needs a bake before the page shows it.
+
+The build's derived state stays out of `node_modules/`, which pnpm owns
+and may empty under it: the lint's bundles and the bake's snapshot live
+in `article/.cache/`, which the repository ignores. A clean clone and
+`pnpm install --frozen-lockfile` is enough to build the page from
+nothing.
+
 ## The text edition
 
 `read.html` is built from the same chapter files, by the same bundle, at

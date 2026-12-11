@@ -86,11 +86,15 @@ Run them from the repository root:
     mise run query -- Q01-citations   # one named query
     mise run query -- --all           # the book, with the lint
     mise run article     # bake article/data/article.json
+    mise run dev         # serve the article page live on port 4319
+    mise run page        # lint the article, build the page, write read.html
+    mise run gate        # the gate on the built page
 
 The two pages build inside the workspace:
 
     pnpm --filter article build     # lint, text edition, vite build
     pnpm --filter article gate      # the gate, on the built page
+    pnpm --filter article test      # the article's own tests
     pnpm --filter explorer build    # vite build
 
 A clean clone rebuilds everything with no network and no key. The

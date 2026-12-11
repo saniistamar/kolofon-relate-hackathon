@@ -61,6 +61,18 @@ run = "node dist/cli/main.js read"
 description = "Bake article/data/article.json from the store and the article's own questions"
 run = "pnpm run build && node dist/cli/main.js article build"
 
+[tasks.dev]
+description = "Serve the article page live on port 4319"
+run = "pnpm --filter article dev"
+
+[tasks.page]
+description = "Lint the article, build the page, and write the text edition"
+run = "pnpm --filter article build"
+
+[tasks.gate]
+description = "The gate on the built article page"
+run = "pnpm --filter article gate"
+
 [tasks.serve]
 description = "Serve the store read-only over HTTP and MCP"
 run = "relate serve --read-only --database kolofon.rl --http 7474 --mcp stdio"

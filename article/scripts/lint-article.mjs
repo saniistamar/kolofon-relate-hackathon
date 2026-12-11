@@ -24,7 +24,9 @@ const findings = []
 
 /* --- 1. the content, through its own rules -------------------------- */
 
-const bundle = join(article, "node_modules", ".lint", "content.mjs")
+/* The bundle sits in the article's own cache, not in node_modules: pnpm
+   owns that directory and may empty it under it. */
+const bundle = join(article, ".cache", "lint", "content.mjs")
 mkdirSync(dirname(bundle), { recursive: true })
 await build({
   entryPoints: [join(here, "lint-entry.ts")],

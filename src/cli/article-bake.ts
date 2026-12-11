@@ -151,8 +151,10 @@ export const articleBuild = Command.make("build", {}, () =>
     const questionsDir = `${articleDir}/queries`
     const out = `${articleDir}/data/article.json`
 
-    /* D3: the bake reads a store it copied itself. */
-    const snapshotDir = `${articleDir}/node_modules/.bake`
+    /* D3: the bake reads a store it copied itself. The snapshot lives in
+       the article's cache, not in node_modules: pnpm owns that directory
+       and may empty it under it. */
+    const snapshotDir = `${articleDir}/.cache/bake`
     const snapshot = `${snapshotDir}/store.rl`
     yield* fs.makeDirectory(snapshotDir, { recursive: true })
     yield* fs.copyFile(paths.store, snapshot)

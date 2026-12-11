@@ -78,6 +78,9 @@ guesses. The check prints it as `lint:`.
     mise run query -- <name>   # one named query, by the book's id
     mise run questions   # every named query with the lint; writes queries/results/
     mise run article     # bake article/data/article.json from the store
+    mise run dev         # serve the article page live on port 4319
+    mise run page        # lint the article, build the page, write read.html
+    mise run gate        # the gate on the built page
     mise run serve       # the store read-only over HTTP and MCP
 
 `mise run read` posts the model reads and needs `OPENROUTER_API_KEY`;
@@ -89,6 +92,8 @@ dollars under `schema-colophon.toml`, with the model
 The `diorama` task is retired: the page moved to `explorer/`.
 The two pages build inside the pnpm workspace:
 `pnpm --filter article build` and `pnpm --filter explorer build`.
+The article's own tasks run the same way: `pnpm --filter article dev`
+serves it, `pnpm --filter article test` runs its own tests.
 
 ## Where things live
 
