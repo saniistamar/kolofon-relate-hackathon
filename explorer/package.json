@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "The Kolofon explorer: the team's instrument on the store. Five powers: search any node, grow one hop, evidence on a relation, the lens by label, the path between two nodes.",
+  "description": "The Kolofon explorer: the team's instrument on the store. Five powers: search any node, grow one hop, evidence on a relation, the lens by label, the path between two nodes. Beside them, the query book: the forty named queries' baked results, and a statement box that runs read-only.",
   "license": "MIT",
   "scripts": {
     "bake": "node scripts/bake.mjs",

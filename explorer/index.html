@@ -23,6 +23,12 @@
       <header class="masthead">
         <h1 class="masthead-name">Kolofon</h1>
         <p class="masthead-line" id="masthead-line">—</p>
+        <button
+          class="qbook-open"
+          id="qbook-open"
+          type="button"
+          aria-expanded="false"
+          aria-controls="qbook">Query book</button>
       </header>
 
       <section class="explorer" aria-label="The vault, live">
@@ -103,6 +109,61 @@
         <h2 class="card-name" id="card-name"></h2>
         <p class="card-kind" id="card-kind"></p>
         <div class="card-body" id="card-body"></div>
+      </aside>
+
+      <aside class="qbook" id="qbook" hidden aria-label="The query book">
+        <div class="qbook-head">
+          <div class="qbook-head-text">
+            <h2 class="qbook-title">The query book</h2>
+            <p class="qbook-line" id="qbook-line">—</p>
+          </div>
+          <button class="qbook-close" id="qbook-close" type="button">Close</button>
+        </div>
+        <div class="qbook-body">
+          <div class="qbook-side">
+            <input
+              class="qbook-filter"
+              id="qbook-filter"
+              type="text"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="Filter the queries…"
+              aria-label="Filter the named queries" />
+            <nav class="qbook-picker" id="qbook-picker" aria-label="The named queries"></nav>
+          </div>
+          <div class="qbook-pane">
+            <section class="qbook-result" id="qbook-result" aria-live="polite">
+              <p class="qbook-intro">
+                Pick a named query. Its result is here in its shape, with
+                the statement that produced it and the rule a number
+                counts under. Every result was baked from the store —
+                nothing here runs on the desk.
+              </p>
+            </section>
+            <section class="qbox" id="qbox" aria-label="The statement box">
+              <h3 class="qbox-title">The statement box</h3>
+              <p class="qbox-note">
+                Write a statement and run it against the store. It runs
+                read-only; a statement the declared model does not hold
+                is refused before the engine sees it, and the engine's
+                own refusal is printed when it refuses. Give the
+                statement its LIMIT.
+              </p>
+              <textarea
+                class="qbox-input"
+                id="qbox-input"
+                rows="6"
+                spellcheck="false"
+                autocomplete="off"
+                aria-label="A statement to run against the store, read-only"></textarea>
+              <div class="qbox-actions">
+                <button class="qbox-run" id="qbox-run" type="button">Run read-only</button>
+                <span class="qbox-status" id="qbox-status" aria-live="polite"></span>
+              </div>
+              <div class="qbox-out" id="qbox-out" hidden></div>
+            </section>
+          </div>
+        </div>
       </aside>
     </main>
 

@@ -1011,3 +1011,442 @@ body::before {
     transition: none !important;
   }
 }
+
+/* --- the query book ------------------------------------------------------ */
+/* The drawer: the query book and the statement box, over the desk's
+   right edge. The picker lists the forty by act; the pane shows one
+   result in its shape, with the statement that produced it. */
+
+.qbook-open {
+  margin-left: auto;
+  font-family: var(--hand);
+  font-size: 0.82rem;
+  padding: 5px 12px;
+  background: var(--stock);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.qbook-open:hover {
+  border-color: var(--pencil);
+  color: var(--pencil);
+}
+
+.qbook {
+  position: fixed;
+  z-index: 8;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(920px, 96vw);
+  background: var(--stock);
+  border-left: 1px solid var(--rule);
+  box-shadow: -18px 0 40px -30px rgba(27, 28, 30, 0.6);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.qbook-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.qbook-head-text {
+  min-width: 0;
+}
+
+.qbook-title {
+  font-family: var(--sign);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.qbook-line {
+  font-family: var(--field);
+  font-size: 0.76rem;
+  color: var(--graphite);
+  margin: 2px 0 0;
+}
+
+.qbook-close {
+  margin-left: auto;
+}
+
+.qbook-body {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.qbook-side {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+  border-right: 1px solid var(--rule-soft);
+  padding: 12px 0 0 18px;
+  min-height: 0;
+}
+
+.qbook-filter {
+  width: calc(100% - 18px);
+  font-family: var(--field);
+  font-size: 0.78rem;
+  padding: 6px 9px;
+  background: var(--ground);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+.qbook-filter:focus {
+  outline: 1px solid var(--pencil);
+}
+
+.qbook-picker {
+  overflow: auto;
+  padding: 4px 14px 18px 0;
+  scrollbar-width: thin;
+}
+
+.q-act-caption {
+  font-family: var(--field);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--graphite);
+  margin: 10px 0 4px;
+}
+
+.q-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: baseline;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--rule-soft);
+  padding: 6px 4px;
+  cursor: pointer;
+  font-family: var(--hand);
+}
+
+.q-item:hover {
+  background: var(--ground);
+}
+
+.q-item[aria-pressed="true"] {
+  background: var(--ground);
+  box-shadow: inset 2px 0 0 var(--pencil);
+}
+
+.q-item-id {
+  font-family: var(--field);
+  font-size: 0.76rem;
+  color: var(--pencil);
+}
+
+.q-item-question {
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+
+.q-item-count {
+  font-family: var(--field);
+  font-size: 0.72rem;
+  color: var(--graphite);
+}
+
+.q-item-count-zero {
+  color: var(--vermilion);
+}
+
+.qbook-pane {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+}
+
+.qbook-result {
+  overflow: auto;
+  padding: 16px 20px 18px;
+  scrollbar-width: thin;
+}
+
+.qbook-intro {
+  font-size: 0.88rem;
+  color: var(--graphite);
+  max-width: 60ch;
+  margin: 8px 0;
+}
+
+.q-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 6px;
+}
+
+.q-id {
+  font-family: var(--field);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--pencil);
+}
+
+.q-shape {
+  font-family: var(--field);
+  font-size: 0.72rem;
+  padding: 1px 7px;
+  background: var(--ground);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+.q-act {
+  font-family: var(--field);
+  font-size: 0.72rem;
+  color: var(--graphite);
+}
+
+.q-status {
+  font-family: var(--field);
+  font-size: 0.72rem;
+  margin-left: auto;
+  color: var(--graphite);
+}
+
+.q-question {
+  font-family: var(--sign);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 12px;
+  max-width: 60ch;
+}
+
+.q-params {
+  grid-template-columns: 116px minmax(0, 1fr);
+  margin: 0 0 12px;
+}
+
+.q-rule {
+  font-size: 0.86rem;
+  max-width: 62ch;
+  margin: 0 0 8px;
+  padding-left: 10px;
+  border-left: 2px solid var(--pencil);
+}
+
+.q-rule strong {
+  color: var(--pencil);
+}
+
+.q-expect {
+  font-size: 0.8rem;
+  color: var(--graphite);
+  max-width: 62ch;
+  margin: 0 0 10px;
+}
+
+/* The value shape: the number, then the column it counts under. */
+.q-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 34px;
+  margin: 10px 0 14px;
+}
+
+.q-value {
+  display: grid;
+}
+
+.q-value-num {
+  font-family: var(--field);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.q-value-name {
+  font-family: var(--field);
+  font-size: 0.74rem;
+  color: var(--graphite);
+}
+
+/* The rows, bars, tree, chain, path, pair, list shapes: a table. */
+.q-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 14px;
+  font-family: var(--field);
+  font-size: 0.76rem;
+}
+
+.q-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--graphite);
+  border-bottom: 1px solid var(--rule);
+  padding: 4px 8px 4px 0;
+  vertical-align: bottom;
+}
+
+.q-table td {
+  border-bottom: 1px solid var(--rule-soft);
+  padding: 5px 8px 5px 0;
+  vertical-align: top;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.q-empty {
+  font-size: 0.9rem;
+  color: var(--vermilion);
+  margin: 10px 0;
+}
+
+.q-statement {
+  margin: 6px 0 12px;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+
+.q-statement summary {
+  font-family: var(--field);
+  font-size: 0.76rem;
+  color: var(--graphite);
+  cursor: pointer;
+}
+
+.q-statement pre {
+  font-family: var(--field);
+  font-size: 0.76rem;
+  color: var(--ink);
+  background: var(--ground);
+  border: 1px solid var(--rule-soft);
+  padding: 10px 12px;
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.q-nostatement {
+  font-size: 0.84rem;
+  color: var(--graphite);
+  font-style: italic;
+  margin: 8px 0 12px;
+}
+
+.q-meta {
+  font-family: var(--field);
+  font-size: 0.74rem;
+  color: var(--graphite);
+  margin: 2px 0 0;
+}
+
+/* The statement box, under the result pane. */
+.qbox {
+  border-top: 1px solid var(--rule);
+  padding: 12px 20px 16px;
+  background: var(--ground);
+}
+
+.qbox-title {
+  font-family: var(--sign);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.qbox-note {
+  font-size: 0.8rem;
+  color: var(--graphite);
+  max-width: 72ch;
+  margin: 0 0 8px;
+}
+
+.qbox-input {
+  width: 100%;
+  font-family: var(--field);
+  font-size: 0.8rem;
+  padding: 8px 10px;
+  background: var(--stock);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  resize: vertical;
+}
+
+.qbox-input:focus {
+  outline: 1px solid var(--pencil);
+}
+
+.qbox-actions {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 8px 0 0;
+}
+
+.qbox-run {
+  font-family: var(--hand);
+  font-size: 0.82rem;
+  padding: 5px 12px;
+  background: var(--stock);
+  border: 1px solid var(--pencil);
+  color: var(--pencil);
+  cursor: pointer;
+}
+
+.qbox-run:hover {
+  background: var(--pencil);
+  color: var(--stock);
+}
+
+.qbox-status {
+  font-family: var(--field);
+  font-size: 0.76rem;
+  color: var(--graphite);
+}
+
+.qbox-out {
+  margin: 10px 0 0;
+}
+
+.qbox-refusal {
+  font-size: 0.86rem;
+  color: var(--vermilion);
+  max-width: 72ch;
+  margin: 4px 0;
+}
+
+.qbox-cap {
+  font-family: var(--field);
+  font-size: 0.76rem;
+  color: var(--vermilion);
+  margin: 6px 0;
+}
+
+@media (max-width: 900px) {
+  .qbook-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .qbook-side {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule-soft);
+    padding: 12px 18px 0;
+  }
+
+  .qbook-picker {
+    max-height: 30vh;
+  }
+}

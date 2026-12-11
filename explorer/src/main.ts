@@ -7,6 +7,14 @@
  * filter what the desk draws with the lens by label, and find the
  * path between two nodes.
  *
+ * The query book rides beside the page too (step 3.3): the forty named
+ * queries' baked results, read without a round trip to the engine, in
+ * a picker by act with each result in its shape and the statement that
+ * produced it. The statement box below it runs a statement against the
+ * live store, read-only: the page refuses a write, a statement the
+ * declared model does not hold, and a statement without its LIMIT,
+ * and prints the engine's refusal when the engine refuses.
+ *
  * Moved from src/diorama/page/main.ts (kolofon/003), which the one-file
  * diorama carried. The engine answers the search, the counts and the
  * path; the desk draws from the pool — the same rows the payload hands
@@ -15,7 +23,7 @@
  * declare is refused before it reaches a statement.
  */
 import init, { RelateDb } from "@relate/relate-wasm"
-import { parseEnvelope } from "@relate/relate-wasm/envelope.js"
+import { parseEnvelope, type Envelope, type SuccessEnvelope } from "@relate/relate-wasm/envelope.js"
 import relateWasmUrl from "@relate/relate-wasm/relate_bg.wasm?url"
 import "./style.css"
 
@@ -197,6 +205,8 @@ async function loadRows(payload: Payload): Promise<void> {
    only name what ontology.yaml declares. */
 
 let declaredLabels: ReadonlySet<string> = new Set()
+/** The declared relation types, for the statement box's lint. */
+let declaredTypes: ReadonlySet<string> = new Set()
 
 const isDeclaredLabel = (label: string): boolean => declaredLabels.has(label)
 
@@ -1746,6 +1756,462 @@ function wireCanvas(): void {
   }
 }
 
+/* --- the query book ------------------------------------------------------------- */
+
+/**
+ * One named query, as the query worker baked it into queries/results/
+ * (the record QUERY-BOOK.md names: id, act, question, statement,
+ * params, shape, rule, expectation, and the answer). The build emits
+ * the forty records as kolofon-queries.json beside the page; the
+ * picker reads them without a round trip to the engine — the results
+ * are baked, not run on the desk.
+ */
+interface NamedQueryResult {
+  readonly id: string
+  readonly act: number
+  readonly question: string
+  readonly shape: string
+  readonly statement: string
+  readonly params: Readonly<Record<string, unknown>> | null
+  readonly rule?: string
+  readonly expectation?: string
+  readonly reason?: string
+  readonly source?: string
+  readonly status: string
+  readonly rowCount: number
+  readonly columns: ReadonlyArray<string>
+  readonly rows: ReadonlyArray<Record<string, unknown>>
+  readonly lint: { readonly ok: boolean; readonly findings: ReadonlyArray<string> }
+}
+
+const QUERY_BOOK_ASSET = "./kolofon-queries.json"
+
+/** The query book's baked results, from the asset beside the page. */
+async function fetchQueries(): Promise<ReadonlyArray<NamedQueryResult>> {
+  const response = await fetch(QUERY_BOOK_ASSET)
+  if (!response.ok) {
+    throw new Error(
+      `the query book's asset is missing (HTTP ${response.status}) — ` +
+        "run the whole book (mise run query -- --all), then rebuild the explorer"
+    )
+  }
+  const parsed: unknown = await response.json()
+  if (!Array.isArray(parsed)) {
+    throw new Error("the query book's asset is not the forty named queries' results")
+  }
+  return parsed as ReadonlyArray<NamedQueryResult>
+}
+
+/** A cell value as text: primitives as they are, lists joined, the rest JSON. */
+const queryCellText = (v: unknown): string => {
+  if (v === null || v === undefined) return "—"
+  if (typeof v === "string") return v
+  if (typeof v === "number" || typeof v === "boolean" || typeof v === "bigint") return String(v)
+  if (Array.isArray(v)) {
+    return v.every((x) => x === null || ["string", "number", "boolean", "bigint"].includes(typeof x))
+      ? v.map((x) => queryCellText(x)).join(" · ")
+      : JSON.stringify(v)
+  }
+  return JSON.stringify(v)
+}
+
+function queryItem(q: NamedQueryResult): HTMLButtonElement {
+  const item = document.createElement("button")
+  item.type = "button"
+  item.className = "q-item"
+  item.dataset["id"] = q.id
+  item.setAttribute("aria-pressed", "false")
+  item.setAttribute("aria-label", `${q.id}, act ${q.act} — ${q.question}`)
+  /* The filter reads this: the id, the question, and the values the
+     query ran with — "crawfurd" finds the queries that name him. */
+  item.dataset["search"] =
+    [q.id, q.question, q.params === null || q.params === undefined ? "" : Object.values(q.params).map((v) => String(v)).join(" ")]
+      .join(" ")
+      .toLowerCase()
+  const id = document.createElement("span")
+  id.className = "q-item-id"
+  id.textContent = q.id
+  const question = document.createElement("span")
+  question.className = "q-item-question"
+  question.textContent = q.question
+  const count = document.createElement("span")
+  count.className = "q-item-count"
+  if (q.rowCount === 0) count.classList.add("q-item-count-zero")
+  count.textContent = fmt(q.rowCount)
+  item.append(id, question, count)
+  item.addEventListener("click", () => {
+    for (const other of Array.of(...$("qbook-picker").querySelectorAll<HTMLButtonElement>(".q-item"))) {
+      other.setAttribute("aria-pressed", other === item ? "true" : "false")
+    }
+    showQuery(q)
+  })
+  return item
+}
+
+/** The picker: the forty, grouped by act, filtered by the box above them. */
+function filterQueryBook(raw: string): void {
+  const needle = raw.trim().toLowerCase()
+  let caption: HTMLElement | null = null
+  let captionShown = false
+  const settle = (): void => {
+    if (caption !== null) caption.hidden = !captionShown
+  }
+  for (const el of Array.of(...$("qbook-picker").children)) {
+    if (el.classList.contains("q-act-caption")) {
+      settle()
+      caption = el as HTMLElement
+      captionShown = false
+      continue
+    }
+    const item = el as HTMLElement
+    const hit =
+      needle === "" || (item.dataset["search"] ?? "").includes(needle)
+    item.hidden = !hit
+    if (hit) captionShown = true
+  }
+  settle()
+}
+
+function showQuery(q: NamedQueryResult): void {
+  const pane = $("qbook-result")
+  pane.innerHTML = ""
+  pane.hidden = false
+
+  const head = document.createElement("div")
+  head.className = "q-head"
+  const id = document.createElement("span")
+  id.className = "q-id"
+  id.dataset["id"] = q.id
+  id.textContent = q.id
+  const shape = document.createElement("span")
+  shape.className = "q-shape"
+  shape.dataset["shape"] = q.shape
+  shape.textContent = q.shape
+  const act = document.createElement("span")
+  act.className = "q-act"
+  act.textContent = `act ${q.act}`
+  const status = document.createElement("span")
+  status.className = "q-status"
+  status.dataset["status"] = q.status
+  status.textContent = q.status
+  head.append(id, shape, act, status)
+
+  const question = document.createElement("h3")
+  question.className = "q-question"
+  question.textContent = q.question
+  pane.append(head, question)
+
+  const params = q.params
+  if (params !== null && params !== undefined && Object.keys(params).length > 0) {
+    const dl = document.createElement("dl")
+    dl.className = "card-fields q-params"
+    for (const key of Object.keys(params)) {
+      const dt = document.createElement("dt")
+      dt.textContent = key
+      const dd = document.createElement("dd")
+      dd.textContent = queryCellText(params[key])
+      dl.append(dt, dd)
+    }
+    pane.append(dl)
+  }
+
+  if (q.rule !== undefined && q.rule !== "") {
+    const rule = document.createElement("p")
+    rule.className = "q-rule"
+    const word = document.createElement("strong")
+    word.textContent = "The rule. "
+    rule.append(word, document.createTextNode(q.rule))
+    pane.append(rule)
+  }
+  if (q.expectation !== undefined && q.expectation !== "") {
+    const expect = document.createElement("p")
+    expect.className = "q-expect"
+    expect.textContent = `The outline check expects: ${q.expectation}`
+    pane.append(expect)
+  }
+
+  /* The result, in the record's shape. */
+  if (q.rows.length === 0) {
+    const empty = document.createElement("p")
+    empty.className = "q-empty"
+    empty.textContent = `0 rows — ${q.reason ?? "the statement returned nothing"}`
+    pane.append(empty)
+  } else if (q.shape === "value" && q.rows.length === 1) {
+    const values = document.createElement("div")
+    values.className = "q-values"
+    const row = q.rows[0] ?? {}
+    for (const col of q.columns) {
+      const block = document.createElement("div")
+      block.className = "q-value"
+      const num = document.createElement("span")
+      num.className = "q-value-num"
+      num.textContent = queryCellText(row[col])
+      const name = document.createElement("span")
+      name.className = "q-value-name"
+      name.textContent = col
+      block.append(num, name)
+      values.append(block)
+    }
+    pane.append(values)
+  } else {
+    const table = document.createElement("table")
+    table.className = "q-table"
+    const thead = document.createElement("thead")
+    const headRow = document.createElement("tr")
+    for (const col of q.columns) {
+      const th = document.createElement("th")
+      th.scope = "col"
+      th.textContent = col
+      headRow.append(th)
+    }
+    thead.append(headRow)
+    const tbody = document.createElement("tbody")
+    for (const row of q.rows) {
+      const tr = document.createElement("tr")
+      for (const col of q.columns) {
+        const td = document.createElement("td")
+        td.textContent = queryCellText(row[col])
+        tr.append(td)
+      }
+      tbody.append(tr)
+    }
+    table.append(thead, tbody)
+    pane.append(table)
+  }
+
+  /* The statement that produced it: the method, shown. A record whose
+     rows came from a file and not from a statement says so. */
+  if (q.statement === "") {
+    const nostat = document.createElement("p")
+    nostat.className = "q-nostatement"
+    nostat.textContent =
+      q.source === "resolution-report"
+        ? "Not a statement: these rows come from data/resolution/report.json, the resolution layer's report."
+        : "Not a statement: these rows come from outside the store."
+    pane.append(nostat)
+  } else {
+    const stat = document.createElement("details")
+    stat.className = "q-statement"
+    stat.open = true
+    const summary = document.createElement("summary")
+    summary.textContent = "The statement that produced it"
+    const pre = document.createElement("pre")
+    pre.textContent = q.statement
+    stat.append(summary, pre)
+    pane.append(stat)
+  }
+
+  const meta = document.createElement("p")
+  meta.className = "q-meta"
+  const lintWords = q.lint.ok
+    ? "the lint held"
+    : `the lint refused: ${q.lint.findings.join("; ")}`
+  meta.textContent = `${q.status} · ${fmt(q.rowCount)} ${q.rowCount === 1 ? "row" : "rows"} · ${lintWords}`
+  pane.append(meta)
+}
+
+function buildQueryBook(queries: ReadonlyArray<NamedQueryResult>): void {
+  const withRows = queries.filter((q) => q.rowCount > 0).length
+  $("qbook-line").textContent =
+    `${queries.length} named queries, baked from the store — ` +
+    `${withRows} with rows, ${queries.length - withRows} empty`
+
+  const picker = $("qbook-picker")
+  picker.innerHTML = ""
+  const byAct = new Map<number, Array<NamedQueryResult>>()
+  for (const q of queries) {
+    const list = byAct.get(q.act) ?? []
+    list.push(q)
+    byAct.set(q.act, list)
+  }
+  for (const act of [...byAct.keys()].sort((a, b) => a - b)) {
+    const caption = document.createElement("p")
+    caption.className = "q-act-caption"
+    caption.textContent = `Act ${act}`
+    picker.append(caption)
+    const list = byAct.get(act) ?? []
+    list.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+    for (const q of list) picker.append(queryItem(q))
+  }
+
+  const filter = $<HTMLInputElement>("qbook-filter")
+  filter.addEventListener("input", () => {
+    filterQueryBook(filter.value)
+  })
+
+  const open = $("qbook-open")
+  open.addEventListener("click", () => {
+    const drawer = $("qbook")
+    const next = drawer.hidden
+    drawer.hidden = !next
+    open.setAttribute("aria-expanded", next ? "true" : "false")
+    if (next) filter.focus()
+  })
+  $("qbook-close").addEventListener("click", () => {
+    $("qbook").hidden = true
+    open.setAttribute("aria-expanded", "false")
+  })
+
+  $("qbox-run").addEventListener("click", () => {
+    void runStatement()
+  })
+}
+
+/* --- the statement box ------------------------------------------------------------ */
+
+/**
+ * The words a statement must not carry: the box reads only. The engine
+ * would refuse the write too — every box statement runs under the read
+ * access mode — but the page refuses first and says which word. CALL
+ * is refused with them: a procedure call is nothing the page can vouch
+ * for as a read.
+ */
+const WRITE_WORDS = /\b(CREATE|MERGE|DELETE|DETACH|SET|REMOVE|DROP|FOREACH|LOAD|CALL)\b/i
+
+/** The strings stripped, so a literal never counts. */
+const withoutStrings = (statement: string): string =>
+  statement.replace(/'(?:[^'\\]|\\.)*'/g, " ").replace(/"(?:[^"\\]|\\.)*"/g, " ")
+
+/**
+ * The statement box's lint, the query book's own discipline: every
+ * label and relation type the statement names must be one the declared
+ * model holds. Property keys and functions stay the engine's half — it
+ * refuses what the model does not hold, and the box prints the refusal.
+ */
+function statementLintFindings(statement: string): Array<string> {
+  const bare = withoutStrings(statement)
+  const failures: Array<string> = []
+  for (const m of bare.matchAll(/(?:\||:)([A-Za-z][A-Za-z0-9_]*)/g)) {
+    const tok = m[1]!
+    if (/^[A-Z][A-Z0-9_]*$/.test(tok)) {
+      if (!declaredTypes.has(tok)) failures.push(`the model does not declare the relationship type :${tok}`)
+    } else if (!declaredLabels.has(tok)) {
+      failures.push(`the model does not declare the label :${tok}`)
+    }
+  }
+  return failures
+}
+
+function qboxRefusal(text: string): HTMLParagraphElement {
+  const p = document.createElement("p")
+  p.className = "qbox-refusal"
+  p.textContent = text
+  return p
+}
+
+/** A success envelope: `error` null, the result facts ride along. */
+const isOkEnvelope = (env: Envelope): env is SuccessEnvelope =>
+  env.error === null || env.error === undefined
+
+/** Run the box's statement: the page's guards, then the engine, read-only. */
+async function runStatement(): Promise<void> {
+  const out = $("qbox-out")
+  const status = $("qbox-status")
+  const statement = $<HTMLTextAreaElement>("qbox-input").value.trim()
+  delete status.dataset["done"]
+  out.innerHTML = ""
+  out.hidden = false
+
+  const refuse = (text: string): void => {
+    status.textContent = "refused by the page"
+    status.dataset["done"] = "1"
+    out.append(qboxRefusal(text))
+  }
+
+  if (statement === "") {
+    refuse("Write a statement first — the box runs nothing empty.")
+    return
+  }
+  const bare = withoutStrings(statement)
+
+  const write = WRITE_WORDS.exec(bare)
+  if (write !== null) {
+    refuse(
+      `The box reads only — it refuses "${write[1]}" before the engine sees it. ` +
+        "Every statement here runs under the engine's read access mode, so the write would be refused there too.",
+    )
+    return
+  }
+  if (!/\bRETURN\b/i.test(bare)) {
+    refuse("The box shows what a statement returns — there is no RETURN in this one.")
+    return
+  }
+  if (!/\bLIMIT\b/i.test(bare)) {
+    refuse(
+      "The box asks for a LIMIT — the page cannot hold a statement that returns everything, " +
+        "and no result is silently short. The query book's own statements carry theirs.",
+    )
+    return
+  }
+  const param = /\$[A-Za-z_][A-Za-z0-9_]*/.exec(bare)
+  if (param !== null) {
+    refuse(`The box takes no parameters — ${param[0]} has no value here. Write the value into the statement.`)
+    return
+  }
+  const findings = statementLintFindings(statement)
+  if (findings.length > 0) {
+    refuse(
+      "The declared model does not hold this statement: " + findings.join("; ") + ".",
+    )
+    return
+  }
+  if (engine === undefined) {
+    refuse("The engine is not open.")
+    return
+  }
+
+  let envelope: Envelope
+  try {
+    envelope = parseEnvelope(engine.execute(statement, null, { readOnly: true }))
+  } catch (error) {
+    status.textContent = "refused by the engine"
+    status.dataset["done"] = "1"
+    out.append(qboxRefusal(`The engine refused the statement: ${String(error)}`))
+    return
+  }
+  if (!isOkEnvelope(envelope)) {
+    status.textContent = "refused by the engine"
+    status.dataset["done"] = "1"
+    out.append(qboxRefusal(`The engine refused the statement: ${String(envelope.error)}`))
+    return
+  }
+
+  const table = document.createElement("table")
+  table.className = "q-table"
+  const thead = document.createElement("thead")
+  const headRow = document.createElement("tr")
+  for (const col of envelope.columns) {
+    const th = document.createElement("th")
+    th.scope = "col"
+    th.textContent = col
+    headRow.append(th)
+  }
+  thead.append(headRow)
+  const tbody = document.createElement("tbody")
+  for (const row of envelope.rows) {
+    const tr = document.createElement("tr")
+    for (const col of envelope.columns) {
+      const td = document.createElement("td")
+      td.textContent = queryCellText(row[col])
+      tr.append(td)
+    }
+    tbody.append(tr)
+  }
+  table.append(thead, tbody)
+  out.append(table)
+
+  const capped = envelope["rowCap"]
+  if (capped !== null && capped !== undefined) {
+    const cap = document.createElement("p")
+    cap.className = "qbox-cap"
+    cap.textContent = `The engine capped the answer at ${queryCellText(capped)} rows — the result is short, and it says so.`
+    out.prepend(cap)
+  }
+  const elapsed = envelope.elapsed_ms
+  status.textContent = `${fmt(envelope.rows.length)} rows${elapsed === undefined ? "" : ` · ${fmt(elapsed)} ms`}`
+  status.dataset["done"] = "1"
+}
+
 /* --- the boot ---------------------------------------------------------------- */
 
 /** The store's rows, from the compressed asset beside the page. */
@@ -1770,6 +2236,7 @@ async function boot(): Promise<void> {
     const payload = await fetchPayload()
 
     declaredLabels = new Set(payload.meta.model.labels.map((l) => l.label))
+    declaredTypes = new Set(payload.meta.model.relations.map((r) => r.type))
 
     line.textContent = "Starting the engine…"
     const wasmBytes = new Uint8Array(await (await fetch(relateWasmUrl)).arrayBuffer())
@@ -1798,6 +2265,9 @@ async function boot(): Promise<void> {
     buildChips(payload)
     updateSelectionRail()
     wireCanvas()
+
+    line.textContent = "Opening the query book…"
+    buildQueryBook(await fetchQueries())
 
     makeSearch($<HTMLInputElement>("search"), $("search-results"), (pick) => {
       const node = nodeAt(pick.label, pick.name)
@@ -1837,7 +2307,11 @@ async function boot(): Promise<void> {
       $("card").hidden = true
     })
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") $("card").hidden = true
+      if (event.key === "Escape") {
+        $("card").hidden = true
+        $("qbook").hidden = true
+        $("qbook-open").setAttribute("aria-expanded", "false")
+      }
     })
     window.addEventListener("resize", () => {
       resizeCanvas()
