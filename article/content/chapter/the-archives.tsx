@@ -76,8 +76,7 @@ export const theArchives: Chapter = {
         <Bars query="world" label="dataset" value="records" names={DATASET_NAMES} wide />
         <Gave />
         <Note>
-          A record is one entry of one dataset. Two datasets that describe the same manuscript give two
-          records, and nothing is merged.
+          A record is one entry of one dataset.
         </Note>
         <Cypher query="world" caption="Asked what the store holds, by dataset" />
         <Cypher query="archive" caption="Asked what each dataset gave beyond its records" />
@@ -86,10 +85,6 @@ export const theArchives: Chapter = {
       <Evidence id="credit" label="credit and licences">
         <h3>Credit, where it is due</h3>
         <Credit />
-        <Note>
-          DREAMSEA's material is used here without charge and with credit. Its licence does not allow
-          commercial use, and its images are never shown on this page.
-        </Note>
         <Links>
           {Object.entries(HOME).map(([dataset, href]) => (
             <a key={dataset} href={href} target="_blank" rel="noopener">{dataset}</a>

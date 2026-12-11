@@ -18,6 +18,8 @@ export interface EvidenceEntry {
   readonly number: number
   /** The chapter's number, from one. */
   readonly chapter: number
+  /** The questions the evidence's graph view shows; empty when it has none. */
+  readonly graph: readonly string[]
   readonly body: ReactNode
 }
 
@@ -49,11 +51,13 @@ export function read(chapters: readonly Chapter[]): readonly ChapterEntry[] {
     tabsOf(chapter.evidence, tabs)
     const evidence: EvidenceEntry[] = tabs.map((tab) => {
       number += 1
+      const graph = tab.props.graph
       return {
         id: tab.props.id ?? null,
         label: tab.props.label,
         number,
         chapter: index + 1,
+        graph: typeof graph === "string" ? [graph] : graph ?? [],
         body: tab.props.children,
       }
     })

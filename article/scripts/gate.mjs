@@ -80,6 +80,54 @@ let chapters = 0
 let steps = 0
 let tabs = 0
 let references = 0
+let graphQuestions = 0
+
+/* The evidences that chose a graph view: their step, and the number of
+   questions each one names. Only an opt-in evidence carries the button. */
+async function graphViews() {
+  return page.evaluate(() => {
+    const markers = [...document.querySelectorAll(".story .marker")]
+    const found = []
+    document.querySelectorAll(".beat").forEach((beat, index) => {
+      const button = beat.querySelector(".graph-button")
+      if (button === null) return
+      found.push({
+        evidence: Number(beat.getAttribute("data-evidence")),
+        marker: markers[index]?.id ?? "",
+        queries: Number(button.getAttribute("data-graph") ?? 0),
+      })
+    })
+    return found
+  })
+}
+
+async function openGraph(target, label) {
+  await page.evaluate((id) => document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" }), target.marker)
+  await page.waitForTimeout(520)
+  const active = await page.evaluate(() => Number(document.querySelector(".beat.active")?.getAttribute("data-evidence") ?? 0))
+  if (active !== target.evidence) {
+    failures.push(`${label}: the marker for evidence ${target.evidence} opened ${active}`)
+    return null
+  }
+  await page.locator(".beat.active .graph-button").click()
+  await page.waitForTimeout(320)
+  return page.evaluate(() => {
+    const dialog = document.querySelector("dialog.graphsheet")
+    if (dialog === null || !dialog.open) return null
+    return {
+      title: (dialog.querySelector("#graph-title")?.textContent ?? "").trim(),
+      width: dialog.getBoundingClientRect().width,
+      overflow: dialog.scrollWidth - dialog.clientWidth,
+      sections: [...dialog.querySelectorAll(".query-view")].map((section) => ({
+        query: section.getAttribute("data-query") ?? "",
+        rows: Number(section.getAttribute("data-rows") ?? 0),
+        branches: section.querySelectorAll(".branches button").length,
+        empty: (section.querySelector(".query-empty")?.textContent ?? "").trim(),
+        statement: (section.querySelector("pre")?.textContent ?? "").trim(),
+      })),
+    }
+  })
+}
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 1140, height: 850 }, { width: 820, height: 900 }, { width: 390, height: 844 }]) {
   await page.setViewportSize(viewport)
@@ -244,6 +292,42 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1140, height: 850
     const jumped = await page.evaluate(() => Number(document.querySelector(".beat.active")?.getAttribute("data-chapter") ?? 0))
     if (jumped !== measured.chapters) failures.push(`the rail's last dot opened chapter ${jumped}`)
 
+    /* the graph view: the evidences that asked for it, each question drawn
+       with its branches and its statement; closing returns the focus */
+    const graphs = await graphViews()
+    if (graphs.length === 0) failures.push("no evidence carries a graph view")
+    if (graphs.length >= steps) failures.push(`all ${steps} steps carry a graph view; it is opt-in`)
+    for (const target of graphs) {
+      const sheet = await openGraph(target, "graph view")
+      if (sheet === null) {
+        failures.push(`graph view: evidence ${target.evidence} opened no sheet`)
+        continue
+      }
+      if (!sheet.title.includes(`Evidence ${String(target.evidence).padStart(2, "0")}`)) {
+        failures.push(`graph view: evidence ${target.evidence} is titled "${sheet.title}"`)
+      }
+      if (sheet.sections.length !== target.queries) {
+        failures.push(`graph view: evidence ${target.evidence} shows ${sheet.sections.length} of its ${target.queries} questions`)
+      }
+      for (const section of sheet.sections) {
+        if (section.statement === "") failures.push(`graph view: ${section.query} carries no statement`)
+        if (section.rows > 0 && section.branches === 0) {
+          failures.push(`graph view: ${section.query} drew no branch for ${section.rows} rows`)
+        }
+        if (section.rows === 0 && section.empty === "") failures.push(`graph view: ${section.query} is empty with no reason`)
+      }
+      graphQuestions += sheet.sections.length
+      await page.keyboard.press("Escape")
+      await page.waitForTimeout(300)
+      const after = await page.evaluate(() => ({
+        open: document.querySelector("dialog.graphsheet")?.open === true,
+        focus: document.activeElement?.classList.contains("graph-button") === true,
+      }))
+      if (after.open) failures.push(`graph view: evidence ${target.evidence} did not close`)
+      if (!after.focus) failures.push(`graph view: evidence ${target.evidence} lost the button's focus`)
+    }
+    if (graphQuestions === 0) failures.push("the graph view showed no question")
+
     /* captures: the cover, then each chapter's first step */
     await page.goto(base + "/", { waitUntil: "networkidle" })
     await page.evaluate(() => document.fonts.ready)
@@ -255,6 +339,23 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1140, height: 850
       await page.waitForTimeout(450)
       await page.screenshot({ path: join(screens, `chapter-${String(c + 1).padStart(2, "0")}.png`) })
     }
+  }
+}
+
+/* the graph view on a phone: the sheet fits the width */
+await page.setViewportSize({ width: 390, height: 844 })
+await page.goto(base + "/", { waitUntil: "networkidle" })
+await page.evaluate(() => document.fonts.ready)
+await page.waitForTimeout(900)
+const phone = await graphViews()
+if (phone.length > 0) {
+  const sheet = await openGraph(phone[0], "graph view at 390")
+  if (sheet === null) failures.push("graph view at 390: no sheet")
+  else {
+    if (sheet.width > 391) failures.push(`graph view at 390: the sheet is ${Math.round(sheet.width)} wide`)
+    if (sheet.overflow > 1) failures.push(`graph view at 390: the sheet overflows by ${sheet.overflow}px`)
+    await page.keyboard.press("Escape")
+    await page.waitForTimeout(250)
   }
 }
 
@@ -281,6 +382,18 @@ if (still.inert !== 0) failures.push(`reduced motion: ${still.inert} steps stay 
 if (still.copies !== chapters) failures.push(`reduced motion: ${still.copies} primers for ${chapters} chapters`)
 if (still.height <= still.viewport) failures.push(`reduced motion: the story is ${still.height} tall, the screen is ${still.viewport}`)
 if (still.beats !== steps) failures.push(`reduced motion: ${still.beats} steps, the stage holds ${steps}`)
+
+/* the graph view still opens when the stage is laid out in order */
+const stillGraph = page.locator(".beat .graph-button").first()
+if (await stillGraph.count() === 0) failures.push("reduced motion: no evidence carries a graph view")
+else {
+  await stillGraph.click()
+  await page.waitForTimeout(320)
+  const open = await page.evaluate(() => document.querySelector("dialog.graphsheet")?.open === true)
+  if (!open) failures.push("reduced motion: the graph view did not open")
+  await page.keyboard.press("Escape")
+  await page.waitForTimeout(220)
+}
 await page.evaluate(() => {
   const first = document.querySelector("h2[id]")
   if (first !== null) first.scrollIntoView({ behavior: "instant", block: "start" })
@@ -307,6 +420,6 @@ if (failures.length > 0) {
 }
 console.log(
   `gate: ${chapters} chapters on one stage at four widths, ${tabs} tab openings measured, ` +
-  `${steps} steps, ${references} references open their evidence, ${lines} evidence lines in read.html, ` +
-  `reduced motion lays out every step, no console error`,
+  `${steps} steps, ${references} references open their evidence, ${graphQuestions} questions in the graph view, ` +
+  `${lines} evidence lines in read.html, reduced motion lays out every step, no console error`,
 )

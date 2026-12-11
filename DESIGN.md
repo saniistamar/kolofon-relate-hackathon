@@ -69,6 +69,12 @@ order.
   words: only the underline moves. The panel scrolls when its evidence
   is taller than the stage. Still mode unpins the stage and lays every
   step out in order.
+- **The graph view is a sheet of rows.** An evidence that names its
+  questions carries a Graph view in the panel bar. The sheet draws each
+  question as a fan to the rows it returned, with the statement open
+  beneath and the empty answer's reason where there are no rows. The
+  Explorer keeps the map of the store; the sheet is the query's own
+  answer.
 - **The cover.** The title parts as the reader leaves it, the
   conjunction drifting out letter by letter, and the plate opens and
   turns with the scroll. The plate is the canvas lontar behind the

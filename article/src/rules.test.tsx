@@ -92,6 +92,19 @@ describe("the rules of the content", () => {
     )
   })
 
+  it("refuses a graph view that names a question the bake never ran, or names one twice", () => {
+    const never = <Evidence label="the record" graph="never" />
+    const twice = <Evidence label="the record" graph={["held", "held"]} />
+    const held = <Evidence label="the record" graph={["held", "empty"]} />
+    expect(problems([chapter({ evidence: never })])).toContain(
+      "names the graph question \"never\", which the bake did not run",
+    )
+    expect(problems([chapter({ evidence: twice })])).toContain(
+      "names the graph question \"held\" twice",
+    )
+    expect(problems([chapter({ evidence: held })])).toEqual([])
+  })
+
   it("refuses a part that names a record the bake does not hold", () => {
     const evidence = (
       <Evidence label="the record">

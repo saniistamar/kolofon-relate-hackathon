@@ -48,6 +48,9 @@ An evidence is a tab and nothing more:
 
 - `id`, optional: what a `<Ref>` names, and what the address carries.
 - `label`, required: the tab's caption, printed after its number.
+- `graph`, optional: the questions this evidence's graph view shows, as one
+  id or a list of ids. Each must be a question the bake ran. An evidence
+  without it carries no graph view.
 - its children: any components, in any order.
 
 There is no slot list and no kind. A shared part is written once in
@@ -59,6 +62,19 @@ a component in that chapter's own file.
 Every part that reads baked data names what it reads: a `query` prop
 names a question, a `record` prop a shelfmark, a `name` prop a field.
 The lint holds each name to the bake.
+
+## The graph view
+
+An evidence that names its questions carries a **Graph view** button in
+the panel bar: a string names one, a list names several. The button
+opens a sheet, and each question in it draws the rows the query
+returned: the question at the left, one branch for each row's identity,
+and the row's other fields beneath the branch. Choosing a branch turns
+its line vermilion. The Cypher statement sits under the fan, open,
+because the statement is part of the evidence. An empty answer prints
+the reason the question file carries, not a blank. The sheet is a fan
+of rows, not a map of the store: the Explorer keeps the graph. A step
+whose evidence names no question carries no button.
 
 ## The numbers
 
@@ -138,6 +154,8 @@ build fails on any of these:
   the words; a sixth tab in a chapter;
 - a part naming a question the bake did not run, a record the bake does
   not hold, or a field that record does not carry;
+- a graph view naming a question the bake did not run, or naming one
+  twice;
 - a quotation the record does not carry, code point for code point — a
   quotation may stop where a clause stops, it may not carry a word the
   record does not;
@@ -155,8 +173,10 @@ headless: every chapter on one stage at four widths, every step reached
 with its words and panel inside the stage, every tab opened and measured,
 every reference clicked and found to open the evidence it names, the
 chapter index and the rail holding every chapter, the motion switch
-stilling and returning the page, and `read.html` holding every chapter and
-every evidence line. Its counts are read from the page; none is typed.
+stilling and returning the page, every opt-in graph view opening its
+questions with their branches and statements and fitting a phone, and
+`read.html` holding every chapter and every evidence line. Its counts
+are read from the page; none is typed.
 
 ## The rules of publication
 

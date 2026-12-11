@@ -16,6 +16,7 @@ export interface StoryProps {
   readonly moveChapter: RefObject<Jump | null>
   readonly onChapter: (entry: ChapterEntry) => void
   readonly onSources: () => void
+  readonly onGraph: (evidence: EvidenceEntry) => void
 }
 
 /* The story: one stage, a step for every evidence. The chapter's primer
@@ -23,7 +24,7 @@ export interface StoryProps {
    panel changes as the reader scrolls. Under reduced motion the stage
    unpins and every step is laid out in order, the primer printed once at
    the chapter's first step. */
-export function Story({ entries, still, current, onStep, moveChapter, onChapter, onSources }: StoryProps) {
+export function Story({ entries, still, current, onStep, moveChapter, onChapter, onSources, onGraph }: StoryProps) {
   const article = useRef<HTMLElement | null>(null)
   const items = useMemo(
     () => entries.flatMap((entry) => entry.evidence.map((evidence) => ({ entry, evidence }))),
@@ -82,6 +83,7 @@ export function Story({ entries, still, current, onStep, moveChapter, onChapter,
             evidence={item.evidence}
             still={still}
             first={item.entry.evidence[0] === item.evidence}
+            onGraph={onGraph}
             next={() => next(index)}
             nextLabel={item.entry.number === entries.length ? "Sources & notes" : "Next chapter"}
           />

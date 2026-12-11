@@ -82,6 +82,19 @@ export function review(chapters: readonly Chapter[], data: ArticleData): Review 
   for (const chapter of entries) {
     for (const evidence of chapter.evidence) {
       const where = place(chapter.number, chapter.title, evidence)
+      /* The graph view names the questions it draws; each one is the bake's. */
+      const graphs = new Set<string>()
+      for (const query of evidence.graph) {
+        if (query.length === 0) {
+          findings.push({ where, problem: "names an empty graph question" })
+          continue
+        }
+        if (graphs.has(query)) findings.push({ where, problem: `names the graph question "${query}" twice` })
+        graphs.add(query)
+        if (data.queries[query] === undefined) {
+          findings.push({ where, problem: `names the graph question "${query}", which the bake did not run` })
+        }
+      }
       if (evidence.id === null || evidence.id.length === 0) continue
       const first = seen.get(evidence.id)
       if (first !== undefined) {

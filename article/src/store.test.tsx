@@ -53,6 +53,17 @@ describe("the numbering", () => {
     const entries = read(chapters)
     expect(entries[0]?.evidence.map((e) => e.label)).toEqual(["tab"])
   })
+
+  it("carries a graph view's questions, one id as one, and none where it names none", () => {
+    const entries = read([chapter("One", (
+      <>
+        <Evidence label="one" graph="held" />
+        <Evidence label="several" graph={["held", "empty"]} />
+        <Evidence label="none" />
+      </>
+    ))])
+    expect(entries[0]?.evidence.map((e) => e.graph)).toEqual([["held"], ["held", "empty"], []])
+  })
 })
 
 describe("the address of a chapter", () => {

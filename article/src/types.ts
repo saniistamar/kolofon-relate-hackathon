@@ -28,6 +28,9 @@ export interface EvidenceProps {
   readonly id?: string
   /** The tab's caption, printed after its number. */
   readonly label: string
+  /** The questions this evidence's graph view shows, in order. Omitted: the
+      evidence has no graph view. Each id must be a question the bake ran. */
+  readonly graph?: string | readonly string[]
   readonly children?: ReactNode
 }
 

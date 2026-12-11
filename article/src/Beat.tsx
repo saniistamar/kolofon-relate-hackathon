@@ -13,13 +13,14 @@ export interface BeatProps {
   readonly first: boolean
   readonly next: () => void
   readonly nextLabel: string
+  readonly onGraph: (evidence: EvidenceEntry) => void
 }
 
 /* One step of a chapter: the chapter's words stand on the left, this
    evidence shows on the right, and the controls carry the reader on.
    Under reduced motion every step is laid out in one column and the
    first prints the chapter's name. */
-export function Beat({ entry, evidence, still, first, next, nextLabel }: BeatProps) {
+export function Beat({ entry, evidence, still, first, next, nextLabel, onGraph }: BeatProps) {
   const reader = useReader()
   const group = entry.evidence
   const index = group.indexOf(evidence)
@@ -40,7 +41,7 @@ export function Beat({ entry, evidence, still, first, next, nextLabel }: BeatPro
           <div className="words">{entry.prose}</div>
         </div>
       )}
-      <Widget entry={entry} active={evidence} />
+      <Widget entry={entry} active={evidence} onGraph={onGraph} />
       {(!still || last) && (
         <div className="step-controls">
           <div className="part">

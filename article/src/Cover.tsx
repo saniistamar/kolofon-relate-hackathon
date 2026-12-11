@@ -86,7 +86,7 @@ export function Cover({ data, first, still }: CoverProps) {
       <canvas className="plate" ref={canvas} aria-hidden="true" />
       <div className="intro">
         <p className="over">{cover.over}</p>
-        <h1 className="title" aria-label="Courts and Collectors">{cover.title}</h1>
+        <h1 className="title" aria-label="Of Courts and Collectors">{cover.title}</h1>
         <p className="deck">{cover.deck}</p>
       </div>
       <div className="foot">

@@ -62,7 +62,7 @@ export const aShelfInLondon: Chapter = {
   ),
   evidence: (
     <>
-      <Evidence id="purchase" label="the purchase">
+      <Evidence id="purchase" label="the purchase" graph="purchase">
         <h3>Two records of one event</h3>
         <Graph query="purchase" from="record" to="name" records="gift" red={["1842"]} />
         <Quote record="Add MS 12277">Purchased from John Crawfurd, 1842</Quote>

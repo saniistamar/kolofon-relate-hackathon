@@ -6,7 +6,6 @@ import { Cite } from "../../src/parts/Cite"
 import { Cypher } from "../../src/parts/Cypher"
 import { Graph } from "../../src/parts/Graph"
 import { Links } from "../../src/parts/Links"
-import { Note } from "../../src/parts/Note"
 import { Quote } from "../../src/parts/Quote"
 import { Ref } from "../../src/parts/Ref"
 import { Rows } from "../../src/parts/Rows"
@@ -143,7 +142,7 @@ export const theCodeAndTheEpic: Chapter = {
           </a>
         </Links>
       </Evidence>
-      <Evidence id="filed" label="language, script, title">
+      <Evidence id="filed" label="language, script, title" graph="script">
         <h3>Two records, filed under language, script and title</h3>
         <Graph query="script" from="record" to="name" kind="relation" records="gift" />
         <Cypher query="script" />
@@ -152,14 +151,9 @@ export const theCodeAndTheEpic: Chapter = {
           <a href={AT} target="_blank" rel="noopener">Open both in the explorer</a>
         </Links>
       </Evidence>
-      <Evidence id="elsewhere" label="the same texts">
-        <h3>The same texts, on other shelves</h3>
+      <Evidence id="elsewhere" label="many shelves">
+        <h3>Many shelves</h3>
         <Elsewhere />
-        <Note>
-          A record counts when a title of its own carries the name of the epic, in any spelling, or the
-          code's name. The spellings are not folded: <i>Kakawin</i>, <i>Kekawin</i> and <i>Kutāra</i> sit as
-          their archives printed them.
-        </Note>
         <Cypher query="titles" />
         <Source>Kolofon · the titles of four datasets</Source>
       </Evidence>

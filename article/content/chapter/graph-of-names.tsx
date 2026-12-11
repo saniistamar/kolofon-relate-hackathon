@@ -194,8 +194,8 @@ export const graphOfNames: Chapter = {
   ),
   evidence: (
     <>
-      <Evidence id="hooks" label="three hooks">
-        <h3>Three hooks, and the records on them</h3>
+      <Evidence id="hooks" label="names across" graph="hooks">
+        <h3>Names across records</h3>
         <Hooks />
         <Note>
           Each dot is a record where the name appears.
@@ -219,7 +219,7 @@ export const graphOfNames: Chapter = {
           </a>
         </Links>
       </Evidence>
-      <Evidence id="place" label="the name of a place">
+      <Evidence id="place" label="the name of a place" graph={["place", "placeId"]}>
         <h3>Four spellings, one identifier</h3>
         <Place />
         <Note>

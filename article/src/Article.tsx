@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Chapters } from "./Chapters"
 import { Cover } from "./Cover"
 import { DataContext } from "./data"
+import { GraphView } from "./GraphView"
 import { Header } from "./Header"
 import { ReaderContext, type Reader } from "./numbers"
 import { Sources } from "./Sources"
@@ -36,6 +37,7 @@ export function Article({ chapters, data }: ArticleProps) {
   const [open, setOpen] = useState<Readonly<Record<number, number>>>({})
   const [current, setCurrent] = useState(0)
   const [sheet, setSheet] = useState(false)
+  const [view, setView] = useState<EvidenceEntry | null>(null)
   const [still, setStill] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches)
   const [pending, setPending] = useState<string | null>(null)
   const [atEnd, setAtEnd] = useState(false)
@@ -184,6 +186,7 @@ export function Article({ chapters, data }: ArticleProps) {
           moveChapter={moveChapter}
           onChapter={goChapter}
           onSources={goSources}
+          onGraph={setView}
         />
         <nav className={atEnd ? "rail gone" : "rail"} aria-label="Jump to chapter">
           {entries.map((entry) => (
@@ -207,6 +210,13 @@ export function Article({ chapters, data }: ArticleProps) {
           still={still}
           onStill={toggleMotion}
         />
+        {view === null ? null : (
+          <GraphView
+            evidence={view}
+            chapter={entries[view.chapter - 1]?.title ?? ""}
+            onClose={() => setView(null)}
+          />
+        )}
       </ReaderContext.Provider>
     </DataContext.Provider>
   )

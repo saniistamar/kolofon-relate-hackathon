@@ -18,7 +18,7 @@ export const cover: CoverWords = {
   over: "Kolofon — an essay",
   title: (
     <>
-      <span aria-hidden="true"><b className="word-the">Courts</b></span>{" "}
+      <span aria-hidden="true"><b className="word-the">of Courts</b></span>{" "}
       <span className="date-ink" aria-hidden="true">
         {[...'and'].map((letter, index) => <b className={`digit-${index}`} key={index}>{letter}</b>)}
       </span>{" "}
@@ -27,15 +27,12 @@ export const cover: CoverWords = {
   ),
   deck: (
     <>
-      A tale of Nusantara, told through connected manuscripts.<br />
-      In 1814 a king in Bali gave two books away.{" "}<br className="desktop" />
-      This is what the paperwork still remembers.
+      In 1814, a king in Bali handed two books to a British collector.{" "}<br className="desktop" />
+      This is how the archive followed them.
     </>
   ),
   info: (
     <>
-      The words only set the scene. The evidence sits beside them,<br />
-      a tab apiece, and a number in the words points to the tab it means.
     </>
   ),
 }

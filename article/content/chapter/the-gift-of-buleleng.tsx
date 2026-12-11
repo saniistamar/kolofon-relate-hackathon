@@ -1,9 +1,9 @@
 import { useQuestion } from "../../src/data"
-import { count } from "../../src/display"
 import { Evidence } from "../../src/Evidence"
 import { Cite } from "../../src/parts/Cite"
 import { Cypher } from "../../src/parts/Cypher"
 import { Graph } from "../../src/parts/Graph"
+import { Quote } from "../../src/parts/Quote"
 import { Links } from "../../src/parts/Links"
 import { Note } from "../../src/parts/Note"
 import { Ref } from "../../src/parts/Ref"
@@ -71,7 +71,7 @@ function Gift() {
   return graph({
     nodes,
     edges,
-    legend: true,
+    legend: false,
     aria: "Two records, each captioned with the book it carries, joined to the names their sentences hold",
   })
 }
@@ -98,10 +98,6 @@ function Title() {
 }
 
 /* The records that write the guest's name, read from the bake. */
-function Named() {
-  const row = useQuestion("hooks").rows.find((one) => one["name"] === "John Crawfurd")
-  return <>{count(Number(row?.["records"] ?? 0))} records write his name</>
-}
 
 export const theGiftOfBuleleng: Chapter = {
   title: "The Gift of Buleleng",
@@ -118,7 +114,7 @@ export const theGiftOfBuleleng: Chapter = {
   ),
   evidence: (
     <>
-      <Evidence id="kingdom" label="the kingdom">
+      <Evidence id="kingdom" label="the kingdom" graph="kingdom">
         <h3>A name spelled out</h3>
         <Graph query="kingdom" from="records" to="spelling" count="n" />
         <Note>
@@ -139,34 +135,29 @@ export const theGiftOfBuleleng: Chapter = {
           <li><b>1842</b><span>sells his manuscripts to the British Museum</span></li>
           <li><b>1868</b><span>dies in London</span></li>
         </Timeline>
-        <Note>
-          Outside the records: the standard life of Crawfurd. Inside them, the two sentences, the purchase,
-          and <Named />.
-        </Note>
         <Source>Wikipedia: John Crawfurd · the British Library's records</Source>
         <Links>
           <a href={CRAWFURD} target="_blank" rel="noopener">The life of Crawfurd</a>
         </Links>
       </Evidence>
-      <Evidence id="sentences" label="the gift">
-        <h3>A single line each</h3>
+      <Evidence id="sentences" label="the gift" graph="gift">
+        <h3>A scene in two lines</h3>
         <Gift />
-        <Note>
-          Add MS 12277 says “Presented”. Add MS 12278 says “Given”.
-        </Note>
+        <Quote record="Add MS 12277">Presented to John Crawfurd by the Raja of Buleleng, 1814</Quote>
+        <p className="who">Add MS 12277 · custodial history</p>
+        <Quote record="Add MS 12278">Given to John Crawfurd by the Raja of Buleleng, 1814</Quote>
+        <p className="who">Add MS 12278 · custodial history</p>
         <Cypher query="gift" />
         <Source>British Library archive · custodial history, on two records</Source>
         <Links>
           <a href={EXPLORER} target="_blank" rel="noopener">Open both in the explorer</a>
         </Links>
       </Evidence>
-      <Evidence id="title" label="a title, no name">
-        <h3>A title, and nobody behind it</h3>
+      <Evidence id="title" label="by title alone" graph={["silence", "silencePerson"]}>
+        <h3>By title alone</h3>
         <Title />
         <Note>
-          The archive reads the words as a ruler's title and as the one who gave. Asked for the man
-          himself, the answer is empty, and it is shown empty: a question the records cannot settle is never
-          settled for them.
+          Unfortunately, the archive does not give us his name.
         </Note>
         <Cypher query="silencePerson" caption="Asked for the king as a person" />
         <Cypher query="silence" caption="Asked how the title is read" />
