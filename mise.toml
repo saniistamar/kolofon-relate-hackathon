@@ -45,6 +45,10 @@ run = "node dist/cli/main.js digest"
 description = "Write docs/model.md from ontology.yaml and the store"
 run = "node dist/cli/main.js model"
 
+[tasks.sqlite]
+description = "Build the table view: the normalized tables and the interpretation layer, in SQLite"
+run = "pnpm run build && node --disable-warning=ExperimentalWarning dist/cli/main.js sqlite"
+
 [tasks.query]
 description = "Run one named question: mise run query -- Q01-citations"
 run = "node dist/cli/main.js query"

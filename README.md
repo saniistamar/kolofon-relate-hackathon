@@ -72,6 +72,16 @@ path between two nodes. Beside them, the query book: the forty named
 queries' baked results, and a statement box that runs read-only against
 the live store.
 
+## The table view
+
+The store is a graph, and reading it means traversing it. `mise run
+sqlite` writes the same data as tables, before the graph: the twelve
+normalized tables as they stand, and the interpretation layer's
+mentions and readings as two more tables. Nothing merges, nothing is
+resolved, and nothing after the store is in it. The file is a build
+product, it is ignored, and two builds give one digest. The contract
+is `docs/pipeline.md`.
+
 ## The commands
 
 Run them from the repository root:
@@ -82,6 +92,7 @@ Run them from the repository root:
     mise run check       # the twelve laws; exit 0 when they hold
     mise run digest      # hash every row; prints how many it hashed
     mise run model       # write docs/model.md from ontology.yaml
+    mise run sqlite      # the table view: the data in SQLite, before the graph
     mise run test        # the test suite
     mise run query -- Q01-citations   # one named query
     mise run query -- --all           # the book, with the lint

@@ -73,6 +73,7 @@ guesses. The check prints it as `lint:`.
     mise run check       # the twelve laws; exit 0 when they hold
     mise run digest      # hash every row; prints how many it hashed
     mise run model       # write docs/model.md from ontology.yaml
+    mise run sqlite      # the table view: the data in SQLite, before the graph
     mise run test        # the test suite
     mise run typecheck   # type-check without emitting
     mise run query -- <name>   # one named query, by the book's id
@@ -114,11 +115,17 @@ serves it, `pnpm --filter article test` runs its own tests.
 - `data/resolution/report.json` — per heuristic: what it resolved,
   what it refused, and why; the interpretation layer's counts; the
   pairs that fired.
+- `data/sqlite/` — the table view: the data before the graph, in
+  SQLite. A build product, ignored, written by `mise run sqlite`.
 - `src/domain/native.ts` — layer 0 and layer 1: the register of fields
   as emitters, one per dataset. The notes that earn each column its
   relation are `docs/fields.md`.
 - `src/domain/interpretation.ts` — layer 2: mentions by rule B and the
   declared patterns.
+- `src/domain/sqlite.ts` — the table plan: the twelve tables as they
+  stand, and the layer-2 mentions and readings as two more tables.
+- `src/platform/sqlite.ts` — the writer: the plan goes to a SQLite
+  file, and the digest is taken over the plan's text.
 - `src/domain/resolution/` — the resolution layer, one heuristic per
   file, each naming the properties it reads.
 - `src/domain/laws.ts` — the twelve laws as pure functions; the check

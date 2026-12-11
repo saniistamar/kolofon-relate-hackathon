@@ -4,16 +4,19 @@
  * these; nothing loads its own copy. The loader types name the
  * services each one needs — the command layers provide them.
  */
+import { createHash } from "node:crypto"
 import { Console, Effect, FileSystem } from "effect"
 import { Digest } from "effect/crypto"
 import type { PlatformError } from "effect/PlatformError"
 import { parseSchema, type SchemaDef } from "../domain/schema.ts"
 import { schemaHash } from "../domain/hash.ts"
 import { parseJson, type Json } from "../domain/json.ts"
-import { parseManifest, type Manifest } from "../domain/manifest.ts"
+import { cmpStr } from "../domain/json.ts"
+import { parseManifest, type Manifest, type DatasetDef } from "../domain/manifest.ts"
 import type { CacheLine } from "../domain/readings.ts"
 import type { Tables } from "../domain/native.ts"
-import { parseCsvRows } from "../platform/csv.ts"
+import { manifestAgreementFindings } from "../domain/laws.ts"
+import { parseCsv, parseCsvRows, rowsOf, type CsvRow } from "../platform/csv.ts"
 import { KolofonPaths } from "../platform/paths.ts"
 import { RelateError } from "../platform/relate.ts"
 
@@ -78,6 +81,73 @@ export const loadManifest: Effect.Effect<Manifest, LoadManifestE, LoadTablesR> =
       })
     }
     return manifest
+  })
+
+/** One normalized table, as the file holds it: the columns in the
+ *  order the header names them, and the rows in the file's order. */
+export interface NormalizedTable {
+  readonly dataset: string
+  readonly table: string
+  readonly file: string
+  readonly licence: string
+  readonly sha256: string
+  readonly columns: ReadonlyArray<string>
+  readonly rows: ReadonlyArray<CsvRow>
+}
+
+export interface LoadedNormalized {
+  readonly datasets: ReadonlyArray<DatasetDef>
+  readonly tables: ReadonlyArray<NormalizedTable>
+}
+
+/** Every table the manifest declares, read and verified: the sha256
+ *  and the row count of each file must be the manifest's, and the
+ *  directory must hold no table the manifest does not declare. The
+ *  rule is law 12's own, so the table view and the gate agree. */
+export const loadNormalized: Effect.Effect<LoadedNormalized, LoadManifestE, LoadTablesR> =
+  Effect.gen(function*() {
+    const fs = yield* FileSystem.FileSystem
+    const paths = yield* KolofonPaths
+    const manifest = yield* loadManifest
+    const tables: Array<NormalizedTable> = []
+    const actual: Array<{ file: string; sha256: string; rows: number }> = []
+    for (const t of manifest.tables) {
+      const p = `${paths.normalized}/${t.file}`
+      if (!(yield* fs.exists(p))) {
+        return yield* new RelateError({
+          message: `${t.file} is declared in MANIFEST.json and is absent`
+        })
+      }
+      const bytes = yield* fs.readFile(p)
+      const records = parseCsv(new TextDecoder().decode(bytes))
+      const columns = records[0] ?? []
+      const rows = rowsOf(records)
+      actual.push({
+        file: t.file,
+        sha256: createHash("sha256").update(bytes).digest("hex"),
+        rows: rows.length
+      })
+      tables.push({
+        dataset: t.dataset,
+        table: t.table,
+        file: t.file,
+        licence: t.licence,
+        sha256: t.sha256,
+        columns,
+        rows
+      })
+    }
+    const listed = (yield* fs.exists(paths.normalized))
+      ? (yield* fs.readDirectory(paths.normalized)).filter((f) => f.endsWith(".csv")).sort(cmpStr)
+      : []
+    const findings = manifestAgreementFindings(manifest.tables, actual, listed)
+    if (findings.length > 0) {
+      for (const f of findings) yield* Console.error(`FAIL: ${f}`)
+      return yield* new RelateError({
+        message: `the manifest does not agree with the tables: ${findings.length} findings`
+      })
+    }
+    return { datasets: manifest.datasets, tables }
   })
 
 export type LoadCacheR = FileSystem.FileSystem | KolofonPaths | Digest.Digest

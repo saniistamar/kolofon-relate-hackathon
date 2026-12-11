@@ -187,3 +187,27 @@ package is compiled) reads the built store with the pinned binary and
 writes the compressed asset beside the page: the meta with the digest
 and the declared model, then the nodes and the relations, sorted. Two
 bakes, one file. The build fails loudly when the asset is missing.
+
+## The table view
+
+`mise run sqlite` writes `data/sqlite/kolofon.sqlite`: the same data
+before the graph. It holds the twelve normalized tables as they
+stand, and the interpretation layer's mentions and readings as two
+more tables. Nothing merges, nothing is resolved, and nothing after
+the store is in it.
+
+    data/normalized + data/calls
+        -> the twelve tables, verbatim
+        -> mention: the place, the field, the string
+        -> interpretation: the term, the source, the confidence
+        -> data/sqlite/kolofon.sqlite
+
+A source table keeps its own columns and its own row order, and every
+cell stays text: the file holds strings, and a number typed over a
+shelfmark would be a lie about the source. The loader checks each
+table against `MANIFEST.json` — the sha256 and the row count — with
+the rule law 12 uses, so the view and the gate agree.
+
+The file is a build product and is ignored. The digest is taken over
+the plan's text, not over the file's bytes: two builds of the same
+data give one digest, and the command prints it.

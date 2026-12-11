@@ -11,6 +11,8 @@ export interface KolofonPathsShape {
   readonly calls: string
   readonly decisions: string
   readonly import: string
+  readonly sqliteDir: string
+  readonly sqliteDb: string
   readonly store: string
   readonly queries: string
   readonly results: string
@@ -28,6 +30,8 @@ export const makePaths = (root: string): KolofonPathsShape => ({
   calls: `${root}/data/calls`,
   decisions: `${root}/data/decisions`,
   import: `${root}/data/import`,
+  sqliteDir: `${root}/data/sqlite`,
+  sqliteDb: `${root}/data/sqlite/kolofon.sqlite`,
   store: `${root}/kolofon.rl`,
   queries: `${root}/queries`,
   results: `${root}/queries/results`,

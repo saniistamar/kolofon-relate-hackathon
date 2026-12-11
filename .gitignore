@@ -12,6 +12,9 @@ dist/
 # The projection's CSVs: they are the store's input, not the record.
 data/import/
 
+# The table view: the data in SQLite, built from the committed tables.
+data/sqlite/
+
 # Python's leftovers from the first build.
 __pycache__/
 *.pyc

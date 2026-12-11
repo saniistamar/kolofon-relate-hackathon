@@ -92,6 +92,27 @@ interface MentionAcc {
   readonly interps: Array<Interpretation>
 }
 
+/** One reading of one place, as the table form holds it. */
+export interface InterpretationView {
+  readonly term: string
+  readonly source: string
+  readonly confidence: PropValue
+  readonly value: string | undefined
+}
+
+/** One mention of one place, with the readings on it: the
+ *  interpretation layer in table form, before the graph. The store
+ *  reads the rows below; the table view reads these. */
+export interface MentionView {
+  readonly dataset: string
+  readonly record: string
+  readonly field: string
+  readonly start: number
+  readonly end: number
+  readonly string: string
+  readonly interpretations: ReadonlyArray<InterpretationView>
+}
+
 export interface InterpretationStats {
   /** distinct mentions, read sources and patterns together */
   readonly mentions: number
@@ -109,6 +130,9 @@ export interface InterpretationResult {
   readonly rows: Array<Row>
   readonly failures: Array<Failure>
   readonly stats: InterpretationStats
+  /** the mentions with their readings, in the order the rows carry
+   *  them: the table form of the layer */
+  readonly mentions: ReadonlyArray<MentionView>
 }
 
 const isWordChar = /[\p{L}\p{N}]/u
@@ -391,9 +415,24 @@ export const interpretationRows = (
 
   // --- the rows ---------------------------------------------------------------
   const mentionNames = Array.from(acc.keys()).sort()
+  const mentions: Array<MentionView> = []
   let interps = 0
   for (const name of mentionNames) {
     const m = acc.get(name)!
+    mentions.push({
+      dataset: m.dataset,
+      record: m.record,
+      field: m.field,
+      start: m.start,
+      end: m.end,
+      string: m.string,
+      interpretations: m.interps.map((i) => ({
+        term: i.term,
+        source: i.source,
+        confidence: i.confidence,
+        value: i.value
+      }))
+    })
     rows.push(nodeRow("Mention", name, m.dataset, {
       field: m.field,
       start: m.start,
@@ -430,6 +469,7 @@ export const interpretationRows = (
   return {
     rows,
     failures,
+    mentions,
     stats: {
       mentions: acc.size,
       interpretations: interps,

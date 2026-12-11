@@ -41,6 +41,7 @@ import { modelPage } from "../domain/model-page.ts"
 import { readings } from "../domain/readings.ts"
 import { interpretationRows } from "../domain/interpretation.ts"
 import { nativeRows } from "../domain/native.ts"
+import { buildPlan, collisions } from "../domain/sqlite.ts"
 import { measureNearName } from "../domain/measure.ts"
 import { runResolution } from "../domain/resolution/run.ts"
 import { applyVerdictLedger, afterLedgerCounts, labelCounts } from "../domain/laws.ts"
@@ -55,6 +56,7 @@ import {
   loadCacheLines,
   loadColophonCache,
   loadManifest,
+  loadNormalized,
   loadSchema,
   loadTables,
   type LoadCacheR,
@@ -470,6 +472,48 @@ const model = Command.make("model", {}, () =>
     yield* Console.log(`model: wrote ${paths.modelDoc} from ${paths.ontology}`)
   })
 ).pipe(Command.withDescription("Write docs/model.md from ontology.yaml and the store's counts"))
+
+const sqlite = Command.make("sqlite", {}, () =>
+  Effect.gen(function*() {
+    const paths = yield* KolofonPaths
+    // layer 0 and layer 1's tables, verified against the manifest
+    const normalized = yield* loadNormalized
+    // layer 2: the mentions and the readings on them, from the caches
+    const loaded = yield* loadCacheLines
+    const colophon = yield* loadColophonCache
+    const byName = new Map(normalized.tables.map((t) => [t.table, t]))
+    const bl = byName.get("bl_record")?.rows ?? []
+    const ds = byName.get("dreamsea_detail")?.rows ?? []
+    const inter = interpretationRows(loaded.lines, loaded.schema, bl, ds, colophon)
+    const plan = buildPlan(normalized.datasets, normalized.tables, inter.mentions)
+    const found = collisions(plan)
+    if (found.length > 0) {
+      for (const f of found) yield* Console.error(`FAIL: ${f}`)
+      return yield* new RelateError({
+        message: `the table view refuses its own plan: ${found.length} findings`
+      })
+    }
+    const written = yield* Effect.promise(async () => {
+      // node:sqlite is loaded here and not at the top: the engine of
+      // the file is Node's own, and the other commands do not need it
+      const { writeSqlite } = await import("../platform/sqlite.ts")
+      return writeSqlite(paths.sqliteDb, plan)
+    })
+    yield* Console.log(
+      `sqlite: wrote ${written.path} with ${written.tables.length} tables`
+    )
+    for (const t of written.tables) {
+      yield* Console.log(`  ${t.name.padEnd(20)} ${String(t.rows).padStart(7)} rows`)
+    }
+    yield* Console.log(
+      `sqlite: layer 2 gave ${inter.stats.mentions} mentions and ` +
+        `${inter.stats.interpretations} readings`
+    )
+    yield* Console.log(`sqlite: digest ${written.digest}`)
+  })
+).pipe(Command.withDescription(
+  "Build the table view: the normalized tables and the interpretation layer, in SQLite"
+))
 
 const fmtCounts = (counts: Record<string, number>): string =>
   Object.keys(counts).sort(cmpStr).map((k) => `${k}: ${counts[k]}`).join(", ")
@@ -972,7 +1016,7 @@ const kolofon = Command.make("kolofon").pipe(
     "Kolofon: five open manuscript datasets in one Relate store, with the evidence on every relation."
   ),
   Command.withSubcommands([
-    version, schema, rows, read, build, model, checkCommand, digest, query, article
+    version, schema, rows, read, build, model, sqlite, checkCommand, digest, query, article
   ])
 )
 
