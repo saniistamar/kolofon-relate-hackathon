@@ -62,6 +62,15 @@
   },
   {
    "examples": [
+    "‘abd al-mun‘im sharaf al-Manitinī al-Shāfi‘ī",
+    "‘Alī bin Ḥasan Ghumar",
+    "‘Abdullāh ibn ‘Umar ibn Abī Bakr ibn Yaḥyā"
+   ],
+   "names": 556,
+   "used_as": "signature"
+  },
+  {
+   "examples": [
     "Ānisaṃsa (merit)",
     "Ānisaṃsa (maerit)",
     "Ānisaṃsa (Merit)"
@@ -113,6 +122,15 @@
    ],
    "names": 230,
    "used_as": "places"
+  },
+  {
+   "examples": [
+    "‘anhumā āmīn rabb al-‘ālamīn lithamān khalwan min dhi al-qa‘dah 1309",
+    "‘alā yad kātibihā ‘Abd al-Raḥmān bin ‘Abd al-Salām ‘afallāh wa ‘an mashayikhi",
+    "Ḥasan Akram kang nyěrat"
+   ],
+   "names": 168,
+   "used_as": "act_of_copying"
   },
   {
    "examples": [
@@ -206,6 +224,15 @@
   },
   {
    "examples": [
+    "Āmīn",
+    "Ājān Nān Inthapanyā",
+    "muhammad al hakim al tabi’"
+   ],
+   "names": 43,
+   "used_as": "checker"
+  },
+  {
+   "examples": [
     "ḍana",
     "wetah",
     "three"
@@ -257,33 +284,6 @@
    ],
    "names": 15,
    "used_as": "defect_note"
-  },
-  {
-   "examples": [
-    "novice",
-    "Sāmaṇera",
-    "Sāmanera"
-   ],
-   "names": 14,
-   "used_as": "monk"
-  },
-  {
-   "examples": [
-    "The collection",
-    "Raffles collection",
-    "Mackenzie collection"
-   ],
-   "names": 11,
-   "used_as": "collection_of"
-  },
-  {
-   "examples": [
-    "Yogyakarta, Java",
-    "Sumatra",
-    "Semarang, Java"
-   ],
-   "names": 8,
-   "used_as": "origin"
   }
  ],
  "shape": "rows",
