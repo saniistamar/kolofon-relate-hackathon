@@ -15,6 +15,7 @@ export interface KolofonPathsShape {
   readonly queries: string
   readonly results: string
   readonly schemaToml: string
+  readonly schemaColophonToml: string
   readonly fieldsDoc: string
   readonly ontology: string
   readonly modelDoc: string
@@ -34,6 +35,7 @@ export const makePaths = (root: string): KolofonPathsShape => ({
   queries: `${root}/queries`,
   results: `${root}/queries/results`,
   schemaToml: `${root}/schema.toml`,
+  schemaColophonToml: `${root}/schema-colophon.toml`,
   fieldsDoc: `${root}/docs/fields.md`,
   ontology: `${root}/ontology.yaml`,
   modelDoc: `${root}/docs/model.md`,
@@ -75,8 +77,13 @@ export const envOr = (name: string, fallback: string): string => {
   return v === undefined || v === "" ? fallback : v
 }
 
-/** The pinned model and endpoint (kolofon/001 R10). */
+/** The pinned models and endpoint (kolofon/001 R10, kolofon/004 R15):
+ *  schema.toml keeps the first read's pin for its own cache; the
+ *  colophon schema pins the slug the extractions guide lists, and its
+ *  hash keys its own cache. */
 export const MODEL = "cloudflare/clairic-20261029"
+export const MODEL_COLOPHON = "cloudflare/clairic"
+export const PINNED_MODELS: ReadonlySet<string> = new Set([MODEL, MODEL_COLOPHON])
 export const EXTRACT_URL = "https://openrouter.ai/api/alpha/extractions"
 export const URL_ENV = "KOLOFON_EXTRACT_URL"
 export const KEY_ENV = "OPENROUTER_API_KEY"

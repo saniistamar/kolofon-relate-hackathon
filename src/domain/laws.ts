@@ -227,14 +227,19 @@ export interface InterpretationPlace {
 /**
  * Its mention lies in the record and the field of the line the
  * interpretation was made from. A read source names its class and the
- * record it read: the mention must sit on that record, in the field
- * the class reads. A pattern source names the pattern: the mention
- * must sit in the dataset and fields the pattern reads
- * (`patternInputs`, the declaration of checkpoint 03, 6.4).
+ * record it read: the mention must sit on that record — the dataset the
+ * class reads, prefixed to the record's key — in the field the class
+ * reads. A pattern source names the pattern: the mention must sit in
+ * the dataset and fields the pattern reads (`patternInputs`, the
+ * declaration of checkpoint 03, 6.4). `datasetOfClass` answers for the
+ * classes of every schema the reads ran under: the Library's schema
+ * reads british-library, the colophon schema reads the dataset its
+ * meta declares.
  */
 export const interpretationInputFindings = (
   interps: ReadonlyArray<InterpretationPlace>,
   recordFieldOf: (cls: string) => string | undefined,
+  datasetOfClass: (cls: string) => string | undefined,
   patternInputs: Readonly<Record<string, { readonly dataset: string; readonly fields: ReadonlyArray<string> }>>
 ): Array<string> => {
   const tally = new Tally()
@@ -244,7 +249,12 @@ export const interpretationInputFindings = (
     if (read !== null) {
       const cls = read[1]!
       const rec = read[2]!
-      const expected = `british-library:${rec}`
+      const dataset = datasetOfClass(cls)
+      if (dataset === undefined) {
+        tally.add(`the read names class ${cls}, no schema holds it`, where)
+        continue
+      }
+      const expected = `${dataset}:${rec}`
       if (i.record !== expected) {
         tally.add(`the read read ${short(expected)}, the mention sits on ${short(i.record)}`, where)
         continue

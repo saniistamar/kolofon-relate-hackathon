@@ -6811,6 +6811,11 @@
         "‘Umar ibn Saqāf ibn Muḥammad al-Ṣāfī · ‘Umar ibn Qāsim ibn Muḥammad ibn ‘Alī al-Qārī · ‘Izz al-Dīn ‘Abd al-Wahhāb ibn Ibrahīm al-Zanjānī (d. 665 H/1267 AD)"
        ],
        [
+        "signature",
+        "556",
+        "‘abd al-mun‘im sharaf al-Manitinī al-Shāfi‘ī · ‘Alī bin Ḥasan Ghumar · ‘Abdullāh ibn ‘Umar ibn Abī Bakr ibn Yaḥyā"
+       ],
+       [
         "subject",
         "544",
         "Ānisaṃsa (merit) · Ānisaṃsa (maerit) · Ānisaṃsa (Merit)"
@@ -6839,6 +6844,11 @@
         "places",
         "230",
         "Ḥuṭānah · heaven · gunung"
+       ],
+       [
+        "act_of_copying",
+        "168",
+        "‘anhumā āmīn rabb al-‘ālamīn lithamān khalwan min dhi al-qa‘dah 1309 · ‘alā yad kātibihā ‘Abd al-Raḥmān bin ‘Abd al-Salām ‘afallāh wa ‘an mashayikhi · Ḥasan Akram kang nyěrat"
        ],
        [
         "copied_date_as_written",
@@ -6891,6 +6901,11 @@
         "École française d'Extrême-Orient. Centre de Jakarta · Yayasan Surya Pringga Dermayu · YAPENA"
        ],
        [
+        "checker",
+        "43",
+        "Āmīn · Ājān Nān Inthapanyā · muhammad al hakim al tabi’"
+       ],
+       [
         "glossed",
         "30",
         "ḍana · wetah · three"
@@ -6919,21 +6934,6 @@
         "defect_note",
         "15",
         "wrongly described · upside down · perhaps from an unrelated MS"
-       ],
-       [
-        "monk",
-        "14",
-        "novice · Sāmaṇera · Sāmanera"
-       ],
-       [
-        "collection_of",
-        "11",
-        "The collection · Raffles collection · Mackenzie collection"
-       ],
-       [
-        "origin",
-        "8",
-        "Yogyakarta, Java · Sumatra · Semarang, Java"
        ]
       ]
      },
@@ -8149,7 +8149,7 @@
    "licence": "CC BY 4.0"
   }
  ],
- "digest": "a564218a69e2f1303ea7cafa8356a567c551638c23a60f012cb6d694e2f8dd1a",
+ "digest": "7bf1c131e14aba78b53ab9c585df62582c5525dde969f1f595a8a3fb419b5718",
  "fixture": false,
  "plate": {
   "holes": 3,

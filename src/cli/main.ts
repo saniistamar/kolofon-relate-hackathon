@@ -41,6 +41,7 @@ import { modelPage } from "../domain/model-page.ts"
 import { readings } from "../domain/readings.ts"
 import { interpretationRows } from "../domain/interpretation.ts"
 import { nativeRows } from "../domain/native.ts"
+import { measureNearName } from "../domain/measure.ts"
 import { runResolution } from "../domain/resolution/run.ts"
 import { applyVerdictLedger, afterLedgerCounts, labelCounts } from "../domain/laws.ts"
 import { Vault, project } from "../domain/vault.ts"
@@ -52,6 +53,7 @@ import { Relate, type RelateShape, RelateError } from "../platform/relate.ts"
 import { Reader } from "../platform/read-run.ts"
 import {
   loadCacheLines,
+  loadColophonCache,
   loadManifest,
   loadSchema,
   loadTables,
@@ -239,9 +241,10 @@ const read = Command.make(
     only: Flag.optional(Flag.String("only")),
     limit: Flag.optional(Flag.String("limit")),
     url: Flag.optional(Flag.String("url")),
-    workers: Flag.optional(Flag.String("workers"))
+    workers: Flag.optional(Flag.String("workers")),
+    schema: Flag.optional(Flag.Literals("schema", ["library", "colophon"]))
   },
-  ({ limit, only, url, workers }) =>
+  ({ limit, only, url, workers, schema }) =>
     Effect.gen(function*() {
       const reader = yield* Reader
       const parseNum = (v: Option.Option<string>): number | undefined => {
@@ -250,21 +253,25 @@ const read = Command.make(
         const n = Number(raw)
         return Number.isFinite(n) ? n : undefined
       }
+      const which = Option.getOrElse(schema, () => "library") as "library" | "colophon"
       const summary = yield* reader.readAll({
         only: Option.getOrUndefined(only),
         limit: parseNum(limit),
         url: Option.getOrUndefined(url),
         workers: parseNum(workers),
+        which,
         onPlan: (plan) =>
           Console.log(
-            `read: schema ${plan.schema}, ${plan.todo} states to read, ${plan.cached} cached`
+            `read (${which}): schema ${plan.schema}, ${plan.todo} states to read, ${plan.cached} cached`
           )
       })
       yield* Console.log(
-        `read: ${summary.ok} ok, ${summary.fail} failed; cache ${summary.schemaHash}.jsonl`
+        `read (${which}): ${summary.ok} ok, ${summary.fail} failed; cache ${summary.schemaHash}.jsonl`
       )
     })
-).pipe(Command.withDescription("Read the prose fields; needs OPENROUTER_API_KEY"))
+).pipe(Command.withDescription(
+  "Read the prose fields (library) or the DREAMSEA colophons (colophon); needs OPENROUTER_API_KEY"
+))
 
 const build = Command.make("build", {}, () =>
   Effect.gen(function*() {
@@ -281,7 +288,16 @@ const build = Command.make("build", {}, () =>
     for (const r of nat) vault.add(r)
     const loaded = yield* loadCacheLines
     const tables = yield* loadTables
-    const inter = interpretationRows(loaded.lines, loaded.schema, tables.bl_record, tables.dreamsea_detail)
+    // the stretch's read round (kolofon/004 D16): the colophon cache,
+    // when a read has run, enters layer 2 beside the Library's
+    const colophon = yield* loadColophonCache
+    const inter = interpretationRows(
+      loaded.lines,
+      loaded.schema,
+      tables.bl_record,
+      tables.dreamsea_detail,
+      colophon
+    )
     for (const r of inter.rows) vault.add(r)
     // law 5's snapshot: the labels before the resolution layer runs,
     // recorded in the manifest so the check audits the built store
@@ -335,6 +351,14 @@ const build = Command.make("build", {}, () =>
         if (v === "reject") entry["verdict"] = "rejected (suppressed)"
       }
     }
+    // the stretch's measurement (kolofon/004 phase 5 S2): the near name
+    // on the columns of DREAMSEA and on the labels of Wikidata, the way
+    // checkpoint 04 measures it. It writes no row: the store's counts
+    // and the laws do not see it.
+    reportJson["measurement"] = measureNearName(
+      tables.dreamsea_detail,
+      tables.wikidata_palmleaf
+    ) as unknown as Json
     for (const r of ledger.kept) vault.add(r)
     const projection = project(vault)
 

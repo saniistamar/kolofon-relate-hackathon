@@ -60,7 +60,18 @@ const INITIAL_MAX = 2
 const SOLID_MIN = 3
 const WORD_MIN = 4
 
-const hasWord = (s: string): boolean => /\p{L}{4,}/u.test(s)
+/** The strict rule's shared parameters: the heuristic declares them
+ *  (checkpoint 04, 7.2) and the measurement of the other datasets
+ *  reports the same numbers. */
+export const NEAR_PARAMETERS = {
+  hub_records: HUB_RECORDS,
+  one_letter_min: ONE_LETTER_MIN,
+  initial_max: INITIAL_MAX,
+  solid_min: SOLID_MIN,
+  word_min: WORD_MIN
+} as const
+
+export const hasWord = (s: string): boolean => /\p{L}{4,}/u.test(s)
 
 /** The noun groups of the read terms: the three slots of a place are
  *  one noun, as checkpoint 04's own measurement groups them (F11);
@@ -95,8 +106,10 @@ const dist = (a: string, b: string): number => {
 }
 
 /** The strict near rule: no word added, only leading words of the hub
- *  left out. Returns how the tokens differ, or undefined. */
-const nearStrict = (s: string, h: string): string | undefined => {
+ *  left out. Returns how the tokens differ, or undefined. The
+ *  measurement of the other datasets (src/domain/measure.ts) runs the
+ *  same rule, so the two cannot drift. */
+export const nearStrict = (s: string, h: string): string | undefined => {
   const ts = foldTokens(s)
   const th = foldTokens(h)
   if (!ts.length || !th.length || ts.length > th.length) return undefined
@@ -183,13 +196,7 @@ export const nearName = (graph: GraphView): NearNameResult => {
   const resolved: Array<{ from: string; to: string; leg: string; basis: string }> = []
   const refused: Array<{ value: string; hub: string; reason: string }> = []
 
-  const parameters: { [k: string]: PropValue } = {
-    hub_records: HUB_RECORDS,
-    one_letter_min: ONE_LETTER_MIN,
-    initial_max: INITIAL_MAX,
-    solid_min: SOLID_MIN,
-    word_min: WORD_MIN
-  }
+  const parameters: { [k: string]: PropValue } = { ...NEAR_PARAMETERS }
 
   // the dates the frames carry (5.5)
   const frames = frameIndex(graph)

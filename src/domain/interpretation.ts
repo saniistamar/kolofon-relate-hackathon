@@ -164,13 +164,14 @@ export const interpretationRows = (
   lines: Array<CacheLine>,
   schema: SchemaDef,
   bl: Table,
-  ds: Table
+  ds: Table,
+  colophon?: { readonly schema: SchemaDef; readonly lines: Array<CacheLine> }
 ): InterpretationResult => {
   const rows: Array<Row> = []
   const failures: Array<Failure> = []
-  const note = (kind: string, detail: string, l: CacheLine): void => {
+  const note = (kind: string, detail: string, l: CacheLine, dataset: string): void => {
     failures.push(failure(
-      { dataset: "british-library", class: l.key.class, record: l.key.record, index: l.key.index },
+      { dataset, class: l.key.class, record: l.key.record, index: l.key.index },
       kind,
       detail
     ))
@@ -206,94 +207,129 @@ export const interpretationRows = (
     if (ref !== "") blByRef.set(ref, r)
   }
 
-  for (const l of lines) {
-    if (l.status !== 200) continue
-    const resp = l.response
-    if (typeof resp !== "object" || resp === null || Array.isArray(resp)) continue
-    const answersRaw = (resp as { [k: string]: unknown })["answers"]
-    if (typeof answersRaw !== "object" || answersRaw === null || Array.isArray(answersRaw)) {
-      continue
-    }
-    const cls = schema.classes.find((c) => c.name === l.key.class)
-    if (cls === undefined) continue
-    const answers = answersRaw as { [k: string]: unknown }
-    const state = l.request.state
-    const rec = blByRef.get(l.key.record)
-    const fieldText = rec !== undefined ? (rec[cls.recordField] ?? "") : ""
-    // the state's offset in its field: a sentence-grain state sits at
-    // the sentence the cache read; a record-grain state is the field
-    let offset = -1
-    if (cls.grain === "sentence") {
-      for (const s of sentencesWithSpans(fieldText)) {
-        if (s.text === state) {
-          offset = s.start
-          break
+  /**
+   * One cache's answers into mentions, by rule B. The cache lines name
+   * their class; the class names the field the state was read from; the
+   * record's row supplies the field's text, so every span lands inside
+   * the text the store holds. The dataset is the cache's own: the
+   * Library's prose is british-library, the colophon read's is the
+   * dataset its schema declares (kolofon/004 D16: a read's values enter
+   * layer 2 like any other, with their source and their confidence).
+   */
+  const collect = (
+    cache: Array<CacheLine>,
+    readSchema: SchemaDef,
+    dataset: string,
+    rowsByRecord: ReadonlyMap<string, { readonly [c: string]: string }>
+  ): void => {
+    for (const l of cache) {
+      if (l.status !== 200) continue
+      const resp = l.response
+      if (typeof resp !== "object" || resp === null || Array.isArray(resp)) continue
+      const answersRaw = (resp as { [k: string]: unknown })["answers"]
+      if (typeof answersRaw !== "object" || answersRaw === null || Array.isArray(answersRaw)) {
+        continue
+      }
+      const cls = readSchema.classes.find((c) => c.name === l.key.class)
+      if (cls === undefined) continue
+      const answers = answersRaw as { [k: string]: unknown }
+      const state = l.request.state
+      const rec = rowsByRecord.get(l.key.record)
+      const fieldText = rec !== undefined ? (rec[cls.recordField] ?? "") : ""
+      // the state's offset in its field: a sentence-grain state sits at
+      // the sentence the cache read; a record-grain state is the field
+      let offset = -1
+      if (cls.grain === "sentence") {
+        for (const s of sentencesWithSpans(fieldText)) {
+          if (s.text === state) {
+            offset = s.start
+            break
+          }
         }
+        if (offset < 0) {
+          const i = fieldText.indexOf(state)
+          if (i >= 0) offset = i
+        }
+      } else {
+        offset = fieldText === state ? 0 : fieldText.indexOf(state)
       }
       if (offset < 0) {
-        const i = fieldText.indexOf(state)
-        if (i >= 0) offset = i
+        note("state_not_in_field", `${cls.recordField}: ${l.key.record}`, l, dataset)
+        continue
       }
-    } else {
-      offset = fieldText === state ? 0 : fieldText.indexOf(state)
-    }
-    if (offset < 0) {
-      note("state_not_in_field", `${cls.recordField}: ${l.key.record}`, l)
-      continue
-    }
 
-    const record = `british-library:${l.key.record}`
-    for (const f of cls.fields) {
-      const a = answers[f.name] as Answer | undefined
-      if (a === undefined || typeof a !== "object") continue
-      const values: Array<unknown> = f.type === "list"
-        ? (Array.isArray(a.value) ? a.value : [])
-        : [a.value]
-      for (let i = 0; i < values.length; i++) {
-        const raw = values[i]!
-        if (raw === null || raw === undefined || raw === "") continue
-        if (typeof raw !== "string") {
-          note("bad_type", `${f.name}`, l)
-          continue
-        }
-        const value = raw.trim()
-        if (!stated(value)) {
-          note("not_stated", `${f.name}: ${value.slice(0, 60)}`, l)
-          continue
-        }
-        // the places: a model span, or the whole-word places (rule B)
-        const span = f.type === "list"
-          ? (Array.isArray(a.spans) ? a.spans[i] : undefined)
-          : a.span
-        const places: Array<[number, number]> = []
-        const ms = modelSpan(state, value, span)
-        if (ms !== undefined) {
-          places.push([offset + ms[0], offset + ms[1]])
-        } else if (state.includes(value)) {
-          for (const p of wholeWordPlaces(state, value)) {
-            places.push([offset + p, offset + p + value.length])
+      const record = `${dataset}:${l.key.record}`
+      for (const f of cls.fields) {
+        const a = answers[f.name] as Answer | undefined
+        if (a === undefined || typeof a !== "object") continue
+        const values: Array<unknown> = f.type === "list"
+          ? (Array.isArray(a.value) ? a.value : [])
+          : [a.value]
+        for (let i = 0; i < values.length; i++) {
+          const raw = values[i]!
+          if (raw === null || raw === undefined || raw === "") continue
+          if (typeof raw !== "string") {
+            note("bad_type", `${f.name}`, l, dataset)
+            continue
           }
-        } else {
-          note("value_not_in_text", `${f.name}: ${value.slice(0, 120)}`, l)
-          continue
-        }
-        readValues.add(value)
-        const conf = answerConfidence(a, i)
-        const src = readSource(l)
-        for (const [start, end] of places) {
-          put(
-            { record, dataset: "british-library", field: cls.recordField, start, end, string: value },
-            {
-              term: f.name,
-              source: src,
-              confidence: conf,
-              ...(VALUE_TERMS.has(f.name) ? { value } : {})
-            },
-            `read:${l.key.class}`
-          )
+          const value = raw.trim()
+          if (!stated(value)) {
+            note("not_stated", `${f.name}: ${value.slice(0, 60)}`, l, dataset)
+            continue
+          }
+          // the places: a model span, or the whole-word places (rule B)
+          const span = f.type === "list"
+            ? (Array.isArray(a.spans) ? a.spans[i] : undefined)
+            : a.span
+          const places: Array<[number, number]> = []
+          const ms = modelSpan(state, value, span)
+          if (ms !== undefined) {
+            places.push([offset + ms[0], offset + ms[1]])
+          } else if (state.includes(value)) {
+            for (const p of wholeWordPlaces(state, value)) {
+              places.push([offset + p, offset + p + value.length])
+            }
+          } else {
+            note("value_not_in_text", `${f.name}: ${value.slice(0, 120)}`, l, dataset)
+            continue
+          }
+          readValues.add(value)
+          const conf = answerConfidence(a, i)
+          const src = readSource(l)
+          for (const [start, end] of places) {
+            put(
+              { record, dataset, field: cls.recordField, start, end, string: value },
+              {
+                term: f.name,
+                source: src,
+                confidence: conf,
+                ...(VALUE_TERMS.has(f.name) ? { value } : {})
+              },
+              `read:${l.key.class}`
+            )
+          }
         }
       }
     }
+  }
+
+  collect(lines, schema, "british-library", blByRef)
+
+  // the colophon reads: the round over the DREAMSEA colophons that hold
+  // Latin letters only, under schema-colophon.toml. The state is the
+  // colophon's own text (grain record), so a span indexes the colophon
+  // text, and the mention's place holds its string. The terms are the
+  // register's: signature, checker, act_of_copying.
+  if (colophon !== undefined) {
+    const meta = colophon.schema.meta
+    const dataset = meta?.dataset ?? "dreamsea"
+    const keyColumn = meta?.key ?? "msid"
+    const dsByKey = new Map<string, { readonly [c: string]: string }>()
+    for (const r of ds) {
+      const k = (r[keyColumn] ?? "").trim()
+      if (k !== "") dsByKey.set(k, r)
+    }
+    collect(colophon.lines, colophon.schema, dataset, dsByKey)
   }
 
   // --- the patterns ------------------------------------------------------------

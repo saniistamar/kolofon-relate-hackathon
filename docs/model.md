@@ -15,13 +15,13 @@ declared there, and earned note by note in `docs/fields.md`.
 | --- | --- | --- |
 | Colophon | 4,112 | `name`, `text_as_written` |
 | Dataset | 5 | `licence`, `name` |
-| Mention | 7,966 | `end`, `field`, `name`, `start` |
-| Name | 182,276 | `name` |
+| Mention | 9,429 | `end`, `field`, `name`, `start` |
+| Name | 182,750 | `name` |
 | Page | 29,945 | `level`, `name`, `revised_at`, `text_bytes` |
 | Publication | 448 | `name` |
 | Record | 14,370 | `address`, `binding`, `catalog_reference`, `condition`, `copied_on_gregorian`, `copied_on_native`, `countermark`, `current_status`, `date_begin`, `date_end`, `date_range`, `description`, `edition_year`, `end_date`, `era`, `extent`, `illumination`, `illustration`, `inception`, `instance_of`, `institution`, `inventory_number`, `length`, `manuscript_cover`, `manuscript_cover_dimension`, `manuscript_paper_dimension`, `name`, `pages`, `physical_characteristics`, `project_no`, `publication_date`, `publisher`, `rubrication`, `shelfmark`, `source`, `start_date`, `support`, `text_block_dimension`, `type_of_record`, `watermark` |
-| Table | 10 | `file`, `licence`, `name`, `rows`, `sha256` |
-| Term | 30 | `name` |
+| Table | 12 | `file`, `licence`, `name`, `rows`, `sha256` |
+| Term | 33 | `name` |
 
 Counts are of the current store; `mise run build` refreshes them.
 

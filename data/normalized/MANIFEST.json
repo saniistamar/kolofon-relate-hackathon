@@ -90,6 +90,22 @@
    "table": "wikidata_palmleaf"
   },
   {
+   "date": "2026-12-11",
+   "file": "wikidata_labels.csv",
+   "licence": "CC0",
+   "rows": 74,
+   "sha256": "ea7576818adea1ea4184be713043a8951780441cb3dac22a0623ffad877d177c",
+   "table": "wikidata_labels"
+  },
+  {
+   "date": "2026-12-11",
+   "file": "wikidata_javanese.csv",
+   "licence": "CC0",
+   "rows": 1,
+   "sha256": "8e714320b87480abbd7545c9d8c94374ae23f1b007b7e3d98c1cfdae273c384b",
+   "table": "wikidata_javanese"
+  },
+  {
    "file": "kb_place.csv",
    "gates_applied": {},
    "licence": "CC BY 4.0",

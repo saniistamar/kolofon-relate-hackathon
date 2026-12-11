@@ -945,6 +945,7 @@ function selectNode(node: GNode): void {
   updateSelectionRail()
   updateChipCounts()
   hudStatus()
+  writeSelectionToUrl()
   reheat()
 }
 
@@ -962,8 +963,54 @@ function deselect(k: string): void {
   rebuildNodeButtons()
   updateChipCounts()
   hudStatus()
+  writeSelectionToUrl()
   needsRedraw = true
   startLoop()
+}
+
+/* --- the selection in the URL ------------------------------------------------- */
+
+/**
+ * The desk's selection rides the URL's hash — `#sel=Label:Name,Label:Name`,
+ * each part URI-encoded — so a desk can be shared as a link (kolofon/004
+ * phase 5 S3). Every selection change rewrites the hash without a
+ * history entry; opening the link selects the nodes it carries and skips
+ * the ones the store does not hold. A Record's own name carries a colon
+ * (`dreamsea:DS-123`), so the entry splits on the first colon of the raw
+ * part, before decoding.
+ */
+function selectionFromUrl(): Array<{ label: string; name: string }> {
+  const out: Array<{ label: string; name: string }> = []
+  const at = /^#sel=(.*)$/.exec(window.location.hash)
+  if (at === null) return out
+  const decode = (s: string): string => {
+    try {
+      return decodeURIComponent(s)
+    } catch {
+      return s
+    }
+  }
+  for (const part of at[1]!.split(",")) {
+    if (part === "") continue
+    const sep = part.indexOf(":")
+    if (sep <= 0) continue
+    const label = decode(part.slice(0, sep))
+    const name = decode(part.slice(sep + 1))
+    if (label !== "" && name !== "") out.push({ label, name })
+  }
+  return out
+}
+
+function writeSelectionToUrl(): void {
+  const parts = [...selection]
+    .sort()
+    .map((k) => {
+      const n = nodes.get(k)
+      return n === undefined ? "" : `${encodeURIComponent(n.label)}:${encodeURIComponent(n.name)}`
+    })
+    .filter((p) => p !== "")
+  const hash = parts.length > 0 ? `#sel=${parts.join(",")}` : ""
+  history.replaceState(null, "", window.location.pathname + window.location.search + hash)
 }
 
 /* --- the card ---------------------------------------------------------------- */
@@ -2322,13 +2369,25 @@ async function boot(): Promise<void> {
     line.textContent = "Placing the vault…"
     buildPool(payload)
 
-    line.textContent = "Selecting the seed…"
-    const seed = payload.meta.seed
-    const node = nodeAt(seed.label, seed.name)
-    if (node === undefined) {
-      throw new Error(`the seed ${seed.label} ${seed.name} is not in the store`)
+    line.textContent = "Selecting the desk…"
+    // A link may carry a desk: #sel= selects the nodes it carries and
+    // skips the ones the store does not hold; the seed is the desk a
+    // link without a selection opens on.
+    let placed = 0
+    for (const pick of selectionFromUrl()) {
+      const node = nodeAt(pick.label, pick.name)
+      if (node === undefined) continue
+      selectNode(node)
+      placed += 1
     }
-    selectNode(node)
+    if (placed === 0) {
+      const seed = payload.meta.seed
+      const node = nodeAt(seed.label, seed.name)
+      if (node === undefined) {
+        throw new Error(`the seed ${seed.label} ${seed.name} is not in the store`)
+      }
+      selectNode(node)
+    }
     // The desk, not the card, is the first thing the visitor sees: the
     // seed's card opens when they click a node, not before.
     $("card").hidden = true

@@ -46,6 +46,7 @@ import {
 import { KolofonPaths } from "../platform/paths.ts"
 import { Relate, RelateError } from "../platform/relate.ts"
 import { parseCsvRows } from "../platform/csv.ts"
+import { parseSchema } from "../domain/schema.ts"
 import { loadManifest, loadSchema, loadTables } from "./loaders.ts"
 import { digestOf, storeCount, storeGroupCounts } from "./store-queries.ts"
 import { parseActsDoc, parseQueryRecord } from "./query-book.ts"
@@ -229,10 +230,23 @@ export const checkCommand = Command.make("check", {}, () =>
       })
     }
 
-    // --- the interpretations law 3 reads
+    // --- the interpretations law 3 reads; the classes of every schema
+    // the reads ran under answer for their field and their dataset
     const loaded = yield* loadSchema
+    const colophonBytes = yield* fs.readFile(paths.schemaColophonToml).pipe(Effect.option)
+    const colophonSchema = Option.isSome(colophonBytes)
+      ? parseSchema(new TextDecoder().decode(colophonBytes.value)).schema
+      : undefined
     const recordFieldOf = (cls: string): string | undefined =>
-      loaded.schema.classes.find((c) => c.name === cls)?.recordField
+      loaded.schema.classes.find((c) => c.name === cls)?.recordField ??
+      colophonSchema?.classes.find((c) => c.name === cls)?.recordField
+    const datasetOfClass = (cls: string): string | undefined => {
+      if (loaded.schema.classes.some((c) => c.name === cls)) return "british-library"
+      const meta = colophonSchema?.classes.some((c) => c.name === cls)
+        ? colophonSchema.meta
+        : undefined
+      return meta?.dataset
+    }
     const interps = rels
       .filter((r) => r.type === "INTERPRETED_AS")
       .map((r) => ({
@@ -426,7 +440,7 @@ export const checkCommand = Command.make("check", {}, () =>
     )
     yield* law(
       "law 3: an interpretation never leaves its input",
-      interpretationInputFindings(interps, recordFieldOf, PATTERN_INPUTS)
+      interpretationInputFindings(interps, recordFieldOf, datasetOfClass, PATTERN_INPUTS)
     )
     yield* law(
       "law 4: no two Names share one string",

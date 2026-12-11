@@ -23,7 +23,7 @@ import { schemaHash } from "../domain/hash.ts"
 import { goodLines, isGoodLine, type CacheLine } from "../domain/readings.ts"
 import { parseSchema } from "../domain/schema.ts"
 import { parseCsvRows } from "./csv.ts"
-import { apiKey, extractUrl, KEY_ENV, MODEL, KolofonPaths } from "./paths.ts"
+import { apiKey, extractUrl, KEY_ENV, PINNED_MODELS, KolofonPaths } from "./paths.ts"
 
 export class ReadNoKey extends Schema.TaggedError<ReadNoKey>()("ReadNoKey", {
   message: Schema.String
@@ -46,6 +46,10 @@ export interface ReadOptions {
   readonly limit?: number | undefined
   readonly url?: string | undefined
   readonly workers?: number | undefined
+  /** Which schema the round runs under: the Library's prose fields
+   *  ("library", the default) or the DREAMSEA colophons ("colophon",
+   *  under schema-colophon.toml — its hash keys its own cache). */
+  readonly which?: "library" | "colophon" | undefined
   /** Called with the plan before the first request goes out. */
   readonly onPlan?: ((plan: {
     schema: string
@@ -137,8 +141,12 @@ export const readAllImpl = (
     const fs = yield* FileSystem.FileSystem
     const path = yield* Path.Path
 
-    // the schema, byte for byte: its hash keys the cache
-    const bytes = yield* fs.readFile(paths.schemaToml)
+    // the schema, byte for byte: its hash keys the cache. The Library's
+    // schema reads the prose fields; the colophon schema reads the
+    // DREAMSEA colophons (its [meta] names the table and the key).
+    const which = options.which ?? "library"
+    const schemaPath = which === "colophon" ? paths.schemaColophonToml : paths.schemaToml
+    const bytes = yield* fs.readFile(schemaPath)
     const h = yield* schemaHash(bytes)
     const { schema, failures: schemaFailures } = parseSchema(new TextDecoder().decode(bytes))
     if (schemaFailures.length > 0) {
@@ -146,23 +154,29 @@ export const readAllImpl = (
         message: `read: schema refused: ${schemaFailures.join("; ")}`
       })
     }
-    if (schema.model !== MODEL) {
+    if (!PINNED_MODELS.has(schema.model)) {
       return yield* new ReadFailed({
-        message: `read: model.name ${schema.model} is not the pinned ${MODEL}`
+        message: `read: model.name ${schema.model} is not one of the pinned reads ` +
+          `[${[...PINNED_MODELS].sort().join(", ")}]`
       })
     }
 
     const cacheFile = path.join(paths.calls, `${h}.jsonl`)
     yield* fs.makeDirectory(paths.calls, { recursive: true })
 
-    // the states, and the keys already good in the cache
-    const blBytes = yield* fs.readFile(path.join(paths.normalized, "bl_record.csv"))
-    const blRows = parseCsvRows(parseTable(blBytes))
+    // the states, and the keys already good in the cache. The source
+    // table and the record's key column come from the schema's meta
+    // when it declares them (the colophon schema does); the Library's
+    // prose rides bl_record.csv, keyed by shelfmark.
+    const tableFile = schema.meta?.table ?? "bl_record"
+    const keyColumn = schema.meta?.key ?? "shelfmark"
+    const srcBytes = yield* fs.readFile(path.join(paths.normalized, `${tableFile}.csv`))
+    const srcRows = parseCsvRows(parseTable(srcBytes))
     const plan: Array<{
       state: ReturnType<typeof planStates>[number]
       key: { class: string; record: string; index: number; state_hash: string }
     }> = []
-    for (const s of planStates(schema, blRows)) {
+    for (const s of planStates(schema, srcRows, { keyColumn })) {
       plan.push({ state: s, key: yield* keyOf(s) })
     }
     const done = new Set<string>()
@@ -193,7 +207,7 @@ export const readAllImpl = (
 
     yield* Effect.forEach(todo, (s) =>
       Effect.gen(function*() {
-        const body = requestBody(MODEL, s, schema)
+        const body = requestBody(schema.model, s, schema)
         const outcome = yield* postOne(client, url, key, body)
         const status: number = outcome.status
         let response: Json = typeof outcome.response === "string"

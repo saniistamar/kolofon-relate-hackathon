@@ -38,6 +38,22 @@ export interface FieldDef {
   /** list fields only: the item type, refused unless text. */
   readonly items: string | undefined
   readonly instructions: string
+  /** text fields only, and only when the schema declares one: the
+   *  null threshold the endpoint takes with the field. Clairic refuses
+   *  the key on a list and wants a number above zero elsewhere. */
+  readonly nullThreshold: number | undefined
+}
+
+/** Where the text lives and who reads it, when the schema declares it
+ *  (schema-colophon.toml). schema.toml declares none: its rows are the
+ *  Library's, keyed by shelfmark. */
+export interface SchemaMeta {
+  readonly dataset: string
+  readonly table: string
+  readonly key: string
+  /** "latin": the round runs over the rows whose text holds Latin
+   *  letters only. Empty: every row with text in the field. */
+  readonly filter: string
 }
 
 export interface ClassDef {
@@ -53,6 +69,7 @@ export interface SchemaDef {
   readonly model: string
   /** the classes, sorted by name */
   readonly classes: ReadonlyArray<ClassDef>
+  readonly meta: SchemaMeta | undefined
 }
 
 export const classNamed = (s: SchemaDef, name: string): ClassDef | undefined =>
@@ -68,7 +85,7 @@ export const parseSchema = (
   const failures: Array<string> = []
   if (badLine !== undefined) {
     failures.push(`schema.toml: unparseable line ${badLine}`)
-    return { schema: { model: "", classes: [] }, failures }
+    return { schema: { model: "", classes: [], meta: undefined }, failures }
   }
   const raw = table as TomlTable
   const modelName = strAt(tableAt(raw, ["model"]) ?? {}, "name") ?? ""
@@ -111,11 +128,24 @@ export const parseSchema = (
       if (finstructions === undefined || finstructions.length === 0) {
         failures.push(`${cname}.${fname}: instructions missing`)
       }
+      let nullThreshold: number | undefined = undefined
+      const rawThreshold = strAt(f, "null_threshold")
+      if (rawThreshold !== undefined) {
+        const n = Number(rawThreshold)
+        if (!Number.isFinite(n) || n <= 0) {
+          failures.push(`${cname}.${fname}: null_threshold must be a number above zero`)
+        } else if (fieldType !== "text") {
+          failures.push(`${cname}.${fname}: null_threshold takes no list`)
+        } else {
+          nullThreshold = n
+        }
+      }
       fields.push({
         name: fname,
         type: fieldType === "list" ? "list" : "text",
         items,
-        instructions: finstructions ?? ""
+        instructions: finstructions ?? "",
+        nullThreshold
       })
     }
     classes.push({
@@ -126,5 +156,19 @@ export const parseSchema = (
       fields
     })
   }
-  return { schema: { model: modelName, classes }, failures }
+  // the meta table, when the schema declares where its text lives
+  let meta: SchemaMeta | undefined = undefined
+  const metaTable = tableAt(raw, ["meta"])
+  if (metaTable !== undefined) {
+    const dataset = strAt(metaTable, "dataset") ?? ""
+    const tableName = strAt(metaTable, "table") ?? ""
+    const key = strAt(metaTable, "key") ?? ""
+    const filter = strAt(metaTable, "filter") ?? ""
+    if (dataset === "" || tableName === "" || key === "") {
+      failures.push("meta: dataset, table and key are required when meta is declared")
+    } else {
+      meta = { dataset, table: tableName, key, filter }
+    }
+  }
+  return { schema: { model: modelName, classes, meta }, failures }
 }

@@ -190,6 +190,8 @@ describe("law 2: a mention's place holds its string", () => {
 describe("law 3: an interpretation never leaves its input", () => {
   const recordFieldOf = (cls: string): string | undefined =>
     cls === "custody" ? "custodial_history" : undefined
+  const datasetOfClass = (cls: string): string | undefined =>
+    cls === "custody" ? "british-library" : cls === "colophon" ? "dreamsea" : undefined
   const patterns = {
     year: { dataset: "british-library", fields: ["custodial_history"] },
     monk: { dataset: "dreamsea", fields: ["copyist"] }
@@ -198,40 +200,54 @@ describe("law 3: an interpretation never leaves its input", () => {
   it("holds when the read's mention sits on the read's record and field", () => {
     expect(interpretationInputFindings([
       { record: "british-library:R1", field: "custodial_history", source: "read:custody:R1#3:abc" }
-    ], recordFieldOf, patterns)).toEqual([])
+    ], recordFieldOf, datasetOfClass, patterns)).toEqual([])
+  })
+
+  it("holds when the colophon read's mention sits on its dataset's record", () => {
+    expect(interpretationInputFindings([
+      { record: "dreamsea:DS1", field: "colophon", source: "read:colophon:DS1#0:abc" }
+    ], (cls) => (cls === "colophon" ? "colophon" : undefined), datasetOfClass, patterns))
+      .toEqual([])
+  })
+
+  it("fails when the read names a class no schema holds", () => {
+    const found = interpretationInputFindings([
+      { record: "dreamsea:DS1", field: "colophon", source: "read:memory:DS1#0:abc" }
+    ], recordFieldOf, datasetOfClass, patterns)
+    expect(found.join("\n")).toContain("no schema holds it")
   })
 
   it("fails when the mention sits on another record", () => {
     const found = interpretationInputFindings([
       { record: "british-library:R2", field: "custodial_history", source: "read:custody:R1#3:abc" }
-    ], recordFieldOf, patterns)
+    ], recordFieldOf, datasetOfClass, patterns)
     expect(found.join("\n")).toContain("the mention sits on")
   })
 
   it("fails when the mention sits in another field", () => {
     const found = interpretationInputFindings([
       { record: "british-library:R1", field: "scope_and_content", source: "read:custody:R1#3:abc" }
-    ], recordFieldOf, patterns)
+    ], recordFieldOf, datasetOfClass, patterns)
     expect(found.join("\n")).toContain("the mention sits in")
   })
 
   it("holds when the pattern's mention sits in the pattern's input", () => {
     expect(interpretationInputFindings([
       { record: "dreamsea:M1", field: "copyist", source: "pattern:monk@1" }
-    ], recordFieldOf, patterns)).toEqual([])
+    ], recordFieldOf, datasetOfClass, patterns)).toEqual([])
   })
 
   it("fails when a pattern's mention leaves the pattern's input", () => {
     const found = interpretationInputFindings([
       { record: "british-library:R1", field: "copyist", source: "pattern:monk@1" }
-    ], recordFieldOf, patterns)
+    ], recordFieldOf, datasetOfClass, patterns)
     expect(found.join("\n")).toContain("the pattern reads dreamsea")
   })
 
   it("fails on a source that is neither a read nor a declared pattern", () => {
     const found = interpretationInputFindings([
       { record: "british-library:R1", field: "custodial_history", source: "memory:mine" }
-    ], recordFieldOf, patterns)
+    ], recordFieldOf, datasetOfClass, patterns)
     expect(found.join("\n")).toContain("neither a read nor a declared pattern")
   })
 })

@@ -91,9 +91,62 @@ export const loadCacheLines: Effect.Effect<
   const paths = yield* KolofonPaths
   const loaded = yield* loadSchema
   const cacheFile = `${paths.calls}/${loaded.hash}.jsonl`
-  const lines: Array<CacheLine> = []
+  const lines = yield* readCacheLines(fs, cacheFile)
+  return { schema: loaded.schema, hash: loaded.hash, lines, cacheFile }
+})
+
+export interface LoadedCache {
+  readonly schema: SchemaDef
+  readonly hash: string
+  readonly lines: Array<CacheLine>
+  readonly cacheFile: string
+}
+
+/** The colophon round's schema and its cache: the file
+ *  `schema-colophon.toml`, whose sha256 keys its own cache beside the
+ *  Library's. The cache is absent until a read has run, and then the
+ *  loader returns no colophon — the build stands without it, as it did
+ *  before the stretch. A cache present with a refused schema is a loud
+ *  failure: the values would have nowhere to name their class. */
+export type LoadColophonCache = Effect.Effect<
+  ColophonCache | undefined,
+  LoadSchemaE,
+  LoadCacheR
+>
+
+export interface ColophonCache {
+  readonly schema: SchemaDef
+  readonly hash: string
+  readonly lines: Array<CacheLine>
+  readonly cacheFile: string
+}
+
+export const loadColophonCache: LoadColophonCache = Effect.gen(function*() {
+  const fs = yield* FileSystem.FileSystem
+  const paths = yield* KolofonPaths
+  const bytes = yield* fs.readFile(paths.schemaColophonToml)
+  const h = yield* schemaHash(bytes)
+  const text = new TextDecoder().decode(bytes)
+  const cacheFile = `${paths.calls}/${h}.jsonl`
   const exists = yield* fs.exists(cacheFile)
-  if (exists) {
+  if (!exists) return undefined
+  const { schema, failures } = parseSchema(text)
+  if (failures.length > 0 || schema.classes.length === 0) {
+    for (const f of failures) yield* Console.error(`FAIL: ${f}`)
+    return yield* new RelateError({ message: "schema-colophon.toml refused" })
+  }
+  const lines = yield* readCacheLines(fs, cacheFile)
+  return { schema, hash: h, lines, cacheFile }
+})
+
+const readCacheLines = (
+  fs: FileSystem.FileSystem,
+  cacheFile: string
+): Effect.Effect<Array<CacheLine>, PlatformError> =>
+  Effect.gen(function*() {
+    const lines: Array<CacheLine> = []
+    const exists = yield* fs.exists(cacheFile)
+    if (!exists) return lines
     const text = yield* fs.readFileString(cacheFile)
     for (const line of text.split("\n")) {
       if (line.trim().length === 0) continue
@@ -119,13 +172,5 @@ export const loadCacheLines: Effect.Effect<
         response: obj["response"] ?? null
       })
     }
-  }
-  return { schema: loaded.schema, hash: loaded.hash, lines, cacheFile }
-})
-
-export interface LoadedCache {
-  readonly schema: SchemaDef
-  readonly hash: string
-  readonly lines: Array<CacheLine>
-  readonly cacheFile: string
-}
+    return lines
+  })

@@ -62,6 +62,50 @@ describe("the read schema", () => {
     expect(failures.some((f) => f.includes("c.x: type"))).toBe(true)
   })
 
+  it("parses the meta table and the null threshold of the colophon schema", () => {
+    const colophon = readFileSync(
+      fileURLToPath(new URL("schema-colophon.toml", root)),
+      "utf8"
+    )
+    const { schema, failures } = parseSchema(colophon)
+    expect(failures).toEqual([])
+    expect(schema.model).toBe("cloudflare/clairic")
+    expect(schema.meta).toEqual({
+      dataset: "dreamsea",
+      table: "dreamsea_detail",
+      key: "msid",
+      filter: "latin"
+    })
+    expect(schema.classes.map((c) => c.name)).toEqual(["colophon"])
+    const fields = schema.classes[0]!.fields
+    expect(fields.map((f) => f.name)).toEqual(["act_of_copying", "checker", "signature"])
+    for (const f of fields) {
+      expect(f.type).toBe("text")
+      // the endpoint refused the key on these fields, so the schema
+      // declares none and the request carries none
+      expect(f.nullThreshold).toBeUndefined()
+    }
+  })
+
+  it("refuses a null threshold that is not a number above zero, or sits on a list", () => {
+    const base = [
+      "[model]",
+      'name = "m"',
+      "[classes.c]",
+      'record_field = "f"',
+      'grain = "record"',
+      'instructions = "i"',
+      "[classes.c.fields.x]",
+      'instructions = "i"'
+    ]
+    const zero = parseSchema([...base, 'null_threshold = "0"'].join("\n"))
+    expect(zero.failures.some((f) => f.includes("null_threshold"))).toBe(true)
+    const list = parseSchema(
+      [...base, 'type = "list"', 'items = "text"', 'null_threshold = "0.5"'].join("\n")
+    )
+    expect(list.failures.some((f) => f.includes("null_threshold takes no list"))).toBe(true)
+  })
+
   it("splits a state at a terminal followed by a capital", () => {
     expect(
       splitSentences(

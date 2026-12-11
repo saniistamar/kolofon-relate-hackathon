@@ -38,27 +38,57 @@ export interface State {
   readonly text: string
 }
 
-/** Every state to read, from the committed table (read.states). */
+/**
+ * A text holds Latin letters only when every letter it carries is a
+ * Latin-script letter, and at least one letter sits in it. Marks,
+ * digits, punctuation and symbols pass; a Javanese, Thai, Lao or
+ * Arabic letter does not. A text with no letters holds nothing to
+ * read.
+ */
+export const latinOnly = (text: string): boolean => {
+  let letters = 0
+  for (const ch of text) {
+    if (/\p{L}/u.test(ch)) {
+      if (!/\p{Script=Latin}/u.test(ch)) return false
+      letters += 1
+    }
+  }
+  return letters > 0
+}
+
+/** Every state to read, from the committed table (read.states), in a
+ *  deterministic order — by the record's key. `keyColumn` names the
+ *  column the record key rides in (the Library's shelfmark, DREAMSEA's
+ *  msid); when the schema declares `filter = "latin"` the round runs
+ *  over the rows whose text holds Latin letters only. */
 export const states = (
   schema: SchemaDef,
-  blRows: ReadonlyArray<{ readonly [col: string]: string }>
+  rows: ReadonlyArray<{ readonly [col: string]: string }>,
+  opts: { readonly keyColumn: string }
 ): Array<State> => {
   const out: Array<State> = []
-  for (const c of schema.classes) {
-    const field = c.recordField
-    for (const r of blRows) {
+  for (const r of rows) {
+    const key = (r[opts.keyColumn] ?? "").trim()
+    if (!stated(key)) continue
+    for (const c of schema.classes) {
+      const field = c.recordField
       const text = (r[field] ?? "").trim()
       if (text.length === 0) continue
+      if (schema.meta?.filter === "latin" && !latinOnly(text)) continue
       if (c.grain === "sentence") {
         splitSentences(text).forEach((part, i) => {
-          out.push({ class: c.name, record: r["shelfmark"] ?? "", index: i, text: part })
+          out.push({ class: c.name, record: key, index: i, text: part })
         })
       } else {
-        out.push({ class: c.name, record: r["shelfmark"] ?? "", index: 0, text })
+        out.push({ class: c.name, record: key, index: 0, text })
       }
     }
   }
-  return out
+  return out.sort((a, b) =>
+    a.record < b.record ? -1 : a.record > b.record ? 1 :
+    a.class < b.class ? -1 : a.class > b.class ? 1 :
+    a.index - b.index
+  )
 }
 
 export interface CacheKey {
@@ -95,7 +125,10 @@ export const identOf = (k: CacheKey): string =>
 
 /**
  * The request body. The endpoint requires an explicit type on every
- * field; list fields carry their item type too.
+ * field; list fields carry their item type too. A field the schema
+ * declares a null threshold for rides it as `null_threshold` — clairic
+ * refuses the key on a list and wants a number above zero on a text
+ * field (kolofon/004 D12).
  */
 export const requestBody = (
   model: string,
@@ -107,7 +140,11 @@ export const requestBody = (
   for (const f of cdef?.fields ?? []) {
     fields[f.name] = f.type === "list"
       ? { instructions: f.instructions, type: "list", items: f.items ?? "text" }
-      : { instructions: f.instructions, type: "text" }
+      : {
+          instructions: f.instructions,
+          type: "text",
+          ...(f.nullThreshold !== undefined ? { null_threshold: f.nullThreshold } : {})
+        }
   }
   return { model, state: s.state.text, fields }
 }

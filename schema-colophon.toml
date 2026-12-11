@@ -1,0 +1,41 @@
+# The colophon read. A second schema file beside schema.toml: its own
+# model, its own class, its own cache — the sha256 of this file keys the
+# cache it lands in under data/calls/, and schema.toml never changes
+# (kolofon/004 D12, R15).
+#
+# The read is an extraction, not a generation: the model receives one
+# colophon's text and copies every value from it, exactly as printed.
+# The fields are the register's terms for a colophon (kolofon/004 phase
+# 5, K38). The endpoint takes no null_threshold on any field of this
+# schema — it refused the key with 422 unknown option — so none rides
+# the request; the answers carry their p_null regardless, as the first
+# read's did.
+#
+# [meta] names where the text lives and who reads it: the colophon
+# column of dreamsea_detail, one state per record (grain record), keyed
+# by msid, and the round runs over the rows whose text holds Latin
+# letters only — every letter in the text is a Latin-script letter, and
+# at least one letter sits in it.
+
+[model]
+name = "cloudflare/clairic"
+
+[meta]
+dataset = "dreamsea"
+table = "dreamsea_detail"
+key = "msid"
+filter = "latin"
+
+[classes.colophon]
+record_field = "colophon"
+grain = "record"
+instructions = "Read the colophon of a manuscript, as written. Copy every value from the text, exactly as printed; null when the text does not say."
+
+[classes.colophon.fields.signature]
+instructions = "The name a hand signs the colophon with, exactly as printed: the copyist, the author, the transcriber, the checker, whoever signs. null if the text does not say."
+
+[classes.colophon.fields.checker]
+instructions = "The person the text says checked, verified or supervised the copy, exactly as printed. null if the text does not say."
+
+[classes.colophon.fields.act_of_copying]
+instructions = "What the text says about the act of copying, exactly as printed: who copied, from what, to what, when, or where. Copy the whole phrase the text prints. null if the text does not say."

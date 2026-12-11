@@ -15,7 +15,7 @@ describe("the csv reader", () => {
     const manifest = JSON.parse(read("data/normalized/MANIFEST.json")) as {
       tables: Array<{ file: string; rows: number; sha256: string }>
     }
-    expect(manifest.tables.length).toBe(10)
+    expect(manifest.tables.length).toBe(12) // ten at the handoff, the two fetched tables of the stretch beside them
     for (const t of manifest.tables) {
       const rows = parseCsvRows(read(`data/normalized/${t.file}`))
       expect(rows.length).toBe(t.rows)

@@ -29,12 +29,22 @@ export interface Manifest {
   readonly tables: ReadonlyArray<TableDef>
 }
 
-/** The five datasets, and the tables each one holds. */
+/** The five datasets, and the tables each one holds. The two fetched
+ *  tables of the stretch (kolofon/004 phase 5 S4, fetched 2026-12-11)
+ *  join the Wikidata dataset: the labels the tables lacked, and the
+ *  item of Javanese. */
 export const DATASETS: ReadonlyArray<{ name: string; tables: ReadonlyArray<string> }> = [
   { name: "british-library", tables: ["bl_record", "bl_field"] },
   { name: "dreamsea", tables: ["dreamsea_listing", "dreamsea_detail", "dreamsea_field_map"] },
   { name: "wikisource", tables: ["wikisource_index", "wikisource_leaf"] },
-  { name: "wikidata", tables: ["wikidata_palmleaf"] },
+  {
+    name: "wikidata",
+    tables: [
+      "wikidata_palmleaf",
+      "wikidata_labels",
+      "wikidata_javanese"
+    ]
+  },
   { name: "kb-gazetteer", tables: ["kb_place", "kb_organisation"] }
 ]
 
