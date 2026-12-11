@@ -170,8 +170,12 @@ told.
   Earns `AUTHORED_BY` with `slot` (2,181). `Anonymous` means not
   stated.
 - **N-ds-colophon** — `colophon`. The text as written becomes a
-  Colophon node, and earns `HAS_COLOPHON` (4,112). The colophon is
-  quoted, never read, until a read exists.
+  Colophon node, and earns `HAS_COLOPHON` (4,112). The colophon read
+  — 2,485 states under `schema-colophon.toml`, over the colophons
+  that hold Latin letters — reads the fields `signature`, `checker`
+  and `act_of_copying`, and every value that came back entered layer
+  2 with its source and its confidence. The colophon text itself is
+  quoted, never rewritten.
 - **N-ds-citation** — `catalog_reference` (item 35). A value that
   holds a four-digit year is a citation and earns `DESCRIBED_IN` to a
   Publication (1,044 over both datasets); the rest is a property of
@@ -205,7 +209,9 @@ second `READ_FROM`.
   ride only on a trusted page: the title fits the scan (item 33,
   taken verbatim, which trusts 940 pages). Otherwise the Record
   stands with no properties from the index. `param_title` earns
-  `TITLED` to a Name.
+  `TITLED` to a Name. The corrected index was not reached, so the
+  parameters stay unsound on the pages item 33 rules out; the
+  trusted-page rule keeps them off the records it does not trust.
 - **N-ws-leaf** — `wikisource_leaf.title`. One scanned page. It
   becomes a Page node and earns `HAS_PAGE` from its volume (29,945);
   `quality_level`, `revision_timestamp` and `text_bytes` are
@@ -240,6 +246,16 @@ second `READ_FROM`.
   and the qid string is the Name literal: the store holds no
   qid-to-label join that the table does not publish, and a qid is a
   literal like any other.
+
+### The fetched tables — `wikidata_labels`, `wikidata_javanese`
+
+Two tables the stretch fetched join layer 0, each with its licence
+and its date in `MANIFEST.json`: `wikidata_labels.csv` — 74 rows,
+the labels of the Wikidata identifiers the store had held unnamed —
+and `wikidata_javanese.csv` — the Wikidata item of Javanese, the
+language the reads had called a place eleven times. Both are CC0,
+dated 2026-12-11, and both stand in layer 0 through the manifest;
+what layer 1 projects from them, the emitters declare.
 
 ## The KB gazetteer — `kb_place`, `kb_organisation`
 

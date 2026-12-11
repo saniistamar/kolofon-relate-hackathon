@@ -130,6 +130,9 @@ Two engines, one version, one discipline.
   store is rebuilt from the committed tables.
 - No pipe hides a failure. Success is judged by the exit code and by
   the error envelope, never by the last lines of output.
+- No read runs past its ceiling. The colophon round read 2,485
+  states for 0.27 US dollars under `schema-colophon.toml`, and
+  stopped there.
 - No engine in the article, and no write from the explorer. The two
   pages read; the pipeline writes.
 

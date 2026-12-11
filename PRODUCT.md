@@ -54,23 +54,23 @@ through `playwright-core`; Firefox and Safari are untested.
 ## What the store holds
 
 `kolofon.rl` is rebuilt offline by `mise run build` from committed
-inputs: the ten normalized tables and the read cache. Today it holds
-239,162 nodes and 356,755 relations over 9 labels and 30 relation
-types, in four layers:
+inputs: the twelve normalized tables and the two read caches. Today it
+holds 241,104 nodes and 362,061 relations over 9 labels and 30
+relation types, in four layers:
 
-- **Layer 0** — the five datasets as nodes, their ten tables, and a
-  path from every row back to them.
+- **Layer 0** — the five datasets as nodes, their twelve tables, and
+  a path from every row back to them.
 - **Layer 1** — the structure: records, pages, colophons,
   publications, and one Name per string, joined by twenty-one
   relation types, each carrying `origin` and `field`. The layer
   stops at the sentence and does no entity resolution between
   datasets.
-- **Layer 2** — the interpretation: 7,966 mentions, each an address
-  in a field, and 9,024 readings, each naming its source and its
-  confidence — 4,304 from the model reads, 4,720 from six declared
-  patterns.
-- **The resolution layer** — the leads: 667 folds, 42 identifier
-  forms, 23 near-name variants, 12 gloss leads, 28,284 kinds — each
+- **Layer 2** — the interpretation: 9,429 mentions, each an address
+  in a field, and 10,582 readings, each naming its source and its
+  confidence — 4,304 from the catalogue reads, 1,558 from the
+  colophon read round, 4,720 from six declared patterns.
+- **The resolution layer** — the leads: 691 folds, 42 identifier
+  forms, 50 near names, 12 gloss leads, 29,051 kinds — each
   naming its heuristic and its basis. Nothing merges; the count of
   every label is the same before and after the layer runs.
 
@@ -95,9 +95,13 @@ can be read, not just trusted.
   the columns the project does not publish. DREAMSEA's images are
   never shown; the records of Cigugur, a living community's law and
   history, print as counts until their review (kolofon/000 D12).
-- **No colophon reads.** The DREAMSEA colophons are quoted, never
-  read; the read round waits for the stretch, under its own ceiling
-  and its own schema.
+- **No read past its ceiling.** The colophon round read 2,485 states
+  for 0.27 US dollars under `schema-colophon.toml`, and stopped
+  there.
+- **No corrected Wikisource index.** The fetch was not reached, so
+  the index parameters stay unsound on the pages item 33 rules out;
+  the trusted-page rule keeps them off the records it does not
+  trust.
 - **No calendar conversion, no source that is not open, no key or
   token in a tracked file.** Dates travel as printed; the licence of
   every table is named in the manifest; the footer names the five
@@ -111,9 +115,7 @@ can be read, not just trusted.
 ## Where it stands
 
 The store is green: the twelve laws pass, the book's forty queries
-answer, and the acts check against the book. The article is built and
-its data is a fixture until the bake lands — the file is marked
-`"fixture": true`, its statements are placeholders, and the page says
-so (R18). The bake that replaces it is the contract of
-`docs/article.md`. Until then, the fixture's numbers are the
-placeholder's, and the page claims nothing else about them.
+answer, and the acts check against the book. The bake has landed: the
+article's data carries the store's digest, every act carries its
+queries, and the statements on the page are the query files' own
+(R18). The contract is `docs/article.md`.

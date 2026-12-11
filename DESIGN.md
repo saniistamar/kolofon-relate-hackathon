@@ -97,10 +97,12 @@ the plate is drawn rather than the designer's carving.
 - **The text edition.** `read.html` is the same article as plain
   text, one line per piece of evidence; the page offers it to a
   reader without JavaScript.
-- **The fixture confesses.** Until the bake lands, the masthead
-  prints "fixture data, not the store" beside the digest, and the
-  statement sheet says the statement is a placeholder written by hand
-  that has not run against the graph (R18).
+- **The page says what its data is.** The masthead prints the store's
+  digest, and the statement sheet names each statement's source.
+  While the fixture stood, the masthead printed "fixture data, not
+  the store" beside the digest and the sheet called every statement a
+  placeholder written by hand; the bake has run now, and the numbers
+  on the page are the store's counts (R18).
 
 ## The explorer, the second surface
 
@@ -152,9 +154,8 @@ or naming asks what The Pudding would publish.
 
 ## Where things stand
 
-The page is built and green. Its data is a fixture until the bake
-lands: `article/data/acts.json` is marked `"fixture": true`, the
-fixture's statements are placeholders, and the page says so (R18).
-The contract of what replaces it is `docs/article.md`; the store it
-will be baked from holds 239,162 nodes and 356,755 relations over 9
-labels and 30 relation types.
+The page is built and green, and the bake has landed:
+`article/data/acts.json` carries the store's own digest, and the
+statements on the page are the query files' statements (R18). The
+contract is `docs/article.md`. The store behind it holds 241,104
+nodes and 362,061 relations over 9 labels and 30 relation types.

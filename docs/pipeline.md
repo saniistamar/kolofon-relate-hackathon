@@ -18,18 +18,22 @@ layers 0 to 2 are whole and true.
 
 ## The inputs, committed
 
-- `data/normalized/*.csv` — the ten tables, one per source view, with
-  `MANIFEST.json`: rows, sha256 and licence per table. The tables are
-  read, not written: law 12 holds their bytes.
-- `data/calls/dbdcfb4f481cd5c2.jsonl` — the read cache, 1,212 lines.
-  One line per request: the schema hash, the key (class, record,
-  index, state hash), the exact request, and the response with the
-  account metadata scrubbed. Its key is the sha256 of `schema.toml`,
-  which never changes.
+- `data/normalized/*.csv` — the twelve tables, one per source view or
+  fetch, with `MANIFEST.json`: rows, sha256 and licence per table.
+  The tables are read, not written: law 12 holds their bytes.
+- `data/calls/dbdcfb4f481cd5c2.jsonl` — the catalogue read cache,
+  1,212 lines, keyed by the sha256 of `schema.toml`.
+- `data/calls/c23fb83ed54fd3e1.jsonl` — the colophon read cache,
+  2,485 lines, keyed by the sha256 of `schema-colophon.toml`.
+
+One line per request in either cache: the schema hash, the key
+(class, record, index, state hash), the exact request, and the
+response with the account metadata scrubbed. A schema file never
+changes, and a schema file's sha256 keys its cache.
 
 ## Layer 0 — the raw datasets
 
-Writes `Dataset` (5), `Table` (10), `TABLE_OF` and `READ_FROM`, all
+Writes `Dataset` (5), `Table` (12), `TABLE_OF` and `READ_FROM`, all
 from `MANIFEST.json`. A dataset is a node, not a property value; a row
 is a locator on `READ_FROM` (`row`), never a node. A DREAMSEA Record
 carries two `READ_FROM` relations, one per table. The layer
@@ -82,8 +86,17 @@ custody per sentence, acquisition and content per record. A pattern
 reads the form of one value and needs nothing from outside it; six are
 declared — the ruler title, the bracket gloss, the monk or novice
 title, the shelfmark after "Cf.", the four-digit year, and the
-collection word. Today the layer holds 7,966 mentions and 9,024
-interpretations, 4,304 from the reads and 4,720 from the patterns.
+collection word.
+
+The colophons of DREAMSEA are read as well: 2,485 states, the fields
+`signature`, `checker` and `act_of_copying`, under
+`schema-colophon.toml` with the model `cloudflare/clairic`, for 0.27
+US dollars under the ceiling of 5. Every value that came back entered
+layer 2 like any other reading, with its source and its confidence.
+
+Today the layer holds 9,429 mentions and 10,582 interpretations:
+4,304 from the catalogue reads, 1,558 from the colophon read, and
+4,720 from the patterns.
 
 What the layer refuses:
 
@@ -164,13 +177,13 @@ answers with their reasons.
 
 ## The two bakes
 
-No engine runs in the article. The bake writes
-`article/data/acts.json` from the store — per act, its named queries
-with the statement, the question in plain words, the result in its
-shape, the numbers by rule, and the confidence when the reading has
-one — and the page and the text edition read it at build time. Today
-the file is a fixture, marked `fixture: true`; the contract and the
-publication rules are `docs/article.md`.
+No engine runs in the article. The bake has run from the store:
+`article/data/acts.json` carries the store's digest — per act, its
+named queries with the statement, the question in plain words, the
+result in its shape, the numbers by rule, and the confidence when the
+reading has one — and the page and the text edition read it at build
+time. The prose is not in the file; the contract and the publication
+rules are `docs/article.md`.
 
 The explorer's bake (`pnpm --filter explorer bake`, after the root
 package is compiled) reads the built store with the pinned binary and

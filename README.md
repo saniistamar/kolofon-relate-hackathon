@@ -15,8 +15,8 @@ layer by layer, and keeps the receipts when it does.
 ## The store, in four layers
 
 `kolofon.rl` is a Relate store built by `mise run build`, offline, from
-committed inputs. Today it holds 239,162 nodes and 356,755 relations
-over 9 labels and 30 relation types; the digest hashes 595,917 rows,
+committed inputs. Today it holds 241,104 nodes and 362,061 relations
+over 9 labels and 30 relation types; the digest hashes 603,165 rows,
 and two builds give one digest.
 
 - **Layer 0 — the raw datasets.** Every dataset is a node, every table
@@ -33,7 +33,10 @@ and two builds give one digest.
   `HAS_STRING`) carry the address of a string in a field. A source — a
   model read or a declared pattern — reads a place and writes
   `INTERPRETED_AS` to a Term, with its source and its confidence. The
-  layer is attributed, never asserted, and disposable.
+  colophons of DREAMSEA are read too: 2,485 states for 0.27 US
+  dollars under `schema-colophon.toml`, and every value that came
+  back entered layer 2 with its source and its confidence. The layer
+  is attributed, never asserted, and disposable.
 - **The resolution layer.** Six declared heuristics read eight
   structural properties of the graph and write leads beside the
   strings: `FOLDS_TO`, `FORMS_TO`, `VARIANT_OF`, `GLOSS_OF`, `USED_AS`.
@@ -56,10 +59,12 @@ and every number, row and quotation on the page comes from that file.
 The prose lives in `article/content/prose/`, marked provisional, and
 both the interactive page and the text edition read it there.
 
-Today `acts.json` is a fixture: it is marked `fixture: true`, its
-statements are marked provisional, and the page says so. The bake
-replaces the fixture wholesale when it runs from the store; the
-contract is `docs/article.md`.
+The bake has run from the store. `article/data/acts.json` carries the
+store's own digest, every act carries its queries, and the statements
+on the page are the query files' statements, copied. The prose lives
+in `article/content/prose/`, marked provisional, and both the
+interactive page and the text edition read it there. The contract is
+`docs/article.md`.
 
 ## The explorer
 
@@ -93,14 +98,14 @@ The two pages build inside the workspace:
     pnpm --filter explorer build    # vite build
 
 A clean clone rebuilds everything with no network and no key. The
-inputs are committed: the normalized tables and the read cache.
+inputs are committed: the normalized tables and the two read caches.
 
 ## The data
 
 | Path | What it is |
 | --- | --- |
-| `data/normalized/` | the ten tables, one per source view, plus `MANIFEST.json` |
-| `data/calls/` | the read cache; the record of what was read and what came back |
+| `data/normalized/` | the twelve tables, one per source view or fetch, plus `MANIFEST.json` |
+| `data/calls/` | the read caches, one per schema file; the record of what was read and what came back |
 | `data/decisions/verdicts.csv` | the ledger of verdicts: a `reject` suppresses a lead's pair, an `accept` marks it decided |
 | `data/resolution/report.json` | per heuristic: what it resolved, what it refused, and why |
 | `data/store-manifest.json` | the counts the store answers for |

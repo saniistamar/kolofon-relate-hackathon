@@ -81,7 +81,11 @@ guesses. The check prints it as `lint:`.
 
 `mise run read` posts the model reads and needs `OPENROUTER_API_KEY`;
 it is the only step that talks to a model, and it stops without the
-key. The `diorama` task is retired: the page moved to `explorer/`.
+key. Two rounds have run: the catalogue reads (1,212 lines under
+`schema.toml`) and the colophon read — 2,485 states for 0.27 US
+dollars under `schema-colophon.toml`, with the model
+`cloudflare/clairic`. Both caches are committed.
+The `diorama` task is retired: the page moved to `explorer/`.
 The two pages build inside the pnpm workspace:
 `pnpm --filter article build` and `pnpm --filter explorer build`.
 
@@ -90,11 +94,14 @@ The two pages build inside the pnpm workspace:
 - `ontology.yaml` — the declared model: 9 labels, 30 relation types,
   their endpoints, property keys and types, and the prose that explains
   them. The build applies it as the store's graph type.
-- `data/normalized/` — the ten tables, one per source view, with
-  `MANIFEST.json`: row count, sha256 and licence for each. The tables
-  are read, not written.
-- `data/calls/` — the read cache. It is the record; never hand-edit
-  it. Its key is the sha256 of `schema.toml`, which never changes.
+- `data/normalized/` — the twelve tables, one per source view or
+  fetch, with `MANIFEST.json`: row count, sha256 and licence for
+  each. The tables are read, not written.
+- `data/calls/` — the read caches. They are the record; never
+  hand-edit them. `dbdcfb4f481cd5c2.jsonl` is keyed by the sha256 of
+  `schema.toml`; `c23fb83ed54fd3e1.jsonl`, the colophon round, is
+  keyed by the sha256 of `schema-colophon.toml`. A schema file never
+  changes.
 - `data/decisions/verdicts.csv` — the ledger of verdicts. A `reject`
   suppresses the lead of that pair; an `accept` marks it decided; the
   build reads the file.
@@ -120,7 +127,7 @@ The two pages build inside the pnpm workspace:
   marked provisional. The contract is `docs/article.md`.
 - `explorer/` — the explorer: the engine in the page, the store as a
   compressed asset, the five powers, the query book, the statement box.
-- `kolofon.rl` — the store: 239,162 nodes, 356,755 relations.
+- `kolofon.rl` — the store: 241,104 nodes, 362,061 relations.
 - `docs/model.md` — the model, generated from `ontology.yaml`. Do not
   edit it by hand.
 - `docs/laws.md`, `docs/pipeline.md`, `docs/fields.md`,
@@ -138,7 +145,8 @@ The two pages build inside the pnpm workspace:
   envelope. The explorer runs the same engine from
   `@relate/relate-wasm` 1.6.0.
 - Rebuilds are deterministic: two builds, one digest.
-- `schema.toml` never changes: its sha256 keys the paid read cache.
+- `schema.toml` and `schema-colophon.toml` never change: a schema
+  file's sha256 keys its paid read cache.
 - Nothing secret here: no key, no token, no closed-source material.
 - Dates are spans as printed. No calendar conversion.
 - A string that the page prints and the store holds is compared by

@@ -52,8 +52,8 @@ The reader meets the number and its rule (R2). A number prints with
 the rule it was counted under, in words; where two sources give two
 numbers, the siege settles them with a query and the page prints one
 with its rule. Act 7 prints three counts of one man under three
-rules — the records whose sentence carries the purchase, the records
-that name him, and the records that reach him or any spelling that
+rules — 121 records whose sentence carries the purchase, 127 that
+name him by any mention, and 9 that reach him or any spelling that
 resolves to him — and never one bare figure. A reading whose
 confidence is under 0.50 is named weak in the note (K06).
 
@@ -82,18 +82,13 @@ them, and the page says which it used (R17).
 
 ## Where the article stands today
 
-The bake has not run from the store yet. `article/data/acts.json` is
-a fixture: it is marked `"fixture": true`, its digest line says
-`fixture-not-the-store`, and every statement it carries is marked
-`provisional: true`. The page says so where it matters: the masthead
-prints "fixture data, not the store" beside the digest, and the
-statement sheet says the statement is a placeholder written by hand
-that has not run against the graph (R18). The acts of the fixture
-carry their queries for acts 1 and 2; acts 3 to 10 carry none yet.
-The bake replaces the fixture's statements wholesale: they become the
-query files' statements, copied, and the fixture marks come off.
-
-Provisional, and marked so in the files:
+The bake has run from the store. `article/data/acts.json` carries the
+store's own digest, every act carries its queries — 46 asks over the
+book's 40 distinct queries — and the statements are the query files'
+statements, copied, with the fixture marks gone (R18). The page's
+masthead prints the store's digest, and the statement sheet names
+each statement's source. What remains provisional is the editorial
+voice, and it is marked so in the files:
 
 - The prose of every act, and of the cover, the object note, the
   about note, the footer and the afterword
@@ -101,11 +96,10 @@ Provisional, and marked so in the files:
 - The general knowledge, one marked draft per slot in
   `article/content/general-knowledge.md` (R4). Nothing of it enters
   the graph.
-- The fixture's statements and results, until the bake lands.
 
 Not provisional: the structure of the acts, the book of queries, the
-shapes, the rules of publication, and the store's own numbers once
-the bake carries them.
+shapes, the rules of publication, and the store's own numbers, which
+the bake now carries.
 
 ## The rules of publication
 

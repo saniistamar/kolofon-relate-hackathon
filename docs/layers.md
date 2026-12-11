@@ -13,7 +13,7 @@ the refusals it made on this store.
 
 | Layer | What it holds | What it writes | What it refuses |
 | --- | --- | --- | --- |
-| 0 — raw | The five datasets as nodes, their ten tables, and a path from every row back to them | `Dataset`, `Table`, `TABLE_OF`, `READ_FROM` | Everything: it interprets nothing. A row is a locator, never a node |
+| 0 — raw | The five datasets as nodes, their twelve tables, and a path from every row back to them | `Dataset`, `Table`, `TABLE_OF`, `READ_FROM` | Everything: it interprets nothing. A row is a locator, never a node |
 | 1 — structure | The datasets in one store, as the meaning each field is assumed to have (`docs/fields.md`) | `Record`, `Page`, `Colophon`, `Publication`, `Name`; twenty-one relation types, each with `origin` and `field` | An unstated value; a column with no earning note; any join between datasets; any reading of a sentence |
 | 2 — interpretation | What one value at one place may be read as, beyond the label of its field | `Mention`, `MENTIONS`, `HAS_STRING`, `INTERPRETED_AS` to a `Term`, with `source` and `confidence` | Anything past its input: no comparison, no reading on a Name, no fact asserted — only attributed |
 | resolution | The leads: what the structure of the graph proposes beside the strings | `FOLDS_TO`, `FORMS_TO`, `VARIANT_OF`, `GLOSS_OF`, `USED_AS`, each with `heuristic` and `basis` | A merge; a value of the store; a lead past a label with several identifiers |
@@ -108,7 +108,7 @@ string takes `FOLDS_TO` to the string that the reach ranks first,
 ties alphabetical, so two builds give the same store. The fold covers
 every Name, the gazetteer's labels among them (R22).
 
-**On this store:** 667 leads, no refusal — the fold refuses nothing;
+**On this store:** 691 leads, no refusal — the fold refuses nothing;
 it only folds. It is how "Rāmāyana" meets "Ramayana", and how
 "Mackenzie Collection" meets "Mackenzie collection", which sat on 120
 records under two names. A fold blind to the script was measured and
@@ -155,21 +155,29 @@ hub holds the near name when one record names both, or the frames
 share a date, or every mention of the two carries one and the same
 Term — place, places and copied_place grouped into one noun (R22).
 
-**On this store:** 22 leads beside the hubs of the Library's prose and
-the columns of DREAMSEA, and 1 refusal. The family of the story is
-all here: `Crawford → John Crawfurd` (one record names both: Add MS
-12321, the transposed note), `Crawfurd → John Crawfurd` (Add MS
-12279), `J. Crawfurd → John Crawfurd` (Add MS 12277), `John Crawdurd
-→ John Crawfurd` (the frame: `from_party | 1842`), `Crawford →
-Crawfurd` (the frame: `persons | 1814`), and beside them `A. Acri →
-Andrea Acri`, `Mandura → Madura`, and the copyists and places of
-DREAMSEA. The refusal is right: `Leiden` against the hub `John
-Leyden` — Leiden is a city, no record names both, its rows carry no
-date, and the leading word would be left out. The parameters are
-declared — a hub is five records; a word is four letters; a one-letter
-slip asks five letters; an initial is two letters at most — and the
-report prints what each setting resolved, so a later setting is a
-choice made on evidence.
+**On this store:** 50 leads beside the hubs of the Library's prose,
+the columns of DREAMSEA, and the labels of Wikidata — the widened
+measurement of the stretch reads all three — and 7 refusals. The
+family of the story is all here: `Crawford → John Crawfurd` (one
+record names both: Add MS 12321, the transposed note), `Crawfurd →
+John Crawfurd` (Add MS 12279), `J. Crawfurd → John Crawfurd` (Add MS
+12277), `John Crawdurd → John Crawfurd` (the frame: `from_party |
+1842`), `Crawford → Crawfurd` (the frame: `persons | 1814`), and
+beside them `A. Acri → Andrea Acri`, `Mandura → Madura`, and the
+copyists of DREAMSEA — among them `Amir → Raden Amir` (one record
+names both) and `Amīr → Raden Amir` (the two are read alike), the
+copyist of the Cigugur law under his two spellings, the second read
+from the colophon round's `signature` field. The refusals each carry
+their reason in the report: `Leiden` against the hub `John Leyden` —
+Leiden is a city, no record names both, its rows carry no date, and
+the leading word would be left out — and, from the widened
+measurement, `Niya' Sambungna` at one letter, four near spellings of
+the hub `Chua (novice) Mi`, and `Amīr` against a hub that is a
+fragment of a colophon phrase. The parameters are declared — a hub is
+five records; a word is four letters; a one-letter slip asks five
+letters; an initial is two letters at most — and the report prints
+what each setting resolved, so a later setting is a choice made on
+evidence.
 
 ### The gloss
 
@@ -214,11 +222,13 @@ language — and the terms of the readings beside them. Each lead
 carries its basis, so a column's word and a read's word stay apart on
 the string.
 
-**On this store:** 28,284 leads. The heuristic decides nothing and
-hides nothing: where a reading disagrees with the columns — the
-reads called "Javanese" a place eleven times, and `WRITTEN_IN` calls
-it a language — both statements stand, each attributed to its
-source, and the disagreement is readable.
+**On this store:** 29,051 leads, the colophon round's terms among
+them — the signature, the checker, and the act of copying, which the
+colophon reads brought. The heuristic decides nothing and hides
+nothing: where a reading disagrees with the columns — the reads
+called "Javanese" a place eleven times, and `WRITTEN_IN` calls it a
+language — both statements stand, each attributed to its source, and
+the disagreement is readable.
 
 ### The label of the KB
 
@@ -286,7 +296,7 @@ heuristic, its reads, its parameters, what it resolved, what it
 refused and why; beside it, the interpretation layer's counts by
 source, and the pairs that fired. `data/decisions/verdicts.csv` is
 the ledger of verdicts, with the columns pair, heuristic, verdict,
-by, date; it is empty tonight — no pair was refused by hand — and
+by, date; it holds no verdict yet — no pair was refused by hand — and
 the build reads it every time. Law 8 holds the store's per-heuristic
 counts to the report; the lint beside the laws holds the heuristics'
 code to the strings.
