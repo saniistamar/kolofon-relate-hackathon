@@ -1,132 +1,104 @@
 # Kolofon
 
-Five open datasets about Nusantara manuscripts. One graph in four
-layers. An agent can search it and follow it, every fact it finds
-carries the sentence it was read from, and nothing merges: two
-spellings are two nodes, and a lead between them names the structure
-that holds it.
+A discovery graph across five open archives of Nusantara manuscripts. 
+Start with a name and follow traceable threads from Balinese palm leaves to London shelves.
 
-The datasets describe the same manuscripts from different desks. The
-British Library catalogued them. DREAMSEA photographed them. Wikisource
-proofreads them. Wikidata knows the items. The KB gazetteer knows the
-names. No desk talks to another. Kolofon projects them into one store,
-layer by layer, and keeps the receipts when it does.
+The datasets describe the same manuscripts from different desks. 
+- The British Library catalogued them. 
+- DREAMSEA photographed them. 
+- Wikisource proofreads them. 
+- Wikidata knows the items. 
+- The KB gazetteer knows the names.
 
-## The store, in four layers
+Kolofon projects them into one store, one world, layer by layer.
 
-`kolofon.rl` is a Relate store built by `mise run build`, offline, from
-committed inputs. Today it holds 241,104 nodes and 362,061 relations
-over 9 labels and 30 relation types; the digest hashes 603,165 rows,
-and two builds give one digest.
+## Inspiration
 
-- **Layer 0 — the raw datasets.** Every dataset is a node, every table
-  a node, and every record carries `READ_FROM` to its table and
-  `TABLE_OF` to its dataset. A row is a locator on the relation, never
-  a node. Layer 0 interprets nothing.
-- **Layer 1 — the structure.** The register of fields
-  (`docs/fields.md`) says what each dataset means by each column, and
-  one emitter per column turns cells into relations and properties.
-  Every relation carries `origin` and `field`. The layer stops at the
-  sentence: it does not say what a sentence means, and it does no
-  entity resolution between datasets.
-- **Layer 2 — the interpretation.** Mentions (`MENTIONS` and
-  `HAS_STRING`) carry the address of a string in a field. A source — a
-  model read or a declared pattern — reads a place and writes
-  `INTERPRETED_AS` to a Term, with its source and its confidence. The
-  colophons of DREAMSEA are read too: 2,485 states for 0.27 US
-  dollars under `schema-colophon.toml`, and every value that came
-  back entered layer 2 with its source and its confidence. The layer
-  is attributed, never asserted, and disposable.
-- **The resolution layer.** Six declared heuristics read eight
-  structural properties of the graph and write leads beside the
-  strings: `FOLDS_TO`, `FORMS_TO`, `VARIANT_OF`, `GLOSS_OF`, `USED_AS`.
-  A lead carries `heuristic` and `basis`. Nothing merges; the count of
-  every label is the same before and after the layer runs. The register
-  is `docs/layers.md`.
+We were inspired by [Six Degrees of Francis Bacon](http://www.sixdegreesoffrancisbacon.com/) among other public works in Digital Humanities.
 
-Identity is the literal. A node's name is the string as printed, and
-the only joins past the literal are the ones a dataset publishes. The
-twelve laws hold the build to this; `mise run check` prints one line
-per law, and each law has a negative test. `docs/laws.md` is the list.
+We were inspired by the incredible humans at the [Mahima community](https://www.instagram.com/komunitas_mahima/) for their unwavering love of and contribution to the arts and cultural heritage.
 
-## The article
+We were inspired by the legendary designs at [pudding.cool](https://pudding.cool/) and how they tell stories with data.
 
-`article/` is the public page: one list of chapters, one screen a
-chapter, the words on the left and the evidence on the right. The words
-only set the scene: each chapter carries five tabs of evidence at most,
-and the widget is the chapter. Every count is fed by the article's own
-questions (`article/queries/`). No engine runs in the page: the bake
-writes `article/data/article.json` from the store, and every number, row
-and quotation on the page comes from that file. A chapter is one file in
-`article/content/chapter/`, and both the interactive page and the text
-edition read it there. The contract is `docs/article.md`.
+Finally, we were inspired by our own previous work with digital humanities graphs and CIDOC-CRM, where we learned that truly effective graphs are focused on the world they describe, and honest about what they claim to be true.
 
-## The explorer
+## How we built it
 
-`explorer/` is the team's instrument on the same store. The Relate
-engine runs in the page from `@relate/relate-wasm`, and the store's
-rows ride beside the page as a compressed asset of 5.54 MB, baked by a
-script and committed. Five powers: search any node, grow one hop from
-a selection, evidence on every relation, the lens by label, and the
-path between two nodes. Beside them, the query book: the forty named
-queries' baked results, and a statement box that runs read-only against
-the live store.
+### Building the Graph
+1. Source datasets are preprocessed from raw downloads into a normalized tabular form. 
+2. Some datasets are enriched: mentions and names are extracted from free-text sentences. We used Cloudflare's [Clairic model](https://blog.cloudflare.com/clairic-extraction-model/) to do so.
+3. Datasets are projected onto the graph following a fixed schema (ontology).
+4. Post-processing on the resulting graph structure with heuristic algorithms to generate leads for connections.
 
-## The table view
+### Surfaces on the Graph
+- **The store (Relate)**: deterministic offline builds into one .rl file.
+- **The article: of Courts and Collectors**: an interactive essay + walkthrough of the graph's best bits.
+- **The explorer**: a zero-backend browser graph explorer powered by @relate/relate-wasm, so anyone can search nodes, and hop edges.
+- **Agent-ready**: ships minimal skills beside the store so an AI agent cloning the repo can immediately navigate the ontology and pull threads with source receipts.
 
-The store is a graph, and reading it means traversing it. `mise run
-sqlite` writes the same data as tables, before the graph: the twelve
-normalized tables as they stand, and the interpretation layer's
-mentions and readings as two more tables. Nothing merges, nothing is
-resolved, and nothing after the store is in it. The file is a build
-product, it is ignored, and two builds give one digest. The contract
-is `docs/pipeline.md`.
+## Setup and run
 
-## The commands
+You need [mise](https://mise.jdx.dev) and git. Mise pins everything
+else: Node 22.23.4, pnpm 12.23.0 and the relate 1.6.0 engine. No API
+key. The install reaches the network once; every build after it is
+offline.
 
-Run them from the repository root:
+    git clone https://github.com/saniistamar/kolofon-relate-hackathon.git
+    cd kolofon-relate-hackathon
+    mise run setup     # install the pinned tools and the packages
+    mise run build     # compile, then rebuild kolofon.rl from committed inputs
+    mise run check     # the twelve laws; prints CHECK PASSED and exits 0
 
-    mise run setup       # install the tools and the packages
-    mise run compile     # type-check and compile to dist/
-    mise run build       # rebuild kolofon.rl from data/, offline
-    mise run check       # the twelve laws; exit 0 when they hold
-    mise run digest      # hash every row; prints how many it hashed
-    mise run model       # write docs/model.md from ontology.yaml
-    mise run sqlite      # the table view: the data in SQLite, before the graph
-    mise run test        # the test suite
-    mise run query -- Q01-citations   # one named query
-    mise run query -- --all           # the book, with the lint
-    mise run article     # bake article/data/article.json
-    mise run dev         # serve the article page live on port 4319
-    mise run page        # lint the article, build the page, write read.html
-    mise run gate        # the gate on the built page
+The first result is `mise run check`: every law holds over the store.
+To ask the store a question, run `mise run query -- Q01-citations.cypher`;
+it answers in 69 rows. To read the article, `mise run dev` serves it at
+http://localhost:4319.
 
-The two pages build inside the workspace:
+## Where the data lives
 
-    pnpm --filter article build     # lint, text edition, vite build
-    pnpm --filter article gate      # the gate, on the built page
-    pnpm --filter article test      # the article's own tests
-    pnpm --filter explorer build    # vite build
+The persistent store is `kolofon.rl` at the repository root: 241,104
+nodes and 362,061 relations over 9 labels and 30 relation types.
+`mise run build` rebuilds it offline, and two builds give one digest.
 
-A clean clone rebuilds everything with no network and no key. The
-inputs are committed: the normalized tables and the two read caches.
-
-## The data
+Everything the build reads is committed beside it:
 
 | Path | What it is |
 | --- | --- |
-| `data/normalized/` | the twelve tables, one per source view or fetch, plus `MANIFEST.json` |
-| `data/calls/` | the read caches, one per schema file; the record of what was read and what came back |
-| `data/decisions/verdicts.csv` | the ledger of verdicts: a `reject` suppresses a lead's pair, an `accept` marks it decided |
-| `data/resolution/report.json` | per heuristic: what it resolved, what it refused, and why |
-| `data/store-manifest.json` | the counts the store answers for |
-| `ontology.yaml` | the declared model: 9 labels, 30 relation types |
 | `kolofon.rl` | the store |
-| `queries/` | the forty named queries, their results, and the lint |
-| `article/` | the article: the page, its own questions, the bake, one file a chapter |
-| `explorer/` | the explorer: the engine in the page, the store beside it |
-| `src/` | the pipeline, in TypeScript on Effect |
-| `docs/` | the laws, the pipeline, the register, the layers, the article contract |
+| `data/normalized/` | the twelve source tables, with `MANIFEST.json` |
+| `data/calls/` | the read caches: what the model read and what came back |
+| `data/decisions/verdicts.csv` | the ledger of verdicts |
+| `data/resolution/report.json` | per heuristic: what it resolved, what it refused, and why |
+| `ontology.yaml` | the declared model |
+| `explorer/public/kolofon-store.json.gz` | the store's rows, compressed beside the explorer page |
+
+The code is in `src/`, the two pages in `article/` and `explorer/`, and
+the contracts — the laws, the pipeline, the layers, the article — in
+`docs/`.
+
+## Challenges we ran into
+
+Designing a good-enough ontology required several iterations and deep reading of the source dataset. Eventually, we arrived at a layered approach and built it ground-up.
+
+It was tough to get the article website to a point where we felt proud showing it, balancing editorial storytelling with honest graph query results.
+
+## Accomplishments that we're proud of
+
+That we have the opportunity to share with you this story and a slice of our rich, interconnected cultural history :D
+
+## What we learned
+
+**Names are powerful and graphs should be honest.** Keeping literal strings intact and drawing explicit leads made the graph far easier to audit, debug, and trust than a canonical-entity pipeline.
+
+**Storytelling and exploration want different engines**. Baking Cypher results at build time kept the article fast and rock-solid, while we could still run a full WASM for the explorer.
+
+## What's next for Kolofon
+
+Focusing on the non-technical aspects:
+- Partnering with local manuscript communities and scholars to bring more open datasets into the graph
+- Improved communication and public documentation
+- More storytelling!
+
 
 ## Licences
 
