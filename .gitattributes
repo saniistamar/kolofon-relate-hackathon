@@ -1,0 +1,26 @@
+# One line ending everywhere.
+#
+# Text files are LF on every platform: a Windows clone reads the same
+# bytes as a Linux one, and the shell scripts run on both.
+* text=auto eol=lf
+
+# The store's tables are the contract, and they are exempt.
+#
+# MANIFEST.json holds their sha256, and a record's own CRLF can live
+# inside a quoted field — the bytes carry data, not line endings. Git
+# must not touch them: neither on checkout, nor on commit.
+data/normalized/** -text
+
+# The binaries stay binary.
+*.gz binary
+*.wasm binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
